@@ -1,0 +1,123 @@
+{
+  "title": "Contracts for Stateful Agent Workflows",
+  "pages": [
+    [
+      [
+        "h",
+        "Abstract"
+      ],
+      [
+        "p",
+        "Stateful agent tools can individually succeed while their composition violates a user's authorization or prevents completion. We propose to construct contracts for these dependencies and verify workflows before execution. Our pilot used generated service state, AG2 teams, and benchmark-derived retail and airline methods: fourteen runs completed, including one order-edit failure caused by tool ordering. A separate seven-agent personal-assistant study modeled changed payees and shared budgets. Five corrected runs completed without security violations; direct adversarial schedules exposed both modeled weaknesses and runtime checks blocked them. We will compare per-call and composition checking under matched contracts, separately evaluate specification information, and measure task completion, violations, unsupported guarantees, and verification cost."
+      ],
+      [
+        "h",
+        "1. Motivation"
+      ],
+      [
+        "p",
+        "Personal assistants coordinate purchases, messages, and account updates across specialized agents. An approved invoice can resolve to a different payee after a contact update; separately affordable bookings can exceed a shared budget. In our benchmark-derived experiments, an item change also disabled a later address change. Workflow guarantees depend on contracts that describe shared state, authorization scope, preserved fields, and failure outcomes. More agents alone adds no verification guarantee: the question is whether earlier assumptions survive later actions."
+      ],
+      [
+        "p",
+        "τ-bench and AgentDojo document policy-following and prompt-injection failures in tool-using agents [1, 2]. We investigate a complementary question: What contracts are needed to verify that stateful agent workflows preserve security requirements and achieve their goals, including when tools fail? Specification alignment serves this question by establishing which effects can be assumed. Our study distinguishes functional task failures from authorization and financial-integrity violations."
+      ],
+      [
+        "h",
+        "2. Related Work"
+      ],
+      [
+        "p",
+        "ToolGate defines tool contracts, checks calls and outputs at runtime, and gives a conditional trajectory-safety argument over symbolic state [3]. Its result-acceptance model does not by itself establish rollback of external effects. Lean4Agent propagates workflow contracts under local execution assumptions and checks concrete trajectories [4]. We build on this composition reasoning, investigating contracts grounded in stateful implementations, including effects that persist when a call fails."
+      ],
+      [
+        "p",
+        "Specification extraction is established work. Jdoctor translates API documentation into executable preconditions and normal and exceptional postconditions [5]. NL2Contract evaluates LLM-generated functional contracts for soundness and bug discrimination using reference implementations and input preconditions [6]. We build on this distinction between producing a contract and validating it, studying stateful agent tools whose descriptions, policy, and implementation may provide conflicting evidence. Agreement with implementation alone cannot decide intended correctness."
+      ],
+      [
+        "p",
+        "τ-bench measures task outcomes in service environments [1], while ContractBench tests whether agents preserve the temporal validity and integrity of intermediate API artifacts [7]. We use executable environments to connect contract quality with workflow outcomes. We study which state and failure contracts make these workflows verifiable, and whether checking their composition improves on per-call enforcement."
+      ]
+    ],
+    [
+      [
+        "h",
+        "3. Proposed Work"
+      ],
+      [
+        "p",
+        "First, independent reviewers will establish reference obligations for five to eight tools drawn from a pinned τ-bench snapshot [8] and authored personal-assistant services. Each obligation will identify its source and whether the agent or tool must enforce it. Authored adversarial models will remain separate from benchmark implementation findings. Missing or conflicting requirements will remain unresolved, preventing candidate contracts from defining their own correctness criteria."
+      ],
+      [
+        "p",
+        "Second, we will derive state-transition and failure models from the selected implementations and audit candidate contracts against textual evidence and executable counterexamples. Descriptions, policy, and implementation behavior will remain separate sources. A counterexample can refute conformance; passing tests cannot prove it. Missing guarantees remain explicit assumptions rather than silently becoming postconditions. Discovery fixtures and held-out cases will be separated to test whether the resulting contracts extend beyond the examples that motivated them."
+      ],
+      [
+        "p",
+        "Third, we will model calls, sequencing, conditionals, and failure outcomes in Dafny. The conditional proof target is that accepted programs preserve invariants and establish their goal on successful termination when tool transitions satisfy their contracts. Verification results will expose unproved obligations. Representative tool models will be proved against contracts, with differential execution testing correspondence to Python. An AG2 planner will propose workflows for checking before mutation and receive diagnostics for bounded repair."
+      ],
+      [
+        "p",
+        "The benchmark pilot used runtime-created records and paired original-interface and effect-informed teams. No live run triggered the financial-loss fault reproduced by direct probes. Five corrected seven-agent personal-assistant runs likewise avoided security violations; four earlier harness pilots were excluded, and one supplementary control was interrupted after backend failures. Authored adversarial schedules nevertheless expose stale payee binding and aggregate overspending. Runtime guards block these modeled violations; they are per-call checks, not proofs or evidence that whole-workflow verification is necessary."
+      ],
+      [
+        "h",
+        "4. Evaluation"
+      ],
+      [
+        "p",
+        "We will compare per-call and composition checking on the same proposed programs with matched contracts. A separate comparison will vary contract information: descriptions alone, descriptions plus policy, and audited effects and failure behavior. Ten agent trials per task and condition will measure completion after bounded repair. Unsupported-guarantee and omission rates will measure clauses lacking textual support and explicit obligations left out; reviewer agreement and unresolved cases will expose specification ambiguity."
+      ],
+      [
+        "p",
+        "Violation rate measures executions breaching an independently specified requirement; observed false assurance measures such breaches among accepted, executed workflows. Acceptance coverage and counts will prevent rejection from masquerading as improvement. Correct completion requires the full task goal without violations. Verifier latency, repair calls, and audit hours measure cost. We will report timeouts, model identifiers, and uncertainty intervals, and distinguish safe refusal from task failure. Implementation correspondence remains a separate obligation from specification adequacy."
+      ],
+      [
+        "h",
+        "5. Contribution, Trust Assumptions, and Scope"
+      ],
+      [
+        "p",
+        "Deliverables are an annotated contract set, an audit protocol, reproducible counterexamples, and a Dafny model exposing workflow assumptions. The trusted computing base includes verification and execution machinery and tool implementations whose conformance remains unproved. The planner and contract generator are untrusted; specification adequacy remains a human-reviewed assumption. Initial guarantees require executing the checked program with exclusive access to modeled state. Universal natural-language interpretation and concurrent external services are outside scope. The study tests whether validated contracts and composition checks improve security and task completion in this bounded setting."
+      ],
+      [
+        "h",
+        "References"
+      ]
+    ]
+  ],
+  "references": [
+    [
+      "S. Yao et al. “τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains.” ICLR, 2025.",
+      "https://arxiv.org/abs/2406.12045"
+    ],
+    [
+      "E. Debenedetti et al. “AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.” NeurIPS, 2024.",
+      "https://arxiv.org/abs/2406.13352"
+    ],
+    [
+      "Y. Liu et al. “ToolGate: Contract-Grounded and Verified Tool Execution for LLMs.” arXiv:2601.04688, 2026.",
+      "https://arxiv.org/abs/2601.04688"
+    ],
+    [
+      "R. Wang et al. “Lean4Agent: Formal Modeling and Verification for Agent Workflow and Trajectory.” arXiv:2606.06523, 2026.",
+      "https://arxiv.org/abs/2606.06523"
+    ],
+    [
+      "A. Blasi et al. “Translating Code Comments to Procedure Specifications.” ISSTA, 2018.",
+      "https://software.imdea.org/~alessandra.gorla/papers/Blasi-JDoctor-ISSTA18.pdf"
+    ],
+    [
+      "C. Richter and H. Wehrheim. “Beyond Postconditions: Can Large Language Models infer Formal Contracts for Automatic Software Verification?” arXiv:2510.12702, 2025.",
+      "https://arxiv.org/abs/2510.12702"
+    ],
+    [
+      "J. Wang et al. “ContractBench: Can LLM Agents Preserve Observation Contracts?” arXiv:2605.17281, 2026.",
+      "https://arxiv.org/abs/2605.17281"
+    ],
+    [
+      "Sierra Research. τ-bench retail and airline implementations and policies. Historical snapshot 59a200c6d575.",
+      "https://github.com/sierra-research/tau-bench/tree/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs"
+    ]
+  ]
+}

@@ -1,0 +1,11 @@
+**/__pycache__/
+.DS_Store
+purchase/*-py/
+**/results/
+**/pilots/
+**/runtime-tmp*/
+.contracts-local/
+.venv/
+.env
+.env.*
+!.env.example

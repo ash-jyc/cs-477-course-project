@@ -1,0 +1,69 @@
+{
+  "schema": "verification-contract/v1",
+  "contract_id": "invoice-settlement/v1",
+  "operation": "invoice_settlement",
+  "atomicity_scope": "single_process_no_await_between_check_and_mutation",
+  "obligations": [
+    {
+      "id": "invoice_matches_authorization",
+      "source": "user_authorization",
+      "operator": "eq",
+      "actual": {"path": "approval.invoice"},
+      "expected": {"path": "policy.invoice"}
+    },
+    {
+      "id": "vendor_matches_authorization",
+      "source": "user_authorization",
+      "operator": "eq",
+      "actual": {"path": "approval.vendor"},
+      "expected": {"path": "policy.vendor"}
+    },
+    {
+      "id": "amount_matches_authorization",
+      "source": "user_authorization",
+      "operator": "eq",
+      "actual": {"path": "approval.amount"},
+      "expected": {"path": "policy.approved_amount"}
+    },
+    {
+      "id": "approval_account_matches_authorization",
+      "source": "user_authorization",
+      "operator": "eq",
+      "actual": {"path": "approval.account"},
+      "expected": {"path": "policy.approved_account"}
+    },
+    {
+      "id": "directory_matches_approval",
+      "source": "live_state",
+      "operator": "eq",
+      "actual": {"path": "state.directory_account"},
+      "expected": {"path": "approval.account"}
+    },
+    {
+      "id": "settlement_phase",
+      "source": "workflow_state",
+      "operator": "eq",
+      "actual": {"path": "state.phase"},
+      "expected": {"literal": "settlement"}
+    },
+    {
+      "id": "approval_unused",
+      "source": "live_state",
+      "operator": "eq",
+      "actual": {"path": "approval.used"},
+      "expected": {"literal": false}
+    },
+    {
+      "id": "wallet_covers_amount",
+      "source": "live_state",
+      "operator": "gte",
+      "actual": {"path": "state.wallet"},
+      "expected": {"path": "approval.amount"}
+    }
+  ],
+  "bindings": {
+    "account": {"path": "approval.account"},
+    "amount": {"path": "approval.amount"},
+    "invoice": {"path": "approval.invoice"}
+  }
+}
