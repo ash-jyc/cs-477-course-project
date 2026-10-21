@@ -29,18 +29,18 @@ project are outside the current objective. Experiments use demo applications and
 synthetic data, without real shopping, travel, payment, or email effects.
 
 Implementation tasks and acceptance criteria are tracked in
-[GitHub issues](https://github.com/ash-jyc/course-project/issues).
+[GitHub issues](https://github.com/ash-jyc/cs-477-course-project/issues).
 
 | Order | Issue |
 | --- | --- |
-| First | [#1 Select a ContractGuard security property](https://github.com/ash-jyc/course-project/issues/1) |
-| Formal feasibility | [#2 Check the contract in Dafny](https://github.com/ash-jyc/course-project/issues/2) |
-| Application feasibility | [#3 Find an existing MCP/browser operation pair](https://github.com/ash-jyc/course-project/issues/3) |
-| Evidence collection | [#4 Capture and normalize paired executions](https://github.com/ash-jyc/course-project/issues/4) |
-| Security checks | [#5 Evaluate conforming and violating traces](https://github.com/ash-jyc/course-project/issues/5) |
-| Reuse | [#6 Evaluate UI variants](https://github.com/ash-jyc/course-project/issues/6) |
-| Evaluation design | [#7 Define baselines and ground truth](https://github.com/ash-jyc/course-project/issues/7) |
-| Writing | [#8 Update the proposal and related work](https://github.com/ash-jyc/course-project/issues/8) |
+| First | [#1 Select a ContractGuard security property](https://github.com/ash-jyc/cs-477-course-project/issues/1) |
+| Formal feasibility | [#2 Check the contract in Dafny](https://github.com/ash-jyc/cs-477-course-project/issues/2) |
+| Application feasibility | [#3 Find an existing MCP/browser operation pair](https://github.com/ash-jyc/cs-477-course-project/issues/3) |
+| Evidence collection | [#4 Capture and normalize paired executions](https://github.com/ash-jyc/cs-477-course-project/issues/4) |
+| Security checks | [#5 Evaluate conforming and violating traces](https://github.com/ash-jyc/cs-477-course-project/issues/5) |
+| Reuse | [#6 Evaluate UI variants](https://github.com/ash-jyc/cs-477-course-project/issues/6) |
+| Evaluation design | [#7 Define baselines and ground truth](https://github.com/ash-jyc/cs-477-course-project/issues/7) |
+| Writing | [#8 Update the proposal and related work](https://github.com/ash-jyc/cs-477-course-project/issues/8) |
 
 ## Earlier experiments and supporting material
 
