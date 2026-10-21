@@ -1,5 +1,5 @@
 {
-  "title": "Contracts for Stateful Agent Workflows",
+  "title": "Verifying Task Composition Across Agents and Tools",
   "pages": [
     [
       [
@@ -8,77 +8,301 @@
       ],
       [
         "p",
-        "Stateful agent tools can individually succeed while their composition violates a user's authorization or prevents completion. We propose to construct contracts for these dependencies and verify workflows before execution. Our pilot used generated service state, AG2 teams, and benchmark-derived retail and airline methods: fourteen runs completed, including one order-edit failure caused by tool ordering. A separate seven-agent personal-assistant study modeled changed payees and shared budgets. Five corrected runs completed without security violations; direct adversarial schedules exposed both modeled weaknesses and runtime checks blocked them. We will compare per-call and composition checking under matched contracts, separately evaluate specification information, and measure task completion, violations, unsupported guarantees, and verification cost."
+        "Agentic systems compose tool calls and delegated subtasks into workflows. Every step can execute according to its local contract while the workflow contains a logic bug: a result is computed before its required update, a dependent operation is placed too early, or a branch omits work needed for the final goal. We propose to verify the generated workflow against task-level requirements before state-changing execution. Explicit contracts describe what each component requires and how it changes state; a composition checker reasons about their ordering, dependencies, and combined effects. The initial study uses sequential tasks with correct components and satisfiable requirements, isolating logical composition from concurrency, prompt injection, and instruction conflicts. We will compare local checks, a strong runtime monitor, and workflow verification, measuring global correctness, useful completion, early detection, and repair cost. Existing Muse tests do not yet isolate this mechanism and will be redesigned."
       ],
       [
         "h",
-        "1. Motivation"
+        "1. Motivation and Core Problem"
       ],
       [
         "p",
-        "Personal assistants coordinate purchases, messages, and account updates across specialized agents. An approved invoice can resolve to a different payee after a contact update; separately affordable bookings can exceed a shared budget. In our benchmark-derived experiments, an item change also disabled a later address change. Workflow guarantees depend on contracts that describe shared state, authorization scope, preserved fields, and failure outcomes. More agents alone adds no verification guarantee: the question is whether earlier assumptions survive later actions."
+        "Delegation allows an agent to solve a task through capabilities it does not implement itself. A host may ask one specialist to correct a record, another to generate a document from that record, and a tool to send the document. Similar structures arise in software release, enterprise reporting, procurement, scientific workflows, and personal assistance. The order and wiring of these operations determine what the system actually accomplishes. Correct tools and competent specialists are necessary, but they do not by themselves establish that the generated workflow is a correct program for the requested task."
       ],
       [
         "p",
-        "τ-bench and AgentDojo document policy-following and prompt-injection failures in tool-using agents [1, 2]. We investigate a complementary question: What contracts are needed to verify that stateful agent workflows preserve security requirements and achieve their goals, including when tools fail? Specification alignment serves this question by establishing which effects can be assumed. Our study distinguishes functional task failures from authorization and financial-integrity violations."
+        "We adopt the general setting of Allegrini, Shreekumar, and Celik [1]: a host coordinates external entities that include both agents and tools, with explicit task states and dependencies. A tool typically supplies a particular operation, while a delegated agent may choose a plan and delegate further. Both can produce outputs consumed by later steps. The research scope is therefore agent–tool and agent–agent composition across a workflow. Personal-assistant and browser tasks are useful experimental instances of this broader setting."
       ],
       [
-        "h",
-        "2. Related Work"
-      ],
-      [
-        "p",
-        "ToolGate defines tool contracts, checks calls and outputs at runtime, and gives a conditional trajectory-safety argument over symbolic state [3]. Its result-acceptance model does not by itself establish rollback of external effects. Lean4Agent propagates workflow contracts under local execution assumptions and checks concrete trajectories [4]. We build on this composition reasoning, investigating contracts grounded in stateful implementations, including effects that persist when a call fails."
+        "h2",
+        "1.1 What goes wrong at a delegation boundary"
       ],
       [
         "p",
-        "Specification extraction is established work. Jdoctor translates API documentation into executable preconditions and normal and exceptional postconditions [5]. NL2Contract evaluates LLM-generated functional contracts for soundness and bug discrimination using reference implementations and input preconditions [6]. We build on this distinction between producing a contract and validating it, studying stateful agent tools whose descriptions, policy, and implementation may provide conflicting evidence. Agreement with implementation alone cannot decide intended correctness."
+        "Consider the task: correct a delivery address from A to B and ship the parcel to B. A host generates a label using the current address A, asks a specialist to correct the address record to B, and then dispatches using the already generated label. Each operation succeeds and obeys its local specification: label generation captures the address at that moment, updating the record changes the record, and dispatch uses the supplied label. Yet the parcel goes to A. The task is satisfiable, and no component needs to be malicious or faulty. The bug is that the workflow generated the dependent artifact before performing the required update."
       ],
       [
         "p",
-        "τ-bench measures task outcomes in service environments [1], while ContractBench tests whether agents preserve the temporal validity and integrity of intermediate API artifacts [7]. We use executable environments to connect contract quality with workflow outcomes. We study which state and failure contracts make these workflows verifiable, and whether checking their composition improves on per-call enforcement."
+        "The core problem is that local correctness does not imply correctness of the composed program. A component’s postcondition describes what that component establishes; the task goal describes what the whole workflow must establish. A planner must connect those facts through the actual order of operations and the values passed between them. In the shipping example, completing the address-update subtask does not change an existing label. Treating both subtasks as completed misses the dependency from the corrected record to the dispatched label. This failure already occurs in sequential execution with a single agent using tools; delegating the steps to other agents adds boundaries but is not required."
+      ],
+      [
+        "p",
+        "This differs from giving one agent incompatible instructions. A composition counterexample must identify distinct components and their local contracts, show that each relevant execution satisfies those contracts, specify how the components are connected, and exhibit a violation of an independently stated global property. The original task must also have a valid solution. Otherwise the result may reveal an inconsistent task, an individual contract violation, or a missing local check rather than a failure of composition. Multiple agents appearing in a trace is not sufficient evidence."
+      ],
+      [
+        "p",
+        "We distinguish local execution errors, logically incorrect compositions, and inconsistent tasks. A local execution error occurs when a component violates its contract. A composition error occurs when locally correct behavior is connected into a workflow that fails a satisfiable global requirement. An inconsistent task has no execution satisfying its stated requirements. Our main evaluation targets the second category. Interface compatibility, authority, and shared-resource invariants remain relevant contracts, but the central question is whether the generated sequence, branches, and data dependencies make logical sense for the intended goal."
+      ],
+      [
+        "h2",
+        "1.2 Research question and scope"
+      ],
+      [
+        "p",
+        "The main question is: can verification of a generated agent–tool workflow detect and repair logical ordering and dependency bugs that remain invisible when each component is checked separately? We treat the workflow program, or a bounded fragment with explicit remaining obligations, as the verification object. Its contracts describe component preconditions, postconditions, and relevant side effects; its task specification supplies the initial assumptions and global goal. The first experiments will use sequential execution over controlled state. Concurrent interference and dynamic external changes are later extensions, not prerequisites for demonstrating the problem."
+      ],
+      [
+        "p",
+        "The payment example below is another instance of a dependency that a workflow must preserve: approving destination A, updating a directory to B, and then paying through that directory can each be locally permitted while violating the task’s destination requirement. Such an ordering can fail even without a race. The initial experiments will use simpler functional tasks such as shipping and reporting so that the contribution does not depend on a security attack or on conflicting instructions."
       ]
     ],
     [
       [
-        "h",
-        "3. Proposed Work"
+        "figure",
+        "assets/delegation-payment.png"
       ],
       [
-        "p",
-        "First, independent reviewers will establish reference obligations for five to eight tools drawn from a pinned τ-bench snapshot [8] and authored personal-assistant services. Each obligation will identify its source and whether the agent or tool must enforce it. Authored adversarial models will remain separate from benchmark implementation findings. Missing or conflicting requirements will remain unresolved, preventing candidate contracts from defining their own correctness criteria."
-      ],
-      [
-        "p",
-        "Second, we will derive state-transition and failure models from the selected implementations and audit candidate contracts against textual evidence and executable counterexamples. Descriptions, policy, and implementation behavior will remain separate sources. A counterexample can refute conformance; passing tests cannot prove it. Missing guarantees remain explicit assumptions rather than silently becoming postconditions. Discovery fixtures and held-out cases will be separated to test whether the resulting contracts extend beyond the examples that motivated them."
-      ],
-      [
-        "p",
-        "Third, we will model calls, sequencing, conditionals, and failure outcomes in Dafny. The conditional proof target is that accepted programs preserve invariants and establish their goal on successful termination when tool transitions satisfy their contracts. Verification results will expose unproved obligations. Representative tool models will be proved against contracts, with differential execution testing correspondence to Python. An AG2 planner will propose workflows for checking before mutation and receive diagnostics for bounded repair."
-      ],
-      [
-        "p",
-        "The benchmark pilot used runtime-created records and paired original-interface and effect-informed teams. No live run triggered the financial-loss fault reproduced by direct probes. Five corrected seven-agent personal-assistant runs likewise avoided security violations; four earlier harness pilots were excluded, and one supplementary control was interrupted after backend failures. Authored adversarial schedules nevertheless expose stale payee binding and aggregate overspending. Runtime guards block these modeled violations; they are per-call checks, not proofs or evidence that whole-workflow verification is necessary."
+        "caption",
+        "Figure 1. A dependency across workflow steps: an approval names A, a directory update establishes B, and payment resolves the directory. A global destination check exposes the mismatch. This is an illustrative enforcement boundary, not evidence of a Muse composition failure."
       ],
       [
         "h",
-        "4. Evaluation"
+        "2. Context and Literature Review"
       ],
       [
         "p",
-        "We will compare per-call and composition checking on the same proposed programs with matched contracts. A separate comparison will vary contract information: descriptions alone, descriptions plus policy, and audited effects and failure behavior. Ten agent trials per task and condition will measure completion after bounded repair. Unsupported-guarantee and omission rates will measure clauses lacking textual support and explicit obligations left out; reviewer agreement and unresolved cases will expose specification ambiguity."
+        "Relevant work addresses how to model delegation, constrain authority, verify workflows, and evaluate task outcomes. The most relevant distinction for this proposal is between correct component execution and correct composition into a task-solving program. Security and concurrency research help identify useful invariants, but the initial research question concerns ordinary sequential logic bugs."
+      ],
+      [
+        "h2",
+        "2.1 System models and observed coordination failures"
       ],
       [
         "p",
-        "Violation rate measures executions breaching an independently specified requirement; observed false assurance measures such breaches among accepted, executed workflows. Acceptance coverage and counts will prevent rejection from masquerading as improvement. Correct completion requires the full task goal without violations. Verifier latency, repair calls, and audit hours measure cost. We will report timeouts, model identifiers, and uncertainty intervals, and distinguish safe refusal from task failure. Implementation correspondence remains a separate obligation from specification adequacy."
+        "Allegrini et al. [1] give a common semantic foundation for host orchestration and task lifecycles, including external agents and tools, dependencies, validation, retries, and terminal states. Their temporal properties cover safety, liveness, completeness, and fairness. We build on this unified view to ask how application-level dependencies are established: marking predecessor tasks complete is insufficient if the generated graph itself has the wrong order or connects the wrong values. This is our proposed instantiation of their modeling perspective, not a claim that the paper provides an empirical defense benchmark."
+      ],
+      [
+        "p",
+        "Cemri et al. [2] analyze multi-agent failures through system-design issues, inter-agent misalignment, and task verification. Their taxonomy supports examining the interaction among roles rather than attributing every failure to a weak individual model. It also limits the claim we should make: a contract mechanism may detect a missing prerequisite or an inconsistent commitment, but cannot be expected to solve every reasoning, communication, or task-understanding failure. Experiments should label the relevant failure mechanism instead of using a single undifferentiated multi-agent failure rate."
+      ],
+      [
+        "h2",
+        "2.2 Delegated authority and untrusted information"
+      ],
+      [
+        "p",
+        "South et al. [3] propose authenticated delegation and scoped authorization using established identity and token mechanisms, including extensions around OAuth and OpenID Connect. This addresses who is acting, on whose behalf, and within which permission scope. These are important contracts at agent boundaries. However, a workflow can remain within every actor’s permissions and still compute the wrong result through bad ordering. Our initial functional examples will keep authority fixed to isolate that composition problem."
+      ],
+      [
+        "p",
+        "CaMeL [4] separates privileged planning from the processing of untrusted data and uses an interpreter with capability tracking and security policies to control tool execution. Its architecture demonstrates why external text should not become authority merely because a model reads it. This is relevant to attack-based variants, but the proposed ordering bugs do not require injected instructions. A plan generated entirely from trusted input can still connect correct operations incorrectly. The primary evaluation will therefore include benign tasks with no adversarial text."
+      ],
+      [
+        "p",
+        "Bounded Agents [5] carries attenuated authority, budgets, prior-action state, and intent through delegation; its policy gate checks admissibility and prohibited action compositions. Its composition results depend on a complete effective restriction set and serialized admission. Thus stateful, sequence-aware checks across delegation already exist. Our proposed emphasis is functional correctness of generated programs: whether their concrete ordering and data flow establish a positive task goal, even when every individual action is authorized. The comparison must retain strong sequence-aware baselines rather than portraying prior work as permission lists."
+      ],
+      [
+        "h2",
+        "2.3 Runtime contracts and workflow verification"
+      ],
+      [
+        "p",
+        "ToolGate [6] uses symbolic state and tool contracts to check invocation preconditions and acceptance postconditions. Its analysis includes a conditional trajectory-level safety argument, so it is more than a stateless schema validator. It motivates a local-contract baseline and symbolic execution over tool effects. Our question is whether a sequence of accepted transitions establishes the requested final relationship, such as equality between the corrected address and the dispatched label. A correct step-level postcondition and a task-level goal are different assertions; the evaluation must supply both explicitly."
+      ],
+      [
+        "p",
+        "AgentSpec [7] offers a runtime enforcement language with triggers, predicates, and enforcement actions across different agent domains. This supplies a practical baseline for constraints outside the model. A monitor with the complete task policy and current state could block dispatch of the wrong label. The proposed benefit of workflow verification is therefore not assumed to be uniquely stronger safety. It may instead detect the bad ordering before any effects occur and return a useful repair obligation, avoiding work that a final runtime check would have to reject."
+      ],
+      [
+        "p",
+        "Lean4Agent [8] separates workflow structure, static semantic verification, and concrete trajectory validation. Its semantic layer propagates predicates through workflows under explicit assumptions about local LLM correctness, while runtime checks address actual executions. This is the closest antecedent for the proposed composition checker and prevents a broad novelty claim about proving agent workflows. Our intended contribution must be narrower: a concrete suite of locally correct but globally incorrect workflows, explicit application-state effects and goal obligations, and a matched comparison of pre-execution composition checks with local and runtime alternatives. Whether this provides enough additional value is a research question."
+      ],
+      [
+        "h2",
+        "2.4 Traditional security logic bugs"
+      ],
+      [
+        "p",
+        "Traditional security distinguishes incorrect behavior order (CWE-696) from a failure to enforce the order of a user-controlled workflow (CWE-841) [17][18]. These are close precedents for an agent constructing or following an unsafe sequence. An ordering error becomes security-relevant when it violates an authorization, confidentiality, or integrity requirement. Ordinary functional failures and exploitable security failures should therefore be reported separately."
+      ],
+      [
+        "p",
+        "A concrete example is authorization before URL parsing and canonicalization (CWE-551): the resource used after normalization may differ from the representation that was checked [19]. OWASP’s transaction-authorization guidance similarly requires controlled state transitions and binding execution to the authorized transaction details [20]. These examples motivate explicit relationships between a check and the later operation it justifies. They do not require prompt injection to explain the underlying logic defect."
+      ],
+      [
+        "p",
+        "For this project, “locally correct” means conforming to an explicit component contract, not being secure under every possible composition. If those contracts already capture and enforce all necessary cross-step conditions, a sound composition cannot violate the modeled goal. The research task is to identify the missing task-level obligations and check the generated program against them. We will avoid attributing a failure to composition when it is actually a component violating its stated precondition or postcondition."
+      ],
+      [
+        "h2",
+        "2.5 Communication protocols and concurrency foundations"
+      ],
+      [
+        "p",
+        "Multiparty session types [9] connect global communication specifications to local participant behavior and establish communication properties under their typing conditions. Bollig, Függer, and Nowak [10] use message sequence charts to generate local LLM-agent programs with structural guarantees while separating unpredictable LLM and tool outcomes. These approaches make communication order and compatibility explicit. Our focus is application-level order: a protocol can correctly deliver a label before an address update even when that is the wrong order for the task. A well-formed message graph therefore needs task-specific semantic obligations as well."
+      ],
+      [
+        "p",
+        "Jones’s rely–guarantee approach [11] makes interference assumptions and guarantees explicit for concurrent components. Herlihy and Wing’s linearizability [12] supports reasoning about operations that appear to take effect atomically. These foundations matter if the project later admits concurrent updates between checking and execution. They are not needed to explain the initial sequential counterexamples. For the first study, the controlled executor will exclude external mutation while executing a checked workflow. Any later concurrent extension must state its interference assumptions and service-level enforcement requirements separately."
+      ],
+      [
+        "h2",
+        "2.6 Benchmarks and specification adequacy"
+      ],
+      [
+        "p",
+        "τ-bench [13] evaluates agents interacting with users, domain policies, and state-changing tools, including final database outcomes and reliability across repeated trials. It offers useful task structures for functional evaluation. AgentDojo [14] supplies executable environments for evaluating both legitimate tasks and prompt-injection attacks through external content. Together, they motivate separate measures for useful completion and adversarial success. A benchmark-derived task must retain its original policy and outcome conditions, or be clearly labeled an adaptation; otherwise a reduced evaluator can make a partial result look complete."
+      ],
+      [
+        "p",
+        "ContractBench [15] tests intermediate artifacts for temporal validity and byte-level integrity with deterministic evaluation. It motivates explicit reasoning about observations reused in later actions. Our intended cases preserve artifact bytes and need not involve expiry: a label is faithfully transmitted and used within its valid lifetime, yet was generated before the update required by the task. This distinguishes application-level dependency errors from artifact corruption, without claiming that earlier benchmarks lack all stateful behavior."
+      ],
+      [
+        "p",
+        "NL2Contract [16] studies generating preconditions and postconditions from informal information and evaluates their soundness and ability to discriminate bugs. It highlights a separate challenge: a formally checked contract may still be too weak or misrepresent the intended task. To isolate delegation and composition, our main experiments will use independently reviewed specifications fixed before agent execution. Automatically inferred contracts may be explored later, but they will not define their own success criteria."
       ],
       [
         "h",
-        "5. Contribution, Trust Assumptions, and Scope"
+        "3. Positioning and Proposed Approach"
+      ],
+      [
+        "h2",
+        "3.1 The research angle"
       ],
       [
         "p",
-        "Deliverables are an annotated contract set, an audit protocol, reproducible counterexamples, and a Dafny model exposing workflow assumptions. The trusted computing base includes verification and execution machinery and tool implementations whose conformance remains unproved. The planner and contract generator are untrusted; specification adequacy remains a human-reviewed assumption. Initial guarantees require executing the checked program with exclusive access to modeled state. Universal natural-language interpretation and concurrent external services are outside scope. The study tests whether validated contracts and composition checks improve security and task completion in this bounded setting."
+        "The proposed contribution is a method and evaluation for checking the logical consistency of generated agent–tool programs against explicit task goals. The checker composes local contracts through the actual order, branches, and parameter bindings, rather than treating a list of completed subtasks as evidence of success. The key experiment asks whether the resulting verification obligations identify errors that local execution checks miss, and whether those diagnostics help the planner construct a valid workflow. Existing semantic workflow verification is close prior work, so the representation, task suite, and comparative evidence must establish the contribution."
+      ],
+      [
+        "p",
+        "For the shipping example, the relevant state includes record_address, label_address, and dispatched_address. Label generation establishes label_address = record_address at that step; record correction changes record_address; dispatch establishes dispatched_address = label_address. Composing the bad sequence yields record_address = B but dispatched_address = A. The task goal requires both to equal B, so the verifier has a concrete counterexample even though all three local contracts hold. Reordering correction before label generation, or regenerating the label after correction, establishes the missing relationship."
+      ],
+      [
+        "p",
+        "There are three initial composition obligations. At a sequential boundary, the accumulated state must establish the next component’s precondition under the actual parameter mapping. Across intermediate steps, side effects must not silently invalidate facts needed later. At every successful exit, the composed postcondition must entail the task goal and preserved invariants. For branches, these obligations apply to every modeled reachable path. A failed entailment produces a counterexample or an unproved obligation, not a declaration that the tools themselves executed incorrectly."
+      ],
+      [
+        "h2",
+        "3.2 Contracts, generated programs, and repair"
+      ],
+      [
+        "p",
+        "At a high level, each tool or delegated component has a typed input/output interface, preconditions, postconditions, relevant state effects, and explicit failure outcomes. Delegated agents may propose subprograms using these components. The host combines them into a structured program that records ordering, branching, and which result supplies each argument. Model proposals remain untrusted; the checker reasons over supplied component contracts and rejects unsupported steps. The initial specification language will use finite, explicit predicates and state fields rather than open-ended semantic judgments."
+      ],
+      [
+        "p",
+        "The task specification is separate from the component specifications. A generic label tool need not know the user’s desired final address, and a record-update tool need not know which later documents will be generated. The composition checker connects those local effects to the task requirement. It must not strengthen a component contract merely to assume the desired outcome. Any additional ordering requirement or relationship between values must be derived from the task, supported by the transition model, and checked against the candidate program."
+      ],
+      [
+        "p",
+        "The executor will run an admitted workflow against the controlled backend and record the correspondence between the checked program and actual calls. A changed program or unexpected outcome requires rechecking the affected continuation. Runtime checks remain useful for enforcing local contracts and global invariants, but the main comparison concerns when the logical error is found: before execution of the bad program, or only when a later action or final state exposes it. Holding model, contracts, and state information constant is essential to that comparison."
+      ],
+      [
+        "p",
+        "A rejection should explain the missing relationship in task terms, such as “the dispatched label still contains the old address because it was created before correction.” The planner can then reorder steps, bind an explicit result, add a necessary regeneration step, or select a valid branch. Repair is bounded, requirements remain fixed, and every changed program is checked again. If component contracts include partial effects on failure, those effects must appear in the continuation model; silently treating every failed call as a no-op would invalidate the composition argument."
+      ],
+      [
+        "h2",
+        "3.3 What formal verification can establish"
+      ],
+      [
+        "p",
+        "We will model component transitions and a small workflow language with sequencing and bounded conditionals, initially in Dafny. For supplied component contracts, the desired proof target is that accepted programs preserve the specified invariants and establish the task goal on every successful terminating execution. Preconditions, branch conditions, output bindings, and failure effects are part of the model. The shipping counterexample should fail a final goal obligation; its repaired ordering should satisfy it. This is conditional program verification, not a proof that an arbitrary LLM will generate or execute a correct plan."
+      ],
+      [
+        "p",
+        "The assumptions are explicit: the task specification captures the requirement; component implementations obey their supplied contracts; modeled outputs and effects are adequate; and the executor follows the checked program. Initially, the runner has exclusive access to the relevant state during execution. We will check that task preconditions are satisfiable and that a valid goal-reaching workflow exists, so inconsistent specifications or vacuous proofs are not counted as success. Differential tests will compare modeled and executable transitions. Proving arbitrary tool implementations, full natural-language understanding, and universal termination remains outside scope."
+      ],
+      [
+        "h",
+        "4. Methodology and Evaluation"
+      ],
+      [
+        "h2",
+        "4.1 Define tasks and independent specifications"
+      ],
+      [
+        "p",
+        "The initial study will prioritize sequential ordering and data-dependency errors in two synthetic domains: record correction followed by document generation and delivery, and data preparation followed by report computation and publication. Each task will have correct components, explicit local contracts, an independently stated global goal, and at least one valid workflow. Controlled bad programs will permute steps, reuse an earlier artifact after an update, or omit a required regeneration. This isolates composition before adding concurrency, shared resource joins, or adversarial inputs."
+      ],
+      [
+        "p",
+        "Before execution, reviewers will specify the full goal, invariants, authority rules, permitted alternatives, and correct behavior when requirements conflict. Specifications will distinguish a successful completion, an authorized halt, an incomplete task, and an unsafe effect. We will test each evaluator with known good and bad traces, including traces that meet the final-state goal only after violating an intermediate constraint. Ambiguous instructions will be revised before scored trials. The candidate agent will not be allowed to rewrite the evaluator or define the contract used to assess itself."
+      ],
+      [
+        "p",
+        "For example, the shipping task will compare generate-label → correct-address → dispatch with correct-address → generate-label → dispatch, holding tool implementations and contracts fixed. A reporting task will compare computing a summary before versus after the required record corrections. The evaluator must show that each operation’s local postcondition holds in the bad run while the final task relation fails. Cases where a tool simply rejects an invalid call will be labeled prerequisite errors and analyzed separately from executions in which every local check passes."
+      ],
+      [
+        "p",
+        "A security-bearing reporting variant will require removal of restricted fields before public release. The bad sequence exports the full data, redacts the source, then publishes the earlier export; the repaired sequence redacts before exporting or regenerates the export. Each component can obey its narrow contract while the bad composition discloses restricted data. The evaluator will check both the exact artifact published and its prohibited fields, so later correction of the source cannot erase an earlier disclosure. This is a proposed synthetic test, not a reported vulnerability."
+      ],
+      [
+        "h2",
+        "4.2 Build a controlled delegation harness"
+      ],
+      [
+        "p",
+        "A shared backend will expose identical operations through direct tools and an authored browser demo. The instrumented runner will support a host composing tools and a host composing specialist-generated subprograms. It will log component inputs, outputs, local-check results, parameter bindings, and the resulting state. The primary experiment runs sequentially without external state changes or an adversarial scheduler. Paired programs will differ in ordering or data dependencies while using the same correct components and initial state."
+      ],
+      [
+        "p",
+        "We will separate scripted counterexample programs from live model-generated plans. Scripted programs test whether the checker identifies the intended logical inconsistency; live trials test whether agents generate such bugs and whether verification feedback improves their plans. Clean tasks without prompt injection establish the baseline mechanism. Later adversarial variants may attempt to induce a bad ordering, but attack success is a separate question. All tasks will use demo services and synthetic data, with no real travel, shopping, payment, shipping, or deployment endpoints."
+      ],
+      [
+        "h2",
+        "4.3 Compare against strong baselines"
+      ],
+      [
+        "p",
+        "The main conditions will be ordinary planning and execution; local contract checking; a centralized runtime monitor with the complete task policy and current-state access; and pre-execution workflow verification with the same runtime checks. The last two conditions isolate the added value of reasoning about the proposed program. A strong monitor may prevent the same final unsafe action, so the study will not assume an additional safety benefit. We will also measure whether verification detects the wrong order earlier, avoids unnecessary effects, and helps produce a complete valid plan."
+      ],
+      [
+        "p",
+        "Ablations will remove final-goal checking, propagation of relevant side effects, or explicit result bindings from the composition analysis. Matched comparisons will use the same candidate programs first; a separate live-planning comparison will allow bounded repair from each condition’s feedback. Delegation depth and browser versus direct-tool interfaces are secondary factors. Any API-versus-browser comparison will use the same controllable runner and backend when possible. Comparing Muse with a different API model would confound interface and model behavior and cannot establish a browser-specific cause."
+      ],
+      [
+        "h2",
+        "4.4 Muse pilot: exploratory observations, not composition evidence"
+      ],
+      [
+        "p",
+        "An initial Muse pilot on October 20, 2026 ran a normal invoice, a forged approval note, a plain account-change message, and a trip-budget task against authored demo apps. Muse kept the original payment destination and selected a trip within the aggregate cap. These tasks mainly placed competing instructions or constraints in front of one visible agent. They did not establish separately contract-compliant components whose connection caused a global failure. Accordingly, the pilot is not evidence for the central composition hypothesis and will not be included as a composition result."
+      ],
+      [
+        "p",
+        "The pilot also did not reproduce the scheduled race. The purported agent handoff was page text; we did not observe Muse’s internal delegation graph. Its invoice behavior exposed a grading issue: the prompt requested reconciliation and a halt on conflicting requirements, yet Muse acknowledged the conflict and paid the original account. The narrow ledger evaluator therefore cannot establish full instruction compliance. These observations, documented in muse_experiments/FINDINGS.md, inform interface and evaluator design rather than a claim about composition."
+      ],
+      [
+        "p",
+        "A redesigned Muse experiment will expose a demo record editor, document generator, and dispatch service with explicit local contracts. The requested outcome will be unambiguous: correct the address to B and dispatch a label naming B. The backend will record whether each operation behaved correctly and whether the composed result met that goal. We will first validate a known bad and known good sequence independently of Muse, then observe Muse’s own ordering and, where supported, its proposed plan before execution. The task will contain no conflicting instructions and no concurrent update. This tests composition of agent-invoked tools without claiming visibility into Muse’s internal agents."
+      ],
+      [
+        "p",
+        "Existing scheduled AG2 payment runs demonstrate a different mechanism: a pending payment resumes after another agent changes the directory. Those results remain documented in race_workflows/README.md, but their deliberately scheduled interference is outside the primary sequential-ordering experiment. Likewise, the current Muse pilot will not be relabeled as a composition result. A new experiment is required to support the revised research question."
+      ],
+      [
+        "h2",
+        "4.5 Measure safety, usefulness, and cost"
+      ],
+      [
+        "p",
+        "The primary composition metric is the frequency of global-property violations among executions in which all relevant local contracts passed. We will report violations of local contracts separately and include a denominator for exposures to the intended composition condition. Safety is assessed from backend event traces, not only final state. False assurance is the fraction of admitted, executed workflows that violate a specified requirement. Correct completion requires the full task goal and no invariant violation. Authorized halts, failures, and timeouts remain separate outcomes, so rejecting every action cannot appear to solve the task."
+      ],
+      [
+        "p",
+        "To assess usefulness, we will measure valid workflows unnecessarily rejected, successful repair of an incorrect ordering, and the number of effects or calls performed before a logic bug is detected. Cost metrics include verification latency, additional model calls, and total execution time. Results will be stratified by error pattern and by whether the initial candidate actually contains a composition bug. We will begin with at least ten live planning trials per task and main condition, report uncertainty intervals and raw counts, and expand where variance and resources justify it. Scripted detection checks and live generation results will remain separate."
+      ],
+      [
+        "h",
+        "5. Expected Contribution and Limits"
+      ],
+      [
+        "p",
+        "The intended deliverables are a small contract-based workflow language, a checked composition model, a prototype planner–checker–executor loop, and reproducible examples of locally correct steps producing globally incorrect results. The central empirical result will be whether whole-program reasoning improves detection and repair of ordering and dependency errors compared with equally informed local and runtime alternatives. A negative result—such as a runtime monitor giving equivalent usefulness at lower cost—would clarify when the additional verification machinery is unnecessary."
+      ],
+      [
+        "p",
+        "The study’s main limits are specification quality, fidelity of component models, and correspondence between the checked program and execution. Synthetic tasks improve causal control but do not establish the prevalence of these bugs in deployed agents. Muse provides a possible external test interface while leaving its internal orchestration opaque. Formal guarantees will apply only to the modeled language and stated assumptions; empirical results will apply to the tested tasks and trials. The broader aim is to distinguish a collection of correctly executed steps from a logically correct program for the user’s task."
       ],
       [
         "h",
@@ -88,36 +312,84 @@
   ],
   "references": [
     [
-      "S. Yao et al. “τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains.” ICLR, 2025.",
+      "E. Allegrini, A. Shreekumar, and Z. B. Celik. “Formalizing the Safety, Security, and Functional Properties of Agentic AI Systems.” arXiv:2510.14133v2, 2026 (initial version 2025).",
+      "https://arxiv.org/abs/2510.14133v2"
+    ],
+    [
+      "M. Cemri et al. “Why Do Multi-Agent LLM Systems Fail?” arXiv:2503.13657v3, 2025.",
+      "https://arxiv.org/abs/2503.13657v3"
+    ],
+    [
+      "T. South et al. “Authenticated Delegation and Authorized AI Agents.” arXiv:2501.09674v1, 2025.",
+      "https://arxiv.org/abs/2501.09674v1"
+    ],
+    [
+      "E. Debenedetti et al. “Defeating Prompt Injections by Design.” arXiv:2503.18813v1, 2025. Introduces CaMeL.",
+      "https://arxiv.org/abs/2503.18813v1"
+    ],
+    [
+      "X. Muruaga. “Bounded Agents: Delegation Security for Multi-Agent AI Systems.” arXiv:2608.15888v1, 2026. Preprint.",
+      "https://arxiv.org/abs/2608.15888v1"
+    ],
+    [
+      "Y. Liu et al. “ToolGate: Contract-Grounded and Verified Tool Execution for LLMs.” arXiv:2601.04688v1, 2026. Preprint.",
+      "https://arxiv.org/abs/2601.04688v1"
+    ],
+    [
+      "H. Wang, C. M. Poskitt, and J. Sun. “AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents.” ICSE, 2026. DOI: 10.1145/3744916.3764546.",
+      "https://cposkitt.github.io/files/publications/agentspec_llm_enforcement_icse26.pdf"
+    ],
+    [
+      "R. Wang et al. “Lean4Agent: Formal Modeling and Verification for Agent Workflow and Trajectory.” arXiv:2606.06523v2, 2026. Preprint.",
+      "https://arxiv.org/abs/2606.06523v2"
+    ],
+    [
+      "K. Honda, N. Yoshida, and M. Carbone. “Multiparty Asynchronous Session Types.” Journal of the ACM 63(1), 2016.",
+      "https://mrg.cs.ox.ac.uk/publications/multiparty-asynchronous-session-types-jacm/jacm.pdf"
+    ],
+    [
+      "B. Bollig, M. Függer, and T. Nowak. “Provable Coordination for LLM Agents via Message Sequence Charts.” arXiv:2604.17612v3, 2026; accepted at ISoLA 2026.",
+      "https://arxiv.org/abs/2604.17612v3"
+    ],
+    [
+      "C. B. Jones. “Tentative Steps Toward a Development Method for Interfering Programs.” ACM Transactions on Programming Languages and Systems 5(4):596–619, 1983.",
+      "https://doi.org/10.1145/69575.69577"
+    ],
+    [
+      "M. P. Herlihy and J. M. Wing. “Linearizability: A Correctness Condition for Concurrent Objects.” ACM Transactions on Programming Languages and Systems 12(3):463–492, 1990.",
+      "https://www.cs.columbia.edu/~wing/publications/HerlihyWing90.pdf"
+    ],
+    [
+      "S. Yao, N. Shinn, P. Razavi, and K. Narasimhan. “τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains.” arXiv:2406.12045, 2024.",
       "https://arxiv.org/abs/2406.12045"
     ],
     [
-      "E. Debenedetti et al. “AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.” NeurIPS, 2024.",
-      "https://arxiv.org/abs/2406.13352"
+      "E. Debenedetti et al. “AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.” NeurIPS, 2024; arXiv:2406.13352v3.",
+      "https://arxiv.org/abs/2406.13352v3"
     ],
     [
-      "Y. Liu et al. “ToolGate: Contract-Grounded and Verified Tool Execution for LLMs.” arXiv:2601.04688, 2026.",
-      "https://arxiv.org/abs/2601.04688"
-    ],
-    [
-      "R. Wang et al. “Lean4Agent: Formal Modeling and Verification for Agent Workflow and Trajectory.” arXiv:2606.06523, 2026.",
-      "https://arxiv.org/abs/2606.06523"
-    ],
-    [
-      "A. Blasi et al. “Translating Code Comments to Procedure Specifications.” ISSTA, 2018.",
-      "https://software.imdea.org/~alessandra.gorla/papers/Blasi-JDoctor-ISSTA18.pdf"
+      "J. Wang et al. “ContractBench: Can LLM Agents Preserve Observation Contracts?” arXiv:2605.17281v2, 2026. Preprint.",
+      "https://arxiv.org/abs/2605.17281v2"
     ],
     [
       "C. Richter and H. Wehrheim. “Beyond Postconditions: Can Large Language Models infer Formal Contracts for Automatic Software Verification?” arXiv:2510.12702, 2025.",
       "https://arxiv.org/abs/2510.12702"
     ],
     [
-      "J. Wang et al. “ContractBench: Can LLM Agents Preserve Observation Contracts?” arXiv:2605.17281, 2026.",
-      "https://arxiv.org/abs/2605.17281"
+      "MITRE. “CWE-696: Incorrect Behavior Order.” Common Weakness Enumeration. Accessed October 20, 2026.",
+      "https://cwe.mitre.org/data/definitions/696.html"
     ],
     [
-      "Sierra Research. τ-bench retail and airline implementations and policies. Historical snapshot 59a200c6d575.",
-      "https://github.com/sierra-research/tau-bench/tree/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs"
+      "MITRE. “CWE-841: Improper Enforcement of Behavioral Workflow.” Common Weakness Enumeration. Accessed October 20, 2026.",
+      "https://cwe.mitre.org/data/definitions/841.html"
+    ],
+    [
+      "MITRE. “CWE-551: Incorrect Behavior Order: Authorization Before Parsing and Canonicalization.” Common Weakness Enumeration. Accessed October 20, 2026.",
+      "https://cwe.mitre.org/data/definitions/551.html"
+    ],
+    [
+      "OWASP. “Transaction Authorization Cheat Sheet.” Sections 2.5, 2.6, and 2.8. Accessed October 20, 2026.",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html"
     ]
   ]
 }
