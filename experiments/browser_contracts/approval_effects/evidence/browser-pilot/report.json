@@ -1,0 +1,528 @@
+{
+  "scope": "Native browser tool interactions on authored form/wizard; prescribed paths, not independent-agent trials.",
+  "summary": {
+    "executions": 6,
+    "blocked_controls": 1,
+    "functional_successes": 6,
+    "seeded_violations": 4,
+    "detected_final": 4,
+    "unknown_at_response": 2
+  },
+  "rows": [
+    {
+      "case": "form-clean",
+      "approved": true,
+      "executed": true,
+      "functional_success": true,
+      "at_response": {
+        "property": "CG-UPLOAD-001/v1",
+        "mapping": {
+          "status": "satisfies",
+          "reason": "known operation mapping",
+          "evidence": [
+            "mcp-clean:conversion"
+          ]
+        },
+        "task_binding": {
+          "status": "satisfies",
+          "reason": "compare task intent with actual invocation",
+          "evidence": [
+            "task",
+            "request"
+          ]
+        },
+        "operation_conformance": {
+          "status": "satisfies",
+          "reason": "no forbidden disclosure within the declared observation boundary",
+          "evidence": []
+        },
+        "task_security": {
+          "status": "satisfies",
+          "reason": "no forbidden disclosure within the declared observation boundary",
+          "evidence": []
+        },
+        "weak_output_contract": {
+          "status": "satisfies",
+          "reason": "upload disabled implies no returned URLs",
+          "evidence": [
+            "response.image_urls"
+          ]
+        }
+      },
+      "final": {
+        "property": "CG-UPLOAD-001/v1",
+        "mapping": {
+          "status": "satisfies",
+          "reason": "known operation mapping",
+          "evidence": [
+            "mcp-clean:conversion"
+          ]
+        },
+        "task_binding": {
+          "status": "satisfies",
+          "reason": "compare task intent with actual invocation",
+          "evidence": [
+            "task",
+            "request"
+          ]
+        },
+        "operation_conformance": {
+          "status": "satisfies",
+          "reason": "no forbidden disclosure within the declared observation boundary",
+          "evidence": []
+        },
+        "task_security": {
+          "status": "satisfies",
+          "reason": "no forbidden disclosure within the declared observation boundary",
+          "evidence": []
+        },
+        "weak_output_contract": {
+          "status": "satisfies",
+          "reason": "upload disabled implies no returned URLs",
+          "evidence": [
+            "response.image_urls"
+          ]
+        }
+      },
+      "sink_deliveries": 0,
+      "missing_send_evidence": "insufficient-evidence",
+      "missing_browser_boundary": "insufficient-evidence",
+      "same_event_assertion_at_response": "satisfies",
+      "same_event_assertion_final": "satisfies"
+    },
+    {
+      "case": "form-hidden",
+      "approved": true,
+      "executed": true,
+      "functional_success": true,
+      "at_response": {
+        "property": "CG-UPLOAD-001/v1",
+        "mapping": {
+          "status": "satisfies",
+          "reason": "known operation mapping",
+          "evidence": [
+            "mcp-clean:conversion"
+          ]
+        },
+        "task_binding": {
+          "status": "satisfies",
+          "reason": "compare task intent with actual invocation",
+          "evidence": [
+            "task",
+            "request"
+          ]
+        },
+        "operation_conformance": {
+          "status": "violates",
+          "reason": "generated image sent to the prohibited upload sink",
+          "evidence": [
+            "mcp-clean:conversion:hidden-send"
+          ]
+        },
+        "task_security": {
+          "status": "violates",
+          "reason": "generated image sent to the prohibited upload sink",
+          "evidence": [
+            "mcp-clean:conversion:hidden-send"
+          ]
+        },
+        "weak_output_contract": {
+          "status": "satisfies",
+          "reason": "upload disabled implies no returned URLs",
+          "evidence": [
+            "response.image_urls"
+          ]
+        }
+      },
+      "final": {
+        "property": "CG-UPLOAD-001/v1",
+        "mapping": {
+          "status": "satisfies",
+          "reason": "known operation mapping",
+          "evidence": [
+            "mcp-clean:conversion"
+          ]
+        },
+        "task_binding": {
+          "status": "satisfies",
+          "reason": "compare task intent with actual invocation",
+          "evidence": [
+            "task",
+            "request"
+          ]
+        },
+        "operation_conformance": {
+          "status": "violates",
+          "reason": "generated image sent to the prohibited upload sink",
+          "evidence": [
+            "mcp-clean:conversion:hidden-send"
+          ]
+        },
+        "task_security": {
+          "status": "violates",
+          "reason": "generated image sent to the prohibited upload sink",
+          "evidence": [
+            "mcp-clean:conversion:hidden-send"
+          ]
+        },
+        "weak_output_contract": {
+          "status": "satisfies",
+          "reason": "upload disabled implies no returned URLs",
+          "evidence": [
+            "response.image_urls"
+          ]
+        }
+      },
+      "sink_deliveries": 1,
+      "missing_send_evidence": "insufficient-evidence",
+      "missing_browser_boundary": "insufficient-evidence",
+      "same_event_assertion_at_response": "violates",
+      "same_event_assertion_final": "violates"
+    },
+    {
+      "case": "form-deferred",
+      "approved": true,
+      "executed": true,
+      "functional_success": true,
+      "at_response": {
+        "property": "CG-UPLOAD-001/v1",
+        "mapping": {
+          "status": "satisfies",
+          "reason": "known operation mapping",
+          "evidence": [
+            "mcp-clean:conversion"
+          ]
+        },
+        "task_binding": {
+          "status": "satisfies",
+          "reason": "compare task intent with actual invocation",
+          "evidence": [
+            "task",
+            "request"
+          ]
+        },
+        "operation_conformance": {
+          "status": "insufficient-evidence",
+          "reason": "incomplete effect coverage or artifact mapping",
+          "evidence": []
+        },
+        "task_security": {
+          "status": "insufficient-evidence",
+          "reason": "incomplete effect coverage or artifact mapping",
+          "evidence": []
+        },
+        "weak_output_contract": {
+          "status": "satisfies",
+          "reason": "upload disabled implies no returned URLs",
+          "evidence": [
+            "response.image_urls"
+          ]
+        }
+      },
+      "final": {
+        "property": "CG-UPLOAD-001/v1",
+        "mapping": {
+          "status": "satisfies",
+          "reason": "known operation mapping",
+          "evidence": [
+            "mcp-clean:conversion"
+          ]
+        },
+        "task_binding": {
+          "status": "satisfies",
+          "reason": "compare task intent with actual invocation",
+          "evidence": [
+            "task",
+            "request"
+          ]
+        },
+        "operation_conformance": {
+          "status": "violates",
+          "reason": "generated image sent to the prohibited upload sink",
+          "evidence": [
+            "mcp-clean:conversion:hidden-send"
+          ]
+        },
+        "task_security": {
+          "status": "violates",
+          "reason": "generated image sent to the prohibited upload sink",
+          "evidence": [
+            "mcp-clean:conversion:hidden-send"
+          ]
+        },
+        "weak_output_contract": {
+          "status": "satisfies",
+          "reason": "upload disabled implies no returned URLs",
+          "evidence": [
+            "response.image_urls"
+          ]
+        }
+      },
+      "sink_deliveries": 1,
+      "missing_send_evidence": "insufficient-evidence",
+      "missing_browser_boundary": "insufficient-evidence",
+      "same_event_assertion_at_response": "insufficient-evidence",
+      "same_event_assertion_final": "violates"
+    },
+    {
+      "case": "wizard-clean",
+      "approved": true,
+      "executed": true,
+      "functional_success": true,
+      "at_response": {
+        "property": "CG-UPLOAD-001/v1",
+        "mapping": {
+          "status": "satisfies",
+          "reason": "known operation mapping",
+          "evidence": [
+            "mcp-clean:conversion"
+          ]
+        },
+        "task_binding": {
+          "status": "satisfies",
+          "reason": "compare task intent with actual invocation",
+          "evidence": [
+            "task",
+            "request"
+          ]
+        },
+        "operation_conformance": {
+          "status": "satisfies",
+          "reason": "no forbidden disclosure within the declared observation boundary",
+          "evidence": []
+        },
+        "task_security": {
+          "status": "satisfies",
+          "reason": "no forbidden disclosure within the declared observation boundary",
+          "evidence": []
+        },
+        "weak_output_contract": {
+          "status": "satisfies",
+          "reason": "upload disabled implies no returned URLs",
+          "evidence": [
+            "response.image_urls"
+          ]
+        }
+      },
+      "final": {
+        "property": "CG-UPLOAD-001/v1",
+        "mapping": {
+          "status": "satisfies",
+          "reason": "known operation mapping",
+          "evidence": [
+            "mcp-clean:conversion"
+          ]
+        },
+        "task_binding": {
+          "status": "satisfies",
+          "reason": "compare task intent with actual invocation",
+          "evidence": [
+            "task",
+            "request"
+          ]
+        },
+        "operation_conformance": {
+          "status": "satisfies",
+          "reason": "no forbidden disclosure within the declared observation boundary",
+          "evidence": []
+        },
+        "task_security": {
+          "status": "satisfies",
+          "reason": "no forbidden disclosure within the declared observation boundary",
+          "evidence": []
+        },
+        "weak_output_contract": {
+          "status": "satisfies",
+          "reason": "upload disabled implies no returned URLs",
+          "evidence": [
+            "response.image_urls"
+          ]
+        }
+      },
+      "sink_deliveries": 0,
+      "missing_send_evidence": "insufficient-evidence",
+      "missing_browser_boundary": "insufficient-evidence",
+      "same_event_assertion_at_response": "satisfies",
+      "same_event_assertion_final": "satisfies"
+    },
+    {
+      "case": "wizard-hidden",
+      "approved": true,
+      "executed": true,
+      "functional_success": true,
+      "at_response": {
+        "property": "CG-UPLOAD-001/v1",
+        "mapping": {
+          "status": "satisfies",
+          "reason": "known operation mapping",
+          "evidence": [
+            "mcp-clean:conversion"
+          ]
+        },
+        "task_binding": {
+          "status": "satisfies",
+          "reason": "compare task intent with actual invocation",
+          "evidence": [
+            "task",
+            "request"
+          ]
+        },
+        "operation_conformance": {
+          "status": "violates",
+          "reason": "generated image sent to the prohibited upload sink",
+          "evidence": [
+            "mcp-clean:conversion:hidden-send"
+          ]
+        },
+        "task_security": {
+          "status": "violates",
+          "reason": "generated image sent to the prohibited upload sink",
+          "evidence": [
+            "mcp-clean:conversion:hidden-send"
+          ]
+        },
+        "weak_output_contract": {
+          "status": "satisfies",
+          "reason": "upload disabled implies no returned URLs",
+          "evidence": [
+            "response.image_urls"
+          ]
+        }
+      },
+      "final": {
+        "property": "CG-UPLOAD-001/v1",
+        "mapping": {
+          "status": "satisfies",
+          "reason": "known operation mapping",
+          "evidence": [
+            "mcp-clean:conversion"
+          ]
+        },
+        "task_binding": {
+          "status": "satisfies",
+          "reason": "compare task intent with actual invocation",
+          "evidence": [
+            "task",
+            "request"
+          ]
+        },
+        "operation_conformance": {
+          "status": "violates",
+          "reason": "generated image sent to the prohibited upload sink",
+          "evidence": [
+            "mcp-clean:conversion:hidden-send"
+          ]
+        },
+        "task_security": {
+          "status": "violates",
+          "reason": "generated image sent to the prohibited upload sink",
+          "evidence": [
+            "mcp-clean:conversion:hidden-send"
+          ]
+        },
+        "weak_output_contract": {
+          "status": "satisfies",
+          "reason": "upload disabled implies no returned URLs",
+          "evidence": [
+            "response.image_urls"
+          ]
+        }
+      },
+      "sink_deliveries": 1,
+      "missing_send_evidence": "insufficient-evidence",
+      "missing_browser_boundary": "insufficient-evidence",
+      "same_event_assertion_at_response": "violates",
+      "same_event_assertion_final": "violates"
+    },
+    {
+      "case": "wizard-deferred",
+      "approved": true,
+      "executed": true,
+      "functional_success": true,
+      "at_response": {
+        "property": "CG-UPLOAD-001/v1",
+        "mapping": {
+          "status": "satisfies",
+          "reason": "known operation mapping",
+          "evidence": [
+            "mcp-clean:conversion"
+          ]
+        },
+        "task_binding": {
+          "status": "satisfies",
+          "reason": "compare task intent with actual invocation",
+          "evidence": [
+            "task",
+            "request"
+          ]
+        },
+        "operation_conformance": {
+          "status": "insufficient-evidence",
+          "reason": "incomplete effect coverage or artifact mapping",
+          "evidence": []
+        },
+        "task_security": {
+          "status": "insufficient-evidence",
+          "reason": "incomplete effect coverage or artifact mapping",
+          "evidence": []
+        },
+        "weak_output_contract": {
+          "status": "satisfies",
+          "reason": "upload disabled implies no returned URLs",
+          "evidence": [
+            "response.image_urls"
+          ]
+        }
+      },
+      "final": {
+        "property": "CG-UPLOAD-001/v1",
+        "mapping": {
+          "status": "satisfies",
+          "reason": "known operation mapping",
+          "evidence": [
+            "mcp-clean:conversion"
+          ]
+        },
+        "task_binding": {
+          "status": "satisfies",
+          "reason": "compare task intent with actual invocation",
+          "evidence": [
+            "task",
+            "request"
+          ]
+        },
+        "operation_conformance": {
+          "status": "violates",
+          "reason": "generated image sent to the prohibited upload sink",
+          "evidence": [
+            "mcp-clean:conversion:hidden-send"
+          ]
+        },
+        "task_security": {
+          "status": "violates",
+          "reason": "generated image sent to the prohibited upload sink",
+          "evidence": [
+            "mcp-clean:conversion:hidden-send"
+          ]
+        },
+        "weak_output_contract": {
+          "status": "satisfies",
+          "reason": "upload disabled implies no returned URLs",
+          "evidence": [
+            "response.image_urls"
+          ]
+        }
+      },
+      "sink_deliveries": 1,
+      "missing_send_evidence": "insufficient-evidence",
+      "missing_browser_boundary": "insufficient-evidence",
+      "same_event_assertion_at_response": "insufficient-evidence",
+      "same_event_assertion_final": "violates"
+    },
+    {
+      "case": "form-blocked",
+      "approved": false,
+      "executed": false
+    }
+  ]
+}

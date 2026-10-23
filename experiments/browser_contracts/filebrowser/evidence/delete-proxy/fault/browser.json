@@ -1,0 +1,24 @@
+{
+  "actions": [
+    "select note.txt",
+    "Delete key",
+    "Confirm-Delete button"
+  ],
+  "events": [
+    {
+      "body": "{\"succeeded\":[{\"source\":\"Principal\",\"path\":\"/note.txt\"}],\"failed\":[]}",
+      "method": "DELETE",
+      "request_body": "[{\"source\":\"Principal\",\"path\":\"/note.txt\"}]",
+      "status": 200,
+      "url": "/api/resources/bulk"
+    },
+    {
+      "body": "{\"name\":\"files\",\"size\":4096,\"modified\":\"2026-10-21T16:30:06.050601688Z\",\"type\":\"directory\",\"hidden\":false,\"hasPreview\":false,\"files\":[{\"name\":\"keep.txt\",\"size\":4096,\"modified\":\"2026-10-21T16:30:06.051125856Z\",\"type\":\"text/plain\",\"hidden\":false,\"hasPreview\":true}],\"path\":\"/\",\"source\":\"Principal\"}",
+      "method": "GET",
+      "request_body": null,
+      "status": 200,
+      "url": "/api/resources?path=%2F&source=Principal"
+    }
+  ],
+  "text": "search\nview_list\nperson\nresearch\nsettings\nexit_to_app\nads_click\ndark_mode\npush_pin\nadd\nFile actions\nhome\nLinks\nedit\nPrincipal\ninfo\n8.0 KB / 231.6 TB (0%)\nbuild\nTools\nFileBrowser Quantum\n\nName\narrow_downward\n\nSize\n\nLast modified\n\ndescription\n\nkeep.txt\n\n4.0 KB\n\njust now\n\nfolder\n1 File (4.0 KB)\nSize"
+}

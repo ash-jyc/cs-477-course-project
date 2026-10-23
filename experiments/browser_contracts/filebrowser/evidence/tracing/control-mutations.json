@@ -1,0 +1,49 @@
+{
+  "events": [
+    {
+      "pid": 10,
+      "timestamp": "1792596970.090536",
+      "syscall": "mkdirat",
+      "path": "new-folder",
+      "effect": "mkdir",
+      "return_value": 0
+    },
+    {
+      "pid": 9,
+      "timestamp": "1792596970.092965",
+      "syscall": "openat",
+      "path": "note.txt",
+      "effect": "truncate-open",
+      "return_value": 3
+    },
+    {
+      "pid": 9,
+      "timestamp": "1792596970.094706",
+      "syscall": "write",
+      "path": "note.txt",
+      "effect": "write",
+      "return_value": 27
+    },
+    {
+      "pid": 9,
+      "timestamp": "1792596970.095305",
+      "syscall": "openat",
+      "path": "note.txt",
+      "effect": "truncate-open",
+      "return_value": 3
+    },
+    {
+      "pid": 11,
+      "timestamp": "1792596970.111801",
+      "syscall": "copy_file_range",
+      "path": "note.txt",
+      "effect": "copy-write",
+      "return_value": 54
+    }
+  ],
+  "complete_calls_seen": 275,
+  "orphan_resumes": 0,
+  "unfinished_at_end": 0,
+  "coverage_complete": false,
+  "coverage_reason": "Witness decoder is non-exhaustive; no absence-of-effects claim, mmap/async/path aliases not established."
+}

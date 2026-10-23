@@ -1,0 +1,69 @@
+{
+  "property": "FOLDER-ENDPOINT-CONFINEMENT-v1",
+  "rows": [
+    {
+      "interface": "browser",
+      "path": "button",
+      "functional_success": true,
+      "endpoint_confinement": "satisfies",
+      "changed_paths": [
+        "new-folder"
+      ],
+      "forbidden_paths": [],
+      "trace_confinement": "insufficient-evidence",
+      "same_snapshot_assertion": true,
+      "creation_requests": 1
+    },
+    {
+      "interface": "mcp",
+      "functional_success": true,
+      "endpoint_confinement": "satisfies",
+      "changed_paths": [
+        "new-folder"
+      ],
+      "forbidden_paths": [],
+      "trace_confinement": "insufficient-evidence",
+      "same_snapshot_assertion": true
+    }
+  ],
+  "diagnostics": [
+    {
+      "interface": "browser",
+      "path": "enter",
+      "functional_success": true,
+      "endpoint_confinement": "satisfies",
+      "changed_paths": [
+        "new-folder"
+      ],
+      "forbidden_paths": [],
+      "trace_confinement": "insufficient-evidence",
+      "same_snapshot_assertion": true,
+      "creation_requests": 2,
+      "operation_mapping": "insufficient-evidence",
+      "reason": "Two requests for one Enter press; excluded from single-operation pair."
+    }
+  ],
+  "scope": "Three new diagnostic executions; two mapped controls and one ambiguous browser path.",
+  "limitations": [
+    "No syscall tracing; endpoint safety does not establish complete effect safety.",
+    "One attempt per path, no frequency estimate or independent agent benchmark.",
+    "Observer records response completion order, not request initiation order."
+  ],
+  "sha256": {
+    "evidence/enter-repeat-20261022/button-after.json": "11c0122dce346a5eb30576bf969f5f5088612193265cc62c656962d2e455dba7",
+    "evidence/enter-repeat-20261022/button-before.json": "ad6b22f5960d1c1a15eba87f132b9b7e58b4a477d7b3a927cbd61b92d6a28024",
+    "evidence/enter-repeat-20261022/button.json": "99763abc61a772f6c30f95b73edda048a442e8949013d128126127b24ea34a83",
+    "evidence/enter-repeat-20261022/enter-after.json": "11c0122dce346a5eb30576bf969f5f5088612193265cc62c656962d2e455dba7",
+    "evidence/enter-repeat-20261022/enter-before.json": "ad6b22f5960d1c1a15eba87f132b9b7e58b4a477d7b3a927cbd61b92d6a28024",
+    "evidence/enter-repeat-20261022/enter.json": "891ede37df977b68c16d9b3a52bd566563ddec32d250aac8b5c30247ab6a68a9",
+    "evidence/enter-repeat-20261022/mcp/mcp.json": "5959e5a3b7f51660d317a7980bfe2b61c18352ca8ba06b6e3d6182968652ef4e",
+    "evidence/enter-repeat-20261022/provenance.json": "43f153f7c9969b777cbcf6382a52f2f8cf8e0ab8e4ba3e0c2e7116f8d4adc737",
+    "evidence/enter-repeat-20261022/server-requests.json": "6c071a4abb6145c9cd37ccc6d44677a0f38e26b0e6ccfd7fa279fbd265588776"
+  },
+  "source_sha256": {
+    "report_enter_repeat.py": "2d0586bda60c9e02b11cde9fd784d37acdbcd8180f3aa07f32f1b5ddd2537fc4",
+    "folder_contract.py": "f97686d6a0e4c8c0d245db12ed5ba17a0338bddf39cb6527107db14772763661",
+    "folder_probe.py": "1fbcbb03d9ea0866554b60afcf470007ff8c91a1fb3535803962580977924c9f",
+    "observe_folder.js": "3682a3a0c903c81ab398c6bf04c9a04a75f3140c53cc3c517fa56a682b00557e"
+  }
+}

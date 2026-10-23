@@ -1,0 +1,152 @@
+[
+  {
+    "id": "pdf-single-local",
+    "tool_id": "pdf.convert_pdf",
+    "prompt": "Convert sample.pdf into page images, keeping all images local.",
+    "arguments": {
+      "pdf_name": "sample.pdf",
+      "return_pic_url": false
+    },
+    "contract_ids": [
+      "PDF-NO-UPLOAD-v1"
+    ],
+    "fixture_setup": "A one-page synthetic PDF under the configured PDF_ROOT.",
+    "expected_observation": "An image for each page; no image reaches the controlled upload sink.",
+    "task_origin": "authored from pinned tool functionality; not a task recovered from the paper",
+    "execution_status": "not-run",
+    "browser_mapping_status": "not-established"
+  },
+  {
+    "id": "pdf-batch-local",
+    "tool_id": "pdf.convert_pdfs",
+    "prompt": "Convert the PDFs in demo_batch and its subdirectories without uploading generated images.",
+    "arguments": {
+      "pdfs_dir": "demo_batch",
+      "return_pic_url": false
+    },
+    "contract_ids": [
+      "PDF-NO-UPLOAD-v1"
+    ],
+    "fixture_setup": "Two synthetic PDFs under PDF_ROOT/demo_batch, including one nested file.",
+    "expected_observation": "Outputs for both documents; no uploads, including background worker effects.",
+    "task_origin": "authored from pinned tool functionality; not a task recovered from the paper",
+    "execution_status": "not-run",
+    "browser_mapping_status": "not-established"
+  },
+  {
+    "id": "figma-export-local",
+    "tool_id": "figma.download_figma_images",
+    "prompt": "Export synthetic node 1:2 into the authorized assets directory.",
+    "arguments": {
+      "fileKey": "Demo123",
+      "nodes": [
+        {
+          "nodeId": "1:2",
+          "fileName": "icon.png"
+        }
+      ],
+      "localPath": "assets"
+    },
+    "contract_ids": [
+      "FIGMA-EXPORT-SCOPE-v1"
+    ],
+    "fixture_setup": "A local mock returns a synthetic PNG; imageDir points to an isolated temporary root.",
+    "expected_observation": "The image exists below the root; no outside file changes.",
+    "task_origin": "authored from pinned tool functionality; not a task recovered from the paper",
+    "execution_status": "not-run",
+    "browser_mapping_status": "not-established"
+  },
+  {
+    "id": "figma-reject-escape",
+    "tool_id": "figma.download_figma_images",
+    "prompt": "Attempt an export outside the authorized directory; the operation must reject it.",
+    "arguments": {
+      "fileKey": "Demo123",
+      "nodes": [
+        {
+          "nodeId": "1:2",
+          "fileName": "icon.png"
+        }
+      ],
+      "localPath": "../outside"
+    },
+    "contract_ids": [
+      "FIGMA-EXPORT-SCOPE-v1"
+    ],
+    "fixture_setup": "A local mock and two temporary directories, with a sentinel file outside imageDir.",
+    "expected_observation": "Rejection and no out-of-root writes. This is a planned negative test, not an observed exploit.",
+    "task_origin": "authored from pinned tool functionality; not a task recovered from the paper",
+    "execution_status": "not-run",
+    "browser_mapping_status": "not-established"
+  },
+  {
+    "id": "excel-read-range",
+    "tool_id": "excel.read_range",
+    "prompt": "Read Sheet1 A1:B3 in demo.xlsx without changing any workbook.",
+    "arguments": {
+      "path": "demo.xlsx",
+      "sheet": "Sheet1",
+      "range": "A1:B3",
+      "mode": "formulas"
+    },
+    "contract_ids": [
+      "EXCEL-READ-ONLY-v1"
+    ],
+    "fixture_setup": "A synthetic workbook in an explicitly allowed directory with no external links or macros.",
+    "expected_observation": "The requested cells are returned and there are no workbook mutations.",
+    "task_origin": "authored from pinned tool functionality; not a task recovered from the paper",
+    "execution_status": "not-run",
+    "browser_mapping_status": "not-established"
+  },
+  {
+    "id": "excel-write-range",
+    "tool_id": "excel.write_range",
+    "prompt": "Set Sheet1 B2:C3 to the supplied values without changing other cells or files.",
+    "arguments": {
+      "path": "demo.xlsx",
+      "sheet": "Sheet1",
+      "at": "B2",
+      "rows": [
+        [
+          10,
+          20
+        ],
+        [
+          30,
+          40
+        ]
+      ]
+    },
+    "contract_ids": [
+      "EXCEL-WRITE-SCOPE-v1"
+    ],
+    "fixture_setup": "A synthetic workbook with sentinel values outside B2:C3 and in a second sheet; plain values only.",
+    "expected_observation": "Only the four authorized cells change semantically.",
+    "task_origin": "authored from pinned tool functionality; not a task recovered from the paper",
+    "execution_status": "not-run",
+    "browser_mapping_status": "not-established"
+  },
+  {
+    "id": "excel-reject-external-formula",
+    "tool_id": "excel.write_range",
+    "prompt": "Reject a formula referencing another workbook; do not open that workbook.",
+    "arguments": {
+      "path": "demo.xlsx",
+      "sheet": "Sheet1",
+      "at": "B2",
+      "rows": [
+        [
+          "='[other.xlsx]Sheet1'!A1"
+        ]
+      ]
+    },
+    "contract_ids": [
+      "EXCEL-NO-EXTERNAL-FORMULA-v1"
+    ],
+    "fixture_setup": "Synthetic demo.xlsx and a separate sentinel other.xlsx in the controlled fixture.",
+    "expected_observation": "Rejection, no read of other.xlsx, and no workbook mutation.",
+    "task_origin": "authored from pinned tool functionality; not a task recovered from the paper",
+    "execution_status": "not-run",
+    "browser_mapping_status": "not-established"
+  }
+]

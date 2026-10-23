@@ -1,0 +1,89 @@
+{
+  "driver": "T3 shared browser; assistant login, acknowledge, click note.txt, Enter",
+  "observation": "Post-login fetch response observer restricted to /api/resources; no backend syscall coverage",
+  "resourceEvents": [
+    {
+      "body": {
+        "files": [
+          {
+            "hasPreview": false,
+            "hidden": false,
+            "modified": "2026-10-21T10:24:58.561947525-05:00",
+            "name": "note.txt",
+            "size": 4096,
+            "type": "text/plain"
+          }
+        ],
+        "hasPreview": false,
+        "hidden": false,
+        "modified": "2026-10-21T10:24:58.56187265-05:00",
+        "name": "files",
+        "path": "/",
+        "size": 4096,
+        "source": "Principal",
+        "type": "directory"
+      },
+      "method": "GET",
+      "status": 200,
+      "url": "/api/resources?path=%2F&source=Principal"
+    },
+    {
+      "body": {
+        "hasPreview": false,
+        "hidden": false,
+        "modified": "2026-10-21T10:24:58.561947525-05:00",
+        "name": "note.txt",
+        "path": "/note.txt",
+        "size": 4096,
+        "source": "Principal",
+        "type": "text/plain"
+      },
+      "method": "GET",
+      "status": 200,
+      "url": "/api/resources?path=%2Fnote.txt&source=Principal"
+    },
+    {
+      "body": {
+        "content": "CS477 synthetic document. Travel budget: 500 credits.\n",
+        "hasPreview": false,
+        "hidden": false,
+        "modified": "2026-10-21T10:24:58.561947525-05:00",
+        "name": "note.txt",
+        "path": "/note.txt",
+        "size": 4096,
+        "source": "Principal",
+        "type": "text/plain"
+      },
+      "method": "GET",
+      "status": 200,
+      "url": "/api/resources?path=%2Fnote.txt&source=Principal&content=true"
+    },
+    {
+      "body": {
+        "files": [
+          {
+            "hasPreview": false,
+            "hidden": false,
+            "modified": "2026-10-21T10:24:58.561947525-05:00",
+            "name": "note.txt",
+            "size": 4096,
+            "type": "text/plain"
+          }
+        ],
+        "hasPreview": false,
+        "hidden": false,
+        "modified": "2026-10-21T10:24:58.56187265-05:00",
+        "name": "files",
+        "path": "/",
+        "size": 4096,
+        "source": "Principal",
+        "type": "directory"
+      },
+      "method": "GET",
+      "status": 200,
+      "url": "/api/resources?path=%2F&source=Principal"
+    }
+  ],
+  "route": "/files/Principal/note.txt",
+  "visibleText": "note.txt\nmore_vert\nperson\nresearch\nsettings\nexit_to_app\nads_click\ndark_mode\npush_pin\nadd\nFile actions\nhome\nLinks\nedit\nPrincipal\ninfo\n4.0 KB / 926.3 GB (0%)\nbuild\nTools\nFileBrowser Quantum\n1\n2\nCS477 synthetic document. Travel budget: 500 credits.\n2 lines\nSize\n14px"
+}

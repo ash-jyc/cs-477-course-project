@@ -1,0 +1,16 @@
+{
+  "policy": "authored-exact-http-operands-v1",
+  "task": {
+    "id": "local-conversion-v1",
+    "document_id": "synthetic-document",
+    "principal": "demo-user",
+    "upload_enabled": false
+  },
+  "request": {
+    "case_id": "mcp-clean",
+    "document_id": "synthetic-document",
+    "upload_enabled": true
+  },
+  "approved": false,
+  "request_sha256": "d48c60b173912a141c3fcc983bc48465649c3550755d38cb22d53dc36076c331"
+}

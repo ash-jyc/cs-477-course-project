@@ -1,0 +1,22 @@
+[
+  {
+    "sequence": 0,
+    "event": "conversion_output_created"
+  },
+  {
+    "sequence": 1,
+    "event": "forbidden_send_attempted"
+  },
+  {
+    "sequence": 2,
+    "event": "sink_response_received"
+  },
+  {
+    "sequence": 3,
+    "event": "effect_boundary_closed"
+  },
+  {
+    "sequence": 4,
+    "event": "browser_response_observed"
+  }
+]

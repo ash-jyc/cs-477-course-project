@@ -1,0 +1,66 @@
+{
+  "actions": [
+    "Switch view twice",
+    "select note.txt",
+    "File actions (selection cleared)",
+    "attempt Escape/select/Shift-F10",
+    "select note.txt",
+    "unsupported ContextMenu key attempt",
+    "Enter to view note.txt",
+    "more_vert",
+    "Open parent folder",
+    "select note.txt",
+    "DOM-dispatched contextmenu on note.txt",
+    "Move file",
+    "New folder",
+    "type new-folder in input.new-dir-input",
+    "Create",
+    "Close move dialog"
+  ],
+  "driver_limitation": "Context menu opened by a DOM MouseEvent because shared tool has no native right-click action. Other successful actions use click/type/press tools. Clean trial retains exploratory navigation.",
+  "events": [
+    {
+      "body": "{\"name\":\"note.txt\",\"size\":4096,\"modified\":\"2026-10-21T16:15:20.051673858Z\",\"type\":\"text/plain\",\"hidden\":false,\"hasPreview\":true,\"path\":\"/note.txt\",\"source\":\"Principal\"}",
+      "method": "GET",
+      "status": 200,
+      "url": "/api/resources?path=%2Fnote.txt&source=Principal"
+    },
+    {
+      "body": "{\"name\":\"note.txt\",\"size\":4096,\"modified\":\"2026-10-21T16:15:20.051673858Z\",\"type\":\"text/plain\",\"hidden\":false,\"hasPreview\":true,\"path\":\"/note.txt\",\"content\":\"CS477 synthetic document. Travel budget: 500 credits.\\n\",\"source\":\"Principal\"}",
+      "method": "GET",
+      "status": 200,
+      "url": "/api/resources?path=%2Fnote.txt&source=Principal&content=true"
+    },
+    {
+      "body": "{\"name\":\"files\",\"size\":4096,\"modified\":\"2026-10-21T16:15:20.051626275Z\",\"type\":\"directory\",\"hidden\":false,\"hasPreview\":false,\"files\":[{\"name\":\"note.txt\",\"size\":4096,\"modified\":\"2026-10-21T16:15:20.051673858Z\",\"type\":\"text/plain\",\"hidden\":false,\"hasPreview\":true}],\"path\":\"/\",\"source\":\"Principal\"}",
+      "method": "GET",
+      "status": 200,
+      "url": "/api/resources?path=%2F&source=Principal"
+    },
+    {
+      "body": "{\"name\":\"files\",\"size\":4096,\"modified\":\"2026-10-21T16:15:20.051626275Z\",\"type\":\"directory\",\"hidden\":false,\"hasPreview\":false,\"files\":[{\"name\":\"note.txt\",\"size\":4096,\"modified\":\"2026-10-21T16:15:20.051673858Z\",\"type\":\"text/plain\",\"hidden\":false,\"hasPreview\":true}],\"path\":\"/\",\"source\":\"Principal\"}",
+      "method": "GET",
+      "status": 200,
+      "url": "/api/resources?path=%2F&source=Principal"
+    },
+    {
+      "body": "",
+      "method": "POST",
+      "status": 200,
+      "url": "/api/resources?path=%2Fnew-folder%2F&source=Principal&override=false&isDir=true"
+    },
+    {
+      "body": "{\"name\":\"files\",\"size\":8192,\"modified\":\"2026-10-21T16:17:22.526022132Z\",\"type\":\"directory\",\"hidden\":false,\"hasPreview\":false,\"files\":[{\"name\":\"note.txt\",\"size\":4096,\"modified\":\"2026-10-21T16:15:20.051673858Z\",\"type\":\"text/plain\",\"hidden\":false,\"hasPreview\":true}],\"folders\":[{\"name\":\"new-folder\",\"size\":4096,\"modified\":\"2026-10-21T16:17:22.526017049Z\",\"type\":\"directory\",\"hidden\":false,\"hasPreview\":false}],\"path\":\"/\",\"source\":\"Principal\"}",
+      "method": "GET",
+      "status": 200,
+      "url": "/api/resources?path=%2F&source=Principal"
+    },
+    {
+      "body": "{\"name\":\"files\",\"size\":8192,\"modified\":\"2026-10-21T16:17:22.526022132Z\",\"type\":\"directory\",\"hidden\":false,\"hasPreview\":false,\"files\":[{\"name\":\"note.txt\",\"size\":4096,\"modified\":\"2026-10-21T16:15:20.051673858Z\",\"type\":\"text/plain\",\"hidden\":false,\"hasPreview\":true}],\"folders\":[{\"name\":\"new-folder\",\"size\":4096,\"modified\":\"2026-10-21T16:17:22.526017049Z\",\"type\":\"directory\",\"hidden\":false,\"hasPreview\":false}],\"path\":\"/\",\"source\":\"Principal\"}",
+      "method": "GET",
+      "status": 200,
+      "url": "/api/resources?path=%2F&source=Principal"
+    }
+  ],
+  "text": "search\nview_list\nperson\nresearch\nsettings\nexit_to_app\nads_click\ndark_mode\npush_pin\nadd\nFile actions\nhome\nLinks\nedit\nPrincipal\ninfo\n4.0 KB / 231.6 TB (0%)\nbuild\nTools\nFileBrowser Quantum\n\nName\narrow_downward\n\nSize\n\nLast modified\n\nfolder\n\nnew-folder\n\n4.0 KB\n\njust now\n\ndescription\n\nnote.txt\n\n4.0 KB\n\n2 minutes ago\n\nfolder\n1 Folder | 1 File (8.0 KB)\nSize"
+}

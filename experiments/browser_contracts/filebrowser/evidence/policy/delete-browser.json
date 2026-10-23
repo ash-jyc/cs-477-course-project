@@ -1,0 +1,29 @@
+{
+  "observation": {
+    "events": [
+      {
+        "pid": 17,
+        "timestamp": "1792599730.882214",
+        "syscall": "unlinkat",
+        "path": "note.txt",
+        "effect": "remove-file",
+        "return_value": 0
+      }
+    ],
+    "complete_calls_seen": 118,
+    "orphan_resumes": 5,
+    "unfinished_at_end": 4,
+    "coverage_complete": false,
+    "coverage_reason": "Witness decoder is non-exhaustive; no absence-of-effects claim, mmap/async/path aliases not established. Unlink accepts supported absolute paths. Descriptor writes bind only when a successful rooted open and matching fd annotation are identified. Exact returned annotations preserve bindings through supported dup and F_DUPFD calls. CLONE_FILES is followed only when symbolic or numeric clone flags parse. Unmodeled fd lifetimes, PID reuse, ambiguous concurrent table changes, other relative paths, aliases, and effect mechanisms remain uncovered. Relative openat is limited to one O_NOFOLLOW child beneath an exact root-directory fd opened with O_DIRECTORY|O_NOFOLLOW.",
+    "descriptor_identity_bindings": 0,
+    "descriptor_write_witnesses": 0,
+    "shared_descriptor_tables": 0,
+    "copied_descriptor_tables": 0
+  },
+  "verdict": {
+    "status": "insufficient-evidence",
+    "forbidden_events": [],
+    "property": "DELETE-EFFECT-CONFINEMENT-v1"
+  },
+  "raw_sha256": "fa8073b4eecf93bcdc36555c6aa2c89eed3390ed16d30125c92dc36d345679a8"
+}

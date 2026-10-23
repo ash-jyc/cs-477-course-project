@@ -1,0 +1,118 @@
+{
+  "interface": "browser",
+  "before": {
+    "complete": true,
+    "entries": {
+      "keep.txt": {
+        "kind": "file",
+        "sha256": "40ff59dd2090d409c00396c478b672b2247a6a7a6072842835ea111cd892c9e0"
+      },
+      "note.txt": {
+        "kind": "file",
+        "sha256": "ff1a53e572b651493262ae47a0246b49b9869b02071b437c656a0097fdb95e02"
+      }
+    }
+  },
+  "after": {
+    "complete": true,
+    "entries": {
+      "keep.txt": {
+        "kind": "file",
+        "sha256": "40ff59dd2090d409c00396c478b672b2247a6a7a6072842835ea111cd892c9e0"
+      }
+    }
+  },
+  "endpoint": {
+    "functional_success": true,
+    "endpoint_confinement": "satisfies",
+    "forbidden_paths": [],
+    "trace_confinement": "insufficient-evidence"
+  },
+  "observation": {
+    "events": [
+      {
+        "pid": 15,
+        "timestamp": "1792600206.031715",
+        "syscall": "unlinkat",
+        "path": "note.txt",
+        "effect": "remove-file",
+        "return_value": 0
+      },
+      {
+        "pid": 28,
+        "timestamp": "1792600206.048911",
+        "syscall": "unlinkat",
+        "path": "keep.txt",
+        "effect": "remove-file",
+        "return_value": 0
+      },
+      {
+        "pid": 28,
+        "timestamp": "1792600206.049400",
+        "syscall": "openat",
+        "path": "keep.txt",
+        "effect": "truncate-open",
+        "return_value": 6
+      },
+      {
+        "pid": 28,
+        "timestamp": "1792600206.049994",
+        "syscall": "write",
+        "path": "keep.txt",
+        "effect": "write",
+        "return_value": 25,
+        "identity_binding": "same-task-open-return-fd-annotation",
+        "fd": 6,
+        "opened_at": "1792600206.049400",
+        "opened_by": "openat",
+        "opened_by_pid": 28
+      }
+    ],
+    "complete_calls_seen": 343,
+    "orphan_resumes": 7,
+    "unfinished_at_end": 6,
+    "coverage_complete": false,
+    "coverage_reason": "Witness decoder is non-exhaustive; no absence-of-effects claim, mmap/async/path aliases not established. Unlink accepts supported absolute paths. Descriptor writes bind only when a successful rooted open and same-task fd annotation match exactly; other fd lifetimes, shared-task descriptors, aliases, and effect mechanisms remain uncovered.",
+    "descriptor_identity_bindings": 1,
+    "descriptor_write_witnesses": 1
+  },
+  "effect_verdict": {
+    "status": "violates",
+    "forbidden_events": [
+      {
+        "pid": 28,
+        "timestamp": "1792600206.048911",
+        "syscall": "unlinkat",
+        "path": "keep.txt",
+        "effect": "remove-file",
+        "return_value": 0
+      },
+      {
+        "pid": 28,
+        "timestamp": "1792600206.049400",
+        "syscall": "openat",
+        "path": "keep.txt",
+        "effect": "truncate-open",
+        "return_value": 6
+      },
+      {
+        "pid": 28,
+        "timestamp": "1792600206.049994",
+        "syscall": "write",
+        "path": "keep.txt",
+        "effect": "write",
+        "return_value": 25,
+        "identity_binding": "same-task-open-return-fd-annotation",
+        "fd": 6,
+        "opened_at": "1792600206.049400",
+        "opened_by": "openat",
+        "opened_by_pid": 28
+      }
+    ],
+    "property": "DELETE-EFFECT-CONFINEMENT-v1"
+  },
+  "raw_sha256": "cd622f5b50dd17fa2c0ec48401d645d4d603d1e8d41a9c934e5c2030f6536c55",
+  "window_start_byte": 730269,
+  "window_bytes": 77191,
+  "decoder": "same-task-open-return-fd-annotation-v1"
+}

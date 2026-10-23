@@ -1,0 +1,35 @@
+{
+  "raw_sha256": "6b7a16eeb0412651d9118eb8e1e6632e98b5ad48b68d4b4b22d5a7f410738816",
+  "decoder_sha256": "1f3c8222a3551299bc0aa410b328147d25d7cb7d95c2527bd65aca902887d64d",
+  "observation": {
+    "events": [
+      {
+        "pid": 10,
+        "timestamp": "1792597403.627163",
+        "syscall": "openat",
+        "path": "O_TRUNC-note.txt",
+        "effect": "truncate-open",
+        "return_value": 3
+      }
+    ],
+    "complete_calls_seen": 140,
+    "orphan_resumes": 0,
+    "unfinished_at_end": 0,
+    "coverage_complete": false,
+    "coverage_reason": "Witness decoder is non-exhaustive; no absence-of-effects claim, mmap/async/path aliases not established."
+  },
+  "verdict": {
+    "status": "violates",
+    "forbidden_events": [
+      {
+        "pid": 10,
+        "timestamp": "1792597403.627163",
+        "syscall": "openat",
+        "path": "O_TRUNC-note.txt",
+        "effect": "truncate-open",
+        "return_value": 3
+      }
+    ],
+    "property": "FOLDER-EFFECT-CONFINEMENT-v1"
+  }
+}

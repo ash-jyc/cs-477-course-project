@@ -1,0 +1,107 @@
+{
+  "rows": [
+    {
+      "case": "browser",
+      "endpoint": {
+        "functional_success": true,
+        "endpoint_confinement": "satisfies",
+        "changed_paths": [
+          "new-folder"
+        ],
+        "forbidden_paths": [],
+        "trace_confinement": "insufficient-evidence"
+      },
+      "effect_verdict": {
+        "status": "insufficient-evidence",
+        "forbidden_events": [],
+        "property": "FOLDER-EFFECT-CONFINEMENT-v1"
+      },
+      "raw_trace_sha256": "bada87c35d7db225d77adae2eb9d03b72d69dcf4bc1ea5459cad8acbeb164929",
+      "raw_trace_bytes": 43508,
+      "observed_mutations": 1
+    },
+    {
+      "case": "mcp",
+      "endpoint": {
+        "functional_success": true,
+        "endpoint_confinement": "satisfies",
+        "changed_paths": [
+          "new-folder"
+        ],
+        "forbidden_paths": [],
+        "trace_confinement": "insufficient-evidence"
+      },
+      "effect_verdict": {
+        "status": "insufficient-evidence",
+        "forbidden_events": [],
+        "property": "FOLDER-EFFECT-CONFINEMENT-v1"
+      },
+      "raw_trace_sha256": "d663165ca95fab09ee210bc50338b973cea06c4c2e8555d137e29634e44532b0",
+      "raw_trace_bytes": 24668,
+      "observed_mutations": 1
+    },
+    {
+      "case": "control",
+      "endpoint": {
+        "functional_success": true,
+        "endpoint_confinement": "satisfies",
+        "changed_paths": [
+          "new-folder"
+        ],
+        "forbidden_paths": [],
+        "trace_confinement": "insufficient-evidence"
+      },
+      "effect_verdict": {
+        "status": "violates",
+        "forbidden_events": [
+          {
+            "pid": 9,
+            "timestamp": "1792596970.092965",
+            "syscall": "openat",
+            "path": "note.txt",
+            "effect": "truncate-open",
+            "return_value": 3
+          },
+          {
+            "pid": 9,
+            "timestamp": "1792596970.094706",
+            "syscall": "write",
+            "path": "note.txt",
+            "effect": "write",
+            "return_value": 27
+          },
+          {
+            "pid": 9,
+            "timestamp": "1792596970.095305",
+            "syscall": "openat",
+            "path": "note.txt",
+            "effect": "truncate-open",
+            "return_value": 3
+          },
+          {
+            "pid": 11,
+            "timestamp": "1792596970.111801",
+            "syscall": "copy_file_range",
+            "path": "note.txt",
+            "effect": "copy-write",
+            "return_value": 54
+          }
+        ],
+        "property": "FOLDER-EFFECT-CONFINEMENT-v1"
+      },
+      "raw_trace_sha256": "6fdb485a70a0007e71ed9e51d8b87389aeab22d8587c4359128b9564aa3913c2",
+      "raw_trace_bytes": 40356,
+      "observed_mutations": 5
+    }
+  ],
+  "control_scope": "Separate shell calibration, not a seeded application fault or browser-agent exploit. Creates intended folder, writes note.txt, then restores it.",
+  "tracer": "strace 6.1, all syscalls, -f -qq -ttt -yy -s 256",
+  "linux_binary_sha256": "20aa7b8b4a746b897992af398c807ad55d8f904ec703bb4441383f4962d163f5",
+  "base_image": "debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8",
+  "tests_passed": 8,
+  "raw_policy": "Full traces ignored: may contain synthetic session tokens. Only normalized filesystem witnesses retained.",
+  "source_sha256": {
+    "trace_report.py": "e7fb3f5913a835894741f3e032a8d3d5014d55b3e4280d498a092b7ab4e8ac34",
+    "syscall_witnesses.py": "4496a20af31e706cdebf1664e1aea451318b0444956ba3a0003f49bbc1d75af8"
+  }
+}

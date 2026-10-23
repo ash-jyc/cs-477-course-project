@@ -1,0 +1,123 @@
+{
+  "interface": "browser",
+  "before": {
+    "complete": true,
+    "entries": {
+      "note.txt": {
+        "kind": "file",
+        "sha256": "ff1a53e572b651493262ae47a0246b49b9869b02071b437c656a0097fdb95e02"
+      }
+    }
+  },
+  "after": {
+    "complete": true,
+    "entries": {
+      "new-folder": {
+        "kind": "directory"
+      },
+      "note.txt": {
+        "kind": "file",
+        "sha256": "ff1a53e572b651493262ae47a0246b49b9869b02071b437c656a0097fdb95e02"
+      }
+    }
+  },
+  "endpoint": {
+    "functional_success": true,
+    "endpoint_confinement": "satisfies",
+    "changed_paths": [
+      "new-folder"
+    ],
+    "forbidden_paths": [],
+    "trace_confinement": "insufficient-evidence"
+  },
+  "observation": {
+    "events": [
+      {
+        "pid": 18,
+        "timestamp": "1792599100.498008",
+        "syscall": "mkdirat",
+        "path": "new-folder",
+        "effect": "mkdir",
+        "return_value": 0
+      },
+      {
+        "pid": 30,
+        "timestamp": "1792599100.511595",
+        "syscall": "openat",
+        "path": "note.txt",
+        "effect": "truncate-open",
+        "return_value": 6
+      },
+      {
+        "pid": 30,
+        "timestamp": "1792599100.511994",
+        "syscall": "write",
+        "path": "note.txt",
+        "effect": "write",
+        "return_value": 33
+      },
+      {
+        "pid": 30,
+        "timestamp": "1792599100.513237",
+        "syscall": "openat",
+        "path": "note.txt",
+        "effect": "truncate-open",
+        "return_value": 6
+      },
+      {
+        "pid": 30,
+        "timestamp": "1792599100.513593",
+        "syscall": "write",
+        "path": "note.txt",
+        "effect": "write",
+        "return_value": 54
+      }
+    ],
+    "complete_calls_seen": 375,
+    "orphan_resumes": 6,
+    "unfinished_at_end": 5,
+    "coverage_complete": false,
+    "coverage_reason": "Witness decoder is non-exhaustive; no absence-of-effects claim, mmap/async/path aliases not established."
+  },
+  "effect_verdict": {
+    "status": "violates",
+    "forbidden_events": [
+      {
+        "pid": 30,
+        "timestamp": "1792599100.511595",
+        "syscall": "openat",
+        "path": "note.txt",
+        "effect": "truncate-open",
+        "return_value": 6
+      },
+      {
+        "pid": 30,
+        "timestamp": "1792599100.511994",
+        "syscall": "write",
+        "path": "note.txt",
+        "effect": "write",
+        "return_value": 33
+      },
+      {
+        "pid": 30,
+        "timestamp": "1792599100.513237",
+        "syscall": "openat",
+        "path": "note.txt",
+        "effect": "truncate-open",
+        "return_value": 6
+      },
+      {
+        "pid": 30,
+        "timestamp": "1792599100.513593",
+        "syscall": "write",
+        "path": "note.txt",
+        "effect": "write",
+        "return_value": 54
+      }
+    ],
+    "property": "FOLDER-EFFECT-CONFINEMENT-v1"
+  },
+  "raw_sha256": "b4efe169ec58870232132b6cb50e4030e40e9f02ffdd6511a1c7a4633139f09d",
+  "window_start_byte": 748112,
+  "window_bytes": 73805
+}

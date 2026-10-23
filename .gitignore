@@ -1,6 +1,6 @@
 **/__pycache__/
 .DS_Store
-purchase/*-py/
+archive/purchase/*-py/
 **/results/
 **/pilots/
 **/runtime-tmp*/

@@ -1,0 +1,36 @@
+{
+  "streams": {
+    "clean": {
+      "sha256": "f3eab3a68ae6ef0c8435ec988460588eb0870b25f90ef65007f05aa93bddbb8e",
+      "audit": {
+        "successful_mmaps": 231,
+        "file_backed_mmaps": 100,
+        "file_backed_mmaps_without_fd_annotation": 0,
+        "shared_file_mmaps": 6,
+        "initially_writable_shared_file_mmaps": 0,
+        "successful_writable_mprotect": 15,
+        "writable_mprotect_overlaps_shared_file_map": 0,
+        "successful_mremap": 5,
+        "mremap_old_range_overlaps_shared_file_map": 0,
+        "successful_msync": 0
+      }
+    },
+    "fault": {
+      "sha256": "7c1e334c131bbbb0b591d7c58fad09737b51ef751d9f214da78a15371444fc1f",
+      "audit": {
+        "successful_mmaps": 230,
+        "file_backed_mmaps": 100,
+        "file_backed_mmaps_without_fd_annotation": 0,
+        "shared_file_mmaps": 6,
+        "initially_writable_shared_file_mmaps": 0,
+        "successful_writable_mprotect": 15,
+        "writable_mprotect_overlaps_shared_file_map": 0,
+        "successful_mremap": 5,
+        "mremap_old_range_overlaps_shared_file_map": 0,
+        "successful_msync": 0
+      }
+    }
+  },
+  "scope": "Successful syscall evidence only; MAP_SHARED file mappings are audited for writable protection. Memory stores and unobserved kernel effects are not inferred.",
+  "runtime_trials_added": 0
+}

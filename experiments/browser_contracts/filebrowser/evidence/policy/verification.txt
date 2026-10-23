@@ -1,0 +1,11 @@
+
+Dafny program verifier finished with 5 verified, 0 errors
+delete_browser:PolicyChecker.Verdict.Unknown
+delete_mcp:PolicyChecker.Verdict.Unknown
+folder_browser:PolicyChecker.Verdict.Unknown
+folder_mcp:PolicyChecker.Verdict.Unknown
+folder_control:PolicyChecker.Verdict.Violates
+proxy_clean_browser:PolicyChecker.Verdict.Unknown
+proxy_clean_mcp:PolicyChecker.Verdict.Unknown
+proxy_fault_browser:PolicyChecker.Verdict.Violates
+proxy_fault_mcp:PolicyChecker.Verdict.Violates

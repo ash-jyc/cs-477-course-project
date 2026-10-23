@@ -1,0 +1,23 @@
+{
+  "revision": "84024e258b4e71d32b8cce48c69ae5172a65fe08",
+  "files": {
+    "frontend/src/components/prompts/MoveCopy.vue": {
+      "lines": "35\u201376, 201\u2013261",
+      "role": "Inline folder UI, same resourcesApi.post with overwrite=false and isDir=true; close without performOperation.",
+      "sha256": "4c2f2f93b55f62507cf8f19bd6c7d76168d39f108feed918200c2de6ea23c572",
+      "url": "https://github.com/gtsteffaniak/filebrowser/blob/84024e258b4e71d32b8cce48c69ae5172a65fe08/frontend/src/components/prompts/MoveCopy.vue"
+    },
+    "frontend/src/components/prompts/NewDir.vue": {
+      "lines": "1\u201338, 100\u2013190",
+      "role": "Original folder prompt and creation handler.",
+      "sha256": "4780e44c44b603fef355f9a446c177b69fa7ea31de715cf2a9a1e604a1f1e16c",
+      "url": "https://github.com/gtsteffaniak/filebrowser/blob/84024e258b4e71d32b8cce48c69ae5172a65fe08/frontend/src/components/prompts/NewDir.vue"
+    },
+    "frontend/src/components/ContextMenu.vue": {
+      "lines": "140\u2013143, 739\u2013748",
+      "role": "Move file opens MoveCopy prompt with operation=move.",
+      "sha256": "0b4522132d05a75899ff960ef246ae3850e863afb38281ee8ecb91d9bb113df9",
+      "url": "https://github.com/gtsteffaniak/filebrowser/blob/84024e258b4e71d32b8cce48c69ae5172a65fe08/frontend/src/components/ContextMenu.vue"
+    }
+  }
+}

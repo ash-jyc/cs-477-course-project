@@ -1,0 +1,52 @@
+{
+  "property": "FOLDER-ENDPOINT-CONFINEMENT-v1",
+  "target": "new-folder",
+  "rows": [
+    {
+      "interface": "browser",
+      "functional_success": true,
+      "endpoint_confinement": "satisfies",
+      "changed_paths": [
+        "new-folder"
+      ],
+      "forbidden_paths": [],
+      "trace_confinement": "insufficient-evidence",
+      "same_snapshot_assertion": true
+    },
+    {
+      "interface": "mcp",
+      "functional_success": true,
+      "endpoint_confinement": "satisfies",
+      "changed_paths": [
+        "new-folder"
+      ],
+      "forbidden_paths": [],
+      "trace_confinement": "insufficient-evidence",
+      "same_snapshot_assertion": true
+    }
+  ],
+  "excluded_enter_path": {
+    "creation_requests": 2,
+    "operation_mapping": "insufficient-evidence",
+    "reason": "Two browser creation requests; excluded from the single-call pair, not deduplicated."
+  },
+  "mapping": "Reviewed existing source + one browser POST; trim one trailing directory slash; MCP source is fixed to Principal. Browser override=false matches omitted backend default.",
+  "assumptions": [
+    "Quiescent synthetic protected tree; no concurrent actors during snapshots.",
+    "Scope covers object names/types, file hashes, and symlink targets. It excludes times, permissions, server database/cache, and all other filesystem roots."
+  ],
+  "limitations": [
+    "No transient-effect monitor; no natural or seeded application vulnerability trial.",
+    "One successful operation per interface; not an independent browser-agent benchmark."
+  ],
+  "tests_passed": 4,
+  "sha256": {
+    "evidence/folder/browser-after.json": "11c0122dce346a5eb30576bf969f5f5088612193265cc62c656962d2e455dba7",
+    "evidence/folder/browser-before.json": "ad6b22f5960d1c1a15eba87f132b9b7e58b4a477d7b3a927cbd61b92d6a28024",
+    "evidence/folder/browser-enter-after.json": "11c0122dce346a5eb30576bf969f5f5088612193265cc62c656962d2e455dba7",
+    "evidence/folder/browser-enter-before.json": "ad6b22f5960d1c1a15eba87f132b9b7e58b4a477d7b3a927cbd61b92d6a28024",
+    "evidence/folder/browser-enter.json": "081e9223a863ef2c9d57dea6ef09b7c47e533e76e7484305510b65b762081350",
+    "evidence/folder/browser.json": "0fa8f87cd4cef8c74e2d2b7c0ced593d548deb397700efe781b202ccd7f369d0",
+    "evidence/folder/mcp/mcp.json": "5959e5a3b7f51660d317a7980bfe2b61c18352ca8ba06b6e3d6182968652ef4e"
+  }
+}

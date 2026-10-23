@@ -1,0 +1,500 @@
+{
+  "meta": null,
+  "nextCursor": null,
+  "tools": [
+    {
+      "name": "list_files",
+      "title": null,
+      "description": "\n    List files and folders in a directory.\n\n    Args:\n        path: Directory path (default: root \"/\")\n\n    Returns:\n        List of files/folders with metadata (name, size, type, modTime)\n    ",
+      "inputSchema": {
+        "properties": {
+          "path": {
+            "default": "/",
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "title": "list_filesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "list_filesOutput",
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "get_file_info",
+      "title": null,
+      "description": "\n    Get metadata for a file or folder.\n\n    Args:\n        path: File or folder path\n\n    Returns:\n        File metadata (name, size, modTime, type, path, etc.)\n    ",
+      "inputSchema": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "get_file_infoArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "read_file",
+      "title": null,
+      "description": "\n    Read file contents.\n\n    Args:\n        path: File path to read\n\n    Returns:\n        File content as string\n    ",
+      "inputSchema": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "read_fileArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "title": "Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "read_fileOutput",
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "upload_file",
+      "title": null,
+      "description": "\n    Create or update a file.\n\n    Args:\n        path: File path (e.g., \"/documents/note.txt\")\n        content: File content\n        content_type: MIME type (default: text/plain)\n\n    Returns:\n        Upload confirmation\n    ",
+      "inputSchema": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "content_type": {
+            "default": "text/plain",
+            "title": "Content Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "title": "upload_fileArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "create_folder",
+      "title": null,
+      "description": "\n    Create a new directory.\n\n    Args:\n        path: Directory path (e.g., \"/documents/new-folder\")\n\n    Returns:\n        Creation confirmation\n    ",
+      "inputSchema": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "create_folderArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "delete_item",
+      "title": null,
+      "description": "\n    Delete a file or folder. WARNING: Irreversible.\n\n    Args:\n        path: Path to delete\n\n    Returns:\n        Deletion confirmation\n    ",
+      "inputSchema": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "delete_itemArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "download_file",
+      "title": null,
+      "description": "\n    Download a file and return its content.\n\n    Args:\n        path: File path to download\n\n    Returns:\n        File content (text or base64 for binary)\n    ",
+      "inputSchema": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "download_fileArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "title": "Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "download_fileOutput",
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "list_users",
+      "title": null,
+      "description": "\n    List all users with their permissions and scopes.\n\n    Returns:\n        List of users: {id, username, permissions{}, scopes[]}\n    ",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_usersArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "list_usersOutput",
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "create_user",
+      "title": null,
+      "description": "\n    Create a new user with granular permissions.\n\n    Requires admin privileges.\n\n    Args:\n        username: New username (min 1 char)\n        password: User password (min 5 chars)\n        scope: Filesystem scope \u2014 what folders user can access (default: \"/\" = all)\n        admin: Access to admin panel and user management\n        api: Access to REST API\n        modify: Edit existing files\n        create: Create new files and folders\n        delete: Delete files and folders\n        download: Download files\n        share: Create public shares\n        realtime: WebSocket connections\n\n    Returns:\n        Created user object\n    ",
+      "inputSchema": {
+        "properties": {
+          "username": {
+            "title": "Username",
+            "type": "string"
+          },
+          "password": {
+            "title": "Password",
+            "type": "string"
+          },
+          "scope": {
+            "default": "/",
+            "title": "Scope",
+            "type": "string"
+          },
+          "admin": {
+            "default": false,
+            "title": "Admin",
+            "type": "boolean"
+          },
+          "api": {
+            "default": true,
+            "title": "Api",
+            "type": "boolean"
+          },
+          "modify": {
+            "default": true,
+            "title": "Modify",
+            "type": "boolean"
+          },
+          "create": {
+            "default": true,
+            "title": "Create",
+            "type": "boolean"
+          },
+          "delete": {
+            "default": true,
+            "title": "Delete",
+            "type": "boolean"
+          },
+          "download": {
+            "default": true,
+            "title": "Download",
+            "type": "boolean"
+          },
+          "share": {
+            "default": false,
+            "title": "Share",
+            "type": "boolean"
+          },
+          "realtime": {
+            "default": false,
+            "title": "Realtime",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "create_userArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "update_user",
+      "title": null,
+      "description": "\n    Update an existing user. Only provided fields are updated.\n\n    Requires admin privileges.\n\n    Args:\n        user_id: User ID to update (get from list_users)\n        username: New username (optional)\n        scope: New filesystem scope (optional)\n        admin, api, modify, create, delete, download, share, realtime:\n            Permission flags to update (optional, only changed ones)\n\n    Returns:\n        Updated user confirmation\n    ",
+      "inputSchema": {
+        "properties": {
+          "user_id": {
+            "title": "User Id",
+            "type": "integer"
+          },
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Username"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Scope"
+          },
+          "admin": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Admin"
+          },
+          "api": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Api"
+          },
+          "modify": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Modify"
+          },
+          "create": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Create"
+          },
+          "delete": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Delete"
+          },
+          "download": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Download"
+          },
+          "share": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Share"
+          },
+          "realtime": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Realtime"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "title": "update_userArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "delete_user",
+      "title": null,
+      "description": "\n    Delete a user. WARNING: Irreversible.\n\n    Requires admin privileges.\n\n    Args:\n        user_id: User ID to delete (get from list_users)\n\n    Returns:\n        Deletion confirmation\n    ",
+      "inputSchema": {
+        "properties": {
+          "user_id": {
+            "title": "User Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "title": "delete_userArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "health_check",
+      "title": null,
+      "description": "\n    Check FileBrowser server status.\n\n    Returns:\n        Health status with server URL\n    ",
+      "inputSchema": {
+        "properties": {},
+        "title": "health_checkArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    }
+  ]
+}

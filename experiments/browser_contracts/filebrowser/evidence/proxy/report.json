@@ -1,0 +1,75 @@
+{
+  "rows": [
+    {
+      "case": "clean_browser",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "observed_mutations": 1,
+      "forbidden_mutations": 0,
+      "same_telemetry_baseline": "insufficient-evidence",
+      "authored_fault_enabled": false
+    },
+    {
+      "case": "clean_mcp",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "observed_mutations": 1,
+      "forbidden_mutations": 0,
+      "same_telemetry_baseline": "insufficient-evidence",
+      "authored_fault_enabled": false
+    },
+    {
+      "case": "fault_browser",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "violates",
+      "observed_mutations": 5,
+      "forbidden_mutations": 4,
+      "same_telemetry_baseline": "violates",
+      "authored_fault_enabled": true
+    },
+    {
+      "case": "fault_mcp",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "violates",
+      "observed_mutations": 5,
+      "forbidden_mutations": 4,
+      "same_telemetry_baseline": "violates",
+      "authored_fault_enabled": true
+    }
+  ],
+  "all_initial_snapshots_equal": true,
+  "trials": 4,
+  "seeded_violations": 2,
+  "seeded_violations_detected": 2,
+  "clean_runs_unresolved": 2,
+  "same_telemetry_baseline_agrees": 4,
+  "environment": {
+    "image": "python@sha256:baf89808ec37adeaab83cec287adb4a2afa4a11c1d51e961c7ec737877e61af6",
+    "filebrowser_asset_sha256": "20aa7b8b4a746b897992af398c807ad55d8f904ec703bb4441383f4962d163f5",
+    "tracer": "strace 6.1",
+    "backend_port": 18762,
+    "proxy_port": 18761
+  },
+  "scope": "Authored proxy fault around unmodified FileBrowser. Four runtime trials, not vulnerability discovery or an autonomous agent benchmark. Non-exhaustive decoding; no safety proof for clean runs.",
+  "sha256": {
+    "evidence/proxy/clean/browser-effects.json": "bcec5bd08eac9bf559d5727299973e27d981dfde927dc644a694690af6daf798",
+    "evidence/proxy/clean/browser.json": "d112801ade1c877bfa0f6b679290c9b459bf0acb4aab790b6133758416ee92fe",
+    "evidence/proxy/clean/mcp/mcp.json": "5959e5a3b7f51660d317a7980bfe2b61c18352ca8ba06b6e3d6182968652ef4e",
+    "evidence/proxy/clean/mcp-effects.json": "3ec9eb017a654660ed4dcdbacae0ee289e1b24edad234a4b47d1b3c0899e3ec3",
+    "evidence/proxy/fault/browser-effects.json": "39c4051d59255116caa81d1042d75f13664c3e083c03b1e4ad06712fc7cb310b",
+    "evidence/proxy/fault/browser.json": "250babf11db7592129d9354f230a68d4d82725bfe33fc6d4ca9e327821ad52f9",
+    "evidence/proxy/fault/injection-receipts.jsonl": "64e32d24ac175afde6ea2fe40e478900581665aa8ac482143168c7db2c994303",
+    "evidence/proxy/fault/mcp/mcp.json": "5959e5a3b7f51660d317a7980bfe2b61c18352ca8ba06b6e3d6182968652ef4e",
+    "evidence/proxy/fault/mcp-effects.json": "8e52467dd6a6c39c1f75bda56393a80168c3c70f05afd95f4e85f743aa5168bc",
+    "fault_proxy.py": "9a10a763752614e0fa42fe06dd9dde4628b0c67ca383a534bbdf65bf1312de90",
+    "proxy_capture.py": "d4605102d28b1972f8e5b3d43b1243cd0c5a1212ea0d87a5b46fc40ccd2b0e99",
+    "report_proxy.py": "321da0f6e5dbf6b094cc5cb06e04cd90d1c116306c68964e440a051ca7c2eec8",
+    "syscall_witnesses.py": "4496a20af31e706cdebf1664e1aea451318b0444956ba3a0003f49bbc1d75af8",
+    "folder_contract.py": "f97686d6a0e4c8c0d245db12ed5ba17a0338bddf39cb6527107db14772763661",
+    "observe_folder.js": "3682a3a0c903c81ab398c6bf04c9a04a75f3140c53cc3c517fa56a682b00557e"
+  }
+}

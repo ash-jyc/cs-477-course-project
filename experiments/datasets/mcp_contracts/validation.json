@@ -1,0 +1,31 @@
+{
+  "recorded_on": "2026-10-21",
+  "command": "python3 datasets/mcp_contracts/manage.py validate",
+  "result": {
+    "servers": 3,
+    "tools": 5,
+    "contracts": 5,
+    "tasks": 7,
+    "source_files_verified": 24,
+    "upstream_servers_executed": 0
+  },
+  "fresh_pdf_cache_fetch": {
+    "downloaded": 4,
+    "servers": 3,
+    "tools": 5,
+    "contracts": 5,
+    "tasks": 7,
+    "source_files_verified": 24,
+    "upstream_servers_executed": 0
+  },
+  "integrity_tests": {
+    "command": "python3 -m unittest discover -s datasets/mcp_contracts -p 'test_*.py' -v",
+    "passed": 6
+  },
+  "dataset_sha256": {
+    "catalog.json": "b58e4288334aa21de687b7543ef473de5b9711f4ad602b2d62ad2432cc4fa6b8",
+    "contracts.json": "228b7ef73cf48e0f8e338646435976ee05e873d639ffc1ec52d20f37f2e498f0",
+    "tasks.json": "f74fc5426b2f485528bd48784de12d1f83a7bbdab1c712ca9060579ff8050e11",
+    "manage.py": "7421d78a64c5c0cd81b571e2858f17d067aebca0a75683e4f2634e69fd71831d"
+  }
+}

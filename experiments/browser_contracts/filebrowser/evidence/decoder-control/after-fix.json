@@ -1,0 +1,19 @@
+{
+  "raw_sha256": "6b7a16eeb0412651d9118eb8e1e6632e98b5ad48b68d4b4b22d5a7f410738816",
+  "decoder_sha256": "4496a20af31e706cdebf1664e1aea451318b0444956ba3a0003f49bbc1d75af8",
+  "observation": {
+    "events": [],
+    "complete_calls_seen": 117,
+    "orphan_resumes": 0,
+    "unfinished_at_end": 0,
+    "coverage_complete": false,
+    "coverage_reason": "Witness decoder is non-exhaustive; no absence-of-effects claim, mmap/async/path aliases not established."
+  },
+  "verdict": {
+    "status": "insufficient-evidence",
+    "forbidden_events": [],
+    "property": "FOLDER-EFFECT-CONFINEMENT-v1"
+  },
+  "scope": "Real read-only cat calibration, not a FileBrowser flaw. Previous decoder falsely interpreted a filename substring as an open flag.",
+  "tests_passed": 8
+}

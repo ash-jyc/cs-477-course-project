@@ -1,0 +1,42 @@
+{
+  "command": [
+    "dafny",
+    "run",
+    "--verify-included-files",
+    "--target",
+    "py",
+    "Replay.dfy"
+  ],
+  "exit_code": 0,
+  "dafny_version": "4.11.0",
+  "runtime_verdicts": {
+    "delete_browser": "Unknown",
+    "delete_mcp": "Unknown",
+    "folder_browser": "Unknown",
+    "folder_mcp": "Unknown",
+    "folder_control": "Violates",
+    "proxy_clean_browser": "Unknown",
+    "proxy_clean_mcp": "Unknown",
+    "proxy_fault_browser": "Violates",
+    "proxy_fault_mcp": "Violates"
+  },
+  "same_event_assertion_agrees": true,
+  "scope": "Allowed-event decision rule and conditional execution lemma. Nine retained-trace replays, zero new application trials from replay. Collector, parser, policy binding, compiler and coverage not proved.",
+  "sha256": {
+    "verify_policy_checker.py": "f1a41dfb4c3e1782196afd05d26e368fd2e85792b603762d07047405214a7508",
+    "PolicyChecker.dfy": "ff40e31d580e10875ab9970c093453be38ed5da7383915b07cca98d5b92fd75c",
+    "deletion_witnesses.py": "815c3ad63ec6bc847a67e7f1762fc4b81cd26b843e239507f9b622bf060cc8df",
+    "syscall_witnesses.py": "4496a20af31e706cdebf1664e1aea451318b0444956ba3a0003f49bbc1d75af8",
+    "evidence/deletion/provenance.json": "5a339800986bde3f75a265140182e8055d2898d255a141c1e8b568fb53d03fde",
+    "evidence/policy/delete-browser.json": "a100c7eb13cd5057a9c5831b833cbf70a7f1198fb3c9d06abb6a52d2fcd9f531",
+    "evidence/policy/delete-mcp.json": "6894efbf4e46c231a4a83840dcf5cb044caa4842c91adf4e3708184cfb2cfc02",
+    "evidence/tracing/browser-mutations.json": "36217c3da2b3c782030737d811f23e9d5b79ecf38baf0557365bfdfb03d383ff",
+    "evidence/tracing/mcp-mutations.json": "4d6648fa552c732294abc6f07b5324fa619542342d79bfce181492aad761282d",
+    "evidence/tracing/control-mutations.json": "bf49f3db14aa3a2b9194f37b2495c8d734d50a40f2cabbdbf73647b66569208d",
+    "evidence/delete-proxy/fd-binding-v9/clean/browser-effects.json": "0b18c5c4217ce2391e822b61b22819645eb2927cea0051a0ec6bb596586cdf2e",
+    "evidence/delete-proxy/fd-binding-v9/clean/mcp-effects.json": "a52ac7dd0af209c9fcf161a352d1a593910fff0050e72246c8a32533fbf0fa8a",
+    "evidence/delete-proxy/fd-binding-v9/fault/browser-effects.json": "69511a907dea5fae00dc9777447e23d648096d576a661a37fbb15532554c25f9",
+    "evidence/delete-proxy/fd-binding-v9/fault/mcp-effects.json": "7e96bc557b58b35c73f9ca178c33dedf5b4687ea30c5f2066f0d59a80823b993",
+    "evidence/policy/Replay.dfy": "e3bcf823f235bba9d266dd84f1eaf21a633e12dcc31eb721c704e671334f44ab"
+  }
+}

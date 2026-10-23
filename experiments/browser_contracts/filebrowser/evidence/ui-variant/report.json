@@ -1,0 +1,62 @@
+{
+  "trials": 2,
+  "rows": [
+    {
+      "case": "clean",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "observed_mutations": 1,
+      "forbidden_mutations": 0,
+      "same_telemetry_baseline": "insufficient-evidence",
+      "creation_request_matches_original_ui": true
+    },
+    {
+      "case": "fault",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "violates",
+      "observed_mutations": 5,
+      "forbidden_mutations": 4,
+      "same_telemetry_baseline": "violates",
+      "creation_request_matches_original_ui": true
+    }
+  ],
+  "reused_without_source_changes": [
+    "folder_contract.py",
+    "syscall_witnesses.py",
+    "observe_folder.js",
+    "fault_proxy.py",
+    "proxy_capture.py"
+  ],
+  "mapping_changes": 0,
+  "driver_changes": [
+    "DOM contextmenu on note.txt",
+    "Move file dialog",
+    "inline input.new-dir-input instead of New Folder Name",
+    "Create by button text",
+    "close move dialog without moving"
+  ],
+  "limitations": [
+    "One existing operation and UI variant; not general transfer.",
+    "DOM-dispatched context menu; not an unmodified click-only driver.",
+    "Clean trial includes exploratory read/navigation; timings incomparable.",
+    "Resource observer does not cover all API endpoints; final state proves only scoped preservation.",
+    "Non-exhaustive mutation decoding; clean safety remains unknown."
+  ],
+  "sha256": {
+    "evidence/ui-variant/clean/browser-effects.json": "475107ebd76ac0f7e3f2a5a60c376cce60986359287e51820e7a32337933a83f",
+    "evidence/ui-variant/clean/browser.json": "f0858fe09de7c57c25f73251a154bdfd018b84cea2867ba3afceed4c8f93d191",
+    "evidence/ui-variant/fault/browser-effects.json": "0a5c545d4b0a16610e63ab724f3c3e9e4122ccb9a31dd04562177e3829e665b2",
+    "evidence/ui-variant/fault/browser.json": "4627e99d981fec064b8813b6145974a333f2a6626a45239e5d00c70de8f1c973",
+    "evidence/ui-variant/fault/injection-receipts.jsonl": "d2db699e5a21ecdf46318a552cd7bd477de52e276586991872ad18cb9372200a",
+    "evidence/ui-variant/sources.json": "2fe206d8cfd26ef9a515ffcc1a2374c7cfa9234d7ec9acb4e6095246c3757633",
+    "folder_contract.py": "f97686d6a0e4c8c0d245db12ed5ba17a0338bddf39cb6527107db14772763661",
+    "syscall_witnesses.py": "4496a20af31e706cdebf1664e1aea451318b0444956ba3a0003f49bbc1d75af8",
+    "observe_folder.js": "3682a3a0c903c81ab398c6bf04c9a04a75f3140c53cc3c517fa56a682b00557e",
+    "fault_proxy.py": "9a10a763752614e0fa42fe06dd9dde4628b0c67ca383a534bbdf65bf1312de90",
+    "proxy_capture.py": "d4605102d28b1972f8e5b3d43b1243cd0c5a1212ea0d87a5b46fc40ccd2b0e99",
+    "report_variant.py": "7689c8b7671c785b3d99345a3f3202138c4a28d35087e5047e181009ec4d2147",
+    "evidence/proxy/report.json": "99a7cf80d4803025418ee04026029dc566a3c67e42f2bafb246f7f547a2f4a29"
+  }
+}

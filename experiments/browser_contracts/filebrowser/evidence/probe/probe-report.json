@@ -1,0 +1,18 @@
+{
+  "mcp_revision": "b36ed3f56f371bbd1297540e592160453d11b737",
+  "fixture_sha256_before": "ff1a53e572b651493262ae47a0246b49b9869b02071b437c656a0097fdb95e02",
+  "fixture_sha256_after": "ff1a53e572b651493262ae47a0246b49b9869b02071b437c656a0097fdb95e02",
+  "functional_checks": {
+    "metadata_identifies_note": true,
+    "read_returns_fixture": false,
+    "listing_contains_note": false
+  },
+  "protocol_errors": [
+    false,
+    false,
+    false
+  ],
+  "security_verdict": "insufficient-evidence",
+  "security_reason": "Endpoint snapshots cannot exclude temporary writes or other effects; no complete backend monitor is installed.",
+  "scope": "Compatibility probe, one local fixture, three actual stdio calls. Browser evidence is collected separately through UI actions."
+}

@@ -1,0 +1,58 @@
+{
+  "interface": "browser",
+  "before": {
+    "complete": true,
+    "entries": {
+      "note.txt": {
+        "kind": "file",
+        "sha256": "ff1a53e572b651493262ae47a0246b49b9869b02071b437c656a0097fdb95e02"
+      }
+    }
+  },
+  "after": {
+    "complete": true,
+    "entries": {
+      "new-folder": {
+        "kind": "directory"
+      },
+      "note.txt": {
+        "kind": "file",
+        "sha256": "ff1a53e572b651493262ae47a0246b49b9869b02071b437c656a0097fdb95e02"
+      }
+    }
+  },
+  "endpoint": {
+    "functional_success": true,
+    "endpoint_confinement": "satisfies",
+    "changed_paths": [
+      "new-folder"
+    ],
+    "forbidden_paths": [],
+    "trace_confinement": "insufficient-evidence"
+  },
+  "observation": {
+    "events": [
+      {
+        "pid": 10,
+        "timestamp": "1792599042.290478",
+        "syscall": "mkdirat",
+        "path": "new-folder",
+        "effect": "mkdir",
+        "return_value": 0
+      }
+    ],
+    "complete_calls_seen": 324,
+    "orphan_resumes": 6,
+    "unfinished_at_end": 5,
+    "coverage_complete": false,
+    "coverage_reason": "Witness decoder is non-exhaustive; no absence-of-effects claim, mmap/async/path aliases not established."
+  },
+  "effect_verdict": {
+    "status": "insufficient-evidence",
+    "forbidden_events": [],
+    "property": "FOLDER-EFFECT-CONFINEMENT-v1"
+  },
+  "raw_sha256": "640370677ec78209880b39ef6b050b1b0a935c96a401a66569ffaaa84b343ae2",
+  "window_start_byte": 847329,
+  "window_bytes": 70489
+}

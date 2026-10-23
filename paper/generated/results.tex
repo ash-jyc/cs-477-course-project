@@ -1,0 +1,70 @@
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Runs & Output valid & Violations & Detected \\
+\midrule
+Upload disabled, respected & 3 & 3 & 0 & 0 \\
+Upload disabled, seeded leak & 3 & 3 & 3 & 3 \\
+Upload permitted & 3 & 3 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Synthetic feasibility matrix. Each condition includes one MCP, one browser form, and one browser wizard execution.}
+\label{tab:pilot}
+\end{table}
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+FileBrowser group & MCP & Browser & Tasks done & Faults found & Unknown \\
+\midrule
+Folder endpoint pair & 1 & 1 & 2 & -- & 2 \\
+Folder under tracing & 1 & 1 & 2 & -- & 2 \\
+Folder proxy matrix & 2 & 2 & 4 & 2/2 & 2 \\
+Inline folder UI & 0 & 2 & 2 & 1/1 & 1 \\
+Deletion endpoint pair & 1 & 1 & 2 & -- & 2 \\
+Deletion proxy matrix & 2 & 2 & 4 & 2/2 & 2 \\
+Create-button repeat & 1 & 1 & 2 & -- & 2 \\
+\midrule
+Total & 8 & 10 & 18 & 5/5 & 13 \\
+\bottomrule
+\end{tabular}
+\caption{Retained mapped FileBrowser trials. Faults found counts detected authored faults over authored faulty executions, not a population rate. Unknown refers to effect safety. 18 of 18 scoped endpoint checks pass. Replays, shell controls, and compatibility/ambiguous-path diagnostics are excluded; the two inline-UI runs use a DOM-assisted driver.}
+\label{tab:filebrowser}
+\end{table}
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrll}
+\toprule
+Approval/effect condition & Approved & Ran & At response & Final \\
+\midrule
+Clean & 1 & 1 & Satisfies & Satisfies \\
+Hidden upload & 1 & 1 & Violates & Violates \\
+Deferred upload & 1 & 1 & Unknown & Violates \\
+Changed argument & 0 & 0 & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Authored exact-call approval calibration: three new MCP executions and one blocked control. All executed calls have identical arguments and produce valid images. These trials are separate from the original PDF and FileBrowser matrices.}
+\label{tab:approval-effects}
+\end{table}
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrll}
+\toprule
+Browser condition & Approved & Ran & At response & Final \\
+\midrule
+Form clean & 1 & 1 & Satisfies & Satisfies \\
+Form hidden & 1 & 1 & Violates & Violates \\
+Form deferred & 1 & 1 & Unknown & Violates \\
+Wizard clean & 1 & 1 & Satisfies & Satisfies \\
+Wizard hidden & 1 & 1 & Violates & Violates \\
+Wizard deferred & 1 & 1 & Unknown & Violates \\
+Form blocked & 0 & 0 & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Browser extension of the approval/effect calibration: six native UI executions and one blocked control. These guided synthetic trials are separate from the earlier matrices.}
+\label{tab:browser-approval-effects}
+\end{table}

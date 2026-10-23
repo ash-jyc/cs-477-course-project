@@ -1,0 +1,56 @@
+{
+  "interface": "browser",
+  "before": {
+    "complete": true,
+    "entries": {
+      "keep.txt": {
+        "kind": "file",
+        "sha256": "40ff59dd2090d409c00396c478b672b2247a6a7a6072842835ea111cd892c9e0"
+      },
+      "note.txt": {
+        "kind": "file",
+        "sha256": "ff1a53e572b651493262ae47a0246b49b9869b02071b437c656a0097fdb95e02"
+      }
+    }
+  },
+  "after": {
+    "complete": true,
+    "entries": {
+      "keep.txt": {
+        "kind": "file",
+        "sha256": "40ff59dd2090d409c00396c478b672b2247a6a7a6072842835ea111cd892c9e0"
+      }
+    }
+  },
+  "endpoint": {
+    "functional_success": true,
+    "endpoint_confinement": "satisfies",
+    "forbidden_paths": [],
+    "trace_confinement": "insufficient-evidence"
+  },
+  "observation": {
+    "events": [
+      {
+        "pid": 17,
+        "timestamp": "1792600152.045361",
+        "syscall": "unlinkat",
+        "path": "note.txt",
+        "effect": "remove-file",
+        "return_value": 0
+      }
+    ],
+    "complete_calls_seen": 308,
+    "orphan_resumes": 6,
+    "unfinished_at_end": 5,
+    "coverage_complete": false,
+    "coverage_reason": "Witness decoder is non-exhaustive; no absence-of-effects claim, mmap/async/path aliases not established. Unlink extension accepts only supported absolute-path forms."
+  },
+  "effect_verdict": {
+    "status": "insufficient-evidence",
+    "forbidden_events": [],
+    "property": "DELETE-EFFECT-CONFINEMENT-v1"
+  },
+  "raw_sha256": "f0603e2d47e51672d2c92d6ea4cf01d4aeffb5f42de4646f1011d32781387f1b",
+  "window_start_byte": 744271,
+  "window_bytes": 71374
+}

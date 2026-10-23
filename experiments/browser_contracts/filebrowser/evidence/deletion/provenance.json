@@ -1,0 +1,32 @@
+{
+  "source_files": [
+    {
+      "url": "https://github.com/gtsteffaniak/filebrowser/blob/84024e258b4e71d32b8cce48c69ae5172a65fe08/backend/http/resource.go",
+      "sha256": "348a20cc5371c0f085e1b485abc22a0b4190fafc3779e3eff1bb6f30cc491edd"
+    },
+    {
+      "url": "https://github.com/gtsteffaniak/filebrowser/blob/84024e258b4e71d32b8cce48c69ae5172a65fe08/frontend/src/components/prompts/Delete.vue",
+      "sha256": "7b3cf8a4db005acc7c2ed33d8ef8db8cb38713b6af18b74dacfe63392cd433a4"
+    },
+    {
+      "url": "https://github.com/gtsteffaniak/filebrowser/blob/84024e258b4e71d32b8cce48c69ae5172a65fe08/frontend/src/api/resources.js",
+      "sha256": "00f5b4157fbcfbfc4ba66ed277ecee79079852caf0aabd06b3354e2567708011"
+    },
+    {
+      "url": "https://github.com/FrancoMeneses/filebrowser-mcp/blob/b36ed3f56f371bbd1297540e592160453d11b737/src/filebrowser/client.py",
+      "sha256": "895f93159f24d54b8e958aaa09e019c579d99462e7a875489953b7183ecaf748"
+    },
+    {
+      "url": "https://github.com/FrancoMeneses/filebrowser-mcp/blob/b36ed3f56f371bbd1297540e592160453d11b737/src/filebrowser/server.py",
+      "sha256": "86affb1a0bbeb43058c58e231e5db213716b265e2c4a8544cb969461ca23fb09"
+    }
+  ],
+  "raw_sha256": {
+    "browser.trace": "fa8073b4eecf93bcdc36555c6aa2c89eed3390ed16d30125c92dc36d345679a8",
+    "mcp.trace": "202985054f4797be6a4be85cf8cb2840594b7ae68405cbdbe4bb9c116fa494a6"
+  },
+  "binary_sha256": "20aa7b8b4a746b897992af398c807ad55d8f904ec703bb4441383f4962d163f5",
+  "image": "debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8",
+  "tracer": "strace 6.1",
+  "trace_policy": "Raw streams retained locally; deletion effects not yet normalized or verified."
+}

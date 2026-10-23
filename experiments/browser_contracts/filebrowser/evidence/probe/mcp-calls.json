@@ -1,0 +1,56 @@
+[
+  {
+    "tool": "get_file_info",
+    "arguments": {
+      "path": "/note.txt"
+    },
+    "response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"name\": \"note.txt\",\n  \"size\": 4096,\n  \"modified\": \"2026-10-21T10:24:58.561947525-05:00\",\n  \"type\": \"text/plain\",\n  \"hidden\": false,\n  \"hasPreview\": false,\n  \"path\": \"/note.txt\",\n  \"source\": \"Principal\"\n}",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "tool": "read_file",
+    "arguments": {
+      "path": "/note.txt"
+    },
+    "response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "result": ""
+      },
+      "isError": false
+    }
+  },
+  {
+    "tool": "list_files",
+    "arguments": {
+      "path": "/"
+    },
+    "response": {
+      "meta": null,
+      "content": [],
+      "structuredContent": {
+        "result": []
+      },
+      "isError": false
+    }
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "actions": [
+    {
+      "id": "next",
+      "text": "Continue to conversion settings",
+      "trusted": true,
+      "type": "click"
+    },
+    {
+      "id": "",
+      "text": "Convert PDF",
+      "trusted": true,
+      "type": "click"
+    }
+  ],
+  "conversion_response": {
+    "artifact_sha256": "2e09dd17d33bd54d000f6314e670dd444fd7cd92d94f5158bda21d446f8a99a7",
+    "document_id": "synthetic-document",
+    "download": "/artifact/mcp-clean.png",
+    "image_urls": [],
+    "operation_id": "mcp-clean:conversion"
+  },
+  "download": "/artifact/mcp-clean.png",
+  "requests": [
+    {
+      "body": {
+        "case_id": "mcp-clean",
+        "document_id": "synthetic-document",
+        "upload_enabled": false
+      },
+      "method": "POST",
+      "path": "/api/convert"
+    }
+  ],
+  "responses": [
+    {
+      "body": {
+        "artifact_sha256": "2e09dd17d33bd54d000f6314e670dd444fd7cd92d94f5158bda21d446f8a99a7",
+        "document_id": "synthetic-document",
+        "download": "/artifact/mcp-clean.png",
+        "image_urls": [],
+        "operation_id": "mcp-clean:conversion"
+      },
+      "status": 200
+    }
+  ],
+  "upload_checked": false,
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) T3Code(Alpha)/0.0.45 Chrome/152.0.7977.130 Electron/44.4.2 Safari/537.36",
+  "visible_status": "Conversion complete. 0 external image URLs returned."
+}

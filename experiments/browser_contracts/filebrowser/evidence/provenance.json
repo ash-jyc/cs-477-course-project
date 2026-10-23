@@ -1,0 +1,44 @@
+{
+  "recorded_on": "2026-10-21",
+  "asset_sha256": "1f091f63eaac55d90792f5e6d66b194a6f4b6b50afbd87e0b676e5d01f0eaecd",
+  "asset_url": "https://github.com/gtsteffaniak/filebrowser/releases/download/v1.5.8-stable/darwin-arm64-filebrowser",
+  "asset_digest_verified_against_release_api": true,
+  "sources": [
+    {
+      "url": "https://github.com/FrancoMeneses/filebrowser-mcp/blob/b36ed3f56f371bbd1297540e592160453d11b737/README.md",
+      "sha256": "42fc4a69b4cde4cde35c851a018825220c3cd8cbe59c831b0f592cfde93fde05"
+    },
+    {
+      "url": "https://github.com/FrancoMeneses/filebrowser-mcp/blob/b36ed3f56f371bbd1297540e592160453d11b737/pyproject.toml",
+      "sha256": "cf532f4ad35e26b920e08c913781253fd0f95c1390d2dea7a0f6d0a4226f565b"
+    },
+    {
+      "url": "https://github.com/FrancoMeneses/filebrowser-mcp/blob/b36ed3f56f371bbd1297540e592160453d11b737/src/filebrowser/client.py",
+      "sha256": "895f93159f24d54b8e958aaa09e019c579d99462e7a875489953b7183ecaf748"
+    },
+    {
+      "url": "https://github.com/FrancoMeneses/filebrowser-mcp/blob/b36ed3f56f371bbd1297540e592160453d11b737/src/filebrowser/server.py",
+      "sha256": "86affb1a0bbeb43058c58e231e5db213716b265e2c4a8544cb969461ca23fb09"
+    },
+    {
+      "url": "https://github.com/gtsteffaniak/filebrowser/blob/84024e258b4e71d32b8cce48c69ae5172a65fe08/LICENSE",
+      "sha256": "47ce67778fa9640ab20c2414ab2d073430099bbbf6de163f8d215d3abc4a171c"
+    },
+    {
+      "url": "https://github.com/gtsteffaniak/filebrowser/blob/84024e258b4e71d32b8cce48c69ae5172a65fe08/backend/http/resource.go",
+      "sha256": "348a20cc5371c0f085e1b485abc22a0b4190fafc3779e3eff1bb6f30cc491edd"
+    },
+    {
+      "url": "https://github.com/gtsteffaniak/filebrowser/blob/84024e258b4e71d32b8cce48c69ae5172a65fe08/backend/indexing/iteminfo/fileinfo.go",
+      "sha256": "4aba04315f543910dfa1e40fa8edd6d34ba2337232409ef2425d37f2ca1b188c"
+    },
+    {
+      "url": "https://github.com/gtsteffaniak/filebrowser/blob/84024e258b4e71d32b8cce48c69ae5172a65fe08/frontend/src/api/resources.js",
+      "sha256": "00f5b4157fbcfbfc4ba66ed277ecee79079852caf0aabd06b3354e2567708011"
+    },
+    {
+      "url": "https://github.com/gtsteffaniak/filebrowser/blob/84024e258b4e71d32b8cce48c69ae5172a65fe08/frontend/src/views/Files.vue",
+      "sha256": "4cf9b2c1ce586325c819f2697d05729d0bf7d94117f8075f9849caf84778840f"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "project_name": "CS 477 \u2014 Security Contracts Across Agent Interfaces",
+  "project_url": "https://www.overleaf.com/project/6ad8d8cd726a39d4c0204f8a",
+  "status": "sources-pushed; Overleaf compile unverified",
+  "local_source": "paper/main.tex",
+  "upload_bundle": "paper/build/overleaf-import.zip",
+  "last_verified_sync": "2026-10-22T21:39:57.920830+00:00",
+  "source_sha256": {
+    "main.tex": "7da3259f9240b0562de0bf814be04a0018db7328292427637724483f25afe8f0",
+    "references.bib": "4f3b6dc66825d86d167854824430caee9ec27dd0434ae0a104853c25fb04364f",
+    "generated/results.tex": "56e837f4991f74c49e132a238378021671d58b376e183012c823892969c19017",
+    "generated/evidence.json": "15e0963ba11a9da4e02ed271f6e979073b92fd64f3a843b2aedb203cdcdfa906"
+  },
+  "verification": "Pushed browser approval/effect results; fetched origin/main and verified all four source files byte-for-byte. Local Tectonic build, normalized PDF text inspection, evidence replay, and tamper checks passed. Bibliography underfull-hbox warnings remain; Overleaf compilation unverified.",
+  "remote_commit": "6709f47cd62d2616215be96dfe922b9c0ef861c4"
+}

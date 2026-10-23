@@ -1,0 +1,4 @@
+interface:
+  display_name: "CS 477 Research"
+  short_description: "Keep research, code, and evidence aligned"
+  default_prompt: "Use $cs-477-research to carry out this repository task while preserving the research scope and checking the evidence."

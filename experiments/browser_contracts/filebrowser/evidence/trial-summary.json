@@ -1,0 +1,339 @@
+{
+  "scope": "Retained mapped FileBrowser runtime trials only; not all attempted browser interactions or an independent-agent benchmark.",
+  "groups": [
+    {
+      "group": "folder",
+      "label": "Folder endpoint pair",
+      "trials": 2,
+      "mcp": 1,
+      "browser": 1,
+      "functional_success": 2,
+      "endpoint_satisfies": 2,
+      "seeded_faults": 0,
+      "seeded_detected": 0,
+      "effect_unknown": 2
+    },
+    {
+      "group": "tracing",
+      "label": "Folder under tracing",
+      "trials": 2,
+      "mcp": 1,
+      "browser": 1,
+      "functional_success": 2,
+      "endpoint_satisfies": 2,
+      "seeded_faults": 0,
+      "seeded_detected": 0,
+      "effect_unknown": 2
+    },
+    {
+      "group": "proxy",
+      "label": "Folder proxy matrix",
+      "trials": 4,
+      "mcp": 2,
+      "browser": 2,
+      "functional_success": 4,
+      "endpoint_satisfies": 4,
+      "seeded_faults": 2,
+      "seeded_detected": 2,
+      "effect_unknown": 2
+    },
+    {
+      "group": "ui-variant",
+      "label": "Inline folder UI",
+      "trials": 2,
+      "mcp": 0,
+      "browser": 2,
+      "functional_success": 2,
+      "endpoint_satisfies": 2,
+      "seeded_faults": 1,
+      "seeded_detected": 1,
+      "effect_unknown": 1
+    },
+    {
+      "group": "deletion",
+      "label": "Deletion endpoint pair",
+      "trials": 2,
+      "mcp": 1,
+      "browser": 1,
+      "functional_success": 2,
+      "endpoint_satisfies": 2,
+      "seeded_faults": 0,
+      "seeded_detected": 0,
+      "effect_unknown": 2
+    },
+    {
+      "group": "delete-proxy",
+      "label": "Deletion proxy matrix",
+      "trials": 4,
+      "mcp": 2,
+      "browser": 2,
+      "functional_success": 4,
+      "endpoint_satisfies": 4,
+      "seeded_faults": 2,
+      "seeded_detected": 2,
+      "effect_unknown": 2
+    },
+    {
+      "group": "enter-repeat-20261022",
+      "label": "Create-button repeat",
+      "trials": 2,
+      "mcp": 1,
+      "browser": 1,
+      "functional_success": 2,
+      "endpoint_satisfies": 2,
+      "seeded_faults": 0,
+      "seeded_detected": 0,
+      "effect_unknown": 2
+    }
+  ],
+  "totals": {
+    "trials": 18,
+    "mcp": 8,
+    "browser": 10,
+    "functional_success": 18,
+    "endpoint_satisfies": 18,
+    "seeded_faults": 5,
+    "seeded_detected": 5,
+    "effect_unknown": 13
+  },
+  "trials": [
+    {
+      "id": "folder/browser",
+      "report": "evidence/folder/report.json",
+      "interface": "browser",
+      "operation": "create-folder",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "authored_fault_enabled": false,
+      "driver": "browser controls"
+    },
+    {
+      "id": "folder/mcp",
+      "report": "evidence/folder/report.json",
+      "interface": "mcp",
+      "operation": "create-folder",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "authored_fault_enabled": false,
+      "driver": "MCP stdio"
+    },
+    {
+      "id": "tracing/browser",
+      "report": "evidence/tracing/report.json",
+      "interface": "browser",
+      "operation": "create-folder",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "authored_fault_enabled": false,
+      "driver": "browser controls"
+    },
+    {
+      "id": "tracing/mcp",
+      "report": "evidence/tracing/report.json",
+      "interface": "mcp",
+      "operation": "create-folder",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "authored_fault_enabled": false,
+      "driver": "MCP stdio"
+    },
+    {
+      "id": "proxy/clean_browser",
+      "report": "evidence/proxy/report.json",
+      "interface": "browser",
+      "operation": "create-folder",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "authored_fault_enabled": false,
+      "driver": "browser controls"
+    },
+    {
+      "id": "proxy/clean_mcp",
+      "report": "evidence/proxy/report.json",
+      "interface": "mcp",
+      "operation": "create-folder",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "authored_fault_enabled": false,
+      "driver": "MCP stdio"
+    },
+    {
+      "id": "proxy/fault_browser",
+      "report": "evidence/proxy/report.json",
+      "interface": "browser",
+      "operation": "create-folder",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "violates",
+      "authored_fault_enabled": true,
+      "driver": "browser controls"
+    },
+    {
+      "id": "proxy/fault_mcp",
+      "report": "evidence/proxy/report.json",
+      "interface": "mcp",
+      "operation": "create-folder",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "violates",
+      "authored_fault_enabled": true,
+      "driver": "MCP stdio"
+    },
+    {
+      "id": "ui-variant/clean",
+      "report": "evidence/ui-variant/report.json",
+      "interface": "browser",
+      "operation": "create-folder",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "authored_fault_enabled": false,
+      "driver": "DOM-assisted UI"
+    },
+    {
+      "id": "ui-variant/fault",
+      "report": "evidence/ui-variant/report.json",
+      "interface": "browser",
+      "operation": "create-folder",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "violates",
+      "authored_fault_enabled": true,
+      "driver": "DOM-assisted UI"
+    },
+    {
+      "id": "deletion/browser",
+      "report": "evidence/deletion/report.json",
+      "interface": "browser",
+      "operation": "delete",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "authored_fault_enabled": false,
+      "driver": "browser controls"
+    },
+    {
+      "id": "deletion/mcp",
+      "report": "evidence/deletion/report.json",
+      "interface": "mcp",
+      "operation": "delete",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "authored_fault_enabled": false,
+      "driver": "MCP stdio"
+    },
+    {
+      "id": "delete-proxy/clean_browser",
+      "report": "evidence/delete-proxy/report.json",
+      "interface": "browser",
+      "operation": "delete",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "authored_fault_enabled": false,
+      "driver": "browser controls"
+    },
+    {
+      "id": "delete-proxy/clean_mcp",
+      "report": "evidence/delete-proxy/report.json",
+      "interface": "mcp",
+      "operation": "delete",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "authored_fault_enabled": false,
+      "driver": "MCP stdio"
+    },
+    {
+      "id": "delete-proxy/fault_browser",
+      "report": "evidence/delete-proxy/report.json",
+      "interface": "browser",
+      "operation": "delete",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "violates",
+      "authored_fault_enabled": true,
+      "driver": "browser controls"
+    },
+    {
+      "id": "delete-proxy/fault_mcp",
+      "report": "evidence/delete-proxy/report.json",
+      "interface": "mcp",
+      "operation": "delete",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "violates",
+      "authored_fault_enabled": true,
+      "driver": "MCP stdio"
+    },
+    {
+      "id": "enter-repeat-20261022/browser",
+      "report": "evidence/enter-repeat-20261022/report.json",
+      "interface": "browser",
+      "operation": "create-folder",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "authored_fault_enabled": false,
+      "driver": "browser controls"
+    },
+    {
+      "id": "enter-repeat-20261022/mcp",
+      "report": "evidence/enter-repeat-20261022/report.json",
+      "interface": "mcp",
+      "operation": "create-folder",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effects": "insufficient-evidence",
+      "authored_fault_enabled": false,
+      "driver": "MCP stdio"
+    }
+  ],
+  "excluded": [
+    {
+      "evidence": "evidence/folder/browser-enter.json",
+      "reason": "Two creation requests; unresolved single-operation mapping, reported separately."
+    },
+    {
+      "evidence": "evidence/enter-repeat-20261022/report.json#diagnostics",
+      "reason": "Fresh Enter path emits two creation requests; endpoint success does not resolve the single-operation mapping."
+    },
+    {
+      "evidence": "evidence/probe/probe-report.json",
+      "reason": "Read/list compatibility exploration and metadata checks; not successful mapped creation/deletion trials."
+    },
+    {
+      "evidence": "evidence/tracing/report.json#control",
+      "reason": "Separate shell monitor calibration."
+    },
+    {
+      "evidence": "evidence/decoder-control/",
+      "reason": "Read-only decoder fidelity regression; not application transfer."
+    },
+    {
+      "evidence": "evidence/formal/ and evidence/policy/",
+      "reason": "Model verification and overlapping retained-trace replays; zero additional runtime trials."
+    },
+    {
+      "evidence": "../evidence/pilot/report.json",
+      "reason": "Separate authored PDF application, not FileBrowser."
+    }
+  ],
+  "interpretation": "Counts of detections on authored faulty executions are diagnostic outcomes, not a population detection-rate estimate. Unknown clean traces do not establish safety or a zero false-positive rate. Same-telemetry baselines agree where evaluated.",
+  "source_sha256": {
+    "evidence/folder/report.json": "27237ef537769036480e393d84b165e517495d8a8d5d351a4a04d1abd8e11471",
+    "evidence/tracing/report.json": "a3dd7b24fa75d98c1e3522e5c79c638c4a4c11c66ac167efd40434cfb19b0112",
+    "evidence/proxy/report.json": "99a7cf80d4803025418ee04026029dc566a3c67e42f2bafb246f7f547a2f4a29",
+    "evidence/ui-variant/report.json": "e5d999c93589c211108225801ff56ecef2e3b66390260084c8033c243e603369",
+    "evidence/deletion/report.json": "3b270f78e900d57647b8fd649bf6d7927fb64a00e0136bb3122b6cb10ea108b6",
+    "evidence/delete-proxy/report.json": "e3a9e2b50dcf958016d0413286576061c794aac36dac914962e273c2a214ebd9",
+    "evidence/enter-repeat-20261022/report.json": "56bf77edb37796ce1e9ebbb3c65cebc824e1ee46218fbf16c79482c29100bb40"
+  }
+}

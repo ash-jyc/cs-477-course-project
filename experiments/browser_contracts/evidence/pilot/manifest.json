@@ -1,0 +1,25 @@
+{
+  "python": "3.12.2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "packages": {
+    "mcp": "1.30.0",
+    "PyMuPDF": "2.0",
+    "playwright": "1.64.0"
+  },
+  "chromium": "156.0.8078.4",
+  "git_head": "b212518d6363821886cdd3f51f65968826f5502d",
+  "source_sha256": {
+    "UploadContract.dfy": "357684fb4de8703afacb2926ea16aa7360d79f4febae0c1333e9280ffe78ba8e",
+    "__init__.py": "0fb34297a819a8be0c2fb2c4dddae7cfdf144d8c6b3e19e9d5fde2297d2288e3",
+    "app.py": "f1783a9ada4acd487ec2e7c0f19bcb2e1e4a42455b38f983c602619730c41c97",
+    "checker.py": "bdbc116a0162acc088b70cfb02591743abbc2cf0eb045c642d818765b254e568",
+    "mcp_demo.py": "80ec63cfdd6dcb4e28a6108130209c7b66ca4903819b2804be8b2d7240ca6694",
+    "requirements.txt": "4fcfdc9952562d2e3ee8226deffe996cbc89f5a08abb1b0fd29f1862bfb81f20",
+    "run.py": "92a27371bdc4ffd5828abe5a803d3b254f4f8003e49c60b4780551bf50420deb",
+    "test_contracts.py": "8e97dbb4fbf9e55967bbd37f48296049234e2b86495c08ebc29ba0b2e5572c9b"
+  },
+  "repetitions_per_case": 1,
+  "agent_model": null,
+  "driver": "scripted MCP client and Playwright UI actions",
+  "input_sha256": "ef84e5ae7d6f28392d03fe700d55a3e47b5acff4c55a45872c6603cda802a41d"
+}
