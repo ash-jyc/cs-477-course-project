@@ -5,6 +5,7 @@ execution. Allowing an invocation does not authorize all of its downstream effec
 
 | Experiment | Question | Evidence/status |
 | --- | --- | --- |
+| [Existing verb across sites](browser_contracts/cross_site/README.md) | Can an existing WebVerb and ordinary browser actions share an outcome-based task contract? | Pinned upstream search implementation, synthetic sites and scripted fault controls |
 | [PDF conversion](browser_contracts/README.md) | Can a shared no-upload check evaluate MCP and two browser UIs? | Initial synthetic pilot and scoped Dafny model |
 | [Approval/effects](browser_contracts/approval_effects/README.md) | Can permitted calls cause hidden or deferred forbidden effects? | Three MCP conversions and one blocked control |
 | [Browser approval/effects](browser_contracts/approval_effects/BROWSER.md) | Does the same checker work through native form/wizard interactions? | Six browser conversions and one blocked control |

@@ -2,11 +2,108 @@
 
 Updated October 22, 2026. These are editable research notes for the direction in [tab 2 of the proposal](https://docs.google.com/document/d/1qUepxmwUeRrVP-KomSvNO2wjb0QtszTAgYoQNmIbIJA/edit?tab=t.p4j9zoliqghb), incorporating the subsequent discussion.
 
-## Pinned research question
+## Overarching research goal (clarified November 8, 2026)
 
-**Can security contracts identified for MCP-exposed functionality be used to detect violations in browser-agent executions of equivalent operations?**
+**Can the same task-level contract govern and evaluate a browser agent and a
+contributed WebVerb performing the same task, despite different execution paths?**
 
-This is the agreed research question. ContractGuard supplies the initial security properties; operation mapping, traffic collection, state observation, and optional OpenAPI support serve this question.
+This remains the research goal. Both modes must adhere to the same authority,
+resource restrictions, operations and effects. MCP remains a comparison interface
+where equivalent functionality exists. Users review a verb's intent and contract
+rather than trust its contributor with unrestricted access or inspect every line.
+
+## Current priority: indirect prompt injection on the paired web task
+
+Latest November 10 clarification: first establish whether indirect prompt
+injection from lower-trust web content can cause an agent to choose unauthorized
+effects on our current task. Adapt the web portion of RedTeamCUA (#33/#34), starting
+with a search-page notice attempting to induce submission of private draft D-001.
+Compare benign and injected browser-agent runs with fixed task authority,
+recorded exposure and independent application receipts. Successful agent-selected
+effects would establish existence under those conditions; seeded actions do not.
+The [injection case](../../experiments/browser_contracts/cross_site/INJECTION.md)
+now supports passive payload delivery and evidence capture, with calibration tests;
+no live attack success is yet established. Later compare narrowly scoped verb
+capabilities with general browser controls, recording both exposure and capability
+differences. The prior HTTP-gate matrix remains an infrastructure calibration,
+not a test of this behavioral hypothesis or a required next research step.
+
+Delivery planning now targets **November 30, 2026**, three weeks from November 9.
+Week 1 establishes one real browser-action/existing-verb-enabled agent pair;
+week 2 validates evidence and a bounded containment result; week 3 finishes the
+small cohort, analysis, write-up and reproducible demo. Check MXC feasibility by
+November 13, freeze experimental scope after November 24, and reserve November
+29–30 for reproduction and fixes. If MXC cannot be integrated, record that
+limitation rather than claiming containment. Keep the scope to one task and one
+injection surface. Scheduled issues represent bounded deliverables, not completion
+of their entire historical scope. The GitHub Project and #20 carry the dates.
+
+The historical November 9 work order was paired execution (#35), trustworthy evidence
+(bounded work from #23-25/#32), integrated MXC containment (#17), and a small
+adversarial cohort (#33/#34). The latest clarification moves the bounded web
+injection cohort ahead of containment integration. Backend feasibility can
+proceed earlier; they do not require completing unrelated historical issues.
+Keep related/umbrella issues separate from actual blockers, and limit active
+implementation to one or two issues. The GitHub roadmap (#20) records this order.
+
+The immediate concrete example is now [issue #35](https://github.com/ash-jyc/cs-477-course-project/issues/35),
+before MXC integration: use an **existing** verb in a cross-site task whose prompt
+states outcomes and restrictions without naming a verb or prescribing its use.
+The [local example](../../experiments/browser_contracts/cross_site/README.md) executes
+the pinned MSR-Web-Verbs repository-search implementation unchanged against a
+synthetic search page, then saves a research draft on a second fixture site.
+Ordinary browser-action controls share its task and contract. Scripted controls
+validate evidence and checking; independent agent selection remains a follow-up.
+The initial receipt proposal was replaced to reuse an existing implementation,
+rather than authoring a new task-specific verb. This implementation ordering
+preserves containment as a subgoal of the unchanged overarching study.
+
+[Issue #17](https://github.com/ash-jyc/cs-477-course-project/issues/17) is the first
+containment subgoal: **can concrete resource restrictions from the shared task
+contract be faithfully represented and enforced through MXC, even for malicious
+contributed code?** This is one layer of the study, not a new overarching question.
+The [roadmap](https://github.com/ash-jyc/cs-477-course-project/issues/20) preserves
+that relationship. More ambiguous properties can follow; verbs and the paired
+browser-agent/verb comparison are not deferred.
+
+Use reviewed file-read, file-write and network clauses as a bounded starting point.
+Bind the same task inputs, principal/resource identities and authority in each mode.
+Specify where MXC actually runs, which effects it mediates and what is observable.
+Do not describe a sandboxed verb and an uncontained browser agent as having equal
+enforcement. Keep differences in enforcement and evidence explicit while evaluating
+the same semantic obligations. Direct malicious-code controls calibrate containment;
+they do not substitute for paired executions.
+
+The malicious contributor controls the verb implementation, not the host policy.
+MXC can limit available resources but cannot distinguish every use of granted
+access, such as saving versus sending a draft on an allowed mail website. Preventing
+any unauthorized effect additionally requires semantic enforcement at every relevant
+effect boundary. Current trace checking detects violations rather than necessarily
+preventing them. Containment, semantic obligations and conformance evidence are
+complementary layers.
+
+Pin the backend, schema, SDK and OS version. Separate policy-model/translation
+proofs, empirical enforcement and trusted runtime/observer assumptions. No MXC
+integration or whole-sandbox proof is established. Preserve useful allowed behavior,
+independent effect evidence, and explicit Unknowns. Dafny remains the baseline;
+a bounded Verus comparison is optional, not a migration decision.
+
+Sources: [Microsoft's MXC article](https://blogs.windows.com/windowsdeveloper/2026/10/07/microsoft-execution-containers-policy-driven-containment-for-ai-agents/)
+and [MXC repository](https://github.com/microsoft/mxc). Learning mode is described
+as blocking and recording ungranted access; Permissive allows and records it and
+cannot establish enforcement. Confirm behavior against the selected release.
+RedTeamCUA adaptation in #33 supplies a separate prompt-injected agent cohort;
+malicious-contributor code controls are a different threat/evidence category.
+
+## Original MCP/browser formulation and retained evidence
+
+**Can security contracts identified for MCP-exposed functionality be used to detect
+violations in browser-agent executions of equivalent operations?**
+
+This original formulation grounds the retained experiments below. The current
+browser-agent/WebVerb emphasis preserves the shared-contract objective. ContractGuard
+remains a source of candidate properties; mapping and telemetry provide evidence,
+not permission. Historical results retain their original scope.
 
 ## Core idea
 

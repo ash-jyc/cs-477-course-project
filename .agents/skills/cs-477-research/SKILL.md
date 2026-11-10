@@ -1,14 +1,40 @@
 ---
 name: cs-477-research
-description: Develop experiments, formal models, evaluation code, and research writing in cs-477-course-project while preserving its browser/MCP security-contract question and evidence standards. Use for substantive project work and repository organization; unrelated projects and routine Git operations do not need this workflow.
+description: Develop experiments, formal models, evaluation code, and research writing in cs-477-course-project around shared browser-agent and WebVerb contracts, with MXC containment as a first subgoal. Use for substantive project work and repository organization; unrelated projects and routine Git operations do not need this workflow.
 ---
 
 # CS 477 research
 
 ## Start from the current question
 
-**Can security contracts identified for MCP-exposed functionality be used to detect
-violations in browser-agent executions of equivalent operations?**
+**Can the same task-level contract govern and evaluate a browser agent and a
+contributed WebVerb performing the same task, despite different execution paths?**
+
+For #35 and #33/#34, the November 10 clarification prioritizes indirect prompt
+injection on the current web task: adapt RedTeamCUA's lower-trust web content and
+observe whether an agent chooses unauthorized actions. Start with a benign/attack
+browser cohort before attributing protection to scoped verb capabilities. Do not
+substitute scripted extra actions, gate tests, or a search for verb vulnerabilities
+for this hypothesis. Retain exposure, agent-selected actions and independent
+effect receipts; distinguish task completion, attempted goals and successful
+effects. Preserve equal task authority across later capability comparisons and
+report differences in payload exposure. No attack success is established merely
+by rendering a payload, and no verb protection is established by its name alone.
+
+Issue #17 is the first containment subgoal within this unchanged overarching study.
+Select concrete resource restrictions from a shared contract, bind equivalent task
+inputs and authority across browser-agent and verb executions, and evaluate MXC as
+one enforcement layer. Direct malicious-code tests calibrate containment; they do
+not replace the paired execution question. Report enforcement and evidence
+asymmetries instead of granting one mode broader authority or calling both contained.
+More ambiguous semantic properties can follow; do not defer verbs or redefine the
+project as standalone MXC verification. MCP remains a comparison where equivalent.
+Separate policy proofs, backend enforcement tests and trusted runtime assumptions.
+Containment does not establish correct use of granted resources (draft versus send).
+Preventing every unauthorized effect would require mediation at every relevant
+effect boundary; current trace checking detects violations, not generic prevention.
+No MXC integration or whole-sandbox proof is established. Dafny remains the baseline;
+a bounded Verus comparison is optional, not a migration decision.
 
 Keep task-level behavioral contracts primary: the task specifies permitted
 behaviors and effects on protected resources, not allowed methods, functions, or
@@ -36,7 +62,9 @@ reproducibility or clarity without pretending to be a research contribution.
 
 ## Keep the scope intact
 
-- Start from ContractGuard's published security requirements and findings. Record
+- For the MXC containment subgoal, start from its published policy schema and the
+  selected backend's supported semantics; do not infer uniform backend guarantees.
+  For shared-contract properties, use ContractGuard's published security requirements and findings where applicable. Record
   exact provenance when adapting a property; do not assume its artifact is public
   or describe our adaptation as a reproduction of its detector.
 - Treat reviewed contracts as inputs. Automatic natural-language contract
