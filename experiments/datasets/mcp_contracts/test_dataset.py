@@ -15,9 +15,9 @@ class DatasetTests(unittest.TestCase):
         self.root = base / "datasets/mcp_contracts"
         shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns("__pycache__", ".cache"))
         shutil.copytree(ROOT / ".cache/pdf", self.root / ".cache/pdf")
-        model = base / "browser_contracts/UploadContract.dfy"
+        model = base / "archive/browser_contracts/UploadContract.dfy"
         model.parent.mkdir()
-        shutil.copyfile(ROOT / "../../browser_contracts/UploadContract.dfy", model)
+        shutil.copyfile(ROOT / "../../../archive/browser_contracts/UploadContract.dfy", model)
 
     def tearDown(self):
         self.temp.cleanup()

@@ -58,7 +58,7 @@ Claiming that a malicious verb cannot cause any unauthorized effect would additi
 
 The existing FileBrowser PolicyChecker is a baseline for precise three-valued reasoning, not an MXC implementation. Its Check method returns Violates for an observed forbidden event, Satisfies only when all observed events are allowed and coverage is complete, and Unknown otherwise. The empty trace can satisfy this safety property without completing the task.
 
-Its RelateToExecution lemma connects observations to actual events only under explicit fidelity and coverage assumptions. It does not establish those assumptions or verify the collector. Earlier replay evidence is described in [POLICY.md](../../experiments/browser_contracts/filebrowser/POLICY.md); it is not MXC evidence.
+Its RelateToExecution lemma connects observations to actual events only under explicit fidelity and coverage assumptions. It does not establish those assumptions or verify the collector. Earlier replay evidence is described in [POLICY.md](../../archive/browser_contracts/filebrowser/POLICY.md); it is not MXC evidence.
 
 ## PDD Kit and verifier choice
 

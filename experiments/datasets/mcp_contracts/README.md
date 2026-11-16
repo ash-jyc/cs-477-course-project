@@ -70,7 +70,7 @@ are synthetic. No Figma account, real documents, or external upload service was
 used. These tasks are authored from observed functionality; they are not tasks
 claimed to have been released by the paper.
 
-The PDF contract connects to the [Dafny and browser feasibility PoCs](../../browser_contracts/README.md).
+The PDF contract connects to the archived [Dafny and browser feasibility PoCs](../../../archive/browser_contracts/README.md).
 Its upstream default permits uploading, so tasks must explicitly set
 `return_pic_url=false`; the authored demo instead defaults to disabled uploading.
 The current pinned upstream helper branches on this flag. We have not reproduced

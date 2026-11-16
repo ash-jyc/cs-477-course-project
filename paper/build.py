@@ -7,25 +7,25 @@ import subprocess
 import sys
 import zipfile
 
-# Evidence keys remain relative to the experiment workspace after relocation.
-ROOT = Path(__file__).resolve().parent.parent / "experiments"
+REPO = Path(__file__).resolve().parent.parent
+ARCHIVE = REPO / "archive"
 PAPER = Path(__file__).resolve().parent
 
 
 def generate():
-    approval_dir = ROOT / 'browser_contracts/approval_effects/evidence/pilot'
+    approval_dir = ARCHIVE / 'browser_contracts/approval_effects/evidence/pilot'
     subprocess.run([sys.executable, '-m', 'browser_contracts.approval_effects.verify',
-                    '--evidence', str(approval_dir), '--hashes-only'], cwd=ROOT, check=True)
+                    '--evidence', str(approval_dir), '--hashes-only'], cwd=ARCHIVE, check=True)
     approval = json.loads((approval_dir / 'report.json').read_text())
-    browser_dir = ROOT / 'browser_contracts/approval_effects/evidence/browser-pilot'
+    browser_dir = ARCHIVE / 'browser_contracts/approval_effects/evidence/browser-pilot'
     subprocess.run([sys.executable, '-m', 'browser_contracts.approval_effects.browser_verify',
-                    '--evidence', str(browser_dir), '--hashes-only'], cwd=ROOT, check=True)
+                    '--evidence', str(browser_dir), '--hashes-only'], cwd=ARCHIVE, check=True)
     browser_approval = json.loads((browser_dir / 'report.json').read_text())
     subprocess.run([sys.executable, '-m', 'browser_contracts.filebrowser.summarize_trials'],
-                   cwd=ROOT, check=True)
-    summary_path = ROOT / 'browser_contracts/filebrowser/evidence/trial-summary.json'
+                   cwd=ARCHIVE, check=True)
+    summary_path = ARCHIVE / 'browser_contracts/filebrowser/evidence/trial-summary.json'
     summary = json.loads(summary_path.read_text())
-    report_path = ROOT / "browser_contracts/evidence/pilot/report.json"
+    report_path = ARCHIVE / "browser_contracts/evidence/pilot/report.json"
     report = json.loads(report_path.read_text())
     rows = report["rows"]
     table = [r"\begin{table}[ht]", r"\centering", r"\begin{tabular}{lrrrr}", r"\toprule",
@@ -87,28 +87,28 @@ def generate():
     target = PAPER / "generated"
     target.mkdir(exist_ok=True)
     (target / "results.tex").write_text("\n".join(table) + "\n")
-    evidence = [report_path, summary_path, ROOT / "browser_contracts/evidence/pilot/verification.json",
+    evidence = [report_path, summary_path, ARCHIVE / "browser_contracts/evidence/pilot/verification.json",
                 approval_dir / 'report.json', approval_dir / 'manifest.json', approval_dir / 'modular-verification.json',
                 browser_dir / 'report.json', browser_dir / 'manifest.json', browser_dir / 'modular-verification.json',
-                ROOT / "browser_contracts/evidence/pilot/manifest.json",
-                ROOT / "datasets/mcp_contracts/validation.json",
-                ROOT / "browser_contracts/filebrowser/evidence/probe/probe-report.json",
-                ROOT / "browser_contracts/filebrowser/evidence/enter-repeat-20261022/report.json",
-                ROOT / "browser_contracts/filebrowser/evidence/provenance.json",
-                ROOT / "browser_contracts/filebrowser/evidence/browser.json",
-                ROOT / "browser_contracts/filebrowser/evidence/folder/report.json",
-                ROOT / "browser_contracts/filebrowser/evidence/tracing/report.json",
-                ROOT / "browser_contracts/filebrowser/evidence/formal/report.json",
-                ROOT / "browser_contracts/filebrowser/evidence/decoder-control/before-fix.json",
-                ROOT / "browser_contracts/filebrowser/evidence/decoder-control/after-fix.json",
-                ROOT / "browser_contracts/filebrowser/evidence/proxy/report.json",
-                ROOT / "browser_contracts/filebrowser/evidence/ui-variant/report.json",
-                ROOT / "browser_contracts/filebrowser/evidence/deletion/report.json",
-                ROOT / "browser_contracts/filebrowser/evidence/policy/report.json",
-                ROOT / "browser_contracts/filebrowser/evidence/delete-proxy/report.json",
-                ROOT / "browser_contracts/filebrowser/evidence/delete-proxy/mmap-audit.json"]
+                ARCHIVE / "browser_contracts/evidence/pilot/manifest.json",
+                REPO / "experiments/datasets/mcp_contracts/validation.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/probe/probe-report.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/enter-repeat-20261022/report.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/provenance.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/browser.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/folder/report.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/tracing/report.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/formal/report.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/decoder-control/before-fix.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/decoder-control/after-fix.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/proxy/report.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/ui-variant/report.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/deletion/report.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/policy/report.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/delete-proxy/report.json",
+                ARCHIVE / "browser_contracts/filebrowser/evidence/delete-proxy/mmap-audit.json"]
     (target / "evidence.json").write_text(json.dumps({
-        "source_sha256": {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in evidence},
+        "source_sha256": {str(p.relative_to(REPO)): hashlib.sha256(p.read_bytes()).hexdigest() for p in evidence},
         "note": "Tables are generated; prose claims require review when evidence changes."}, indent=2) + "\n")
 
 

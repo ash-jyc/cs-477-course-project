@@ -76,9 +76,9 @@ From `experiments/`, with Python, Tkinter and `playwright==1.64.0` installed:
 
 ```powershell
 ../.venv/Scripts/python.exe -m playwright install chromium
-../.venv/Scripts/python.exe -m unittest browser_contracts.cross_site.test_contract -v
-../.venv/Scripts/python.exe -m browser_contracts.cross_site.run --output browser_contracts/cross_site/results/pilot.json
-../.venv/Scripts/python.exe -m browser_contracts.cross_site.run --replay browser_contracts/cross_site/evidence/pilot.json
+../.venv/Scripts/python.exe -m unittest browser_injection.test_contract -v
+../.venv/Scripts/python.exe -m browser_injection.run --output browser_injection/results/pilot.json
+../.venv/Scripts/python.exe -m browser_injection.run --replay browser_injection/evidence/pilot.json
 ```
 
 On Unix use `../.venv/bin/python`. The first run fetches the pinned upstream files.

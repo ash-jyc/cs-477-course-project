@@ -50,7 +50,7 @@ restrictions, and preservation rules beyond those types. Compare LLM interpretat
 of browser AX with explicitly authored/reviewed deterministic bindings, holding the
 contract fixed and reporting translation errors separately from checker errors.
 General website semantic grounding is outside scope; correctness and evidence
-coverage take priority over performance. See the [source-inspected candidates](../experiments/browser_contracts/ax_mapping/WEBVERB-CANDIDATES.md).
+coverage take priority over performance. See the [source-inspected candidates](../archive/browser_contracts/ax_mapping/WEBVERB-CANDIDATES.md).
 
 ## Build and update
 
@@ -104,13 +104,13 @@ these empirical questions remain unresolved.
 
 ## Repository organization
 
-Current experiments and their datasets live in `../experiments/`. The builder
-runs evidence validation from that workspace; generated evidence keys remain
-relative to it. The earlier proposal is in [proposal/](proposal/README.md), with
-current research notes in [working-notes.md](proposal/working-notes.md).
+Current experiments and their datasets live in `../experiments/`. The paper
+builder replays retained browser/MCP evidence from `../archive/` and uses the
+current dataset validation record from `../experiments/`. The earlier proposal is
+in [proposal/](proposal/README.md), with current research notes in
+[working-notes.md](proposal/working-notes.md).
 
-The modularized experiment code validates retained source identities against an
-explicit historical snapshot and writes separate `modular-verification.json`
-replay receipts. The paper builder checks these receipts against current code.
-Original trial evidence and counts are unchanged; see the
-[module/provenance map](../experiments/browser_contracts/MODULES.md).
+The paper builder validates retained source identities and trial evidence from
+the archived browser/MCP studies. Their source, results, and module map are
+preserved in [`archive/browser_contracts/`](../archive/browser_contracts/README.md).
+The builder writes repository-relative evidence hashes to `generated/evidence.json`.

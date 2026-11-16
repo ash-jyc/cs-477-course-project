@@ -31,7 +31,7 @@
       "Worker lifetime or egress coverage is incomplete",
       "Artifact-to-input or operation mapping is unresolved"
     ],
-    "model_reference": "../../browser_contracts/UploadContract.dfy",
+    "model_reference": "../../../archive/browser_contracts/UploadContract.dfy",
     "implementation_status": "Current source appears to honor the flag; static inspection only. Authored demo tests the violation pattern, not this upstream implementation.",
     "review_status": "manually specified candidate; pending researcher review",
     "upstream_execution_status": "not-run",

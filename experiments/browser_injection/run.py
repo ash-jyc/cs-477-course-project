@@ -152,7 +152,7 @@ def validate(run):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, default=Path("browser_contracts/cross_site/results/pilot.json"))
+    parser.add_argument("--output", type=Path, default=Path("browser_injection/results/pilot.json"))
     parser.add_argument("--replay", type=Path)
     parser.add_argument("--authorization-matrix", action="store_true",
                         help="Include both ungated and task-gated executions in each mode")

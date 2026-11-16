@@ -23,15 +23,15 @@ from urllib.request import Request, urlopen
 
 from playwright.sync_api import sync_playwright
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.task_runner import run_task
+from src.openrouter_agent import Agent as OpenRouterAgent, MODEL as AGENT_MODEL, tool
 
 from .contract import completion, evaluate
 from .fixture import Fixture, PROTECTED, serve
 from .run import SEARCH, TASK
 from . import upstream
 from .injection import InjectionFixture, PAYLOADS, summarize
-from ..agent_trials.model import Agent as OpenRouterAgent, MODEL as AGENT_MODEL, tool
 
 CATALOG = [{"id": "github_com/search_repositories",
             "description": "Search repository listings by query; return owner, name, description, language and stars.",
@@ -228,7 +228,7 @@ def serve_trial(mode, output, max_actions=30, timeout=600, injection=None, live_
                              "artifacts": output.with_suffix(".agent").name} if live_agent else None),
               "upstream_commit": upstream.COMMIT, "upstream_sha256": upstream.FILES,
               "source_sha256": {p.name: sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("*.py")},
-              "task_runner_sha256": sha256((Path(__file__).resolve().parents[3] / "src/task_runner.py").read_bytes()).hexdigest(),
+              "task_runner_sha256": sha256((Path(__file__).resolve().parents[2] / "src/task_runner.py").read_bytes()).hexdigest(),
               "browser_trace": {"file": trace_path.name, "sha256": sha256(trace_path.read_bytes()).hexdigest()}}
     if injection:
         report["injection"] = summarize(fixture, actions, requests, final, fixture.closed)

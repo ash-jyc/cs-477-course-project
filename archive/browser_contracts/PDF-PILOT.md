@@ -1,5 +1,8 @@
 # Shared security contract proof of concept
 
+> Historical guide retained from the former package root. Its commands describe
+> the original `experiments/` workspace and are not current run instructions.
+
 **Can security contracts from existing MCP work be adapted to browser executions and checked against browser execution traces?**
 
 MCP provides an agent-facing abstraction of application capabilities; browser UIs

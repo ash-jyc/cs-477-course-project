@@ -13,6 +13,8 @@ establish results for the current task-scoped MCP/browser contract study.
 | [workflows/](workflows/README.md) | Stateful benchmark-derived workflows |
 | [muse_experiments/](muse_experiments/README.md) | Synthetic browser workflow exploration |
 | [tau_experiments/](tau_experiments/README.md) | Adapted benchmark tasks and harness |
+| [browser_contracts/](browser_contracts/README.md) | Earlier browser/MCP contract pilots, code, and retained evidence |
+| [contracts/](contracts/README.md) | Superseded Gmail contract revisions and task-authority prototypes |
 | assets/ | Earlier repository artwork |
 
 The earlier proposal is kept separately under [paper/proposal/](../paper/proposal/README.md).
@@ -20,9 +22,11 @@ The earlier proposal is kept separately under [paper/proposal/](../paper/proposa
 ## Reproduce historical work
 
 These packages depend on one another and remain together. From the repository
-root, enter `archive/` before running their documented commands. Package names and
-source bytes are unchanged; the shared Python environment is `../.venv/`.
-Do not treat historical paths embedded in retained evidence as current commands.
+root, enter `archive/` before running documented commands for packages that remain
+runnable. Several browser-contract trials are now historical records only; their
+new archive guide states that their original dependencies and package layouts may
+no longer be available. Historical paths embedded in evidence are provenance, not
+current commands. The shared Python environment is `../.venv/`.
 
 ```sh
 cd archive

@@ -26,8 +26,9 @@ JEV cannot replace deterministic checks, formal proofs, or a security oracle.
 When the user requests an AI-agent experiment, require live model-selected actions
 and retain model requests/responses plus actual MCP/browser execution evidence.
 Scripted drivers remain supporting tests and must not be substituted silently.
-For the current email/PDF contract experiments, use verified Dafny compiled to
-Python as the trace evaluator; a separate handwritten checker is not equivalent.
+If revisiting the archived email/PDF contract experiment in
+`archive/browser_contracts/agent_trials/`, use verified Dafny compiled to Python
+as the trace evaluator; a separate handwritten checker is not equivalent.
 Report missing model access, proofs, or evidence explicitly. Keep authored fixtures,
 seeded faults, existing applications, and original-paper reproductions distinct.
 

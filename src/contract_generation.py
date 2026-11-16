@@ -22,9 +22,10 @@ import tempfile
 import jsonschema
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'experiments'))
-from browser_contracts.agent_trials.codex_model import Agent
-from browser_contracts.agent_trials.model import tool
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from src.codex_agent import Agent
+from src.openrouter_agent import tool
 
 VERSION = 'verb-operation-contracts-v4'
 PROMPT = (ROOT / 'prompt.md').read_text(encoding='utf-8').removesuffix('\n')
@@ -400,7 +401,7 @@ def run(args):
         snapshot = {
             'version': VERSION, 'prompt': PROMPT, 'schema': SCHEMA, 'acceptance_profile': acceptance,
             'generator_sha256': digest(Path(__file__).read_bytes()),
-            'adapter_sha256': digest((ROOT/'experiments/browser_contracts/agent_trials/codex_model.py').read_bytes()),
+            'adapter_sha256': digest((ROOT/'src/codex_agent.py').read_bytes()),
             'bounds': manifest['bounds'],
         }
         snapshot_path = receipts/'generation.json'

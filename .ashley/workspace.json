@@ -21,12 +21,12 @@
     },
     {
       "id": "baseline-scope",
-      "path": "experiments/browser_contracts/filebrowser/POLICY.md",
+      "path": "archive/browser_contracts/filebrowser/POLICY.md",
       "kind": "doc"
     },
     {
       "id": "checker",
-      "path": "experiments/browser_contracts/filebrowser/PolicyChecker.dfy",
+      "path": "archive/browser_contracts/filebrowser/PolicyChecker.dfy",
       "kind": "code"
     }
   ],

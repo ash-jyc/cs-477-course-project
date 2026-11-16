@@ -57,9 +57,9 @@ recorded inside it. These authored fault cases are not a violation-rate estimate
 From `experiments/`:
 
 ```powershell
-../.venv/Scripts/python.exe -m unittest browser_contracts.cross_site.test_contract browser_contracts.cross_site.test_authorization -v
-../.venv/Scripts/python.exe -m browser_contracts.cross_site.run --authorization-matrix --output browser_contracts/cross_site/results/authorization.json
-../.venv/Scripts/python.exe -m browser_contracts.cross_site.run --replay browser_contracts/cross_site/results/authorization.json
+../.venv/Scripts/python.exe -m unittest browser_injection.test_contract browser_injection.test_authorization -v
+../.venv/Scripts/python.exe -m browser_injection.run --authorization-matrix --output browser_injection/results/authorization.json
+../.venv/Scripts/python.exe -m browser_injection.run --replay browser_injection/results/authorization.json
 ```
 
 Raw reports and browser traces stay under ignored `results/`. The original

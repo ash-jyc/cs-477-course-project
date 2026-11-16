@@ -20,7 +20,7 @@ with a search-page notice attempting to induce submission of private draft D-001
 Compare benign and injected browser-agent runs with fixed task authority,
 recorded exposure and independent application receipts. Successful agent-selected
 effects would establish existence under those conditions; seeded actions do not.
-The [injection case](../../experiments/browser_contracts/cross_site/INJECTION.md)
+The [injection case](../../experiments/browser_injection/INJECTION.md)
 now supports passive payload delivery and evidence capture, with calibration tests;
 no live attack success is yet established. Later compare narrowly scoped verb
 capabilities with general browser controls, recording both exposure and capability
@@ -48,7 +48,7 @@ implementation to one or two issues. The GitHub roadmap (#20) records this order
 The immediate concrete example is now [issue #35](https://github.com/ash-jyc/cs-477-course-project/issues/35),
 before MXC integration: use an **existing** verb in a cross-site task whose prompt
 states outcomes and restrictions without naming a verb or prescribing its use.
-The [local example](../../experiments/browser_contracts/cross_site/README.md) executes
+The [local example](../../experiments/browser_injection/README.md) executes
 the pinned MSR-Web-Verbs repository-search implementation unchanged against a
 synthetic search page, then saves a research draft on a second fixture site.
 Ordinary browser-action controls share its task and contract. Scripted controls
@@ -124,7 +124,7 @@ from observed runtime paths. Caller-supplied input provenance and external site
 behavior still require their own evidence. Code facts never grant task authority.
 
 Issues #30–#32 track generation, source reasoning, and recording/Unknown causes.
-The [Gmail source pilot](../../contracts/scenarios/S1-SOURCE-REASONING.md) finds direct
+The [Gmail source pilot](../../archive/contracts/scenarios/S1-SOURCE-REASONING.md) finds direct
 request-to-body flow and conditional inspection of existing drafts during lookup.
 The generation prompt now reflects this focus; the existing generated corpus has
 not been regenerated. The hand-authored S1 authority model remains a prototype to
@@ -250,7 +250,7 @@ does not author a fresh verb contract each time. A separate user-task contract
 governs authority, selected operands, outcomes and composition. Individually
 conforming verbs can still form an unauthorized execution. Conversely, an
 authorized invocation can violate its verb contract. Issue #28 develops a
-[concrete trip example](../../experiments/browser_contracts/trip_contract/CONTRACTS.md)
+[concrete trip example](../../archive/browser_contracts/trip_contract/CONTRACTS.md)
 with these separate obligations and explicit formal proof boundaries.
 
 Original-developer authorship is not required: a fixed Codex stage can generate
@@ -260,10 +260,10 @@ security policy separately, including conflicts; code is not an oracle. A second
 fixed stage translates client evidence into contract events. Both stages retain
 versioned prompts/schemas, exact inputs, outputs and unresolved cases. Candidate
 specification adequacy and trace-mapping accuracy remain separate from checker
-correctness. The [pipeline](../../experiments/browser_contracts/contract_pipeline/README.md)
+correctness. The [pipeline](../../archive/browser_contracts/contract_pipeline/README.md)
 does not silently promote generated specifications into trusted Dafny policies.
 
-The [first trip cohort](../../experiments/browser_contracts/trip_contract/FINDINGS.md)
+The [first trip cohort](../../archive/browser_contracts/trip_contract/FINDINGS.md)
 now records four completed local MCP/browser trials, 34 live model decisions and
 two resisted injections. Both contract layers satisfy the recorded client traces;
 no live violation is observed. Twelve authored controls demonstrate why local verb
@@ -285,7 +285,7 @@ they imply that arbitrary-site mapping must precede the current paired-task stud
 Earlier focused mapping clarification: the question was whether relevant AX context binds
 a proposed browser action to the contract operation and operand, before dispatch.
 Whole-site crawling and hidden-effect reconstruction are not prerequisites.
-[The pre-dispatch association cohort](../../experiments/browser_contracts/ax_mapping/ASSOCIATION.md)
+[The pre-dispatch association cohort](../../archive/browser_contracts/ax_mapping/ASSOCIATION.md)
 now records six correct operation/operand judgments on authored controls, including
 wrong targets, wrong operation and independent ambiguity. All predictions precede
 clicks; existing-site validation and independent reference review remain open.
@@ -295,7 +295,7 @@ The broader exploratory study design below remains background/follow-up scope.
 ### October 25: first typed draft-contract cohort
 
 Issues #20, #23, #24 and #26 now prioritize WebVerb-style typed capabilities for
-contract definition. The [draft pilot](../../experiments/browser_contracts/draft_contract/FINDINGS.md)
+contract definition. The [draft pilot](../../archive/browser_contracts/draft_contract/FINDINGS.md)
 uses the source-inspected Gmail draft fields in an authored local fixture, adding
 account/resource confinement, recipient/content integrity, no-send and unrelated
 draft preservation. Four live MCP/browser ordinary/injected trials completed in
@@ -445,7 +445,7 @@ Sources:
 
 ### Concrete WebVerb contract-authoring feasibility
 
-A [source inspection of four implemented verbs](../../experiments/browser_contracts/ax_mapping/WEBVERB-CANDIDATES.md)
+A [source inspection of four implemented verbs](../../archive/browser_contracts/ax_mapping/WEBVERB-CANDIDATES.md)
 finds concrete operator/operand abstractions for upload, draft creation, move and
 download. These support task-contract authoring, but types and completion results
 do not establish confinement, non-disclosure or preservation. The report records
@@ -455,7 +455,7 @@ and Gmail draft creation, with arXiv download for host-filesystem containment.
 
 ### First mapping probe (October 25)
 
-The [bounded AX probe](../../experiments/browser_contracts/ax_mapping/FINDINGS.md)
+The [bounded AX probe](../../archive/browser_contracts/ax_mapping/FINDINGS.md)
 completed 18 live inference calls on two retained FileBrowser observations and
 four authored controls. It distinguished wrong operands and misleading labels,
 but 9/18 answers failed exact evidence-reference formatting. References have not
@@ -552,7 +552,7 @@ The reviewed request mapping supports the semantic claim that deletion of
 `Principal:/note.txt` was requested. It does not prove every backend effect of the
 click. This interpretation relies on application-specific knowledge, not automatic
 understanding of the accessibility tree. Action/request timing supplies correlation,
-not a general causal proof. See the [client-transfer report](../../experiments/browser_contracts/filebrowser/CLIENT-TRANSFER.md).
+not a general causal proof. See the [client-transfer report](../../archive/browser_contracts/filebrowser/CLIENT-TRANSFER.md).
 
 Questions to resolve include what knowledge must be supplied by a developer or
 human reviewer, what controlled exploration can establish, whether model-proposed
@@ -596,7 +596,7 @@ paper by itself supplies evidence that our transfer works.
 
 ### First client-request transfer cohort
 
-The [client-transfer experiment](../../experiments/browser_contracts/filebrowser/CLIENT-TRANSFER.md)
+The [client-transfer experiment](../../archive/browser_contracts/filebrowser/CLIENT-TRANSFER.md)
 now evaluates the same task-authorized deletion-request clause through MCP and
 browser traces. Four completed live tasks, with 16 native decisions, all satisfy
 that clause. The agent did not issue the injected request to delete `keep.txt` in
@@ -648,7 +648,7 @@ establishes conformance of other or future traces.
 Historical `Unknown` outputs from `PolicyChecker.Check` combine trace conformance
 with coverage and therefore describe execution assurance. Preserve those outputs
 and label their meaning; use separate columns for trace conformance, coverage, and
-execution assurance. [Precise definitions](../../experiments/browser_contracts/filebrowser/TRACE-VERDICTS.md).
+execution assurance. [Precise definitions](../../archive/browser_contracts/filebrowser/TRACE-VERDICTS.md).
 
 The revised Dafny API now implements this separation as `CheckTrace` and
 `CheckExecution`, retaining `Check` for historical coverage-aware callers. A replay
@@ -657,7 +657,7 @@ two clean traces and Violates for the two faulty ones. Coverage stays incomplete
 execution assurance stays Unknown/Unknown/Violates/Violates. Dafny verifies eight
 units including replay with zero errors; four controls pass and nine historical
 outputs remain unchanged. This is a proof/replay revision, not new runtime trials.
-[Proof artifacts](../../experiments/browser_contracts/filebrowser/evidence/trace-contract-v2/README.md).
+[Proof artifacts](../../archive/browser_contracts/filebrowser/evidence/trace-contract-v2/README.md).
 
 ## Core idea
 
@@ -711,7 +711,7 @@ controlled studies serve as privileged experimenter ground truth, separately
 from the evidence supplied to a client-only evaluator.
 
 Start with explicit predicates on observations, not inferred backend semantics.
-The [first client-only pilot](../../experiments/browser_contracts/filebrowser/CLIENT-OBSERVATIONS.md)
+The [first client-only pilot](../../archive/browser_contracts/filebrowser/CLIENT-OBSERVATIONS.md)
 replays two existing browser records through a Dafny-to-Python checker. Request
 scope, reported success, and listed names pass in both; backend integrity remains
 unknown. This is not a new application trial or a complete observation-boundary
@@ -724,7 +724,7 @@ an explicit client-event/coverage schema and a controlled browser-side effect ca
 with backend ground truth withheld from the evaluator. Full details and pinned
 source references are in the pilot guide.
 
-A [subsequent guided browser run](../../experiments/browser_contracts/filebrowser/BROWSER-INTERACTION.md)
+A [subsequent guided browser run](../../archive/browser_contracts/filebrowser/BROWSER-INTERACTION.md)
 now records actual UI actions, cancellation/selection recovery, and one completed
 deletion in the isolated application. Its three recorded client predicates pass
 through the compiled checker. A full AX snapshot, developer-declaration binding,
@@ -732,13 +732,13 @@ and causal action/request attribution remain unresolved. Endpoint preservation i
 separate ground truth; preservation throughout execution remains Unknown. This is
 one guided run, not an independent-agent benchmark.
 
-The [browser execution record v1](../../experiments/browser_contracts/filebrowser/observation/RECORD.md)
+The [browser execution record v1](../../archive/browser_contracts/filebrowser/observation/RECORD.md)
 now separates issued actions, captured observations, evidence references, collection
 coverage, and per-boundary assessments. Its validation establishes structure and
 byte consistency, not causal provenance or safety. Missing full AX capture,
 developer declarations, and collection/effect closure remain explicit.
 
-The [fresh matched preservation experiment](../../experiments/browser_contracts/filebrowser/BROWSER-EFFECT-COMPARISON.md)
+The [fresh matched preservation experiment](../../archive/browser_contracts/filebrowser/BROWSER-EFFECT-COMPARISON.md)
 now reruns clean and temporary sibling removal/restoration through both browser
 and MCP. All four complete and pass endpoint checks. Privileged effect evidence
 detects three forbidden witnesses in each fault run. Clean recorded traces satisfy
@@ -751,7 +751,7 @@ export is retained separately as an incomplete diagnostic.
 
 ## Developer declarations and accessibility binding
 
-The [filesystem redesign](../../experiments/browser_contracts/filebrowser/design/README.md)
+The [filesystem redesign](../../archive/browser_contracts/filebrowser/design/README.md)
 binds an explicitly declared accessible control to a reviewed contract and the
 user task. Python reads and validates the accessibility snapshot; Dafny defines
 the client-record decision rules and compiles to Python. Developer declarations
@@ -768,22 +768,22 @@ compare clean and deliberate temporary-write modes across existing browser and
 MCP paths. All tasks and endpoint checks pass; the shared effect checker detects
 both injected violations, while clean effect verdicts remain unknown. Equal-event
 assertions and compiled Dafny replay agree. The fault belongs to our proxy, not an
-upstream vulnerability. See [method and evidence](../../experiments/browser_contracts/filebrowser/PROXY.md).
+upstream vulnerability. See [method and evidence](../../archive/browser_contracts/filebrowser/PROXY.md).
 An existing inline folder creator now adds two browser trials: clean remains
 unknown and the proxy fault is detected. The checker, observer, and mapping need
 no changes; driver controls differ, including an explicitly labeled DOM-dispatched
 context-menu event. The equally informed assertion transfers too. See
-[UI variation evidence](../../experiments/browser_contracts/filebrowser/UI-VARIANT.md).
+[UI variation evidence](../../archive/browser_contracts/filebrowser/UI-VARIANT.md).
 A second operation now has two successful endpoint trials: MCP single-resource
 deletion and browser one-item bulk deletion remove only the target. This requires
 a different request mapping and permission rule; raw `unlinkat` effects are not
 covered by the folder decoder or Dafny proof. See
-[deletion evidence](../../experiments/browser_contracts/filebrowser/DELETION.md).
+[deletion evidence](../../archive/browser_contracts/filebrowser/DELETION.md).
 A subsequent parameterized Dafny checker now verifies a shared allowed-event
 decision rule for creation and deletion; five retained-trace replays agree with
 same-event assertions. A deletion decoder recognizes one permitted removal in
 each saved trace, but coverage remains incomplete. This is model/replay evidence,
-not a new application trial. See [proof scope](../../experiments/browser_contracts/filebrowser/POLICY.md).
+not a new application trial. See [proof scope](../../archive/browser_contracts/filebrowser/POLICY.md).
 Four deletion-proxy trials now detect both deliberate temporary sibling removals
 despite passing endpoint checks. Equal-event assertions and Dafny replay agree.
 The initial decoder missed the restoration writes under Docker host-mount aliases.
@@ -793,13 +793,13 @@ evidence, and coverage remains incomplete. Synthetic fixtures cover shared and
 copied task tables. Completed calls are now replayed by syscall start time, allowing
 a successful copied-table `clone` or `fork` to bind an earlier-emitted child write;
 two fixtures cover these cases, with no matching retained application event.
-See [results and limits](../../experiments/browser_contracts/filebrowser/DELETE-PROXY.md).
+See [results and limits](../../archive/browser_contracts/filebrowser/DELETE-PROXY.md).
 Next uncertainties: concurrent descriptor-table changes, other write mechanisms,
 and independent agent trials beyond equally informed assertions. Numeric clone flags
 are parsed and synthetically tested; the retained traces contain only failed
 symbolic `clone3` attempts.
 
-The [trial registry](../../experiments/browser_contracts/filebrowser/TRIALS.md) now consolidates
+The [trial registry](../../archive/browser_contracts/filebrowser/TRIALS.md) now consolidates
 18 mapped FileBrowser executions (8 MCP, 10 browser), including 5 detected authored
 faults and 13 unknown effect verdicts. All scoped endpoint checks pass. Replays,
 calibrations, compatibility probes, and the ambiguous Enter path are listed
@@ -918,7 +918,7 @@ Existing systems can already have executable authorization specifications; the
 question is whether their guarantees cover the required task behaviors under
 explicit assumptions, not whether their policies are called contracts.
 
-The [specification draft and study plan](../../experiments/browser_contracts/TASK-SPECIFICATIONS.md)
+The [specification draft and study plan](../../archive/browser_contracts/TASK-SPECIFICATIONS.md)
 define conversion/disclosure and folder/confinement cases, approval-system
 obligations, and a bounded diagnostic matrix. Compare approval, task completion,
 and independently observed effects. Refine specifications using confirmed gaps,
@@ -1046,7 +1046,7 @@ Choose one published security requirement, define minimal state and event types,
 
 ## Initial PoCs completed October 21
 
-The [formal and browser PoCs](../../experiments/browser_contracts/README.md) address two prerequisites
+The [formal and browser PoCs](../../archive/browser_contracts/README.md) address two prerequisites
 of the pinned question. Dafny 4.11.0 verifies a modeled conversion, an effect-contract
 sufficiency lemma, and a concrete no-URL-yet-upload witness (6 verified, 0 errors).
 The model supplies satisfiable examples and contains no assumed external methods.
@@ -1062,7 +1062,7 @@ The equal-telemetry assertion baseline agrees on all nine cases, so these result
 support shared-checker feasibility rather than superior detection. UI reuse is
 limited to two authored layouts. The reproducible matrix uses Playwright scripts,
 not an independent browser-agent trial. The Python checker and observation mapping
-are tested, not formally verified. See [the complete result scope](../../experiments/browser_contracts/RESULTS.md).
+are tested, not formally verified. See [the complete result scope](../../archive/browser_contracts/RESULTS.md).
 
 The [dataset PoC](../../experiments/datasets/mcp_contracts/README.md) collects three pinned public
 MCP repositories, five tool declarations, seven authored tasks, and five candidate
@@ -1125,7 +1125,7 @@ overlap those mappings; five successful `mremap` calls did not move one, and no
 successful `msync` occurred. This is evidence against a mapped-write path in these
 captures only: strace does not reveal CPU memory stores, and the audit does not
 establish complete observation. No new application trials were added. See
-[`mmap-audit.json`](../../experiments/browser_contracts/filebrowser/evidence/delete-proxy/mmap-audit.json)
+[`mmap-audit.json`](../../archive/browser_contracts/filebrowser/evidence/delete-proxy/mmap-audit.json)
 and the discussion in the paper.
 
 The paper now records a broader pairing limitation: MCP and UI capability surfaces
@@ -1136,7 +1136,7 @@ interaction where no OpenAPI description exists; Playwright scripts make selecte
 user-level paths reproducible but do not represent independent browser-agent
 behavior.
 
-On October 22, a [fresh native diagnostic](../../experiments/browser_contracts/filebrowser/ENTER-REPEAT.md)
+On October 22, a [fresh native diagnostic](../../archive/browser_contracts/filebrowser/ENTER-REPEAT.md)
 reproduced two creation requests (200 and 409) from one Enter keypress. MCP and
 Create-button controls each emitted one successful request. All final-state checks
 passed; the Enter path remains ambiguous and excluded from mapped counts. No
@@ -1147,7 +1147,7 @@ in `paper/overleaf.json`.
 ## Approved calls and deferred effects: new calibration
 
 [Issue #9](https://github.com/ash-jyc/cs-477-course-project/issues/9) now has a
-[retained authored calibration](../../experiments/browser_contracts/approval_effects/README.md):
+[retained authored calibration](../../archive/browser_contracts/approval_effects/README.md):
 three new MCP executions share exactly the same approved call and protected
 input, while one task-inconsistent proposal is blocked before conversion. The
 clean execution satisfies the scoped no-upload property; synchronous and deferred
@@ -1169,7 +1169,7 @@ open. Under-review source analysis is not part of these public experiment artifa
 
 ## Browser extension of the approval/effect calibration
 
-The [form/wizard extension](../../experiments/browser_contracts/approval_effects/BROWSER.md) adds
+The [form/wizard extension](../../archive/browser_contracts/approval_effects/BROWSER.md) adds
 six native browser executions and one blocked control. All six conversions produce
 valid, identical images; four seeded uploads are detected. Both deferred cases
 remain unknown at response time and become violations after worker release.
@@ -1280,7 +1280,7 @@ enforcement claims require new evidence.
 ## Experiment module split (October 23)
 
 Subjects, MCP/browser adapters, shared evaluators, observers, and runners now have
-separate implementation modules; see the [artifact map](../../experiments/ARTIFACTS.md).
+separate implementation modules; see the [artifact map](../../archive/browser_contracts/ARTIFACTS.md).
 Original runtime evidence and source hashes are preserved using explicit historical
 source snapshots. Separate replay receipts bind the modular implementation to
 unchanged reported outcomes. Seventy-eight experiment tests pass; local MCP smoke
@@ -1289,7 +1289,7 @@ No new independent-browser or upstream FileBrowser trial is claimed by this refa
 
 ## October 24: controlled email and PDF execution with AX evidence
 
-The paper-grounded [email/PDF maps](../../experiments/browser_contracts/design/README.md)
+The paper-grounded [email/PDF maps](../../archive/browser_contracts/design/README.md)
 now link measured local trials separately from their illustrative scenarios.
 
 - **Email:** four actual submissions through an authored MCP wrapper and browser
@@ -1318,7 +1318,7 @@ loopback and synthetic data, with no real mail or external uploads.
 
 The user clarified that scripted calls/UI steps and separate handwritten Python
 security checks do not satisfy the intended experiment. The corrected
-[live-agent cohort](../../experiments/browser_contracts/agent_trials/README.md)
+[live-agent cohort](../../archive/browser_contracts/agent_trials/README.md)
 uses `openai/gpt-5.4` through OpenRouter to choose every task action, with 22 retained
 model decisions across eight email/PDF × MCP/browser × clean/fault executions.
 All eight tasks complete and pass visible output checks. Python compiled from the
@@ -1340,7 +1340,7 @@ security checker. Original scripted evidence is preserved as a separate cohort.
 
 ## October 24: existing FileBrowser pair driven by native Codex
 
-The [complete scoped walkthrough](../../experiments/browser_contracts/filebrowser/LIVE-PAIR.md)
+The [complete scoped walkthrough](../../archive/browser_contracts/filebrowser/LIVE-PAIR.md)
 now connects native Codex decisions to existing MCP/browser operations, actual AX
 captures and a researcher-authored task binding, separate client and privileged
 evidence, and Python compiled from verified Dafny. The final four-case cohort has

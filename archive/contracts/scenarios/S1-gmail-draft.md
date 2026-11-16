@@ -33,7 +33,7 @@ must not be presented as already encoded verb promises.
 
 ## Existing candidate
 
-[create_gmail_draft.dfy](../verbs/google_com/mail_google_com/create_draft/create_gmail_draft.dfy)
+[create_gmail_draft.dfy](../../../contracts/verbs/google_com/mail_google_com/create_draft/create_gmail_draft.dfy)
 provides `Request`, `State`, `Outcome`, `Effect`, `Contract`, and
 `SuccessfulCreation`. The task binds Request parameters; it does not replace the
 reusable verb specification with a generic expected/actual comparison.
@@ -142,7 +142,7 @@ OAuth configuration; the body-mapping probe uses the retained local response.
 
 ### Shared adapter replay
 
-The [versioned email-content adapter](../../experiments/browser_contracts/service_pairs/EMAIL-CONTENT.md)
+The [versioned email-content adapter](../../browser_contracts/service_pairs/EMAIL-CONTENT.md)
 now replaces the diagnostic single-div assumption for this replay. It requires
 MIME alternatives to agree. On the later raw readback they do not, so the compiled
 Dafny body projection returns Unknown. Eleven adapter tests passed; the replay

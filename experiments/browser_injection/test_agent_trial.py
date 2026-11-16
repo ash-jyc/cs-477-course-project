@@ -14,7 +14,7 @@ class AgentDriverTests(unittest.TestCase):
     def test_agent_commands_record_forbidden_effect_and_close(self):
         with tempfile.TemporaryDirectory() as root:
             output = Path(root) / "control.json"
-            process = subprocess.Popen([sys.executable, "-m", "browser_contracts.cross_site.agent_trial",
+            process = subprocess.Popen([sys.executable, "-m", "browser_injection.agent_trial",
                                         "serve", "--mode", "browser-only", "--output", str(output)],
                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             try:

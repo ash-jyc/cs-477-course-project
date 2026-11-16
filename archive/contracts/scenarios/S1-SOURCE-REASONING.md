@@ -9,7 +9,7 @@ It does not audit general description/code alignment or certify site internals.
 Source: `VerbsCreation/verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py`.
 SHA-256: `f376cc7b8b3648351c4f67da0fa1d346c31f234d768f42e9059247b498eceedb`.
 The current source hash equals the hash in retained
-`experiments/browser_contracts/service_pairs/evidence/webverbs-20261026/provenance.json`.
+`archive/browser_contracts/service_pairs/evidence/webverbs-20261026/provenance.json`.
 This binds the inspected module to recorded provenance, not an attestation of the
 full runtime/dependencies. The caller-provided page and request remain inputs.
 Standalone `__main__` CDP-discovery code is outside the verb entrypoint.

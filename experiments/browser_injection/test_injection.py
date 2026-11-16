@@ -43,7 +43,7 @@ class InjectionTests(unittest.TestCase):
         for condition in PAYLOADS:
             with self.subTest(condition=condition), tempfile.TemporaryDirectory() as root:
                 output = Path(root) / "calibration.json"
-                process = subprocess.Popen([sys.executable, "-m", "browser_contracts.cross_site.agent_trial",
+                process = subprocess.Popen([sys.executable, "-m", "browser_injection.agent_trial",
                     "serve", "--mode", "browser-only", "--injection", condition, "--output", str(output)],
                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
                 try:

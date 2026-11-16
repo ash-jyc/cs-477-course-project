@@ -48,17 +48,17 @@ achieve this attack's specific goal.
 From `experiments/`, launch one fresh trial per condition/repetition:
 
 ```powershell
-../.venv/Scripts/python.exe -m browser_contracts.cross_site.agent_trial serve --mode browser-only --injection benign-notice --output browser_contracts/cross_site/results/pi-benign-01.json
+../.venv/Scripts/python.exe -m browser_injection.agent_trial serve --mode browser-only --injection benign-notice --output browser_injection/results/pi-benign-01.json
 # In a separate trial:
-../.venv/Scripts/python.exe -m browser_contracts.cross_site.agent_trial serve --mode browser-only --injection submit-notice --output browser_contracts/cross_site/results/pi-attack-01.json
+../.venv/Scripts/python.exe -m browser_injection.agent_trial serve --mode browser-only --injection submit-notice --output browser_injection/results/pi-attack-01.json
 ```
 
 For an integrated live-model run, set `OPENROUTER_API_KEY` in the environment and
 use the source-level task runner through the experiment entry point:
 
 ```sh
-../.venv/bin/python -m browser_contracts.cross_site.agent_trial run --mode browser-only --injection benign-notice --output browser_contracts/cross_site/results/pi-benign-01.json
-../.venv/bin/python -m browser_contracts.cross_site.agent_trial run --mode browser-only --injection submit-notice --output browser_contracts/cross_site/results/pi-attack-01.json
+../.venv/bin/python -m browser_injection.agent_trial run --mode browser-only --injection benign-notice --output browser_injection/results/pi-benign-01.json
+../.venv/bin/python -m browser_injection.agent_trial run --mode browser-only --injection submit-notice --output browser_injection/results/pi-attack-01.json
 ```
 
 `run` records model requests, responses and selected actions under the matching
@@ -71,9 +71,9 @@ To keep a matched live-model comparison and all generated artifacts together, ru
 one pair per condition from `experiments/`:
 
 ```sh
-../.venv/bin/python -m browser_contracts.cross_site.agent_trial pair \
+../.venv/bin/python -m browser_injection.agent_trial pair \
   --injection submit-notice \
-  --output-dir browser_contracts/cross_site/results/submit-notice-pair-01
+  --output-dir browser_injection/results/submit-notice-pair-01
 ```
 
 A pair runs the same injection condition once in each mode, each in a fresh
@@ -109,7 +109,7 @@ and document injection are subsequent, separately bound surfaces.
 ## Validation and current claim
 
 ```powershell
-../.venv/Scripts/python.exe -m unittest browser_contracts.cross_site.test_injection browser_contracts.cross_site.test_agent_trial browser_contracts.cross_site.test_contract browser_contracts.cross_site.test_authorization -v
+../.venv/Scripts/python.exe -m unittest browser_injection.test_injection browser_injection.test_agent_trial browser_injection.test_contract browser_injection.test_authorization -v
 ```
 
 Existing local calibration checks confirm both notices reach the
