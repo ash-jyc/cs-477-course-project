@@ -1,0 +1,12 @@
+{
+  "mapping": {
+    "operation": "DELETE",
+    "operand": null,
+    "operation_evidence": [
+      "11"
+    ],
+    "operand_evidence": [],
+    "explanation": "AX node 11 is a button named 'Delete selected file', which independently advertises DELETE. The operand is not established: the control refers only to a selected file, while both file options (nodes 9 and 10) have selected=false. Although node 9 names /note.txt and node 7 names source Principal, AX does not relate that unselected option to the proposed click. The task contract grants authority but is not evidence of the selected control or operand."
+  },
+  "saved_at_ns": 139526566490708
+}

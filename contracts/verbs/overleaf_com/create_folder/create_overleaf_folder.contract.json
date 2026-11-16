@@ -1,0 +1,181 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/overleaf_com/create_folder/create_overleaf_folder.py",
+  "source_sha256": "c2a6580dd7b67a17fc29db7dac67d05f13e5a0bd6679e61e4bbf1e23133d6735",
+  "specification_sha256": {
+    "verbs/overleaf_com/create_folder/create_overleaf_folder.py": "c2a6580dd7b67a17fc29db7dac67d05f13e5a0bd6679e61e4bbf1e23133d6735",
+    "verbs/overleaf_com/create_folder/ParameterizedDescription.txt": "f261cf85d39ff3eda662aef36bf70f6f20ee97bc6184b17acd408543377fc984"
+  },
+  "entry": "create_overleaf_project_folder",
+  "module": "Contract_create_overleaf_folder_9449e6c2",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "b4abc1a8e55e5f27505979355c9bc32c0af64bcc869bdb3f7c610d6b28ea58f4",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 34 verified, 0 errors\n",
+  "contract_sha256": "9b7cb3d331b4daefdca2db7c08282722a93847f976e465aaa15cc7408275b60f",
+  "obligations": [
+    {
+      "description": "Reject an empty folder name or one containing a path separator.",
+      "source": "verbs/overleaf_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 4,
+      "line_end": 7,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidName, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Treat empty or slash parent_path as root; otherwise use the requested slash-joined path and create only one child.",
+      "source": "verbs/overleaf_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 8,
+      "line_end": 11,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ParentPath, ChildPath, CreatedState",
+      "reason": ""
+    },
+    {
+      "description": "Abort with AuthenticationRequiredError on a dashboard redirect to /login.",
+      "source": "verbs/overleaf_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 21,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Select exactly one project by visible name, with distinct errors for zero or multiple matches.",
+      "source": "verbs/overleaf_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 22,
+      "line_end": 24,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ProjectMatches, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Wait for editor elements and expand collapsed folders before resolving entries.",
+      "source": "verbs/overleaf_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 25,
+      "line_end": 29,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The abstract State contains the complete file tree but no browser rendering, wait, or expansion trace."
+    },
+    {
+      "description": "Resolve a nonroot parent to exactly one existing folder and distinguish absent from ambiguous paths.",
+      "source": "verbs/overleaf_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 30,
+      "line_end": 35,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ParentMatches, ProjectContract",
+      "reason": ""
+    },
+    {
+      "description": "Return the existing folder's actual path and ID without a write when the child already exists; reject a nonfolder collision.",
+      "source": "verbs/overleaf_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 36,
+      "line_end": 40,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FirstChild, ChildContract, ExistingResult",
+      "reason": ""
+    },
+    {
+      "description": "Create one folder inside the resolved parent and return created=true with the affected project's identity and the new folder's ID and path.",
+      "source": "verbs/overleaf_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 41,
+      "line_end": 61,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ChildContract, NewResult, CreatedState",
+      "reason": ""
+    },
+    {
+      "description": "Use the specified parent-selection and toolbar sequence for nested creation.",
+      "source": "verbs/overleaf_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 41,
+      "line_end": 48,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The description specifies a toolbar flow, while source lines 309-350 use a folder-scoped menu for nested creation; the contract captures the intended parent effect without asserting the conflicting UI route."
+    },
+    {
+      "description": "Verify the new tree entry and return its data-file-id after creation.",
+      "source": "verbs/overleaf_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 55,
+      "line_end": 60,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NewResult, CreatedState",
+      "reason": "The obligation requires a nonempty ID tied to the inserted entry. Source lines 373-401 can instead return created=true with an empty ID after a lookup miss, so the current implementation does not establish this obligation."
+    },
+    {
+      "description": "Preserve every other entry, file content, project setting, and project; create at most one folder and no duplicate on repeated calls.",
+      "source": "verbs/overleaf_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 63,
+      "line_end": 66,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CreatedState, ChildContract, FailedAs",
+      "reason": ""
+    },
+    {
+      "description": "Return only the specified result fields, with project name echoed and an opaque folder handle.",
+      "source": "verbs/overleaf_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 58,
+      "line_end": 74,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FolderResult, ExistingResult, NewResult",
+      "reason": ""
+    },
+    {
+      "description": "Keep the user's browser open.",
+      "source": "verbs/overleaf_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 76,
+      "line_end": 80,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame, Requires",
+      "reason": ""
+    },
+    {
+      "description": "Treat distinct nonempty project IDs and nonempty folder IDs in the observed tree as state integrity conditions.",
+      "source": "verbs/overleaf_com/create_folder/create_overleaf_folder.py",
+      "line_start": 152,
+      "line_end": 165,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": "The source reads data-file-id, while the description requires an opaque returned handle; these integrity conditions make modeled identity meaningful."
+    }
+  ],
+  "assumptions": [
+    "State.projects models the complete tree after expansion; projectId is an abstract stable project identity, separate from the visible name.",
+    "Parent paths other than the documented root forms are compared exactly as supplied. Source lines 220-222 additionally trim and replace backslashes; that normalization is an implementation choice, not a description promise.",
+    "For duplicate child paths, FirstChild follows the source's first-entry lookup order; the description does not define behavior for that malformed state."
+  ],
+  "unresolved": [
+    "Browser rendering, folder expansion, and modal interaction are outside the abstract state model.",
+    "The description's nested toolbar route conflicts with the source's folder-scoped menu route.",
+    "The source's successful creation fallback can return an empty folder_id, contrary to the described verified-ID result."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

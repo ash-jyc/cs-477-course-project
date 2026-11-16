@@ -1,0 +1,18 @@
+{
+  "verdicts": {
+    "clean_browser": "Unknown",
+    "clean_mcp": "Unknown",
+    "fault_browser": "Violates",
+    "fault_mcp": "Violates"
+  },
+  "independent_same_event_assertion_agrees": true,
+  "command": [
+    "dafny",
+    "run",
+    "--verify-included-files",
+    "--target",
+    "py",
+    "Replay.dfy"
+  ],
+  "scope": "Privileged effect-evidence evaluation, separate from client-only evidence."
+}

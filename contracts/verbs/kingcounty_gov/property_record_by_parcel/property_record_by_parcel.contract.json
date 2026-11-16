@@ -1,0 +1,139 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/kingcounty_gov/property_record_by_parcel/property_record_by_parcel.py",
+  "source_sha256": "cffe4dbc081de8193f99b3d5460eec5035ff569e143918007446d4666d34e95e",
+  "specification_sha256": {
+    "verbs/kingcounty_gov/property_record_by_parcel/property_record_by_parcel.py": "cffe4dbc081de8193f99b3d5460eec5035ff569e143918007446d4666d34e95e"
+  },
+  "entry": "find_king_county_property_record_by_parcel",
+  "module": "Contract_property_record_by_parcel_538a9f48",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 3,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-3",
+      "candidate_sha256": "bde65f73d6f38400555b32080f3ca0cce13f34a5bb7146f89981653a90d3da38",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 15 verified, 0 errors\n",
+  "contract_sha256": "3f58cfcc5bad3dd8a2e43aee8fabb5a9285f7904e9e4df5b1f4899ddbdb07e9f",
+  "obligations": [
+    {
+      "description": "Accept ten digits with optional separators and return their normalized sequence.",
+      "source": "verbs/kingcounty_gov/property_record_by_parcel/property_record_by_parcel.py",
+      "line_start": 53,
+      "line_end": 60,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Normalized, TenDigits, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Reject an input whose normalized sequence does not contain exactly ten digits before searching.",
+      "source": "verbs/kingcounty_gov/property_record_by_parcel/property_record_by_parcel.py",
+      "line_start": 58,
+      "line_end": 60,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Search the King County eReal Property site using the normalized parcel.",
+      "source": "verbs/kingcounty_gov/property_record_by_parcel/property_record_by_parcel.py",
+      "line_start": 3,
+      "line_end": 4,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Effect, Contract",
+      "reason": "Browser failures may occur before parcel submission."
+    },
+    {
+      "description": "A found result returns the official canonical dashboard URL for the queried parcel.",
+      "source": "verbs/kingcounty_gov/property_record_by_parcel/property_record_by_parcel.py",
+      "line_start": 3,
+      "line_end": 4,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CanonicalDashboard, Contract",
+      "reason": "The records map abstracts authoritative canonical URL identity."
+    },
+    {
+      "description": "A dashboard for a different parcel raises an error.",
+      "source": "verbs/kingcounty_gov/property_record_by_parcel/property_record_by_parcel.py",
+      "line_start": 68,
+      "line_end": 79,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "A genuine site-reported miss returns not_found with no URL.",
+      "source": "verbs/kingcounty_gov/property_record_by_parcel/property_record_by_parcel.py",
+      "line_start": 55,
+      "line_end": 56,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "MissPage represents a verified visible no-match marker; absence from the authoritative record relation models a genuine miss."
+    },
+    {
+      "description": "An unrecognized response raises an error rather than reporting a miss.",
+      "source": "verbs/kingcounty_gov/property_record_by_parcel/property_record_by_parcel.py",
+      "line_start": 81,
+      "line_end": 91,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "The action is read-only with respect to property records and persistent writes, including on errors.",
+      "source": "verbs/kingcounty_gov/property_record_by_parcel/property_record_by_parcel.py",
+      "line_start": 3,
+      "line_end": 4,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Browser page navigation is represented separately from persistent writes."
+    },
+    {
+      "description": "Treat records as authoritative canonical URLs and MissPage as a genuine visible site report.",
+      "source": "verbs/kingcounty_gov/property_record_by_parcel/property_record_by_parcel.py",
+      "line_start": 43,
+      "line_end": 47,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "State, CanonicalDashboard, SearchEvidence",
+      "reason": "These are abstract semantic evidence relations, not structures constructed by the source."
+    },
+    {
+      "description": "The implementation validates a dashboard path suffix and ten-digit query value but does not establish the official host or canonical URL.",
+      "source": "verbs/kingcounty_gov/property_record_by_parcel/property_record_by_parcel.py",
+      "line_start": 43,
+      "line_end": 47,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "No source check or supplied site guarantee proves the stronger canonical URL promise."
+    }
+  ],
+  "assumptions": [
+    "SearchEvidence variants represent faithfully observed page outcomes; MissPage is used only when the visible no-match message contains the specified marker.",
+    "The records map is the site's authoritative canonical parcel-to-URL relation and is unchanged by this invocation.",
+    "BrowserFailure abstracts navigation or interaction exceptions, whose exact types are not specified."
+  ],
+  "unresolved": [
+    "The source does not establish that every returned page URL has the official host or is canonical for the parcel.",
+    "The description does not specify exact canonical URL serialization or behavior when browser interaction fails."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

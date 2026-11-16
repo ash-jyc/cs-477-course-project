@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a17011-9424-7173-9e49-32eb4262e90e"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"name\":\"click\",\"arguments_json\":\"{\\\"role\\\":\\\"button\\\",\\\"name\\\":\\\"File-Actions\\\"}\"}"}}
+{"type":"turn.completed","usage":{"input_tokens":38082,"cached_input_tokens":14464,"cache_write_input_tokens":0,"output_tokens":91,"reasoning_output_tokens":58}}

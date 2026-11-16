@@ -88,8 +88,8 @@ def generate():
     target.mkdir(exist_ok=True)
     (target / "results.tex").write_text("\n".join(table) + "\n")
     evidence = [report_path, summary_path, ROOT / "browser_contracts/evidence/pilot/verification.json",
-                approval_dir / 'report.json', approval_dir / 'manifest.json', approval_dir / 'verification.json',
-                browser_dir / 'report.json', browser_dir / 'manifest.json', browser_dir / 'verification.json',
+                approval_dir / 'report.json', approval_dir / 'manifest.json', approval_dir / 'modular-verification.json',
+                browser_dir / 'report.json', browser_dir / 'manifest.json', browser_dir / 'modular-verification.json',
                 ROOT / "browser_contracts/evidence/pilot/manifest.json",
                 ROOT / "datasets/mcp_contracts/validation.json",
                 ROOT / "browser_contracts/filebrowser/evidence/probe/probe-report.json",

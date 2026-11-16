@@ -1,0 +1,13 @@
+{
+  "artifact_sha256": {
+    "PolicyChecker.dfy": "2676c0dca31641a592ccad84208359e75e81d9863503d6e627b5319281b1be7a",
+    "README.md": "7cc496cb79df90e8e11a50df72c841a9e6844678797d9f729a7f1556412656a9",
+    "Replay.dfy": "e67bfbe5cfc2492c762c9380f8a7fcc192072e9cbb2d741e130325d1d2c3bf49",
+    "execution.txt": "13e16739b4cdcf09fa710bb7da524fe58cd0376c521b6398a39e8e671ea22924",
+    "legacy-report.json": "2d957ea37bbbaf4bbf492983f403de9d31a59e9850f520e1fb74ba2bf4c14a5b",
+    "legacy-verification.txt": "fe920caae8ef812f5f52c401743cd11fdbfffa01833e1f2e2fa68a4a753b6065",
+    "report.json": "9bab3752692e2f4ae18152c25cbd548b2ba5cd0b87f10ecf474c5d190ff2ab6b",
+    "verification.txt": "6870efe142567699d97323d3a4f70bc9854da2530f4cc8774a455002f592b712"
+  },
+  "runtime_trials_added": 0
+}

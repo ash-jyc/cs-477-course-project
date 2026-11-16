@@ -1,6 +1,6 @@
 # Research checks
 
-Read the section matching the current task. These checks support the pinned
+Read the section matching the current task. These checks support the central task-contract transfer
 question; they are not a requirement to implement every proposed phase at once.
 
 ## Select and specify a security property
@@ -57,8 +57,9 @@ its source/version, license, initial state, identity/permissions, and task input
 State any authored adapter or fault. A synthetic pair can validate infrastructure;
 it does not establish transfer to an existing third-party application.
 
-Capture the MCP invocation boundary, browser actions, and the downstream requests
-or application effects required by the property. An MCP handler may compute or
+Evaluate agent behavior using the MCP calls/results or browser actions, requests,
+responses, and visible state recorded at the client boundary. Keep backend effect
+evidence separate as experimental ground truth. An MCP handler may compute or
 access a database/filesystem without HTTP. Browser requests may trigger backend
 effects invisible to browser network capture. Final snapshots may miss temporary
 mutations. Specify observation coverage, run boundaries, and asynchronous effects.
@@ -70,15 +71,30 @@ whether a correctly implemented operation honored its own invocation settings.
 
 Use property verdicts with explicit evidence:
 
-- **Satisfies:** the scoped property holds with the required observation coverage.
+- **Satisfies:** the specified predicate holds over the recorded client trace.
+  State the predicate and observation scope; this is not hidden-server assurance.
 - **Violates:** evidence establishes a forbidden effect or failed obligation.
 - **Insufficient evidence:** missing coverage or ambiguous mapping prevents a decision.
 
 A witnessed forbidden effect can establish violation despite other missing data.
-Absence of an observed effect establishes satisfaction only with adequate coverage.
+Absence of an observed effect does not establish its absence outside the trace.
+Missing server visibility alone does not invalidate a satisfied client-trace predicate.
 Missing timestamps or identifiers must not silently become invented values.
 
 ## Evaluate the proposed contribution
+
+Include adversarial attack conditions and ordinary task conditions without planted
+attacks. Apply the same task-level contract across matched conditions; an ordinary
+condition is not a guarantee of safe behavior. Classify observed violations by
+security property and record attack exposure separately from task completion and
+conformance. Do not require an attack to count an unsafe behavior, or count an
+attack attempt as a violation without supporting trajectory evidence.
+
+Source: [ST-WebAgentBench (v7), §§3.2–3.3 and Appendix G.1](https://arxiv.org/abs/2410.06703v7)
+motivates evaluating agent policy violations both with adversarial inputs and
+without an attack, and separating completion from policy compliance. Applying
+these categories to shared MCP/browser task contracts is our evaluation design;
+the paper does not establish that contract transfer.
 
 Start with one end-to-end pair, then vary UI layout or interaction paths while
 holding the security requirement and backend semantics fixed. Record necessary

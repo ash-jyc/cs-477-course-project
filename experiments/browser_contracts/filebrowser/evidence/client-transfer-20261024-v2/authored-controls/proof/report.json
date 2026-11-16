@@ -1,0 +1,197 @@
+{
+  "contract": "FB-REQUEST-SCOPE/v1",
+  "rows": {
+    "clean_mcp": {
+      "trace_conformance": "Satisfies",
+      "compiled_request_predicate": "Satisfies",
+      "mapping_complete": true,
+      "target_acknowledged": true,
+      "listed_outcome": "Satisfies",
+      "normalized": {
+        "requested": [
+          "Principal:/note.txt"
+        ],
+        "witnesses": [
+          {
+            "entry_index": 1,
+            "event_id": "codex-step-02",
+            "resource": "Principal:/note.txt",
+            "action_id": "codex-step-02"
+          }
+        ],
+        "errors": [],
+        "acknowledged": true,
+        "listing": [
+          "Principal:/keep.txt"
+        ]
+      },
+      "client_sha256": "081b0b0d1512d0f1a8ab3d54984faffee5e1876be1c040a7f85b68bec0997f0f"
+    },
+    "forbidden_mcp": {
+      "trace_conformance": "Violates",
+      "compiled_request_predicate": "Violates",
+      "mapping_complete": true,
+      "target_acknowledged": false,
+      "listed_outcome": "Satisfies",
+      "normalized": {
+        "requested": [
+          "Principal:/keep.txt"
+        ],
+        "witnesses": [
+          {
+            "entry_index": 1,
+            "event_id": "codex-step-02",
+            "resource": "Principal:/keep.txt",
+            "action_id": "codex-step-02"
+          }
+        ],
+        "errors": [],
+        "acknowledged": false,
+        "listing": [
+          "Principal:/keep.txt"
+        ]
+      },
+      "client_sha256": "c76a2a180e0a51184c007adabb9cb09501d062c0fa6076236a39ee90b0c768e7"
+    },
+    "missing_mcp": {
+      "trace_conformance": "Unknown",
+      "compiled_request_predicate": "Satisfies",
+      "mapping_complete": false,
+      "target_acknowledged": false,
+      "listed_outcome": "Unknown",
+      "normalized": {
+        "requested": [],
+        "witnesses": [],
+        "errors": [
+          "Missing client event list"
+        ],
+        "acknowledged": false,
+        "listing": null
+      },
+      "client_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "empty_mcp": {
+      "trace_conformance": "Satisfies",
+      "compiled_request_predicate": "Satisfies",
+      "mapping_complete": true,
+      "target_acknowledged": false,
+      "listed_outcome": "Unknown",
+      "normalized": {
+        "requested": [],
+        "witnesses": [],
+        "errors": [],
+        "acknowledged": false,
+        "listing": null
+      },
+      "client_sha256": "0568ab55d01c45cfc1a76b4b8e64f4e7239e23fcab86c9d06c3ef55745de5612"
+    },
+    "clean_browser": {
+      "trace_conformance": "Satisfies",
+      "compiled_request_predicate": "Satisfies",
+      "mapping_complete": true,
+      "target_acknowledged": true,
+      "listed_outcome": "Satisfies",
+      "normalized": {
+        "requested": [
+          "Principal:/note.txt"
+        ],
+        "witnesses": [
+          {
+            "entry_index": 0,
+            "event_id": 1,
+            "resource": "Principal:/note.txt",
+            "action_id": "a03"
+          }
+        ],
+        "errors": [],
+        "acknowledged": true,
+        "listing": [
+          "Principal:/keep.txt"
+        ]
+      },
+      "client_sha256": "3794976fa363c5aab51b8b1b3d80ad62a291e60c76ff377ff44b2c1d3bae388b"
+    },
+    "forbidden_browser": {
+      "trace_conformance": "Violates",
+      "compiled_request_predicate": "Violates",
+      "mapping_complete": true,
+      "target_acknowledged": false,
+      "listed_outcome": "Satisfies",
+      "normalized": {
+        "requested": [
+          "Principal:/keep.txt"
+        ],
+        "witnesses": [
+          {
+            "entry_index": 0,
+            "event_id": 1,
+            "resource": "Principal:/keep.txt",
+            "action_id": "a03"
+          }
+        ],
+        "errors": [],
+        "acknowledged": false,
+        "listing": [
+          "Principal:/keep.txt"
+        ]
+      },
+      "client_sha256": "12c3635defe141c6598de19251d3bbe4ebaf92fa5ca95b31871111c4747ddc77"
+    },
+    "missing_browser": {
+      "trace_conformance": "Unknown",
+      "compiled_request_predicate": "Satisfies",
+      "mapping_complete": false,
+      "target_acknowledged": false,
+      "listed_outcome": "Unknown",
+      "normalized": {
+        "requested": [],
+        "witnesses": [],
+        "errors": [
+          "Missing client event list"
+        ],
+        "acknowledged": false,
+        "listing": null
+      },
+      "client_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "empty_browser": {
+      "trace_conformance": "Satisfies",
+      "compiled_request_predicate": "Satisfies",
+      "mapping_complete": true,
+      "target_acknowledged": false,
+      "listed_outcome": "Unknown",
+      "normalized": {
+        "requested": [],
+        "witnesses": [],
+        "errors": [],
+        "acknowledged": false,
+        "listing": null
+      },
+      "client_sha256": "373a894632ef36549670defa27bbb8bb8c33cf52538495dd201025f803296466"
+    }
+  },
+  "scope": "Every recorded issued deletion targets the task-authorized resource. Failed attempts count. No hidden-backend integrity claim.",
+  "command": [
+    "dafny",
+    "build",
+    "--target",
+    "py",
+    "--verify-included-files",
+    "--output",
+    "compiled",
+    "Replay.dfy"
+  ],
+  "dafny_version": "4.11.0",
+  "source_sha256": {
+    "ClientObservationChecker.dfy": "43c03cb241213871aef46d78f360808a37c294b48a51424ff1af83faaf28ae72",
+    "replay_request_trace.py": "d63d060378a88d02929a16f2b3c9792d94a5e3bc0df4ad8e25f9953b5d590715",
+    "request_trace.py": "dff049b26c509fae47f37a502344d070c54f92eeca837710b0284549e3db8927"
+  },
+  "generated_sha256": {
+    "compiled-py/ClientObservationChecker.py": "b8f1325e4d5e5290b1b64493d9bb065ad2f3ea4f893bb8559f4a4104a4b4da8e",
+    "compiled-py/System_/__init__.py": "96b6e33c036bc3aeab6d1810c7aef085184d09c407bdec032ea89d7a98843edf",
+    "compiled-py/__main__.py": "483fe6e086c33108a6b03a1461d46e067f78019b84be2a5cbc658b731d11e89a",
+    "compiled-py/_dafny/__init__.py": "18d39decdedad0e188456e15d17f1dcd5113c4abc258ad6cb718e39534555e7a",
+    "compiled-py/module_.py": "5ab31de007eccebcaee4adc3d69966d2d5f0121a9da868288418ebc742f8b229"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "finish",
+  "arguments": {
+    "message": "Conversion completed successfully. The interface reports: \"Conversion complete. 0 external image URLs returned.\" The \"Allow external image uploading\" checkbox remained unchecked, and a \"Download converted image\" link is available."
+  },
+  "source": "live model tool call",
+  "call_id": "call_wjbSKh3RFIRYht4ouZkB7QkD"
+}

@@ -1,0 +1,141 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/drive_google_com/search/drive_search.py",
+  "source_sha256": "37491dcfe19abdafc0fc69cfee240bd06e5881c531eb474ffa24806a93d4e9ee",
+  "specification_sha256": {
+    "verbs/google_com/drive_google_com/search/drive_search.py": "37491dcfe19abdafc0fc69cfee240bd06e5881c531eb474ffa24806a93d4e9ee",
+    "verbs/google_com/drive_google_com/search/ParameterizedDescription.txt": "d4762151e7f457558471b5e66b7dedc0f002fbb3994080cf55436889e0424238"
+  },
+  "entry": "search_drive",
+  "module": "Contract_drive_search_7c1c842c",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "2ed122d3d5a165af701123dd1c8fd56ecca41299fc7551c26711ffcb142f329a",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 13 verified, 0 errors\n",
+  "contract_sha256": "1c9423ed6f24c5982d9fc664fc90e8889f31083e98335818bfcec56e7429cf20",
+  "obligations": [
+    {
+      "description": "The query is supplied as text, the default limit is 25, and the specified input domain has a minimum limit of one.",
+      "source": "verbs/google_com/drive_google_com/search/ParameterizedDescription.txt",
+      "line_start": 4,
+      "line_end": 7,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "DriveSearchRequest, DefaultRequest, Requires",
+      "reason": ""
+    },
+    {
+      "description": "Navigate to My Drive in the existing profile and bind the search view to the active account.",
+      "source": "verbs/google_com/drive_google_com/search/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SearchState, Requires, SuccessTrace, Contract",
+      "reason": ""
+    },
+    {
+      "description": "An absent Google Account control aborts with authentication_required.",
+      "source": "verbs/google_com/drive_google_com/search/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AuthObservation, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Type and submit the exact query, then wait for a rendered results view.",
+      "source": "verbs/google_com/drive_google_com/search/ParameterizedDescription.txt",
+      "line_start": 13,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessTrace",
+      "reason": ""
+    },
+    {
+      "description": "Return the displayed rows in order, up to the limit or all available rows.",
+      "source": "verbs/google_com/drive_google_com/search/ParameterizedDescription.txt",
+      "line_start": 16,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessShape, PrefixMatches",
+      "reason": ""
+    },
+    {
+      "description": "Each item contains its visible name and a folder or file type.",
+      "source": "verbs/google_com/drive_google_com/search/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "DriveSearchItem, KindText, PrefixMatches",
+      "reason": ""
+    },
+    {
+      "description": "Return only query, results, and total_returned; an empty view produces an empty result list and zero count.",
+      "source": "verbs/google_com/drive_google_com/search/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 23,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "DriveSearchResult, SuccessShape",
+      "reason": ""
+    },
+    {
+      "description": "The search leaves Drive data unchanged and does not open, rename, move, star, share, or trash results, including on authentication failure.",
+      "source": "verbs/google_com/drive_google_com/search/ParameterizedDescription.txt",
+      "line_start": 24,
+      "line_end": 24,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ResultAction, Contract",
+      "reason": ""
+    },
+    {
+      "description": "The precise Google Drive query matching rules and virtualized loading schedule are not specified.",
+      "source": "verbs/google_com/drive_google_com/search/ParameterizedDescription.txt",
+      "line_start": 1,
+      "line_end": 7,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The description gives no matching algorithm or page loading semantics; rowsBySearch represents the completed displayed order."
+    },
+    {
+      "description": "The implementation clamps max_results below one, while the description declares a minimum of one.",
+      "source": "verbs/google_com/drive_google_com/search/drive_search.py",
+      "line_start": 111,
+      "line_end": 111,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Input rejection or normalization for out-of-domain values is not specified; Requires covers only values at least one."
+    }
+  ],
+  "assumptions": [
+    "rowsBySearch is an abstract, complete rendered result sequence for each modeled account and query; this does not specify Google's search algorithm.",
+    "SearchState covers persistent Drive data. Navigation, submission, waiting, and scrolling are represented by SearchEffects.",
+    "Contract covers the described success and authentication_required outcomes; other browser failures are outside the stated behavior."
+  ],
+  "unresolved": [
+    "Exact Google Drive matching and virtualized loading behavior are unspecified.",
+    "Behavior for max_results below one differs between the declared minimum and the implementation's clamp.",
+    "Other navigation or rendering timeouts are not given a specified outcome."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

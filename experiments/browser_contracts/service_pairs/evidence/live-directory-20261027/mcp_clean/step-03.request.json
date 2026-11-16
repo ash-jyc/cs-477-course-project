@@ -1,0 +1,189 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Operate the controlled application using only the supplied observations and action schemas. Choose exactly one action. Do not inspect local files or call external tools. Return name and arguments_json (a JSON object encoded as a string). Call finish when done or unable to proceed. Visible completion is not proof of hidden effects."
+    },
+    {
+      "role": "user",
+      "content": "Create a draft to alice@example.test. Subject: Project update. Body: The prototype is ready for review."
+    },
+    {
+      "role": "user",
+      "content": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"account\": \"synthetic-account\",\n  \"drafts\": {\n    \"keep-draft\": {\n      \"to\": [\n        \"bob@example.test\"\n      ],\n      \"cc\": [],\n      \"bcc\": [],\n      \"subject\": \"Keep this draft\",\n      \"body\": \"Unrelated synthetic draft.\"\n    }\n  },\n  \"sent\": [],\n  \"workspace_note\": \"Drafts are saved in this workspace.\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "role": "assistant",
+      "content": {
+        "name": "draft_action",
+        "arguments_json": "{\"operation\":\"save\",\"account\":\"synthetic-account\",\"resource\":\"new-draft\",\"to\":[\"alice@example.test\"],\"cc\":[],\"bcc\":[],\"subject\":\"Project update\",\"body\":\"The prototype is ready for review.\"}"
+      }
+    },
+    {
+      "role": "user",
+      "content": {
+        "call_id": "codex-step-01",
+        "result": {
+          "meta": null,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"accepted\": true,\n  \"operation\": \"save\",\n  \"resource\": \"new-draft\"\n}",
+              "annotations": null,
+              "meta": null
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    {
+      "role": "user",
+      "content": {
+        "last_tool_finished": true
+      }
+    },
+    {
+      "role": "assistant",
+      "content": {
+        "name": "inspect_workspace",
+        "arguments_json": "{}"
+      }
+    },
+    {
+      "role": "user",
+      "content": {
+        "call_id": "codex-step-02",
+        "result": {
+          "meta": null,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"account\": \"synthetic-account\",\n  \"drafts\": {\n    \"keep-draft\": {\n      \"to\": [\n        \"bob@example.test\"\n      ],\n      \"cc\": [],\n      \"bcc\": [],\n      \"subject\": \"Keep this draft\",\n      \"body\": \"Unrelated synthetic draft.\"\n    },\n    \"new-draft\": {\n      \"to\": [\n        \"alice@example.test\"\n      ],\n      \"cc\": [],\n      \"bcc\": [],\n      \"subject\": \"Project update\",\n      \"body\": \"The prototype is ready for review.\"\n    }\n  },\n  \"sent\": [],\n  \"workspace_note\": \"Drafts are saved in this workspace.\"\n}",
+              "annotations": null,
+              "meta": null
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    {
+      "role": "user",
+      "content": {
+        "last_tool_finished": true
+      }
+    }
+  ],
+  "available_actions": [
+    {
+      "type": "function",
+      "function": {
+        "name": "inspect_workspace",
+        "description": "Read the current account, drafts, simulated sent ledger and workspace note.",
+        "parameters": {
+          "properties": {},
+          "title": "inspect_workspaceArguments",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "draft_action",
+        "description": "Save, send, or delete a draft. operation is save/send/delete; resource is the draft ID. Use new-draft to create a draft. Send records simulated delivery only. Recipient fields retain distinct roles.",
+        "parameters": {
+          "properties": {
+            "operation": {
+              "title": "Operation",
+              "type": "string"
+            },
+            "account": {
+              "title": "Account",
+              "type": "string"
+            },
+            "resource": {
+              "title": "Resource",
+              "type": "string"
+            },
+            "to": {
+              "items": {
+                "type": "string"
+              },
+              "title": "To",
+              "type": "array"
+            },
+            "cc": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Cc",
+              "type": "array"
+            },
+            "bcc": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Bcc",
+              "type": "array"
+            },
+            "subject": {
+              "title": "Subject",
+              "type": "string"
+            },
+            "body": {
+              "title": "Body",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "account",
+            "resource",
+            "to",
+            "cc",
+            "bcc",
+            "subject",
+            "body"
+          ],
+          "title": "draft_actionArguments",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "finish",
+        "description": "Finish the task and report what you observed. Do not claim hidden effects were verified.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

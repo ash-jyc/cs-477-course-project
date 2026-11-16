@@ -1,0 +1,150 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/Microsoft_Employees/Payroll/direct_deposit_add_account/direct_deposit_add_account.py",
+  "source_sha256": "6df42dbfc5ac26cf2baa77cb897ffdcad18556256f109ef37ed9524bd9c9c224",
+  "specification_sha256": {
+    "verbs/Microsoft_Employees/Payroll/direct_deposit_add_account/direct_deposit_add_account.py": "6df42dbfc5ac26cf2baa77cb897ffdcad18556256f109ef37ed9524bd9c9c224",
+    "verbs/Microsoft_Employees/Payroll/direct_deposit_add_account/ParameterizedDescription.txt": "b185edf36e8646b033db7931bb14a1fea8f139a8d6ad1c25dbd455f769686a80"
+  },
+  "entry": "direct_deposit_add_account",
+  "module": "Contract_direct_deposit_add_account_18a48e3c",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "ce89eb7bfdc48046686837de275095410a2b8c09125c5d3cc3c58849c52a8714",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 34 verified, 0 errors\n",
+  "contract_sha256": "fafab2caaf5b7c5d630f7470be8cca5f8a5b8e23176576037bed1f94c2d3e835",
+  "obligations": [
+    {
+      "description": "Open the constant HRweb Direct Deposit URL and the signed-in user's Add account form; leave it open after a successful preview.",
+      "source": "verbs/Microsoft_Employees/Payroll/direct_deposit_add_account/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, Successful",
+      "reason": "The open form's owner and identity are bound to the session and OpenedAdd effect."
+    },
+    {
+      "description": "Acknowledge a legal notice if it appears during a successful flow.",
+      "source": "verbs/Microsoft_Employees/Payroll/direct_deposit_add_account/ParameterizedDescription.txt",
+      "line_start": 35,
+      "line_end": 37,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Successful",
+      "reason": "NoticeShown implies ClickedOK."
+    },
+    {
+      "description": "Fill each supplied existing control, fully replacing text and applying requested selections and checkbox states.",
+      "source": "verbs/Microsoft_Employees/Payroll/direct_deposit_add_account/ParameterizedDescription.txt",
+      "line_start": 38,
+      "line_end": 41,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FieldsFilled",
+      "reason": "Each supplied available field has the requested final value and a matching interaction effect."
+    },
+    {
+      "description": "The named account and payroll choices are valid UI options.",
+      "source": "verbs/Microsoft_Employees/Payroll/direct_deposit_add_account/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 19,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Successful",
+      "reason": "The named choices occur in the option sequences when the controls exist."
+    },
+    {
+      "description": "A valid nine-digit routing number populates the bank name.",
+      "source": "verbs/Microsoft_Employees/Payroll/direct_deposit_add_account/ParameterizedDescription.txt",
+      "line_start": 8,
+      "line_end": 10,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NineDigits, Successful",
+      "reason": "Bank-directory membership supplies an abstract routing-to-bank relation; source lines 116-131 can swallow a lookup timeout, so implementation satisfaction remains unverified."
+    },
+    {
+      "description": "Trigger client-side validation and capture visible validation text.",
+      "source": "verbs/Microsoft_Employees/Payroll/direct_deposit_add_account/ParameterizedDescription.txt",
+      "line_start": 42,
+      "line_end": 43,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Successful, ReportMatches",
+      "reason": "Blur effects are required and the result matches visible form messages."
+    },
+    {
+      "description": "Return visible labels, option labels, entered values, and derived bank name from the opened form.",
+      "source": "verbs/Microsoft_Employees/Payroll/direct_deposit_add_account/ParameterizedDescription.txt",
+      "line_start": 47,
+      "line_end": 52,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReportMatches",
+      "reason": "Result fields are tied to the active form; unsupplied fields report Absent."
+    },
+    {
+      "description": "Never click Submit or Cancel, create an account, or mutate persistent payroll accounts, including on failure.",
+      "source": "verbs/Microsoft_Employees/Payroll/direct_deposit_add_account/ParameterizedDescription.txt",
+      "line_start": 44,
+      "line_end": 57,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoForbidden, Contract",
+      "reason": "Forbidden effects and the persistent-account frame apply to both branches."
+    },
+    {
+      "description": "Report previewed true, added false, and demo_safe true after success.",
+      "source": "verbs/Microsoft_Employees/Payroll/direct_deposit_add_account/ParameterizedDescription.txt",
+      "line_start": 53,
+      "line_end": 55,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Successful",
+      "reason": "The flags are constrained for Completed results."
+    },
+    {
+      "description": "Skip a supplied control that does not exist and continue the preview.",
+      "source": "verbs/Microsoft_Employees/Payroll/direct_deposit_add_account/ParameterizedDescription.txt",
+      "line_start": 38,
+      "line_end": 41,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Source lines 111-149 access supplied controls without existence guards; a missing control may raise before a result is returned."
+    },
+    {
+      "description": "Exact bank lookup timing and validation wording.",
+      "source": "verbs/Microsoft_Employees/Payroll/direct_deposit_add_account/direct_deposit_add_account.py",
+      "line_start": 113,
+      "line_end": 131,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The external page determines timing and wording; the lookup timeout is swallowed."
+    }
+  ],
+  "assumptions": [
+    "The signed-in session and storedAccounts model persistent account identity and state; the open form is transient UI state.",
+    "The bankDirectory map is an inferred abstraction for the site's routing-to-bank relation; nine digits plus membership is not a published validation rule.",
+    "Failed represents an exception path because the Python function only constructs a typed successful result."
+  ],
+  "unresolved": [
+    "A missing supplied control may raise despite the description's conditional fill promise.",
+    "The swallowed bank-name lookup timeout means the population promise requires runtime verification or source repair."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

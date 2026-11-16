@@ -72,7 +72,7 @@ ID. Never join identical operation IDs across directories without the trial key.
 From the `experiments/` working directory, in the parent's experiment environment:
 
 ```sh
-../.venv/bin/python -m browser_contracts.approval_effects.browser --output browser_contracts/approval_effects/results/browser-new
+../.venv/bin/python -m browser_contracts.approval_effects.runners.browser --output browser_contracts/approval_effects/results/browser-new
 ```
 
 This interactive harness prints seven isolated loopback URLs. For each URL:
@@ -93,7 +93,7 @@ A new output directory is mandatory. All observations from the completed run are
 retained in `evidence/browser-pilot/`. To replay and check their identities:
 
 ```sh
-../.venv/bin/python -m browser_contracts.approval_effects.browser_verify --evidence browser_contracts/approval_effects/evidence/browser-pilot
+../.venv/bin/python -m browser_contracts.approval_effects.evaluation.browser_verify --evidence browser_contracts/approval_effects/evidence/browser-pilot
 ../.venv/bin/python -m unittest browser_contracts.test_contracts browser_contracts.approval_effects.test_effects browser_contracts.approval_effects.test_browser -q
 ```
 

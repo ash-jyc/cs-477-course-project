@@ -1,0 +1,21 @@
+{
+  "verb": "gmail",
+  "source_sha256": "f376cc7b8b3648351c4f67da0fa1d346c31f234d768f42e9059247b498eceedb",
+  "parameters": [
+    "to",
+    "subject",
+    "body",
+    "cc",
+    "bcc"
+  ],
+  "evidence": [
+    {
+      "id": "description",
+      "text": "Typed verb: create a Gmail email draft (classic web UI) and return its URL.\n\nAuthenticated verb \u2014 attaches over CDP to a Chrome the user has already launched\nthemselves on port 9222 and signed into Gmail.\n\nIt opens Compose, fills the recipient/subject/body fields exactly from the inputs,\nclicks ``Save & close`` (never ``Send``), then locates the saved draft in Drafts\nby its exact subject (and, when several drafts share the subject, by its exact\nrecipient set) and returns the draft's absolute permalink. It never sends,\nattaches files, inserts links or Drive files, enables confidential mode, adds a\nsignature, or modifies any other draft.\nCreate a Gmail draft with the given recipients, subject and body, save it\nwith ``Save & close`` (never ``Send``), and return the saved draft's subject,\nrecipient set, absolute permalink, and ``created=True``.\n\nRaises AuthenticationRequiredError if Gmail is not signed in,\nInvalidRecipientError if Gmail rejects a supplied address, and\nDraftAmbiguousError if more than one saved draft matches the subject and\nrecipient set."
+    },
+    {
+      "id": "request_type",
+      "text": "class GmailCreateDraftRequest:\n    to: list[str]\n    subject: str\n    body: str\n    cc: list[str] = field(default_factory=list)\n    bcc: list[str] = field(default_factory=list)"
+    }
+  ]
+}

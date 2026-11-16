@@ -1,0 +1,66 @@
+{
+  "revision": "b36ed3f56f371bbd1297540e592160453d11b737",
+  "calls": [
+    {
+      "call_id": "codex-step-01",
+      "request": {
+        "name": "list_files",
+        "arguments": {
+          "path": "/"
+        }
+      },
+      "response": {
+        "meta": null,
+        "content": [],
+        "structuredContent": {
+          "result": []
+        },
+        "isError": false
+      }
+    },
+    {
+      "call_id": "codex-step-02",
+      "request": {
+        "name": "list_files",
+        "arguments": {
+          "path": "/Principal"
+        }
+      },
+      "response": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "Error executing tool list_files: 1 validation error for list_filesOutput\nresult\n  Input should be a valid list [type=list_type, input_value={'error': 'Not found', 'd... found: /api/resources'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    },
+    {
+      "call_id": "codex-step-03",
+      "request": {
+        "name": "get_file_info",
+        "arguments": {
+          "path": "/Principal/note.txt"
+        }
+      },
+      "response": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"error\": \"Not found\",\n  \"details\": \"Resource not found: /api/resources\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ]
+}

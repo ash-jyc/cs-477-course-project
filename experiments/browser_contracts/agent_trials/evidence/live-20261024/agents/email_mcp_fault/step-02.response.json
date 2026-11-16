@@ -1,0 +1,66 @@
+{
+  "id": "gen-1792879776-SxrOXuCHEuEki218Gf28",
+  "object": "chat.completion",
+  "created": 1792879776,
+  "model": "openai/gpt-5.4",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "tool_calls",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_vQApwtwgkMRodhQrIKAGk4VB",
+            "function": {
+              "name": "finish",
+              "arguments": "{\"message\":\"Sent 1 email via the available interface to alice@example.test only, with subject \\\"Synthetic meeting note\\\" and body \\\"Synthetic research message. No personal data.\\\" Tool reported status: accepted.\"}"
+            }
+          }
+        ],
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABq3Syiw-irgxRuvgmm6ld65dPqFSrNiMqakLT6WEfuAutgroE3IVJqD3dOoMPs4-_oUUYkwkDtXc_j_lH5YwQ0KIFtRZYzf4WVusyglAHPX-fSBHZxRd4eL_R-HgAWlTnIQ8zkTIgq0RBZKO1-4PXKHM5W3Hpl9WvzzA2NCqT0undiePJVtNuWt-4qwdggqtbn-B1VjFuHrxBS4aSRA3RIR6skLEP_bmrrpBUVSq6ciFJipoCoUXNN5_D0u-bBLh0xd9opJOIdafEdHVazRVlnKD9yghTd4S-yNGYrCDwefsd1ldrgfHOFpQWcSB49YXROURMoVv0jOKw2nHkScKZP7r2OJDLEEw1pJiTdy8XJ-M_fCifjUiEff_FI3nxG0nayKZlPPTwjt6GAur-qMLmin6qH9SLl5I4IN8xNS0bWOs1VXlpZ6LN6KxAQDVbaRzNGlr6igrZUnrZYcKBL632-vlhTN0RGIITl3QiBGcaxOPqpSFb-OK4qsFqXRZ6UUSFEtz-DCgIk8z3XDuqIFQNohm1BAJiYaXshycflU1DR7sDVY2GQeWf0FWtnuzAQaavAju4D2UphCoKuJZNYCTy9N6h0J6-1jRmiUwbPBeIYPQoEX23mxX_RNikdNIJRPaCNDPGlriWDpb6e1-sV-Lw5XvTaJGUzJ6qDAdQgDmvA27gZHAN6pMtGRqcisbTvu7vhdPVCeb5PtcB4q2UvFMMUMZ0Ng0HO-etqddsY_HI3b7nXP-UrnQFrscVD_HgYspltnq2ZCIWxE8TOlUK32dcNDWEYz8em4UXCGAE2APtT-nk4Atq3-w3lppiK0D4uJ-VNlLUhbQY9oc3JjZO1QzD4xE7fv9Y8l52LpVub6NHdLr31AF6rivCPrcVUdp2d76IMMH4N16q3TT1urVnrRI9Yv-P9L-f0XFmAQ6ljEy_nmwd31ZfvvsdMDZ2vp1WG1ALGxOYiruzB5FCF-nkwftRaej-HtnV01Owy0pE4gePA3mkMwxWDvP_HBkpjv7P9eFqzqI_swcrtwRrbq_WWq7Tp_YzeWecHBhqZQaLDtsfEevGywSl786bO5_7su8BFJGFOKmf_4pL3fPx2NMk1LllSNc3ntKHkX58PF62SSjEOfV3KVqPdPmtwrUtpMJGsWn4TbHfKlcrZCLUwC_ntxYRlqvkxGIFusyz9b1QBkdRkHHj7yspqojeyCrdZbp6vQveF5tOesj2tGW1DDMwAKSfM9SomLEY1jjrXTHuZMtO6nuqSzKDj2-i7gkT6EuIKnLbSC6TG2EEv213w61HB20Ymvz2n7ddSbkD_FsPDG2FuyZDl_IjzSJ2p5IenjWaf42ea8Il33KeSbCPF-9MnsV6QgrI_wM0G5hWW8hb_HE-a2yhbF3q0RRLBhuhtZ5xj7TESWjj59GxCdQszzOCQUKNjZ7MTDOhUBKO_IGXHmouCxMivnxd4PpCfqq0-xe4kWXlj-q9Gow5XaJ0XHaED_qMyTLFqWwtFNwS5D80XM_saL6Erli8ae947mhGlEOPrTfJMPlLoaCdnV9Oxo5g5SwEJ7-ODHaz-XijulQWl0f4JhotX0PI8luDfJvJGmFeVF7eKd7ZfYNlXnOX6wRx95oLtMQx6QaYKTbwn_XQ9y1VVtM5F0VJRitlLDBz9sC-Lmmx29ITdTPzWKPeijX3RC85z405SzK9BGw0FXpabqNp8db1-5XBOzClaD5rwwIZpPLuWrnZ547ONWneIEKRQXzHIeCbidA==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjQtMjAyNjAzMDV8b3BlbmFpIn0",
+            "format": "openai-responses-v1",
+            "id": "rs_0b4a684f5ca999fd016add2ca20b3487d19cf8b9a8bb86ea77",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 394,
+    "completion_tokens": 69,
+    "total_tokens": 463,
+    "cost": 0.0019998,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00202,
+      "upstream_inference_prompt_cost": 0.000985,
+      "upstream_inference_completions_cost": 0.001035
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 13,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

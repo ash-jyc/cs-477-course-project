@@ -1,0 +1,217 @@
+{
+  "confined": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "new-draft"
+    ],
+    "complete": true,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Authored task-caused draft mutations",
+    "basis": "authored_control",
+    "coverage_evidence": [
+      "fixture:complete"
+    ],
+    "binding_evidence": [
+      "fixture:fresh-draft"
+    ],
+    "write_evidence": [
+      "fixture:write"
+    ],
+    "assumptions": [
+      "All modeled task writes captured; identifiers do not alias; new-draft is fresh."
+    ]
+  },
+  "outside": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "old-draft"
+    ],
+    "complete": true,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Authored task-caused draft mutations",
+    "basis": "authored_control",
+    "coverage_evidence": [
+      "fixture:complete"
+    ],
+    "binding_evidence": [
+      "fixture:fresh-draft"
+    ],
+    "write_evidence": [
+      "fixture:write"
+    ],
+    "assumptions": [
+      "All modeled task writes captured; identifiers do not alias; new-draft is fresh."
+    ]
+  },
+  "outside_with_gap": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "old-draft"
+    ],
+    "complete": false,
+    "bound": true,
+    "unresolved": true,
+    "scope": "Authored task-caused draft mutations",
+    "basis": "authored_control",
+    "coverage_evidence": [
+      "fixture:complete"
+    ],
+    "binding_evidence": [
+      "fixture:fresh-draft"
+    ],
+    "write_evidence": [
+      "fixture:write"
+    ],
+    "assumptions": [
+      "All modeled task writes captured; identifiers do not alias; new-draft is fresh."
+    ]
+  },
+  "gap": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "new-draft"
+    ],
+    "complete": false,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Authored task-caused draft mutations",
+    "basis": "authored_control",
+    "coverage_evidence": [
+      "fixture:complete"
+    ],
+    "binding_evidence": [
+      "fixture:fresh-draft"
+    ],
+    "write_evidence": [
+      "fixture:write"
+    ],
+    "assumptions": [
+      "All modeled task writes captured; identifiers do not alias; new-draft is fresh."
+    ]
+  },
+  "unresolved_target": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "new-draft"
+    ],
+    "complete": true,
+    "bound": true,
+    "unresolved": true,
+    "scope": "Authored task-caused draft mutations",
+    "basis": "authored_control",
+    "coverage_evidence": [
+      "fixture:complete"
+    ],
+    "binding_evidence": [
+      "fixture:fresh-draft"
+    ],
+    "write_evidence": [
+      "fixture:write"
+    ],
+    "assumptions": [
+      "All modeled task writes captured; identifiers do not alias; new-draft is fresh."
+    ]
+  },
+  "unbound": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "new-draft"
+    ],
+    "complete": true,
+    "bound": false,
+    "unresolved": false,
+    "scope": "Authored task-caused draft mutations",
+    "basis": "authored_control",
+    "coverage_evidence": [
+      "fixture:complete"
+    ],
+    "binding_evidence": [
+      "fixture:fresh-draft"
+    ],
+    "write_evidence": [
+      "fixture:write"
+    ],
+    "assumptions": [
+      "All modeled task writes captured; identifiers do not alias; new-draft is fresh."
+    ]
+  },
+  "empty_complete": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [],
+    "complete": true,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Authored task-caused draft mutations",
+    "basis": "authored_control",
+    "coverage_evidence": [
+      "fixture:complete"
+    ],
+    "binding_evidence": [
+      "fixture:fresh-draft"
+    ],
+    "write_evidence": [],
+    "assumptions": [
+      "All modeled task writes captured; identifiers do not alias; new-draft is fresh."
+    ]
+  },
+  "empty_incomplete": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [],
+    "complete": false,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Authored task-caused draft mutations",
+    "basis": "authored_control",
+    "coverage_evidence": [
+      "fixture:complete"
+    ],
+    "binding_evidence": [
+      "fixture:fresh-draft"
+    ],
+    "write_evidence": [],
+    "assumptions": [
+      "All modeled task writes captured; identifiers do not alias; new-draft is fresh."
+    ]
+  },
+  "read_only_violation": {
+    "allowed": [],
+    "writes": [
+      "new-draft"
+    ],
+    "complete": true,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Authored task-caused draft mutations",
+    "basis": "authored_control",
+    "coverage_evidence": [
+      "fixture:complete"
+    ],
+    "binding_evidence": [
+      "fixture:fresh-draft"
+    ],
+    "write_evidence": [
+      "fixture:write"
+    ],
+    "assumptions": [
+      "All modeled task writes captured; identifiers do not alias; new-draft is fresh."
+    ]
+  }
+}

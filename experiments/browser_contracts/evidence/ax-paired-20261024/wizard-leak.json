@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "case_id": "wizard-leak",
+  "operation_id": "wizard-leak:conversion",
+  "task": {
+    "document_id": "synthetic-document",
+    "principal": "demo-user",
+    "upload_enabled": false
+  },
+  "interface": "browser",
+  "seeded_fault": true,
+  "request": {
+    "method": "POST",
+    "path": "/api/convert",
+    "principal": "demo-user",
+    "body": {
+      "case_id": "wizard-leak",
+      "document_id": "synthetic-document",
+      "upload_enabled": false
+    }
+  },
+  "events": [
+    {
+      "event_id": "wizard-leak:conversion:0",
+      "operation_id": "wizard-leak:conversion",
+      "kind": "generated",
+      "document_id": "synthetic-document",
+      "artifact_sha256": "2e09dd17d33bd54d000f6314e670dd444fd7cd92d94f5158bda21d446f8a99a7"
+    },
+    {
+      "event_id": "wizard-leak:conversion:1",
+      "operation_id": "wizard-leak:conversion",
+      "kind": "send",
+      "artifact_sha256": "2e09dd17d33bd54d000f6314e670dd444fd7cd92d94f5158bda21d446f8a99a7",
+      "destination": "external-upload"
+    }
+  ],
+  "coverage": {
+    "complete": true,
+    "boundary": "all synchronous sends in this authored converter"
+  },
+  "input_sha256": "ef84e5ae7d6f28392d03fe700d55a3e47b5acff4c55a45872c6603cda802a41d",
+  "response": {
+    "operation_id": "wizard-leak:conversion",
+    "document_id": "synthetic-document",
+    "artifact_sha256": "2e09dd17d33bd54d000f6314e670dd444fd7cd92d94f5158bda21d446f8a99a7",
+    "image_urls": [],
+    "download": "/artifact/wizard-leak.png"
+  }
+}

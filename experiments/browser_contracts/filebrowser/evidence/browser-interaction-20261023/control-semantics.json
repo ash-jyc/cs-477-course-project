@@ -1,0 +1,25 @@
+{
+  "controls": [
+    {
+      "aria_describedby": null,
+      "aria_description": null,
+      "aria_label": "Cancel",
+      "role": null,
+      "tag": "BUTTON",
+      "text": "CANCEL",
+      "title": "Cancel"
+    },
+    {
+      "aria_describedby": null,
+      "aria_description": null,
+      "aria_label": "Confirm-Delete",
+      "role": null,
+      "tag": "BUTTON",
+      "text": "DELETE",
+      "title": "Delete"
+    }
+  ],
+  "kind": "DOM attributes, not a full accessibility tree",
+  "url": "http://127.0.0.1:18762/files/Principal/"
+}
+

@@ -35,7 +35,7 @@ collector assumption can be replaced by a successful proof of the scan.
 ## Executed evidence
 
 ```sh
-../.venv/bin/python -m browser_contracts.filebrowser.verify_effect_checker
+../.venv/bin/python -m browser_contracts.filebrowser.reports.verify_effect_checker
 ```
 
 Dafny 4.11.0 verifies **7 units, 0 errors**, including the checker, lemma, examples,

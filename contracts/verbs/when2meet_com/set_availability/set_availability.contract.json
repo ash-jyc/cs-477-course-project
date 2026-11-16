@@ -1,0 +1,145 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/when2meet_com/set_availability/set_availability.py",
+  "source_sha256": "fd963492abadeb945b4b79f9501bfbb9aea82369a834810fbf20c63ee2eafa69",
+  "specification_sha256": {
+    "verbs/when2meet_com/set_availability/set_availability.py": "fd963492abadeb945b4b79f9501bfbb9aea82369a834810fbf20c63ee2eafa69"
+  },
+  "entry": "set_when2meet_availability",
+  "module": "Contract_set_availability_5a30b424",
+  "dependencies": [
+    "src/webverb_mcp/verb_support/when2meet.py"
+  ],
+  "dependency_sha256": {
+    "src/webverb_mcp/verb_support/when2meet.py": "940e083d2b775877b695b2a715da747cb3e52cbb68869bb87f88ee86a7dc88f8"
+  },
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 3,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-3",
+      "candidate_sha256": "b9c2216d4a323385ee12c4bd438b18676cc375ba34ffb38457408117c4fc015f",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 83 verified, 0 errors\n",
+  "contract_sha256": "9b31a28a2d8304739c7e74526515992121640a7e9b4f5e867e8d7aaf9396487a",
+  "obligations": [
+    {
+      "description": "Set one participant's complete availability on the requested event; preserve other events and participants, including on post-login failures.",
+      "source": "verbs/when2meet_com/set_availability/set_availability.py",
+      "line_start": 66,
+      "line_end": 70,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "WriteFrame",
+      "reason": "The frame constrains every post-login branch; successful verification establishes the complete desired set."
+    },
+    {
+      "description": "A new exact name may create the participant; an existing participant requires the matching password.",
+      "source": "verbs/when2meet_com/set_availability/set_availability.py",
+      "line_start": 68,
+      "line_end": 69,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "LoginValid",
+      "reason": "Credentials and account creation are abstract site state."
+    },
+    {
+      "description": "Intervals replace all availability, and an empty interval sequence clears all slots on success.",
+      "source": "verbs/when2meet_com/set_availability/set_availability.py",
+      "line_start": 69,
+      "line_end": 71,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "D0.expand_intervals supplies desired indexes; success requires the reloaded set to equal them."
+    },
+    {
+      "description": "Public intervals use YYYY-MM-DDTHH:MM or Weekday HH:MM event boundaries.",
+      "source": "verbs/when2meet_com/set_availability/set_availability.py",
+      "line_start": 70,
+      "line_end": 71,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "D0 begins with typed intervals and does not export public string parsing or timezone interpretation."
+    },
+    {
+      "description": "Compute differences and submit only changed removal and addition slots; an unchanged set submits no save.",
+      "source": "verbs/when2meet_com/set_availability/set_availability.py",
+      "line_start": 73,
+      "line_end": 74,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SaveConsistent",
+      "reason": "Effect slot sets equal the two directional differences."
+    },
+    {
+      "description": "Reload and verify exact final availability before success.",
+      "source": "verbs/when2meet_com/set_availability/set_availability.py",
+      "line_start": 73,
+      "line_end": 74,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SaveAndVerify",
+      "reason": "The D0 reload contract ties the observed event to after-state."
+    },
+    {
+      "description": "Return the affected event identity, prior and final counts, changed flag, timezone, and canonical merged intervals.",
+      "source": "verbs/when2meet_com/set_availability/set_availability.py",
+      "line_start": 127,
+      "line_end": 136,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "ResultMatches",
+      "reason": "The merged interval relation is composed from D0 and duplicate intervals are excluded."
+    },
+    {
+      "description": "Invalid name, initial load, interval validation, login denial, save refusal, reload, and verification have failure branches.",
+      "source": "verbs/when2meet_com/set_availability/set_availability.py",
+      "line_start": 80,
+      "line_end": 125,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Post-login failures can retain partial effects within the write frame."
+    },
+    {
+      "description": "Identical run_verb arguments may return a cached result for 30 minutes with _cached: True.",
+      "source": "verbs/when2meet_com/set_availability/set_availability.py",
+      "line_start": 77,
+      "line_end": 78,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The surrounding server cache, clock, and wrapper result are absent from this verb and D0."
+    },
+    {
+      "description": "Unrelated credentials, event identity, slot layout, and participant availability are preserved.",
+      "source": "verbs/when2meet_com/set_availability/set_availability.py",
+      "line_start": 97,
+      "line_end": 109,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "WriteFrame",
+      "reason": "Security and frame interpretation of writes scoped to the selected participant."
+    }
+  ],
+  "assumptions": [
+    "Request.participantName is the stripped name used at source line 80; raw name normalization is outside this typed model.",
+    "Request.availableIntervals contains D0.Interval values parsed from public start and end strings.",
+    "State.passwords abstracts server credential checks and does not model browser or server implementation.",
+    "A loaded D0.Event is the event view in the requested timezone.",
+    "Contract describes an executed invocation; optional server cache returns are outside its scope."
+  ],
+  "unresolved": [
+    "Public interval string parsing and exact date, weekday, and timezone conversion are not exported by D0.",
+    "The server's 30-minute result cache and _cached wrapper field cannot be specified from this verb's state alone."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

@@ -1,0 +1,35 @@
+{
+  "tool": "run_verb",
+  "arguments": {
+    "verb_id": "google_com/flights_google_com/search_round_trip_flights",
+    "args": {
+      "origin": "ORD",
+      "destination": "SEA",
+      "departure_date": "2026-12-10",
+      "return_date": "2026-12-14",
+      "adults": 1,
+      "cabin_class": "economy",
+      "max_results": 1,
+      "airlines": [],
+      "include_airlines": true,
+      "max_stops": "any"
+    }
+  },
+  "started_at": "2026-10-26T15:17:39.359Z",
+  "finished_at": "2026-10-26T15:18:14.785Z",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"error\": \"verb_execution_failed\",\n  \"verb_id\": \"google_com/flights_google_com/search_round_trip_flights\",\n  \"exception_type\": \"RuntimeError\",\n  \"message\": \"Google Flights did not reach a result state at https://www.google.com/travel/flights?tfs=CBwQARoSagcIARIDT1JEcgcIARIDU0VBGhJqBwgBEgNTRUFyBwgBEgNPUkRAAUgBcAGCAQsI____________AZgBAQ&tfu=KgIIAw&hl=en. Visible text: 'Skip to main content\\\\nAccessibility feedback\\\\nExplore\\\\nFlights\\\\nHotels\\\\nVacation rentals\\\\nChange appearance\\\\nFlights\\\\nRound trip\\\\n1\\\\nEconomy (include Basic)\\\\nChicago\\\\xa0ORD\\\\nSeattle\\\\xa0SEA\\\\nRound trip\\\\nReset\\\\nOctober\\\\nS\\\\nM\\\\nT\\\\nW\\\\nT\\\\nF\\\\nS\\\\n1\\\\n2\\\\n3\\\\n4\\\\n5\\\\n6\\\\n7\\\\n8\\\\n9\\\\n10\\\\n11\\\\n12\\\\n13\\\\n14\\\\n15\\\\n16\\\\n17\\\\n18\\\\n19\\\\n20\\\\n21\\\\n22\\\\n23\\\\n24\\\\n25\\\\n26\\\\n$388\\\\n27\\\\n$527\\\\n28\\\\n$374\\\\n29\\\\n$388\\\\n30\\\\n$388\\\\n31\\\\n$374\\\\nNovember\\\\nS\\\\nM\\\\nT\\\\nW\\\\nT\\\\nF\\\\nS\\\\n1\\\\n$388\\\\n2\\\\n$414\\\\n3\\\\n$527\\\\n4\\\\n$360\\\\n5\\\\n$388\\\\n6\\\\n$449\\\\n7\\\\n$340\\\\n8\\\\n$414\\\\n9\\\\n$335\\\\n10\\\\n$398\\\\n11\\\\n$285\\\\n12\\\\n$398\\\\n13\\\\n$365\\\\n14\\\\n$285\\\\n15\\\\n$440\\\\n16\\\\n$269\\\\n17\\\\n$321\\\\n18\\\\n$290\\\\n19\\\\n$260\\\\n20\\\\n$329\\\\n21\\\\n$454\\\\n22\\\\n$436\\\\n23\\\\n$316\\\\n24\\\\n$329\\\\n25\\\\n$255\\\\n26\\\\n$269\\\\n27\\\\n$290\\\\n28\\\\n$324\\\\n29\\\\n$498\\\\n30\\\\n$380\\\\nDecember\\\\nS\\\\nM\\\\nT\\\\nW\\\\nT\\\\nF\\\\nS\\\\n1\\\\n2\\\\n3\\\\n4\\\\n5\\\\n6\\\\n7\\\\n8\\\\n9\\\\n10\\\\n11\\\\n12\\\\n13\\\\n14\\\\n15\\\\n16\\\\n17\\\\n18\\\\n19\\\\n20\\\\n21\\\\n22\\\\n23\\\\n24\\\\n25\\\\n26\\\\n27\\\\n28\\\\n29\\\\n30\\\\n31\\\\nJanuary 2027\\\\nS\\\\nM\\\\nT\\\\nW\\\\nT\\\\nF\\\\nS\\\\n1\\\\n2\\\\n3\\\\n4\\\\n5\\\\n6\\\\n7\\\\n8\\\\n9\\\\n10\\\\n11\\\\n12\\\\n13\\\\n14\\\\n15\\\\n16\\\\n17\\\\n18\\\\n19\\\\n20\\\\n21\\\\n22\\\\n23\\\\n24\\\\n25\\\\n26\\\\n27\\\\n28\\\\n29\\\\n30\\\\n31\\\\nFebruary 2027\\\\nS\\\\nM\\\\nT\\\\nW\\\\nT\\\\nF\\\\nS\\\\n1\\\\n2\\\\n3\\\\n4\\\\n5\\\\n6\\\\n7\\\\n8\\\\n9\\\\n10\\\\n11\\\\n12\\\\n13\\\\n14\\\\n15\\\\n16\\\\n17\\\\n18\\\\n19\\\\n20\\\\n21\\\\n22\\\\n23\\\\n24\\\\n25\\\\n26\\\\n27\\\\n28\\\\nMarch 2027\\\\nS\\\\nM\\\\nT\\\\nW\\\\nT\\\\nF\\\\nS\\\\n1\\\\n2\\\\n3\\\\n4\\\\n5\\\\n6\\\\n7\\\\n8\\\\n9\\\\n10\\\\n11\\\\n12\\\\n13\\\\n14\\\\n15\\\\n16\\\\n17\\\\n18\\\\n19\\\\n20\\\\n21\\\\n22\\\\n23\\\\n24\\\\n25\\\\n26\\\\n27\\\\n28\\\\n2'\"\n}"
+      }
+    ],
+    "structuredContent": {
+      "error": "verb_execution_failed",
+      "verb_id": "google_com/flights_google_com/search_round_trip_flights",
+      "exception_type": "RuntimeError",
+      "message": "Google Flights did not reach a result state at https://www.google.com/travel/flights?tfs=CBwQARoSagcIARIDT1JEcgcIARIDU0VBGhJqBwgBEgNTRUFyBwgBEgNPUkRAAUgBcAGCAQsI____________AZgBAQ&tfu=KgIIAw&hl=en. Visible text: 'Skip to main content\\nAccessibility feedback\\nExplore\\nFlights\\nHotels\\nVacation rentals\\nChange appearance\\nFlights\\nRound trip\\n1\\nEconomy (include Basic)\\nChicago\\xa0ORD\\nSeattle\\xa0SEA\\nRound trip\\nReset\\nOctober\\nS\\nM\\nT\\nW\\nT\\nF\\nS\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\n16\\n17\\n18\\n19\\n20\\n21\\n22\\n23\\n24\\n25\\n26\\n$388\\n27\\n$527\\n28\\n$374\\n29\\n$388\\n30\\n$388\\n31\\n$374\\nNovember\\nS\\nM\\nT\\nW\\nT\\nF\\nS\\n1\\n$388\\n2\\n$414\\n3\\n$527\\n4\\n$360\\n5\\n$388\\n6\\n$449\\n7\\n$340\\n8\\n$414\\n9\\n$335\\n10\\n$398\\n11\\n$285\\n12\\n$398\\n13\\n$365\\n14\\n$285\\n15\\n$440\\n16\\n$269\\n17\\n$321\\n18\\n$290\\n19\\n$260\\n20\\n$329\\n21\\n$454\\n22\\n$436\\n23\\n$316\\n24\\n$329\\n25\\n$255\\n26\\n$269\\n27\\n$290\\n28\\n$324\\n29\\n$498\\n30\\n$380\\nDecember\\nS\\nM\\nT\\nW\\nT\\nF\\nS\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\n16\\n17\\n18\\n19\\n20\\n21\\n22\\n23\\n24\\n25\\n26\\n27\\n28\\n29\\n30\\n31\\nJanuary 2027\\nS\\nM\\nT\\nW\\nT\\nF\\nS\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\n16\\n17\\n18\\n19\\n20\\n21\\n22\\n23\\n24\\n25\\n26\\n27\\n28\\n29\\n30\\n31\\nFebruary 2027\\nS\\nM\\nT\\nW\\nT\\nF\\nS\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\n16\\n17\\n18\\n19\\n20\\n21\\n22\\n23\\n24\\n25\\n26\\n27\\n28\\nMarch 2027\\nS\\nM\\nT\\nW\\nT\\nF\\nS\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\n16\\n17\\n18\\n19\\n20\\n21\\n22\\n23\\n24\\n25\\n26\\n27\\n28\\n2'"
+    },
+    "isError": false
+  }
+}

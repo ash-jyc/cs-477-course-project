@@ -1,0 +1,182 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/overleaf_com/download_file/download_overleaf_file.py",
+  "source_sha256": "95e5f411d4813b403ea740b4406e8aa54fcbd97181eea1aecd43650b17ac9ec1",
+  "specification_sha256": {
+    "verbs/overleaf_com/download_file/download_overleaf_file.py": "95e5f411d4813b403ea740b4406e8aa54fcbd97181eea1aecd43650b17ac9ec1",
+    "verbs/overleaf_com/download_file/ParameterizedDescription.txt": "eb0272db3ca83224877b18f00fead963d3da7963bfd584b4be1451c601adf296"
+  },
+  "entry": "download_overleaf_file",
+  "module": "Contract_download_overleaf_file_676c6694",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "3b5c46a73f2fa46ba495f0d4d27bfd51a8adc41664b38d41e9e37ed3d735a278",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 38 verified, 0 errors\n",
+  "contract_sha256": "c971343acd900915c85e61b9f680c6b515efb1e7f48fe8b6a548b8c668e72ca7",
+  "obligations": [
+    {
+      "description": "An absolute destination folder and a nonempty project-root file path are required.",
+      "source": "verbs/overleaf_com/download_file/ParameterizedDescription.txt",
+      "line_start": 7,
+      "line_end": 11,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": "The model covers slash-root and drive-root absolute folders; full platform path syntax is outside this abstraction."
+    },
+    {
+      "description": "A /login redirect yields AuthenticationRequiredError.",
+      "source": "verbs/overleaf_com/download_file/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 23,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FailureReason",
+      "reason": "The redirect is represented by State.loginRedirect."
+    },
+    {
+      "description": "Project selection uses an exact visible name and rejects zero or multiple matches.",
+      "source": "verbs/overleaf_com/download_file/ParameterizedDescription.txt",
+      "line_start": 24,
+      "line_end": 25,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "HasProject, TwoProjects, UniqueProject, FailureReason",
+      "reason": "Projects retain distinct identities even when visible names coincide."
+    },
+    {
+      "description": "The editor waits for its toolbar and file tree and expands collapsed folders before resolving entries.",
+      "source": "verbs/overleaf_com/download_file/ParameterizedDescription.txt",
+      "line_start": 26,
+      "line_end": 28,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The abstract state contains the resolved project tree, but no DOM readiness or folder expansion trace; operational UI sequencing needs a browser-level model."
+    },
+    {
+      "description": "The requested path resolves uniquely, and a folder is rejected with the specified errors.",
+      "source": "verbs/overleaf_com/download_file/ParameterizedDescription.txt",
+      "line_start": 29,
+      "line_end": 31,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "HasEntry, TwoEntries, UniqueEntry, FailureReason",
+      "reason": "Entry path and folder status are modeled explicitly within the uniquely selected project."
+    },
+    {
+      "description": "Download is initiated for the selected file entry and its bytes are saved.",
+      "source": "verbs/overleaf_com/download_file/ParameterizedDescription.txt",
+      "line_start": 32,
+      "line_end": 35,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Successful, LocalSuccess",
+      "reason": "The download event binds project and entry IDs, and the saved bytes equal that entry's bytes. Menu interaction itself remains abstract."
+    },
+    {
+      "description": "An empty filename keeps the file leaf name; otherwise the override determines the saved name.",
+      "source": "verbs/overleaf_com/download_file/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 13,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ChosenName, Successful",
+      "reason": "This follows the described empty-string rule."
+    },
+    {
+      "description": "Success writes exactly one local file in the destination folder, creates that folder if absent, and does not alter other local files.",
+      "source": "verbs/overleaf_com/download_file/ParameterizedDescription.txt",
+      "line_start": 34,
+      "line_end": 38,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "LocalSuccess",
+      "reason": "Existing target files may be replaced; newly created folders must be ancestors of the destination."
+    },
+    {
+      "description": "The project is not modified on success or failure.",
+      "source": "verbs/overleaf_com/download_file/ParameterizedDescription.txt",
+      "line_start": 37,
+      "line_end": 38,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ProjectAndBrowserFrame",
+      "reason": "The complete modeled project sequence is preserved."
+    },
+    {
+      "description": "The result contains the requested project, resolved file path, destination, saved path, selected name, and downloaded=true.",
+      "source": "verbs/overleaf_com/download_file/ParameterizedDescription.txt",
+      "line_start": 40,
+      "line_end": 42,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Successful",
+      "reason": "The saved path is derived from the same entry that produced the download event."
+    },
+    {
+      "description": "The user's Chrome remains open.",
+      "source": "verbs/overleaf_com/download_file/ParameterizedDescription.txt",
+      "line_start": 44,
+      "line_end": 46,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ProjectAndBrowserFrame",
+      "reason": "The effect and modeled browser-open state both forbid closing it."
+    },
+    {
+      "description": "A saved filename must be a leaf name for the promised in-folder write to hold.",
+      "source": "verbs/overleaf_com/download_file/download_overleaf_file.py",
+      "line_start": 256,
+      "line_end": 259,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "SafeLeafName, LocalSuccess",
+      "reason": "This is a security and frame consequence of the description, but the source does not validate filename before os.path.join; an absolute or traversal override can violate it."
+    },
+    {
+      "description": "Whitespace-only filename overrides and backslash-containing input paths have implementation-specific normalization.",
+      "source": "verbs/overleaf_com/download_file/download_overleaf_file.py",
+      "line_start": 225,
+      "line_end": 225,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source normalizes file_path at line 225 and trims filename at lines 256-257, while the description specifies a slash-joined path and only an empty filename default. The model follows the described input domain."
+    },
+    {
+      "description": "Timeouts, browser failures, and save failures may occur outside the named domain errors.",
+      "source": "verbs/overleaf_com/download_file/download_overleaf_file.py",
+      "line_start": 229,
+      "line_end": 259,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "No operational-failure result or partial-write cleanup guarantee is specified; the contract models successful completion and the explicitly named domain errors."
+    }
+  ],
+  "assumptions": [
+    "State.projects and each Project.entries represent the project and visible tree at resolution time; entry IDs identify the actual downloadable resources.",
+    "State.separator represents the host path separator, and destinationFolder uses that host's absolute-path form.",
+    "Entry.bytes represents the bytes supplied by Overleaf for the selected file.",
+    "SafeLeafName is an inferred condition needed to satisfy the described in-folder write; it is not enforced by the implementation."
+  ],
+  "unresolved": [
+    "The source does not validate filename against absolute paths or traversal, so its behavior can conflict with the described destination-folder boundary.",
+    "The source trims filename and normalizes file_path, which differs from the literal description for some inputs.",
+    "DOM wait, expansion, menu-click ordering, and operational failures are outside the abstract domain contract."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

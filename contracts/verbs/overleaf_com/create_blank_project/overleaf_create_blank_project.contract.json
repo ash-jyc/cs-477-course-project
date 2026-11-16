@@ -1,0 +1,180 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/overleaf_com/create_blank_project/overleaf_create_blank_project.py",
+  "source_sha256": "0c123b87e276be41475afa8861cb06d2a440a48d3f8230831166d0dda616651e",
+  "specification_sha256": {
+    "verbs/overleaf_com/create_blank_project/overleaf_create_blank_project.py": "0c123b87e276be41475afa8861cb06d2a440a48d3f8230831166d0dda616651e",
+    "verbs/overleaf_com/create_blank_project/ParameterizedDescription.txt": "26ad181009da21710022675a96b06d75bf3f58471d75afcdc8edcaf43aac1a96"
+  },
+  "entry": "create_overleaf_blank_project",
+  "module": "Contract_overleaf_create_blank_project_22e61b64",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "0052e3725d969f7c0492461e6cc1c05672c479b7e31192b1d376eeb12375c7b2",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 23 verified, 0 errors\n",
+  "contract_sha256": "f21f1e40e47ab33ec1130ede3e3447e87276036b1a43eef6c25539c7566d12c8",
+  "obligations": [
+    {
+      "description": "The request carries the exact visible project name; successful results report that name.",
+      "source": "verbs/overleaf_com/create_blank_project/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 4,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Request, ExistingProjectSuccess, NewProjectSuccess",
+      "reason": ""
+    },
+    {
+      "description": "Use the existing signed-in browser profile and retain its identity through the invocation.",
+      "source": "verbs/overleaf_com/create_blank_project/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "State, Contract",
+      "reason": ""
+    },
+    {
+      "description": "A login redirect aborts with AuthenticationRequiredError and causes no project mutation.",
+      "source": "verbs/overleaf_com/create_blank_project/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, NoMutation",
+      "reason": ""
+    },
+    {
+      "description": "A single exact visible-name match returns its actual URL with created false and creates no duplicate.",
+      "source": "verbs/overleaf_com/create_blank_project/ParameterizedDescription.txt",
+      "line_start": 13,
+      "line_end": 16,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "HasOneMatch, ExistingProjectSuccess",
+      "reason": ""
+    },
+    {
+      "description": "More than one exact visible-name match aborts with ProjectNameAmbiguousError and no project mutation.",
+      "source": "verbs/overleaf_com/create_blank_project/ParameterizedDescription.txt",
+      "line_start": 13,
+      "line_end": 16,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "HasTwoMatches, Contract",
+      "reason": ""
+    },
+    {
+      "description": "With no existing exact match, successful creation adds one blank project named as requested and opens its editor.",
+      "source": "verbs/overleaf_com/create_blank_project/ParameterizedDescription.txt",
+      "line_start": 17,
+      "line_end": 19,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoMatch, SingleCreation, NewProjectSuccess",
+      "reason": ""
+    },
+    {
+      "description": "Successful creation verifies that the editor header exactly equals the requested name.",
+      "source": "verbs/overleaf_com/create_blank_project/ParameterizedDescription.txt",
+      "line_start": 20,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NewProjectSuccess",
+      "reason": ""
+    },
+    {
+      "description": "The success output has only project_name, an absolute project URL tied to the affected project, and created.",
+      "source": "verbs/overleaf_com/create_blank_project/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ProjectResult, IsProjectUrl, ExistingProjectSuccess, NewProjectSuccess",
+      "reason": ""
+    },
+    {
+      "description": "Editing generated TeX, recompiling, sharing, renaming, archiving, and trashing are forbidden even on failure.",
+      "source": "verbs/overleaf_com/create_blank_project/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 24,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoForbiddenEffects, Contract",
+      "reason": ""
+    },
+    {
+      "description": "An empty project name is rejected before dashboard navigation.",
+      "source": "verbs/overleaf_com/create_blank_project/overleaf_create_blank_project.py",
+      "line_start": 116,
+      "line_end": 118,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Failure after the Create click may leave a newly created blank project; the source has no rollback.",
+      "source": "verbs/overleaf_com/create_blank_project/overleaf_create_blank_project.py",
+      "line_start": 147,
+      "line_end": 164,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "BoundedFailure, Contract",
+      "reason": ""
+    },
+    {
+      "description": "The source strips the requested name and dashboard row text before comparison, which can conflict with the description's exact visible-name promise for leading or trailing whitespace.",
+      "source": "verbs/overleaf_com/create_blank_project/overleaf_create_blank_project.py",
+      "line_start": 87,
+      "line_end": 118,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The description does not authorize normalization; exact behavior for whitespace-bearing names requires a policy decision or implementation change."
+    },
+    {
+      "description": "The returned editor URL is the newly affected project's URL.",
+      "source": "verbs/overleaf_com/create_blank_project/overleaf_create_blank_project.py",
+      "line_start": 149,
+      "line_end": 171,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source verifies only the editor header and reads page.url; it does not compare a project ID in the editor URL with the created project."
+    },
+    {
+      "description": "The modeled project collection is stable against concurrent external changes during one invocation.",
+      "source": "verbs/overleaf_com/create_blank_project/ParameterizedDescription.txt",
+      "line_start": 13,
+      "line_end": 19,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "NoMutation, SingleCreation",
+      "reason": "This frame assumption isolates effects caused by this invocation; the description does not specify concurrent edits."
+    }
+  ],
+  "assumptions": [
+    "State.projects represents dashboard-visible projects in one existing browser profile; effects represent mutations caused by this invocation.",
+    "Project URLs are canonical Overleaf project URLs; existing project records supply the URL returned for a single match.",
+    "External changes to the same dashboard during an invocation are outside this abstract transition."
+  ],
+  "unresolved": [
+    "Whitespace-bearing names: source strip behavior conflicts with the description's exact-name wording.",
+    "The source does not verify that the editor URL identifies the project whose header was checked."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

@@ -1,0 +1,160 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/arxiv_org/get_paper_details/get_paper_details.py",
+  "source_sha256": "d6e8a70da348755b88f5ab83c35c41dc480f1ebd6db20bd707a2d91ae466c39a",
+  "specification_sha256": {
+    "verbs/arxiv_org/get_paper_details/get_paper_details.py": "d6e8a70da348755b88f5ab83c35c41dc480f1ebd6db20bd707a2d91ae466c39a"
+  },
+  "entry": "get_paper_details",
+  "module": "Contract_get_paper_details_701a4b2e",
+  "dependencies": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "repair": "Move the existing quantifier trigger to the syntactically correct position.",
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-3",
+      "candidate_sha256": "5e142b60651bb2c8c10ea93c1167fca2cb0ef69f81d11dbe61355ff8f9d86fb6",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 69 verified, 0 errors\n",
+  "contract_sha256": "4bac44243fdbd25cafb633dddd126ee5baedcfe8ee44874ae461508ebd5cc828",
+  "obligations": [
+    {
+      "description": "A nonblank title or arXiv ID and a positive candidate limit are required; invalid input raises before navigation.",
+      "source": "verbs/arxiv_org/get_paper_details/get_paper_details.py",
+      "line_start": 294,
+      "line_end": 299,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Requires, Contract",
+      "reason": ""
+    },
+    {
+      "description": "An ID lookup skips title search, opens that abstract page, and returns an exact paper with one hit and no candidates.",
+      "source": "verbs/arxiv_org/get_paper_details/get_paper_details.py",
+      "line_start": 36,
+      "line_end": 38,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "DirectId, DirectSuccess, RouteEffects",
+      "reason": ""
+    },
+    {
+      "description": "Title lookup compares normalized whole titles and selects the first matching observed row in newest-first search order, then reads that row's abstract page.",
+      "source": "verbs/arxiv_org/get_paper_details/get_paper_details.py",
+      "line_start": 281,
+      "line_end": 287,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NormalizedEqual, FirstMatch, TitleSuccess, Searched",
+      "reason": ""
+    },
+    {
+      "description": "The promise to page until the exact title is found is not guaranteed when it lies beyond the first 200 rows.",
+      "source": "verbs/arxiv_org/get_paper_details/get_paper_details.py",
+      "line_start": 84,
+      "line_end": 85,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "_MAX_PAGES limits scanning to four pages of 50, while the description says to page until found. SearchView models observed rows only."
+    },
+    {
+      "description": "Python lowercasing and punctuation normalization include Unicode behavior beyond the compact ASCII word model.",
+      "source": "verbs/arxiv_org/get_paper_details/get_paper_details.py",
+      "line_start": 173,
+      "line_end": 174,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "NormalizedEqual models ASCII alphanumeric runs and case folding; Unicode lowercasing is not modeled."
+    },
+    {
+      "description": "Successful metadata is read from the selected abstract page's citation metadata and DOM fields, including authors, abstract, dates, subjects, comments, DOI, and PDF URL.",
+      "source": "verbs/arxiv_org/get_paper_details/get_paper_details.py",
+      "line_start": 102,
+      "line_end": 110,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AbsPage, PaperFrom",
+      "reason": ""
+    },
+    {
+      "description": "A title query with arXiv's explicit empty-result marker returns no_results, zero hits, no paper, and no candidates.",
+      "source": "verbs/arxiv_org/get_paper_details/get_paper_details.py",
+      "line_start": 289,
+      "line_end": 292,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "TitleSuccess",
+      "reason": ""
+    },
+    {
+      "description": "When observed hits have no exact title match, return no_exact_match and candidates from those hits without guessing a paper.",
+      "source": "verbs/arxiv_org/get_paper_details/get_paper_details.py",
+      "line_start": 289,
+      "line_end": 291,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoMatch, CandidateList, TitleSuccess",
+      "reason": ""
+    },
+    {
+      "description": "The description calls candidates closest but does not define a similarity metric.",
+      "source": "verbs/arxiv_org/get_paper_details/get_paper_details.py",
+      "line_start": 289,
+      "line_end": 290,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source uses token overlap scoring at lines 312-323, but that implementation choice is not a stated ordering contract."
+    },
+    {
+      "description": "Lookup requires no login and is read-only, including on invalid requests and read failures.",
+      "source": "verbs/arxiv_org/get_paper_details/get_paper_details.py",
+      "line_start": 1,
+      "line_end": 7,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame, SafeEffects, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Returned paper identity is bound to the selected abstract resource.",
+      "source": "verbs/arxiv_org/get_paper_details/get_paper_details.py",
+      "line_start": 260,
+      "line_end": 273,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "PaperFrom",
+      "reason": "This is a required identity invariant. The implementation prefers citation_arxiv_id without checking it against the opened page ID, so a mismatch may violate it."
+    },
+    {
+      "description": "Selector failures, incomplete citation data, and missing articles may fail rather than return fabricated metadata.",
+      "source": "verbs/arxiv_org/get_paper_details/get_paper_details.py",
+      "line_start": 226,
+      "line_end": 246,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Contract permits ReadFailure on valid input and retains frame and effect constraints."
+    }
+  ],
+  "assumptions": [
+    "SearchView represents rows actually observed from the arXiv title search in site order; reportedTotal is the displayed count.",
+    "AbsPage represents values already parsed from citation tags and abstract-page DOM; exact browser timing and text-cleaning operations are outside the abstract state.",
+    "Effect records top-level navigation and explicit login or mutation actions, rather than every browser subresource request."
+  ],
+  "unresolved": [
+    "An exact title after the source's four-page scan limit can incorrectly produce no_exact_match.",
+    "Unicode normalization, precise candidate ranking, and exact browser parsing are outside this compact model.",
+    "The implementation does not check that citation_arxiv_id agrees with the opened abstract-page ID."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Model well-definedness, not semantic adequacy or implementation conformance.",
+  "dependency_sha256": {},
+  "required_exports": []
+}

@@ -1,0 +1,140 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/mail_google_com/search/search_gmail.py",
+  "source_sha256": "34c3550149b5ec1e4c94c6c931e999e6a44eb3ff8c078590e2b23296b17389f9",
+  "specification_sha256": {
+    "verbs/google_com/mail_google_com/search/search_gmail.py": "34c3550149b5ec1e4c94c6c931e999e6a44eb3ff8c078590e2b23296b17389f9",
+    "verbs/google_com/mail_google_com/search/ParameterizedDescription.txt": "30c3ce79aac9f1872d981ff0f2869ce776feeee5ba71e9ccd9752a3a84c1e382"
+  },
+  "entry": "search_gmail",
+  "module": "Contract_search_gmail_dacca24c",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "549cb0a4a947680c33c88db9a641370972bb98d7b1baec0ed1046dadeadcd967",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 27 verified, 0 errors\n",
+  "contract_sha256": "ed7a1a86b8798028b5d5fca578c92e2fa38ea86945b460a2454234b11807718f",
+  "obligations": [
+    {
+      "description": "A nonblank query is required; max_results defaults to 50 and must be at least 1.",
+      "source": "verbs/google_com/mail_google_com/search/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "DefaultRequest, Requires, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Open the inbox in the supplied account and raise AuthenticationRequiredError when sign-in is shown or the account control is absent.",
+      "source": "verbs/google_com/mail_google_com/search/ParameterizedDescription.txt",
+      "line_start": 11,
+      "line_end": 14,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Authenticated, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Submit the query exactly, without added search constraints or a rewritten query.",
+      "source": "verbs/google_com/mail_google_com/search/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeEffects, ViewOutput",
+      "reason": ""
+    },
+    {
+      "description": "Wait for fully rendered result rows before reading them.",
+      "source": "verbs/google_com/mail_google_com/search/search_gmail.py",
+      "line_start": 138,
+      "line_end": 161,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The snapshot model contains rendered rows but no timed DOM observations, so the wait procedure and timeout cannot be expressed as a trace obligation."
+    },
+    {
+      "description": "Return matching rows in display order up to max_results, and click Older only to reach needed rows.",
+      "source": "verbs/google_com/mail_google_com/search/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 19,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "WellFormedView, Limit, ViewOutput",
+      "reason": ""
+    },
+    {
+      "description": "Return the specified message fields, visible timestamp, and absolute conversation URL for the actual thread.",
+      "source": "verbs/google_com/mail_google_com/search/ParameterizedDescription.txt",
+      "line_start": 19,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Message, ReturnedMessage, ViewOutput",
+      "reason": ""
+    },
+    {
+      "description": "Return the requested query, messages, count, and truncated flag; no results produce an empty sequence.",
+      "source": "verbs/google_com/mail_google_com/search/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 24,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SearchResult, Limit, ViewOutput",
+      "reason": ""
+    },
+    {
+      "description": "The truncated flag follows the implementation's capped-result and enabled-Older condition.",
+      "source": "verbs/google_com/mail_google_com/search/search_gmail.py",
+      "line_start": 206,
+      "line_end": 209,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "ViewOutput",
+      "reason": ""
+    },
+    {
+      "description": "Do not open messages, mutate message state, change the query, or add advanced search constraints; preserve the account snapshot even on failure.",
+      "source": "verbs/google_com/mail_google_com/search/ParameterizedDescription.txt",
+      "line_start": 25,
+      "line_end": 26,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeEffects, Contract",
+      "reason": ""
+    },
+    {
+      "description": "SearchView represents unique thread IDs and consecutive page indices for visible results.",
+      "source": "verbs/google_com/mail_google_com/search/search_gmail.py",
+      "line_start": 191,
+      "line_end": 216,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "WellFormedView",
+      "reason": ""
+    }
+  ],
+  "assumptions": [
+    "SearchView is an abstract, already rendered sequence of distinct matching threads for its exact query; its page indices start at zero.",
+    "State tracks account data attributable to this invocation; concurrent external changes are outside the modeled frame.",
+    "The Older availability set records the button state on each result page."
+  ],
+  "unresolved": [
+    "Python str.strip recognizes additional Unicode whitespace beyond the four common whitespace characters formalized in NonBlank; exact Unicode validation requires a character classification model.",
+    "Timed DOM rendering and operational timeout behavior are not modeled; OperationalFailure retains the safety and frame obligations."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

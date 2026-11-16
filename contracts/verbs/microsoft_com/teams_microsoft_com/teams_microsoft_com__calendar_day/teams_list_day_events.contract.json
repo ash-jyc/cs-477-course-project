@@ -1,0 +1,161 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/teams_list_day_events.py",
+  "source_sha256": "29c8d54913543ff3212a1f88103cf9613fc67520ab522984fa75574b5f7855ee",
+  "specification_sha256": {
+    "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/teams_list_day_events.py": "29c8d54913543ff3212a1f88103cf9613fc67520ab522984fa75574b5f7855ee",
+    "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/ParameterizedDescription.txt": "e1e3ec5a19f09e0b07d6e08661b3e24d333e6414b63592e903d5c7e9c59a85f9"
+  },
+  "entry": "list_teams_day_events",
+  "module": "Contract_teams_list_day_events_95be5c33",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "334d1975ee4cef13edb6f449e87a266cce810543959295bb13d76b81a6cb50d8",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 44 verified, 0 errors\n",
+  "contract_sha256": "02303044a87a3ac6aaeaebde0e05b9982d6cc5f55f9f0bbf2486e512e14b226f",
+  "obligations": [
+    {
+      "description": "The parameterless request uses the signed-in browser account and the day displayed in its session.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 4,
+      "line_end": 8,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires; Contract",
+      "reason": ""
+    },
+    {
+      "description": "Navigation, Calendar tab selection, and optional Day selection are the permitted UI interactions.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 27,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Allowed; Contract",
+      "reason": ""
+    },
+    {
+      "description": "Successful extraction is tied to the signed-in account, viewed date, and outer-page display name.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 31,
+      "line_end": 37,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Every eligible event card is emitted once by aria-label, excluding working-hours filler cards.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 38,
+      "line_end": 48,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "IsEvent; FirstEvent; Contract",
+      "reason": ""
+    },
+    {
+      "description": "Title and verbatim times are returned, with empty times for all-day events.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 49,
+      "line_end": 55,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EventFrom",
+      "reason": ""
+    },
+    {
+      "description": "An absent organizer or one matching the signed-in display name is reported as You.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 56,
+      "line_end": 59,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EventFrom",
+      "reason": ""
+    },
+    {
+      "description": "Join availability comes only from a visible descendant control with a qualifying Join name.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 60,
+      "line_end": 75,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "JoinWords; HasJoin; EventFrom",
+      "reason": ""
+    },
+    {
+      "description": "The trailing status token is exposed verbatim and mapped to the described response bucket.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 76,
+      "line_end": 92,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ResponseStatus; EventFrom",
+      "reason": ""
+    },
+    {
+      "description": "All-day events precede timed events; timed events are ordered by parsed start time.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 93,
+      "line_end": 94,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "MinuteOfDay; ComesBefore; Contract",
+      "reason": ""
+    },
+    {
+      "description": "The action does not join, respond, create, edit, open details, change filters, alter persistent Teams/Outlook data, or close the browser.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 96,
+      "line_end": 108,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Allowed; Contract",
+      "reason": ""
+    },
+    {
+      "description": "Unavailable frame, unloaded Day view, or extraction error yields an explicit failure branch.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/teams_list_day_events.py",
+      "line_start": 303,
+      "line_end": 320,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Observation; Result; Contract",
+      "reason": ""
+    },
+    {
+      "description": "A live-region announcement proves that every real event has appeared in the DOM.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 28,
+      "line_end": 30,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The supplied source waits for the announcement and a fixed settle delay, but supplies no invariant connecting those signals to completeness of rendered cards. Contract completeness is relative to the observed card sequence."
+    }
+  ],
+  "assumptions": [
+    "CardKind and Card fields represent successful parsing of the supplied aria-label formats; TimeToken numeric fields represent the parsed %I:%M %p token.",
+    "JoinControl word sequences are case-folded lexical tokens from descendant accessible names, preserving the whitespace adjacency needed for Join phrase detection.",
+    "Organizer and user name keys are case-folded display names; equality of keys models the source's case-insensitive comparison.",
+    "State.calendarData and productData abstract persistent Teams/Outlook data, while view, tab, and page URL are UI state."
+  ],
+  "unresolved": [
+    "Completeness relative to all real calendar events cannot be established from the live-region announcement and fixed settle delay alone.",
+    "The exact browser regex and Unicode case-folding behavior is abstracted into parsed Card and lexical word observations."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

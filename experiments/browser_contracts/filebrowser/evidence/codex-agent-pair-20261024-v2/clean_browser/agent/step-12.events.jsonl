@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a17012-6898-7802-b837-f1f1ed7d5b55"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"name\":\"press\",\"arguments_json\":\"{\\\"key\\\":\\\"Alt+ArrowLeft\\\"}\"}"}}
+{"type":"turn.completed","usage":{"input_tokens":84413,"cached_input_tokens":14464,"cache_write_input_tokens":0,"output_tokens":348,"reasoning_output_tokens":318}}

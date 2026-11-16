@@ -1,0 +1,33 @@
+{
+  "server": "workspace-mcp==2.2.1",
+  "tool": "draft_gmail_message",
+  "arguments": {
+    "user_google_email": "test-account@example.invalid",
+    "to": "recipient@example.com",
+    "subject": "Contract Experiments 20261026 MCP draft",
+    "body": "Synthetic contract test. Keep this message as a draft.",
+    "body_format": "plain",
+    "include_signature": false
+  },
+  "started_at": "2026-10-26T19:20:40.874278+00:00",
+  "result": {
+    "meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "Draft created! Draft ID: r1080799221489702628",
+        "annotations": null,
+        "meta": null
+      }
+    ],
+    "structuredContent": {
+      "result": "Draft created! Draft ID: r1080799221489702628"
+    },
+    "isError": false
+  },
+  "finished_at": "2026-10-26T19:20:41.234607+00:00"
+}

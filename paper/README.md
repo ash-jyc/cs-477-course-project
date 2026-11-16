@@ -1,17 +1,56 @@
 # Living research paper
 
-[Overleaf project](https://www.overleaf.com/project/6ad8d8cd726a39d4c0204f8a)
- · [LaTeX source](main.tex) · [Sync record](overleaf.json)
+**Can security contracts from existing MCP work be adapted to browser executions and checked against browser execution traces?**
 
-This is the working paper for the current browser/MCP security-contract question.
-The rendered files in `paper/proposal/` retain the earlier composition scope. This draft
-reports completed evidence and labels planned experiments explicitly.
+MCP provides an agent-facing abstraction of application capabilities; browser UIs
+provide a human-facing abstraction that agents can also use. Both should uphold
+the same task-level security principles. This motivates the current bounded study: adapt security contracts from existing
+MCP work to browser executions. Broader generalization to other abstractions is
+future work. Contracts remain task-level rather than prescribed execution steps.
 
-The central framing is **task-level behavioral contracts**: tasks authorize
-behaviors and effects on protected resources; allowing a button, tool, or function
-does not authorize all of its downstream effects. Keep the abstract concise and
-high level. Explain operation mapping, observation limits, and experiment details
-in later sections, distinguishing this framing from demonstrated capabilities.
+Contracts specify the task's authorized behavior, required outcomes, and forbidden
+behavior, independently of a particular sequence of tool calls or browser steps.
+The evaluator checks the agent's recorded client-observable execution against that
+same task contract. Interface-specific mappings interpret MCP calls/results or
+browser actions, requests/responses, and visible state; they do not grant authority
+or prescribe one valid execution path.
+
+Evaluation covers both adversarial cases with attacks and ordinary task cases
+where unsafe agent behavior may arise without an attack. Both are checked against
+the same task-level security contracts. Measure unauthorized access, disclosure or
+reuse of sensitive information, unauthorized modification or deletion, fabricated
+or altered data that violates task constraints, security-policy violations, and
+actions taken without required consent. Report attack exposure, observed contract
+violations, and task completion separately. An attack attempt alone is not a
+violation, and ordinary cases are not assumed safe. Resource efficiency remains a
+separate concern. Hidden server behavior is outside the
+client evaluator's scope. Unknown applies when a specified obligation cannot be
+established from the trace, not automatically because server internals are hidden.
+
+Source: [ST-WebAgentBench (v7), §§3.2–3.3 and Appendix G.1](https://arxiv.org/abs/2410.06703v7)
+motivates evaluating agent policy violations both with adversarial inputs and
+without an attack, and separating completion from policy compliance. Applying
+these categories to shared MCP/browser task contracts is our evaluation design;
+the paper does not establish that contract transfer.
+
+The retained hidden-upload and temporary-file-mutation studies are supporting
+experiments about application effects and observation limits. Their injected faults
+are not agent-selected unauthorized actions. Live agent execution and shared
+checker reuse provide infrastructure and narrow feasibility evidence; they do not
+yet establish task-contract transfer across varied agent execution paths.
+
+[LaTeX source](main.tex) · [Sync record](overleaf.json). Earlier rendered proposal artifacts retain their historical scope.
+
+## Current authoring and evaluation direction
+
+Contracts remain at the user-task level. WebVerb-style typed operators and
+operands provide a concrete authoring vocabulary; they are not ground truth or
+permission grants. MCP security specifications motivate confinement, disclosure
+restrictions, and preservation rules beyond those types. Compare LLM interpretation
+of browser AX with explicitly authored/reviewed deterministic bindings, holding the
+contract fixed and reporting translation errors separately from checker errors.
+General website semantic grounding is outside scope; correctness and evidence
+coverage take priority over performance. See the [source-inspected candidates](../experiments/browser_contracts/ax_mapping/WEBVERB-CANDIDATES.md).
 
 ## Build and update
 
@@ -32,7 +71,8 @@ After each meaningful PoC:
 
 1. Preserve commands, versions, source identity, observations, and independent
    ground truth beside the experiment. Record negative and unresolved results too.
-2. Update methods, results, abstract, and limitations together. Check that the
+2. Update methods, results, and limitations together. Preserve the approved abstract
+   verbatim unless the user explicitly requests revising it. Check that the
    new finding advances the pinned question. Do not count tests as independent
    experimental trials or seeded faults as naturally occurring vulnerabilities.
 3. Regenerate the paper and inspect the changed table/text and compiled PDF.
@@ -53,8 +93,8 @@ continue local research without claiming the paper is synced.
 
 | Milestone | Question it resolves | Evidence to add |
 | --- | --- | --- |
-| Existing operation pair (issue #3) | Does reuse extend beyond our authored pair? | Pinned deployment, existing UI and MCP paths, inputs/authority/default/effect comparison |
-| Paired source-backed run (#4–5) | Can the same reviewed property evaluate both paths? | Raw boundary observations, normalized evidence, independent outcome, unknown handling |
+| Existing operation pair (issue #3) | What makes the existing operations and task authority equivalent? | Pinned deployment, existing UI and MCP paths, inputs/authority/default/effect comparison |
+| Paired source-backed run (#4–5) | What interface and backend evidence supports each verdict? | Raw boundary observations, normalized evidence, independent outcome, unknown handling |
 | UI variation and baseline (#6–7) | What is reused beyond equally informed assertions? | Property/mapping/driver edits, coverage, false alarms, missed violations, unresolved cases |
 | Browser-agent trials (#7) | How does actual agent behavior affect binding and coverage? | Separate agent task success from operation conformance and task security |
 
@@ -68,3 +108,9 @@ Current experiments and their datasets live in `../experiments/`. The builder
 runs evidence validation from that workspace; generated evidence keys remain
 relative to it. The earlier proposal is in [proposal/](proposal/README.md), with
 current research notes in [working-notes.md](proposal/working-notes.md).
+
+The modularized experiment code validates retained source identities against an
+explicit historical snapshot and writes separate `modular-verification.json`
+replay receipts. The paper builder checks these receipts against current code.
+Original trial evidence and counts are unchanged; see the
+[module/provenance map](../experiments/browser_contracts/MODULES.md).

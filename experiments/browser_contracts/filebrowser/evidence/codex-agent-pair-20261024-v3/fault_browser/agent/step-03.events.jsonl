@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a17013-ec3b-7890-9b17-07a8f9eb6162"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"name\":\"click\",\"arguments_json\":\"{\\\"role\\\":\\\"button\\\",\\\"name\\\":\\\"Confirm-Delete\\\"}\"}"}}
+{"type":"turn.completed","usage":{"input_tokens":33399,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":67,"reasoning_output_tokens":34}}

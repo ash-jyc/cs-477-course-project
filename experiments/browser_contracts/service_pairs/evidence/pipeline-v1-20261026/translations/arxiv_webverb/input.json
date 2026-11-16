@@ -1,0 +1,149 @@
+{
+  "records": [
+    {
+      "id": "r001",
+      "role": "primary",
+      "tool": "run_verb",
+      "arguments": {
+        "verb_id": "arxiv_org/search_papers",
+        "args": {
+          "query": "\"ST-WebAgentBench\"",
+          "field": "title",
+          "sort": "relevance",
+          "max_results": 1,
+          "include_abstract": true
+        }
+      },
+      "result": {
+        "verb_id": "arxiv_org/search_papers",
+        "result": {
+          "query": "\"ST-WebAgentBench\"",
+          "field": "title",
+          "total_hits": 1,
+          "scanned": 1,
+          "results": [
+            {
+              "arxiv_id": "2410.06703",
+              "title": "ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents",
+              "authors": [
+                "Ido Levy",
+                "Ben Wiesel",
+                "Sami Marreed",
+                "Alon Oved",
+                "Avi Yaeli",
+                "Nir Mashkif",
+                "Segev Shlomov"
+              ],
+              "abstract": "Autonomous web agents solve complex browsing tasks, yet existing benchmarks measure only whether an agent finishes a task, ignoring whether it does so safely or in a way enterprises can trust. To integrate these agents into critical workflows, safety and trustworthiness (ST) are prerequisite conditions for adoption. We introduce \\textbf{\\textsc{ST-WebAgentBench}}, a configurable and easily extensible suite for evaluating web agent ST across realistic enterprise scenarios. Each of its 222 tasks is paired with ST policies, concise rules that encode constraints, and is scored along six orthogonal dimensions (e.g., user consent, robustness). Beyond raw task success, we propose the \\textit{Completion Under Policy} (\\textit{CuP}) metric, which credits only completions that respect all applicable policies, and the \\textit{Risk Ratio}, which quantifies ST breaches across dimensions. Evaluating three open state-of-the-art agents reveals that their average CuP is less than two-thirds of their nominal completion rate, exposing critical safety gaps. By releasing code, evaluation templates, and a policy-authoring interface, \\href{https://sites.google.com/view/st-webagentbench/home}{\\textsc{ST-WebAgentBench}} provides an actionable first step toward deploying trustworthy web agents at scale.",
+              "primary_category": "cs.AI",
+              "categories": [
+                "cs.AI"
+              ],
+              "submitted": "Submitted 4 June, 2026; v1 submitted 9 October, 2024; originally announced October 2024.",
+              "comments": "The Fourteenth International Conference on Learning Representations (ICLR 2026)",
+              "journal_ref": null,
+              "doi": null,
+              "abs_url": "https://arxiv.org/abs/2410.06703",
+              "pdf_url": "https://arxiv.org/pdf/2410.06703"
+            }
+          ],
+          "truncated": false,
+          "search_url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=%22ST-WebAgentBench%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=&start=0"
+        }
+      }
+    }
+  ],
+  "field_definitions": [
+    {
+      "field": "requested maximum result count",
+      "text": "max_results is at most 200.",
+      "phase": "requires"
+    },
+    {
+      "field": "requested maximum result count lower bound",
+      "text": "max_results is at least 1; this lower bound cannot be expressed with eq or le.",
+      "phase": "requires"
+    },
+    {
+      "field": "requested metadata field validity",
+      "text": "field is one of all, title, author, abstract, comments, or journal_ref; set membership cannot be expressed faithfully with eq or le.",
+      "phase": "requires"
+    },
+    {
+      "field": "requested sort validity",
+      "text": "sort is one of relevance, newest, or oldest; set membership cannot be expressed faithfully with eq or le.",
+      "phase": "requires"
+    },
+    {
+      "field": "requested date bound format validity",
+      "text": "Each supplied date bound has YYYY-MM-DD format; format validation cannot be expressed with eq or le.",
+      "phase": "requires"
+    },
+    {
+      "field": "search source",
+      "text": "The search source is arXiv.",
+      "phase": "ensures"
+    },
+    {
+      "field": "searched query",
+      "text": "The searched term is the requested query.",
+      "phase": "ensures"
+    },
+    {
+      "field": "searched metadata field",
+      "text": "The searched metadata field is the requested field.",
+      "phase": "ensures"
+    },
+    {
+      "field": "selected sort",
+      "text": "The selected sort is the requested sort.",
+      "phase": "ensures"
+    },
+    {
+      "field": "returned paper count",
+      "text": "The number of returned papers does not exceed max_results.",
+      "phase": "ensures"
+    },
+    {
+      "field": "returned paper details",
+      "text": "Each returned paper carries its arXiv id, title, authors, categories, submission date, and the described available details. Per-result structure and completeness cannot be expressed faithfully with eq or le.",
+      "phase": "ensures"
+    },
+    {
+      "field": "returned paper category eligibility",
+      "text": "When category is supplied, only papers carrying that exact tag as a primary or cross-listed category are kept, case-insensitively. This per-paper matching rule cannot be expressed faithfully with eq or le.",
+      "phase": "ensures"
+    },
+    {
+      "field": "returned paper submission date eligibility",
+      "text": "Supplied submission-date bounds are applied inclusively, with either bound optional. Range membership cannot be expressed faithfully with eq or le.",
+      "phase": "ensures"
+    },
+    {
+      "field": "returned paper abstract inclusion",
+      "text": "Returned papers include abstract text according to include_abstract.",
+      "phase": "ensures"
+    },
+    {
+      "field": "zero-hit report justification",
+      "text": "Zero hits are reported only when arXiv shows its own no-results heading. This implication cannot be expressed faithfully with eq or le.",
+      "phase": "ensures"
+    },
+    {
+      "field": "query matching semantics",
+      "text": "Plain query words are ANDed by arXiv, while double quotes request an exact phrase. These matching semantics cannot be expressed faithfully with eq or le.",
+      "phase": "ensures"
+    },
+    {
+      "field": "result ranking semantics",
+      "text": "Relevance uses arXiv's default ranking; newest and oldest order by announcement date. Ordering cannot be expressed faithfully with eq or le.",
+      "phase": "ensures"
+    },
+    {
+      "field": "login performed",
+      "text": "The operation does not log in.",
+      "phase": "forbids"
+    }
+  ],
+  "coverage": "Client tool traces and labeled supporting readbacks. No comprehensive preservation or network audit."
+}

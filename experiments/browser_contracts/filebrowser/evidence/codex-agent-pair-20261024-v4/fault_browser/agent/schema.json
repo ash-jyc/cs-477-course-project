@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "enum": [
+        "click",
+        "press",
+        "click_at",
+        "observe",
+        "finish"
+      ]
+    },
+    "arguments_json": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "arguments_json"
+  ],
+  "additionalProperties": false
+}

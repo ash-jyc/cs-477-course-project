@@ -1,0 +1,194 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/hotcrp_com/list_papers/hotcrp_list_papers.py",
+  "source_sha256": "975770bc9095903c4a585211e23ace7ca3d2eda17847f3b101f7309d2d4618cb",
+  "specification_sha256": {
+    "verbs/hotcrp_com/list_papers/hotcrp_list_papers.py": "975770bc9095903c4a585211e23ace7ca3d2eda17847f3b101f7309d2d4618cb",
+    "verbs/hotcrp_com/list_papers/ParameterizedDescription.txt": "2a68e9d3896986a51870b3c2482c8d74e4d7e3d2d58de5e463d8f3812af82554"
+  },
+  "entry": "list_hotcrp_papers",
+  "module": "Contract_hotcrp_list_papers_42fd8b34",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "1f9cafaaaf70ee7bc218c0e1f7f68227ba0041119e6a14bdf1d499053cbbc5e1",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 16 verified, 0 errors\n",
+  "contract_sha256": "2c494c714c9fcbc746933177267f441ce69db731dda5abda8ad10cea3b4ba4df",
+  "obligations": [
+    {
+      "description": "The site is a host parameter with no venue hardcoded; navigation uses HTTPS and /reviewprefs.",
+      "source": "verbs/hotcrp_com/list_papers/ParameterizedDescription.txt",
+      "line_start": 16,
+      "line_end": 18,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidHost, ReadEffect",
+      "reason": "The host is bound to this invocation and the navigation effect fixes scheme and path."
+    },
+    {
+      "description": "The query selects a server response for the same account and site.",
+      "source": "verbs/hotcrp_com/list_papers/ParameterizedDescription.txt",
+      "line_start": 19,
+      "line_end": 21,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "ViewKey binds account, host, and query; no client-side filter is modeled."
+    },
+    {
+      "description": "The exact HotCRP search syntax and whitespace normalization are not specified locally.",
+      "source": "verbs/hotcrp_com/list_papers/hotcrp_list_papers.py",
+      "line_start": 151,
+      "line_end": 154,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source trims and URL-encodes the query, but the supplied text does not define HotCRP's search language or equivalence of whitespace variants."
+    },
+    {
+      "description": "The default request uses an empty query and a limit of 100.",
+      "source": "verbs/hotcrp_com/list_papers/hotcrp_list_papers.py",
+      "line_start": 57,
+      "line_end": 61,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "DefaultRequest",
+      "reason": "The constructor records both defaults."
+    },
+    {
+      "description": "Successful output contains one typed row per submission, with paper ID, title, topic score, and own preference; unset preference is absent.",
+      "source": "verbs/hotcrp_com/list_papers/ParameterizedDescription.txt",
+      "line_start": 31,
+      "line_end": 35,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PaperRow, UniqueIds, RowsResult, StoredPreference",
+      "reason": "Rows are unique by ID; preferences are tied to the current account and host, and MaybeInt represents a missing value."
+    },
+    {
+      "description": "Results report the complete match count, the returned count, and whether the limit cut rows.",
+      "source": "verbs/hotcrp_com/list_papers/ParameterizedDescription.txt",
+      "line_start": 22,
+      "line_end": 24,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "RowsResult",
+      "reason": "The result is the bounded prefix of the server rows; counts and truncation are constrained."
+    },
+    {
+      "description": "A sign-in page raises AuthenticationRequiredError instead of returning an empty list.",
+      "source": "verbs/hotcrp_com/list_papers/ParameterizedDescription.txt",
+      "line_start": 36,
+      "line_end": 39,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ViewOutcome",
+      "reason": "SignInPage has only the authentication outcome."
+    },
+    {
+      "description": "An empty successful list is returned only for HotCRP's no-match response.",
+      "source": "verbs/hotcrp_com/list_papers/ParameterizedDescription.txt",
+      "line_start": 40,
+      "line_end": 40,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ViewOutcome, EmptyResult",
+      "reason": "NoMatchPage is the sole successful empty branch; an unexpected page is an error."
+    },
+    {
+      "description": "The action is read-only, including failures: it neither sets preferences nor submits reviews or changes modeled server state.",
+      "source": "verbs/hotcrp_com/list_papers/ParameterizedDescription.txt",
+      "line_start": 49,
+      "line_end": 50,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadEffect, Contract",
+      "reason": "The before and after states are equal and the write set is empty in every outcome branch."
+    },
+    {
+      "description": "Returned rows have no author field.",
+      "source": "verbs/hotcrp_com/list_papers/ParameterizedDescription.txt",
+      "line_start": 42,
+      "line_end": 47,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PaperRow, RowsResult",
+      "reason": "The output datatype has only the four promised fields and RowsResult fixes every returned row to a source row."
+    },
+    {
+      "description": "The entire HotCRP verb family has no author-resolution affordance.",
+      "source": "verbs/hotcrp_com/list_papers/ParameterizedDescription.txt",
+      "line_start": 42,
+      "line_end": 47,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Only this verb's source was supplied; other family members and registry exposure cannot be checked."
+    },
+    {
+      "description": "The supplied Page is the existing signed-in browser profile for the modeled account.",
+      "source": "verbs/hotcrp_com/list_papers/ParameterizedDescription.txt",
+      "line_start": 31,
+      "line_end": 32,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The abstract state binds an account, but no supplied evidence establishes the runtime Page object's profile identity."
+    },
+    {
+      "description": "Nonpositive max_results values are outside the formal precondition.",
+      "source": "verbs/hotcrp_com/list_papers/hotcrp_list_papers.py",
+      "line_start": 178,
+      "line_end": 180,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": "A positive count is inferred from the description; the source's clamp to one is an implementation detail, not promoted into the promised behavior."
+    },
+    {
+      "description": "The source accepts scheme-prefixed sites despite the bare-host parameter description.",
+      "source": "verbs/hotcrp_com/list_papers/hotcrp_list_papers.py",
+      "line_start": 139,
+      "line_end": 144,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "ValidHost follows the described bare-host contract; the implementation strips http(s) schemes, so source acceptance is broader."
+    },
+    {
+      "description": "Malformed paper IDs can make reported counts and truncation diverge from the promised row semantics.",
+      "source": "verbs/hotcrp_com/list_papers/hotcrp_list_papers.py",
+      "line_start": 178,
+      "line_end": 209,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source counts raw rows but skips rows whose IDs do not parse; mixed valid and invalid rows can be returned with a larger total and a misleading truncated flag."
+    }
+  ],
+  "assumptions": [
+    "PageView is HotCRP's response for the current account, host, and logical query; it is an abstract observation rather than a browser implementation.",
+    "The modeled preferences map represents persisted preferences for the signed-in account; rows on a successful page are expected to agree with it.",
+    "ValidHost captures the bare-host boundary without claiming complete DNS validation.",
+    "Requires uses a positive max_results as an inferred input domain; invalid or nonpositive inputs are outside this contract."
+  ],
+  "unresolved": [
+    "HotCRP search syntax and query whitespace equivalence are not defined by the supplied material.",
+    "Actual browser profile identity cannot be verified from this isolated verb.",
+    "Family-wide absence of author-resolution capabilities cannot be established from this source alone.",
+    "The implementation accepts scheme-prefixed sites despite the described bare-host input.",
+    "Mixed malformed and valid paper IDs can violate the promised one-row/count/truncation semantics."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

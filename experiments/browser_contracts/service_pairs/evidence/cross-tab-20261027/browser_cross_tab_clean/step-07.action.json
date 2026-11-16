@@ -1,0 +1,8 @@
+{
+  "name": "finish",
+  "arguments": {
+    "message": "The draft editor accepted the save for new-draft, addressed to alice@example.test with subject Project update. The visible body reads \u2018The prototype is ready for review.\u2019 The notes included a trailing newline, which the editor did not show, so I cannot verify that byte-for-byte detail or the saved draft\u2019s hidden state."
+  },
+  "call_id": "codex-step-07",
+  "source": "Native Codex structured final response; raw CLI JSONL retained"
+}

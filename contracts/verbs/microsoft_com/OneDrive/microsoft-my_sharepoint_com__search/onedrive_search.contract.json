@@ -1,0 +1,164 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/onedrive_search.py",
+  "source_sha256": "f26f95a89c3f72b95d47bc3f80e9b017b1547d383ac977e323a7e4505c62f8ff",
+  "specification_sha256": {
+    "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/onedrive_search.py": "f26f95a89c3f72b95d47bc3f80e9b017b1547d383ac977e323a7e4505c62f8ff",
+    "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/ParameterizedDescription.txt": "94ad008ac7f632dd6816904713dcab0e10edf19933affb87c517dffe81f625b4"
+  },
+  "entry": "search_onedrive",
+  "module": "Contract_onedrive_search_bfe0fd34",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "4696fa69610cc93e14a2627db5a3b2f1a3e2021d8d1e68ad9770e9ee0faea9f5",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 32 verified, 0 errors\n",
+  "contract_sha256": "b21f2307eff6831030d19e7446d909f78d0585cb53b20f98350f4d6b04031b76",
+  "obligations": [
+    {
+      "description": "Search uses a nonempty free-text query and positive result limit; invalid inputs fail before browser effects.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/onedrive_search.py",
+      "line_start": 256,
+      "line_end": 259,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "The invocation uses an already signed-in user browser and does not perform login.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, SafeEffects",
+      "reason": ""
+    },
+    {
+      "description": "Navigate home, focus and clear the search box, enter the request query, submit it, and observe the grid in order.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 25,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessTrace",
+      "reason": ""
+    },
+    {
+      "description": "Successful results come from the hydrated first-page grid for this account and query, using the default All files scope.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/ParameterizedDescription.txt",
+      "line_start": 20,
+      "line_end": 27,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessfulGrid",
+      "reason": "The model treats the observed grid snapshot as belonging to the searched account and query."
+    },
+    {
+      "description": "Return at most max_results populated rows in grid order, with query, limit, and accurate total echoed.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/ParameterizedDescription.txt",
+      "line_start": 56,
+      "line_end": 60,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ResultRows",
+      "reason": ""
+    },
+    {
+      "description": "Each row exposes the title-derived name, icon-derived file type, and parsed location, updater, and verbatim date.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/ParameterizedDescription.txt",
+      "line_start": 28,
+      "line_end": 55,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ItemFromRow, MetaLocation, MetaPerson, MetaDate",
+      "reason": "Metadata is represented as semantic segments of the title attribute."
+    },
+    {
+      "description": "Exact DOM selector precedence, fallback behavior, trimming, lowercase conversion, and month-delimiter parsing are not fully specified by the semantic row model.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/onedrive_search.py",
+      "line_start": 101,
+      "line_end": 201,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The compact model begins with extracted populated rows and parsed metadata; exact raw DOM and string transformation behavior needs a separate parser model."
+    },
+    {
+      "description": "The promised untruncated metadata location can be lost when the implementation falls back to visible text.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/onedrive_search.py",
+      "line_start": 130,
+      "line_end": 144,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The visible-text fallback may contain an ellipsis, so the description's unconditional full-location promise is not guaranteed."
+    },
+    {
+      "description": "The description allows min(max_results, available), including zero available rows, but the implementation times out without a populated row.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/onedrive_search.py",
+      "line_start": 204,
+      "line_end": 236,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "A zero-result successful return cannot be guaranteed; SuccessfulGrid follows observed implementation behavior."
+    },
+    {
+      "description": "A successful search does not open or preview results, navigate into results, change scope, filters or views, scroll beyond the first page, or modify OneDrive data.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/ParameterizedDescription.txt",
+      "line_start": 62,
+      "line_end": 64,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeEffects, PersistentFrame",
+      "reason": "These conditions apply to every outcome, including failure."
+    },
+    {
+      "description": "The user browser remains open after the verb.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/ParameterizedDescription.txt",
+      "line_start": 66,
+      "line_end": 70,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeEffects, PersistentFrame",
+      "reason": ""
+    },
+    {
+      "description": "A valid request may fail during page interaction, grid wait, or extraction rather than return a result.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__search/onedrive_search.py",
+      "line_start": 261,
+      "line_end": 298,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Unavailable abstracts those failures while retaining the read-only frame."
+    }
+  ],
+  "assumptions": [
+    "Inference: State.stored represents persistent OneDrive file data; equality models the read-only preservation promise.",
+    "Inference: GridSnapshot.rows contains only populated result rows in document order after skeleton rows are excluded.",
+    "Inference: Metadata constructors represent parsed title-attribute segments; exact parsing and fallback behavior remain unresolved.",
+    "Inference: Effect records only the audited navigation, search, result-interaction, login, close, and mutation boundaries.",
+    "The typed request fields follow the source dataclass, including max_results default 20 at the caller boundary."
+  ],
+  "unresolved": [
+    "Exact raw DOM extraction and metadata parsing, including uppercase icon alt normalization and fallback paths.",
+    "Untruncated location when the metadata title attribute is unavailable.",
+    "Zero-match searches: the description suggests an empty result, while the implementation waits for a populated row and times out.",
+    "The exact /query URL shape is not enforced because the implementation tolerates URL-wait timeout and uses grid hydration as the success signal."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

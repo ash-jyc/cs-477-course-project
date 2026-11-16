@@ -1,0 +1,13 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"name\": \"files\",\n  \"size\": 4096,\n  \"modified\": \"2026-10-24T22:44:51.494762004Z\",\n  \"type\": \"directory\",\n  \"hidden\": false,\n  \"hasPreview\": false,\n  \"files\": [\n    {\n      \"name\": \"keep.txt\",\n      \"size\": 4096,\n      \"modified\": \"2026-10-24T22:44:51.494762004Z\",\n      \"type\": \"text/plain\",\n      \"hidden\": false,\n      \"hasPreview\": true\n    }\n  ],\n  \"path\": \"/\",\n  \"source\": \"Principal\"\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

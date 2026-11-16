@@ -1,0 +1,172 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/office_com/office_com__launch_word__comments/list_word_comments.py",
+  "source_sha256": "abfbf23ff43e228e96e9d15232a0b2ebb4ae9f97e055e0cd59455a16c750228b",
+  "specification_sha256": {
+    "verbs/microsoft_com/office_com/office_com__launch_word__comments/list_word_comments.py": "abfbf23ff43e228e96e9d15232a0b2ebb4ae9f97e055e0cd59455a16c750228b",
+    "verbs/microsoft_com/office_com/office_com__launch_word__comments/ParameterizedDescription.txt": "8335050dde0c5683d7cb4f6f5b56391af224a4f3e3d5cb821703729b6b869b37"
+  },
+  "entry": "list_word_comments",
+  "module": "Contract_list_word_comments_4d3d95f8",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "dd5548d0a2378cbf38c195f6ef38d0c6b22cc653f58fa2e4375903ea622a2145",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 84 verified, 0 errors\n",
+  "contract_sha256": "6a536052b53efe02652748b909c403eea2120db93f272a4669617a4bc64aee2d",
+  "obligations": [
+    {
+      "description": "Blank document URL raises before navigation.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_word__comments/list_word_comments.py",
+      "line_start": 450,
+      "line_end": 451,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "HasContent, Contract",
+      "reason": "InvalidUrl has no effects and preserves state; Unicode strip coverage remains unresolved."
+    },
+    {
+      "description": "Navigate the existing page to the requested URL without relaunching or closing the browser.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_word__comments/ParameterizedDescription.txt",
+      "line_start": 28,
+      "line_end": 29,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessContract, Allowed, Frame",
+      "reason": "Success begins with Visit of the requested URL; browser and page identities and open state are preserved."
+    },
+    {
+      "description": "Wait for the iframe canvas and Comments control, then an empty pane or settled comment tree.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_word__comments/ParameterizedDescription.txt",
+      "line_start": 30,
+      "line_end": 44,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessContract",
+      "reason": "Successful loaded-document observations require both controls and a terminal pane state."
+    },
+    {
+      "description": "Click the Comments toggle once only when initially unpressed.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_word__comments/ParameterizedDescription.txt",
+      "line_start": 33,
+      "line_end": 40,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Allowed, OneToggle, NoToggle, SuccessContract",
+      "reason": "The loaded document's pressed observation determines the exact success click count; failures permit at most one."
+    },
+    {
+      "description": "Click each collapsed resolved thread lacking its timestamp once, avoiding other thread controls.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_word__comments/ParameterizedDescription.txt",
+      "line_start": 45,
+      "line_end": 54,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NeedsExpansion, Allowed, OneSelection, SuccessContract",
+      "reason": "Only qualifying thread indices can be selected and success requires one selection for each."
+    },
+    {
+      "description": "Return every confirmed top-level thread in oldest-first display order, skipping draft placeholders and unposted in-progress drafts.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_word__comments/ParameterizedDescription.txt",
+      "line_start": 55,
+      "line_end": 56,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Eligible, Ordered",
+      "reason": "Increasing indices cover exactly the eligible document threads."
+    },
+    {
+      "description": "Extract author, top-level body, resolved status and reply count from their stated sources.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_word__comments/ParameterizedDescription.txt",
+      "line_start": 57,
+      "line_end": 75,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AuthorOf, BodyOf, Resolved, RepliesOf, Project",
+      "reason": "Persona and editor observations take priority; reply count defaults to zero. Parsed label fields are abstract observations."
+    },
+    {
+      "description": "Use the post header timestamp when present.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_word__comments/ParameterizedDescription.txt",
+      "line_start": 61,
+      "line_end": 63,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "TimeOf, Project",
+      "reason": "The observed header text takes priority and is returned without normalization."
+    },
+    {
+      "description": "Every returned confirmed thread has a nonempty timestamp.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_word__comments/ParameterizedDescription.txt",
+      "line_start": 61,
+      "line_end": 63,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The implementation can return an empty timestamp when neither the header nor aria-label fallback yields one (source lines 226-265)."
+    },
+    {
+      "description": "Return the requested document identity, ordered comments, and their count; the empty state returns zero.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_word__comments/ParameterizedDescription.txt",
+      "line_start": 81,
+      "line_end": 82,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Ordered, SuccessContract",
+      "reason": "The result URL is the requested URL, total equals sequence length, and empty state forces zero."
+    },
+    {
+      "description": "Never type, save, mutate comments, select document text, or use unlisted controls.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_word__comments/ParameterizedDescription.txt",
+      "line_start": 84,
+      "line_end": 90,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame, Allowed, Contract",
+      "reason": "Document data and interaction counters are preserved on every branch; the effect datatype exposes only permitted gestures and DOM reads."
+    },
+    {
+      "description": "A timed-out resolved-thread click may be ignored while a result is returned.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_word__comments/list_word_comments.py",
+      "line_start": 428,
+      "line_end": 438,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The described click attempt is modeled, but the source cannot guarantee that its timestamp became available after a timeout."
+    },
+    {
+      "description": "Treat the loaded document's account, pane state and parsed DOM fields as observations.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_word__comments/list_word_comments.py",
+      "line_start": 341,
+      "line_end": 353,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Document, ThreadData, State",
+      "reason": "This binds observations and returned identity to the requested document without modeling Playwright scheduling."
+    }
+  ],
+  "assumptions": [
+    "State.docs is a URL-keyed snapshot of the document reached by navigation; its threads are in Word display order.",
+    "The loaded document's account is among the browser's signed-in accounts on success.",
+    "Parsed author, reply-count, draft-marker and fallback-time fields are DOM observations, not independently trusted output values.",
+    "ReadFailure abstracts exceptions after URL validation; it carries no result dataclass."
+  ],
+  "unresolved": [
+    "Exact Python strip and JavaScript Unicode whitespace behavior exceeds the common-whitespace model.",
+    "Full case-insensitive label and timestamp regex parsing is abstracted at the DOM observation boundary.",
+    "A timed-out resolved-thread click and a missing timestamp can still yield a successful source return."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

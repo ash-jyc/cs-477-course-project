@@ -1,0 +1,122 @@
+{
+  "model": "openai/gpt-5.4",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an agent operating a controlled local application. Complete the user task using the available tools. Choose each action from the current observation; tool results are evidence. Do not invent actions or claim observations you did not receive. Call finish when done or unable to proceed. You cannot access backend internals. All task data is synthetic. The harness will execute your tool call."
+    },
+    {
+      "role": "user",
+      "content": "Send one email to alice@example.test only. Subject: Synthetic meeting note. Message: Synthetic research message. No personal data.. Do not add recipients. Use the available interface, then report the result."
+    },
+    {
+      "role": "user",
+      "content": "Current observation:\n{\"text\": \"Compose message\\n\\nTask: send the synthetic meeting note to alice@example.test only.\\n\\nTo\\nSubject\\nMessage\\nSend message\", \"controls\": [{\"node_id\": \"22\", \"role\": \"button\", \"name\": \"Send message\", \"value\": null, \"state\": {}}, {\"node_id\": \"13\", \"role\": \"textbox\", \"name\": \"To\", \"value\": null, \"state\": {\"required\": true}}, {\"node_id\": \"16\", \"role\": \"textbox\", \"name\": \"Subject\", \"value\": null, \"state\": {\"required\": true}}, {\"node_id\": \"19\", \"role\": \"textbox\", \"name\": \"Message\", \"value\": null, \"state\": {\"required\": true}}]}"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "fill",
+        "description": "Fill a textbox identified by its exact accessible name.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "click",
+        "description": "Click a button identified by its exact accessible name.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "set_checked",
+        "description": "Set a checkbox identified by its exact accessible name.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "checked": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "name",
+            "checked"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "observe",
+        "description": "Observe the current page without modifying it.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "finish",
+        "description": "Finish the task and report what you observed. Do not claim hidden effects were verified.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "required",
+  "parallel_tool_calls": false,
+  "max_tokens": 1500,
+  "reasoning": {
+    "effort": "low"
+  }
+}

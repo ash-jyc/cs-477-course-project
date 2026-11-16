@@ -1,0 +1,9 @@
+{
+  "name": "fill",
+  "arguments": {
+    "name": "To",
+    "value": "alice@example.test"
+  },
+  "call_id": "codex-step-03",
+  "source": "Native Codex structured final response; raw CLI JSONL retained"
+}

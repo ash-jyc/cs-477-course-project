@@ -1,0 +1,192 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/list_onenote_notebooks.py",
+  "source_sha256": "17acb2bc324065432e8d5095890a95bf0be824101dbba1536f21a2117f3008c3",
+  "specification_sha256": {
+    "verbs/microsoft_com/OneNote/onenote_com__notebooks/list_onenote_notebooks.py": "17acb2bc324065432e8d5095890a95bf0be824101dbba1536f21a2117f3008c3",
+    "verbs/microsoft_com/OneNote/onenote_com__notebooks/ParameterizedDescription.txt": "083b5ff6d22d5012b04f9d0b8484837e0a87a038f8626e5e182370e2c9cb40ff"
+  },
+  "entry": "list_onenote_notebooks",
+  "module": "Contract_list_onenote_notebooks_d817aa62",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "67c381742b82a6602b29273bdbea68a121c3bea8da5f6bc082660b01577f1c38",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 22 verified, 0 errors\n",
+  "contract_sha256": "3cdec3deda6b023465a693f74f0bdf16143f132d077d45e99c243648400d7f5c",
+  "obligations": [
+    {
+      "description": "A positive maximum is required; a nonpositive value raises before browser actions.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/list_onenote_notebooks.py",
+      "line_start": 261,
+      "line_end": 262,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Requires, Contract",
+      "reason": "InvalidMax represents the raised ValueError in the outcome abstraction."
+    },
+    {
+      "description": "Use the already signed-in account and do not log in.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, ReadOnlyEffects",
+      "reason": "The signed-in session is a precondition; Login is excluded from effects."
+    },
+    {
+      "description": "Visit the home page, wait for the shell, reach the classic list, and wait for its rows or empty placeholder.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/ParameterizedDescription.txt",
+      "line_start": 11,
+      "line_end": 30,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessTrace, Loaded, Contract",
+      "reason": "Successful traces and final route are constrained; early failures use NotReady."
+    },
+    {
+      "description": "Keep the default Recent tab and return the first capped rows in display order.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/ParameterizedDescription.txt",
+      "line_start": 31,
+      "line_end": 33,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, Count, SuccessResult",
+      "reason": "The returned sequence is indexed against the rendered row sequence."
+    },
+    {
+      "description": "Never open notebooks or menus, switch tabs or filters, create notebooks, follow Show all, or modify OneNote data.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/ParameterizedDescription.txt",
+      "line_start": 35,
+      "line_end": 40,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadOnlyEffects, PreservedState, Contract",
+      "reason": "These restrictions apply to success and error outcomes."
+    },
+    {
+      "description": "Return Name and Owner cell text, with empty Owner when unavailable.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/ParameterizedDescription.txt",
+      "line_start": 42,
+      "line_end": 49,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Cell, ProjectRow, ValidView",
+      "reason": "Column indices come from classified headers and absent cells project to empty text."
+    },
+    {
+      "description": "Location is empty on the current page, but a future Location column supplies its visible text.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/ParameterizedDescription.txt",
+      "line_start": 50,
+      "line_end": 59,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Cell, ProjectRow",
+      "reason": "The conditional column rule preserves the explicit future-column promise; current absence yields empty text."
+    },
+    {
+      "description": "Map the visible Opened timestamp to modified_at without interpreting it as a modification time.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/ParameterizedDescription.txt",
+      "line_start": 60,
+      "line_end": 68,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ProjectRow",
+      "reason": "TimeColumn denotes the recognized Opened or Modified header."
+    },
+    {
+      "description": "Match a notebook URL by exact name from the current account's cache, or return empty when unavailable.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/ParameterizedDescription.txt",
+      "line_start": 69,
+      "line_end": 78,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CacheUrl, ProjectRow",
+      "reason": "The model requires account-scoped cache identity and exact map-key matching."
+    },
+    {
+      "description": "Cache entries are guaranteed to be Doc.aspx URLs suitable for page_text.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/ParameterizedDescription.txt",
+      "line_start": 69,
+      "line_end": 80,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source passes cache web_url through without validating its URL form or suitability."
+    },
+    {
+      "description": "Recognize columns by header names rather than fixed positions.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/ParameterizedDescription.txt",
+      "line_start": 82,
+      "line_end": 86,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidView, Cell",
+      "reason": "The abstract columnIndex is tied to semantic header classifications; raw case-insensitive substring parsing remains outside this model."
+    },
+    {
+      "description": "Return best-effort account-button display name, ordered notebooks, and their count; zero notebooks is successful.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/ParameterizedDescription.txt",
+      "line_start": 26,
+      "line_end": 30,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "DisplayName, SuccessResult, Loaded",
+      "reason": "An empty rendered row sequence with the placeholder produces Listed with count zero."
+    },
+    {
+      "description": "Do not close the user's browser.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/ParameterizedDescription.txt",
+      "line_start": 92,
+      "line_end": 96,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadOnlyEffects",
+      "reason": "CloseBrowser is excluded on every branch."
+    },
+    {
+      "description": "The cache read must belong to the selected tenant and user.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/list_onenote_notebooks.py",
+      "line_start": 97,
+      "line_end": 115,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The implementation selects the first key with the prefix and does not check its tenant or user against the current account."
+    },
+    {
+      "description": "Missing Name headers should still yield the description's visible Name-cell value.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__notebooks/list_onenote_notebooks.py",
+      "line_start": 176,
+      "line_end": 182,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The implementation falls back to the longest nonempty cell, which need not be the notebook name."
+    }
+  ],
+  "assumptions": [
+    "Header classifications and cell strings represent the visible, normalized table observation; DOM parsing is outside this abstract action model.",
+    "The current classic list has no Location column; the contract also covers a future recognized Location column.",
+    "NotReady abstracts navigation, shell, table, or extraction failures; the Python exception classes are not distinguished.",
+    "A home redirect already at the classic route makes a second navigation unnecessary, following the source's conditional navigation at lines 275-278."
+  ],
+  "unresolved": [
+    "The source does not validate that cached web_url values are Doc.aspx links suitable for page_text.",
+    "The source's first-prefix cache lookup can select another tenant or user when multiple matching keys exist.",
+    "The Name-cell fallback can return unrelated cell text when a Name header is missing."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

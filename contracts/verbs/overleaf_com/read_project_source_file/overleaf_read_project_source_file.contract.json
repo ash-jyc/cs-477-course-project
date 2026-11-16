@@ -1,0 +1,160 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/overleaf_com/read_project_source_file/overleaf_read_project_source_file.py",
+  "source_sha256": "6c84cd19685932208bd370dd201903d87eb1492519e9bae8616e6ea00451c545",
+  "specification_sha256": {
+    "verbs/overleaf_com/read_project_source_file/overleaf_read_project_source_file.py": "6c84cd19685932208bd370dd201903d87eb1492519e9bae8616e6ea00451c545",
+    "verbs/overleaf_com/read_project_source_file/ParameterizedDescription.txt": "f95ca145eb7a0cd4fbca218f7122e4a05fd4c2fd668c2eea59221dc502622b24"
+  },
+  "entry": "read_overleaf_project_source_file",
+  "module": "Contract_overleaf_read_project_source_file_68f1fc42",
+  "dependencies": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "repair": "Correct generator validation to recognize the existing OperationalFailure constructor citation; no change to generated body.",
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-3",
+      "candidate_sha256": "a36f009deba52e41f327e51f4f3a0d846518febb358ab698d781ea3bee43bb45",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 23 verified, 0 errors\n",
+  "contract_sha256": "eae1d884bea28e0b288a51200a4f8eeec1e1585db2c7ea7f6016369bd3c2477b",
+  "obligations": [
+    {
+      "description": "Request carries project name, file path, and character limit; the default limit is 50000.",
+      "source": "verbs/overleaf_com/read_project_source_file/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 8,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "DefaultMaxChars",
+      "reason": "Request is typed; default injection is represented by the named default function at the API boundary."
+    },
+    {
+      "description": "Use the existing signed-in browser profile and open the dashboard; a login redirect raises AuthenticationRequiredError.",
+      "source": "verbs/overleaf_com/read_project_source_file/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 18,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The trace binds the account identity and distinguishes dashboard navigation from login redirect."
+    },
+    {
+      "description": "Choose the project by exact visible name, with separate zero-match and multiple-match errors.",
+      "source": "verbs/overleaf_com/read_project_source_file/ParameterizedDescription.txt",
+      "line_start": 19,
+      "line_end": 21,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ProjectBranch",
+      "reason": "ProjectMatches uses exact name equality within the active account; the opened project ID is bound to the unique match."
+    },
+    {
+      "description": "Open the exact requested file path, or raise the missing or ambiguous path error.",
+      "source": "verbs/overleaf_com/read_project_source_file/ParameterizedDescription.txt",
+      "line_start": 22,
+      "line_end": 25,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FileBranch",
+      "reason": "Full path identity is scoped to the selected project; success binds the opened file ID to its unique match."
+    },
+    {
+      "description": "Current tree traversal does not establish full path ancestry: folder and leaf searches are global within the tree, and only leaf ambiguity is checked.",
+      "source": "verbs/overleaf_com/read_project_source_file/overleaf_read_project_source_file.py",
+      "line_start": 139,
+      "line_end": 176,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Same-named entries elsewhere can defeat the exact-path promise; parent-scoped traversal is needed."
+    },
+    {
+      "description": "Preserve the complete source's whitespace and line breaks, truncate returned content to max_chars, and report the complete character count.",
+      "source": "verbs/overleaf_com/read_project_source_file/ParameterizedDescription.txt",
+      "line_start": 26,
+      "line_end": 28,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FileBranch",
+      "reason": "Success equates the observed text with the selected file's complete source, then derives the prefix, count, and truncation flag."
+    },
+    {
+      "description": "The implementation reads the CodeMirror document model rather than virtualized line nodes.",
+      "source": "verbs/overleaf_com/read_project_source_file/overleaf_read_project_source_file.py",
+      "line_start": 84,
+      "line_end": 91,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "ObservedDocument",
+      "reason": "The document observation abstracts the CodeMirror model text; browser internals remain outside the contract."
+    },
+    {
+      "description": "The implementation does not verify that the observed editor document belongs to the selected file.",
+      "source": "verbs/overleaf_com/read_project_source_file/overleaf_read_project_source_file.py",
+      "line_start": 176,
+      "line_end": 227,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "It proceeds after the selection wait deadline and accepts the first non-null CodeMirror text without checking file identity."
+    },
+    {
+      "description": "Return exactly project_name, file_path, content, char_count, and truncated on success.",
+      "source": "verbs/overleaf_com/read_project_source_file/ParameterizedDescription.txt",
+      "line_start": 29,
+      "line_end": 30,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Result",
+      "reason": "The result datatype has precisely these five fields; FileBranch constrains their values on success."
+    },
+    {
+      "description": "Do not type, format, upload, rename, move, delete, recompile, or change settings, including on errors.",
+      "source": "verbs/overleaf_com/read_project_source_file/ParameterizedDescription.txt",
+      "line_start": 31,
+      "line_end": 32,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ResourceFrame",
+      "reason": "Resource state is preserved and the mutation trace is empty for every outcome."
+    },
+    {
+      "description": "A nonpositive max_chars raises ValueError before navigation.",
+      "source": "verbs/overleaf_com/read_project_source_file/overleaf_read_project_source_file.py",
+      "line_start": 201,
+      "line_end": 204,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "InvalidMaxChars represents ValueError and excludes dashboard, project, file, and document actions."
+    },
+    {
+      "description": "Unavailable navigation or editor observations may produce an operational failure distinct from named domain errors.",
+      "source": "verbs/overleaf_com/read_project_source_file/overleaf_read_project_source_file.py",
+      "line_start": 214,
+      "line_end": 227,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "OperationalFailure",
+      "reason": "The source raises RuntimeError when the editor document stays unavailable; the abstraction also covers failed navigation observations."
+    }
+  ],
+  "assumptions": [
+    "Project and file IDs are unique, and each file belongs to an existing project in a well-formed snapshot.",
+    "filePathText denotes a canonical full slash-separated path; path normalization and tree ancestry are outside this compact model.",
+    "The state lists resources available to the active account, and the document observation represents CodeMirror model text."
+  ],
+  "unresolved": [
+    "The current tree traversal does not guarantee requested full-path ancestry or unique resolution.",
+    "The current editor read does not verify that returned document text belongs to the selected file."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Model well-definedness, not semantic adequacy or implementation conformance.",
+  "dependency_sha256": {},
+  "required_exports": []
+}

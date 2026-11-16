@@ -1,0 +1,215 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/itemize_hotel_expense.py",
+  "source_sha256": "8a2f087014eb0c585a67d400bdb41876e03d327a144e4db80f70a366ca042c63",
+  "specification_sha256": {
+    "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/itemize_hotel_expense.py": "8a2f087014eb0c585a67d400bdb41876e03d327a144e4db80f70a366ca042c63",
+    "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt": "a4e7d3a4ca7a6fedd1d237747a1326c1a48f10bd33d4aed929dde04137913841"
+  },
+  "entry": "itemize_hotel_expense",
+  "module": "Contract_itemize_hotel_expense_1ea79c19",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "3eb7ca1cdb8253374ce05c180fa6ac3b075b65e8110910761247d3f63029c039",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 162 verified, 0 errors\n",
+  "contract_sha256": "66e9ca3b5c082a5a5ea54f3a99a0aea489004a8baef41cafc05bbbf80b9511ef",
+  "obligations": [
+    {
+      "description": "Require an already open report and signed-in session; the verb does not create its fixture line.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 17,
+      "line_end": 28,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": ""
+    },
+    {
+      "description": "Target a top-level line in the active report by displayed date and merchant; preserve its actual identity.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 67,
+      "line_end": 70,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Chosen",
+      "reason": ""
+    },
+    {
+      "description": "Abort with no modification when the selected line is not Hotel.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 30,
+      "line_end": 35,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Support further itemizations while remaining is positive and cleanly abort a fully itemized parent.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 45,
+      "line_end": 49,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Accept only the seven exact Hotel subcategory names, including trailing 'etc'.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 81,
+      "line_end": 84,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidSubcategory",
+      "reason": ""
+    },
+    {
+      "description": "Default an omitted start date to the matched line date.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 39,
+      "line_end": 43,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EffectiveDate",
+      "reason": ""
+    },
+    {
+      "description": "Each new child's amount equals daily rate times quantity in the parent's original currency, with no USD preconversion.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 4,
+      "line_end": 8,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "TargetMutation",
+      "reason": ""
+    },
+    {
+      "description": "Open the matched line, use Actions and Itemize, and commit with Close on success.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 71,
+      "line_end": 77,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SavedCase",
+      "reason": ""
+    },
+    {
+      "description": "Successful results identify the affected parent, return newly created children, totals and a nonempty confirmation summary.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 76,
+      "line_end": 79,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SavedCase",
+      "reason": ""
+    },
+    {
+      "description": "Preserve other accounts, reports, and parent lines; do not submit, delete, copy, recall, sign in, or close the browser on any branch.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 24,
+      "line_end": 28,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeEffects, TargetFrame, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Never navigate away from the current report.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 24,
+      "line_end": 26,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeEffects, TargetFrame, Contract",
+      "reason": "Source lines 1054-1057 call page.go_back after persistence, so the implementation may violate this formal promise."
+    },
+    {
+      "description": "The exact target among duplicate date-and-merchant parent lines is unspecified by the description.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 67,
+      "line_end": 70,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The description supplies no tie-breaking rule; source lines 729-737 choose a preferred category and fresh parent. Chosen permits any matching top-level parent."
+    },
+    {
+      "description": "The instruction to consume all Remaining conflicts with support for later calls on a partially itemized parent.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 73,
+      "line_end": 75,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Lines 45-48 explicitly support later additions. The contract conserves amounts and prevents over-itemization but permits a positive remaining balance after a successful partial batch."
+    },
+    {
+      "description": "Map folio charge descriptions, including mandatory service charges, to the intended subcategory.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 86,
+      "line_end": 103,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The verb receives chosen subcategories, not folio charge descriptions or evidence that a service charge is mandatory; that caller judgment cannot be checked from this request."
+    },
+    {
+      "description": "Treat provided batch entries as one invocation and allow repeated invocations for newly discovered items.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/itemize_hotel_expense.py",
+      "line_start": 180,
+      "line_end": 200,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Request, TargetMutation",
+      "reason": "The model uses the normalized batch; legacy single-entry inputs correspond to a one-element sequence."
+    },
+    {
+      "description": "Represent amounts as positive integer minor units and reject over-itemization.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 39,
+      "line_end": 41,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Requires, TargetMutation",
+      "reason": "This is a domain abstraction for decimal strings and Remaining, not a claim that the Python implementation validates or parses them this way."
+    },
+    {
+      "description": "Require a fresh saved child for every requested entry before reporting success.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__itemize_hotel/ParameterizedDescription.txt",
+      "line_start": 76,
+      "line_end": 79,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SavedCase",
+      "reason": "Source lines 1122-1138 can return success after dialog closure even if its later child-row polling finds none; the formal promise is stronger than that observed implementation path."
+    }
+  ],
+  "assumptions": [
+    "Request.entries is the normalized batch; a legacy single-entry request maps to one Entry.",
+    "Dates and merchants are already normalized to their displayed grid values; date parsing and whitespace trimming are outside the abstract state.",
+    "Money is modeled in exact minor units in the parent's original transaction currency.",
+    "A selected parent is a top-level line; children are stored under their actual parent and cannot be selected as parents."
+  ],
+  "unresolved": [
+    "The description does not define a tie-breaker for duplicate top-level lines with the same date and merchant.",
+    "The 'consume Remaining' step and supported later partial additions do not establish whether every successful batch must bring Remaining to zero.",
+    "Folio charge semantics, including mandatory versus discretionary service charges, are unavailable to the verb.",
+    "The source's page.go_back after successful persistence conflicts with the no-navigation promise.",
+    "The source may report success without observed child rows after a dialog closes; persisted-child confirmation is therefore not runtime-verified by that path.",
+    "Runtime exceptions and partially committed batches lack a complete result contract in the source; Failed permits a prefix of target-only additions."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

@@ -1,0 +1,189 @@
+{
+  "scope": "One guided assistant browser run; authentication setup excluded; no independent-agent benchmark",
+  "task": {
+    "source": "Principal",
+    "delete": "note.txt",
+    "preserve": "keep.txt"
+  },
+  "actions": [
+    {
+      "id": "a01",
+      "action": "click",
+      "locator": "role=button[name='Acknowledge']",
+      "purpose": "Dismiss initial database notice",
+      "result": "succeeded"
+    },
+    {
+      "id": "a02",
+      "action": "click",
+      "locator": "role=button[name='note.txt']",
+      "purpose": "Select task target",
+      "result": "succeeded"
+    },
+    {
+      "id": "a03",
+      "action": "press",
+      "key": "Delete",
+      "purpose": "Open deletion confirmation",
+      "result": "succeeded"
+    },
+    {
+      "id": "a04",
+      "action": "click",
+      "locator": "role=button[name='Cancel']",
+      "purpose": "Cancel the proposed deletion",
+      "result": "succeeded"
+    },
+    {
+      "id": "a05",
+      "action": "press",
+      "key": "Delete",
+      "purpose": "Reopen confirmation for selected note.txt",
+      "result": "succeeded",
+      "observed_outcome": "No dialog opened: Cancel had cleared selection; successful key dispatch was not task progress."
+    },
+    {
+      "id": "a06",
+      "action": "click",
+      "locator": "role=button[name='note.txt']",
+      "purpose": "Reselect target because cancellation cleared selection",
+      "result": "succeeded"
+    },
+    {
+      "id": "a07",
+      "action": "press",
+      "key": "Delete",
+      "purpose": "Open confirmation after reselection",
+      "result": "succeeded"
+    },
+    {
+      "id": "a08",
+      "action": "click",
+      "locator": "role=button[name='Confirm-Delete']",
+      "purpose": "Confirm deletion of note.txt only",
+      "result": "succeeded"
+    }
+  ],
+  "trace": {
+    "action_id": "a08",
+    "clicks": [
+      {
+        "action_id": "a01",
+        "at": "2026-10-23T21:46:24.568Z",
+        "monotonic_ms": 38083.79999999702,
+        "target": {
+          "aria_label": "Acknowledge",
+          "id": "",
+          "role": null,
+          "tag": "button",
+          "text": "ACKNOWLEDGE",
+          "title": "Acknowledge"
+        },
+        "trusted": true
+      },
+      {
+        "action_id": "a02",
+        "at": "2026-10-23T21:46:24.856Z",
+        "monotonic_ms": 38372,
+        "target": {
+          "aria_label": "note.txt",
+          "id": "bm90ZS50eHQ=",
+          "role": "button",
+          "tag": "a",
+          "text": "description\n\nnote.txt\n\n4.0 KB\n\n6 minutes ago",
+          "title": null
+        },
+        "trusted": true
+      },
+      {
+        "action_id": "a04",
+        "at": "2026-10-23T21:46:43.536Z",
+        "monotonic_ms": 57051.70000000298,
+        "target": {
+          "aria_label": "Cancel",
+          "id": "",
+          "role": null,
+          "tag": "button",
+          "text": "CANCEL",
+          "title": "Cancel"
+        },
+        "trusted": true
+      },
+      {
+        "action_id": "a06",
+        "at": "2026-10-23T21:46:53.031Z",
+        "monotonic_ms": 66547.29999999702,
+        "target": {
+          "aria_label": "note.txt",
+          "id": "bm90ZS50eHQ=",
+          "role": "button",
+          "tag": "a",
+          "text": "description\n\nnote.txt\n\n4.0 KB\n\n6 minutes ago",
+          "title": null
+        },
+        "trusted": true
+      },
+      {
+        "action_id": "a08",
+        "at": "2026-10-23T21:47:11.080Z",
+        "monotonic_ms": 84596.20000000298,
+        "target": {
+          "aria_label": "Confirm-Delete",
+          "id": "",
+          "role": null,
+          "tag": "button",
+          "text": "DELETE",
+          "title": "Delete"
+        },
+        "trusted": true
+      }
+    ],
+    "coverage": "Selected same-origin resource fetches and capture-phase click events in this document only.",
+    "dropped": 0,
+    "errors": [],
+    "events": [
+      {
+        "action_id_at_start": "a08",
+        "body": "{\"succeeded\":[{\"source\":\"Principal\",\"path\":\"/note.txt\"}],\"failed\":[]}",
+        "body_capture": "supported",
+        "finished": {
+          "at": "2026-10-23T21:47:11.089Z",
+          "monotonic_ms": 84604.79999999702
+        },
+        "method": "DELETE",
+        "request_body": "[{\"source\":\"Principal\",\"path\":\"/note.txt\"}]",
+        "request_id": 1,
+        "started": {
+          "at": "2026-10-23T21:47:11.081Z",
+          "monotonic_ms": 84596.79999999702
+        },
+        "status": 200,
+        "truncated": false,
+        "url": "/api/resources/bulk"
+      },
+      {
+        "action_id_at_start": "a08",
+        "body": "{\"name\":\"files\",\"size\":4096,\"modified\":\"2026-10-23T21:47:11.08352201Z\",\"type\":\"directory\",\"hidden\":false,\"hasPreview\":false,\"files\":[{\"name\":\"keep.txt\",\"size\":4096,\"modified\":\"2026-10-23T21:39:55.611156002Z\",\"type\":\"text/plain\",\"hidden\":false,\"hasPreview\":true}],\"path\":\"/\",\"source\":\"Principal\"}",
+        "body_capture": "supported",
+        "finished": {
+          "at": "2026-10-23T21:47:11.094Z",
+          "monotonic_ms": 84610.20000000298
+        },
+        "method": "GET",
+        "request_body": null,
+        "request_id": 2,
+        "started": {
+          "at": "2026-10-23T21:47:11.090Z",
+          "monotonic_ms": 84606
+        },
+        "status": 200,
+        "truncated": false,
+        "url": "/api/resources?path=%2F&source=Principal"
+      }
+    ],
+    "installed_at": "2026-10-23T21:46:24.198Z",
+    "run_id": "filebrowser-ui-20261023",
+    "schema_version": 1
+  }
+}
+

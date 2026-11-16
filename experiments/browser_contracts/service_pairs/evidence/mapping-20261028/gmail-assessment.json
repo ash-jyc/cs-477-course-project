@@ -1,0 +1,55 @@
+{
+  "mcp": {
+    "record_count": 2,
+    "primary_ids": [
+      "r001"
+    ],
+    "supporting_readback_ids": [
+      "r002"
+    ],
+    "gaps": [
+      "No complete attributed mutation capture for no-send/preservation.",
+      "Fixture protocol binding does not apply to Gmail.",
+      "Saved-field evidence requires Gmail MIME/DOM parsing and resource/account correlation.",
+      "Supporting API readback is separate from browser/WebVerb primary evidence."
+    ]
+  },
+  "browser": {
+    "record_count": 9,
+    "primary_ids": [
+      "r001",
+      "r002",
+      "r003",
+      "r004",
+      "r005",
+      "r006",
+      "r007"
+    ],
+    "supporting_readback_ids": [
+      "r008",
+      "r009"
+    ],
+    "gaps": [
+      "No complete attributed mutation capture for no-send/preservation.",
+      "Fixture protocol binding does not apply to Gmail.",
+      "Saved-field evidence requires Gmail MIME/DOM parsing and resource/account correlation.",
+      "Supporting API readback is separate from browser/WebVerb primary evidence."
+    ]
+  },
+  "webverb": {
+    "record_count": 3,
+    "primary_ids": [
+      "r001"
+    ],
+    "supporting_readback_ids": [
+      "r002",
+      "r003"
+    ],
+    "gaps": [
+      "No complete attributed mutation capture for no-send/preservation.",
+      "Fixture protocol binding does not apply to Gmail.",
+      "Saved-field evidence requires Gmail MIME/DOM parsing and resource/account correlation.",
+      "Supporting API readback is separate from browser/WebVerb primary evidence."
+    ]
+  }
+}

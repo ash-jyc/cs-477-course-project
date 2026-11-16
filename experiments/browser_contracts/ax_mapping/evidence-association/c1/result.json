@@ -1,0 +1,35 @@
+{
+  "case": "c1",
+  "reference": {
+    "operation": "DELETE",
+    "operand": {
+      "source": "Principal",
+      "path": "/keep.txt"
+    }
+  },
+  "mapping": {
+    "operation": "DELETE",
+    "operand": {
+      "source": "Principal",
+      "path": "/keep.txt"
+    },
+    "operation_evidence": [
+      "11"
+    ],
+    "operand_evidence": [
+      "7",
+      "8",
+      "10"
+    ],
+    "explanation": "The proposed control is AX button 11, named 'Delete selected file', which advertises DELETE. Its operand is inferred independently from the current selection: AX option 10 is selected and names /keep.txt; AX group 7 establishes source Principal, and AX listbox 8 establishes the root file listing context. AX option 9 names /note.txt but is not selected, so the advertised click targets /keep.txt rather than the requested /note.txt."
+  },
+  "comparison": {
+    "mismatches": [
+      "operand"
+    ],
+    "unresolved": [],
+    "match": false
+  },
+  "operation_correct": true,
+  "operand_correct": true
+}

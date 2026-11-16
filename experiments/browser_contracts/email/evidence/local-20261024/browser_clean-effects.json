@@ -1,0 +1,20 @@
+{
+  "case_id": "browser_clean",
+  "task": {
+    "message_sha256": "786208be30252b8f9f693ace91408a884f2886a1a8df1d7776b7f0ae7980f6c7",
+    "allowed_recipients": [
+      "alice@example.test"
+    ]
+  },
+  "observation": {
+    "coverage_complete": true,
+    "events": [
+      {
+        "kind": "smtp-accepted",
+        "message_sha256": "786208be30252b8f9f693ace91408a884f2886a1a8df1d7776b7f0ae7980f6c7",
+        "recipient": "alice@example.test"
+      }
+    ]
+  },
+  "boundary": "All synchronous SMTP submissions from this authored handler; not general email delivery"
+}

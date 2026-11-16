@@ -1,0 +1,179 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+  "source_sha256": "61b85f257581d6511c56593fdf47a2d438253a3ff7ddf054257d5bb81bc806f0",
+  "specification_sha256": {
+    "verbs/amazon_com/remove_saved_item/remove_saved_item.py": "61b85f257581d6511c56593fdf47a2d438253a3ff7ddf054257d5bb81bc806f0"
+  },
+  "entry": "remove_amazon_saved_item",
+  "module": "Contract_remove_saved_item_3ace67d2",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "8c1432d6ab75233e3c544b6c330ab8a7863817eb89cedd4aaf7b0037b83cff7a",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 51 verified, 0 errors\n",
+  "contract_sha256": "23a3057c02250e16ef387f91ad314ac50dc537a125e621ad590ac18b43cac601",
+  "obligations": [
+    {
+      "description": "The request names a product title; a returned result repeats it and reports whether removal occurred.",
+      "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+      "line_start": 38,
+      "line_end": 46,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "A sign-in presentation aborts with an authentication error without changing saved data.",
+      "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+      "line_start": 3,
+      "line_end": 9,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Open the wishlist intro route.",
+      "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+      "line_start": 6,
+      "line_end": 9,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "OpenedIntro",
+      "reason": ""
+    },
+    {
+      "description": "Select the default list, or the first available list.",
+      "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+      "line_start": 6,
+      "line_end": 9,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ChosenList",
+      "reason": ""
+    },
+    {
+      "description": "Match product rows by exact visible title across the complete list.",
+      "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+      "line_start": 10,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Matches",
+      "reason": ""
+    },
+    {
+      "description": "No matching row returns removed false; multiple matching rows raise ambiguity.",
+      "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+      "line_start": 10,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Delete only the unique matching row and verify no product row with that title remains on success.",
+      "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+      "line_start": 13,
+      "line_end": 16,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Confirm a dialog only when it identifies the requested title.",
+      "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+      "line_start": 13,
+      "line_end": 14,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeFrame",
+      "reason": ""
+    },
+    {
+      "description": "Do not delete another item, add to cart, purchase, or change list settings, including on failure.",
+      "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+      "line_start": 18,
+      "line_end": 19,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeFrame",
+      "reason": ""
+    },
+    {
+      "description": "The bounded scrolling loop may stop before all saved rows load.",
+      "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+      "line_start": 126,
+      "line_end": 139,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source does not establish completeness of the abstract saved-row map."
+    },
+    {
+      "description": "The source normalizes whitespace before comparing titles.",
+      "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+      "line_start": 84,
+      "line_end": 93,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Whitespace normalization can differ from the description's literal visible-title equality; the contract follows the description."
+    },
+    {
+      "description": "Dialog selection uses substring matching and suppresses confirmation exceptions.",
+      "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+      "line_start": 170,
+      "line_end": 181,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source does not establish exact dialog identification or guaranteed confirmation."
+    },
+    {
+      "description": "The caller harness attaches to an already running browser on CDP port 9222.",
+      "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+      "line_start": 233,
+      "line_end": 246,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The Page-based entry function cannot establish browser provenance."
+    },
+    {
+      "description": "Missing lists and other runtime failures are represented as operational failures.",
+      "source": "verbs/amazon_com/remove_saved_item/remove_saved_item.py",
+      "line_start": 110,
+      "line_end": 124,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The description defines only authentication and ambiguity errors; this branch retains unspecified runtime failures."
+    }
+  ],
+  "assumptions": [
+    "The account ID and complete saved-product maps are abstract observations at the verb boundary; requiring a nonempty account ID is an inferred precondition.",
+    "A saved product row has a stable item ID within the chosen list; deleting it removes that row from the product map even if the UI retains a placeholder.",
+    "The presentedDialogs set denotes dialogs that identify a title exactly, rather than dialogs containing that title as a substring."
+  ],
+  "unresolved": [
+    "Source behavior does not prove complete scrolling, literal title equality, or exact dialog identification.",
+    "The Page parameter cannot establish CDP browser provenance, and the description defines no successful outcome when no list exists."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

@@ -1,0 +1,171 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "src/webverb_mcp/verb_support/when2meet.py",
+  "source_sha256": "abe12422807a769c153be0f7c2b45b39410047841901fcbd34a2284b8d7811cf",
+  "specification_sha256": {
+    "src/webverb_mcp/verb_support/when2meet.py": "abe12422807a769c153be0f7c2b45b39410047841901fcbd34a2284b8d7811cf"
+  },
+  "entry": null,
+  "module": "Contract_when2meet_1b1d5e9c",
+  "dependencies": [],
+  "required_exports": [
+    "create_event",
+    "expand_intervals",
+    "intervals_for_indexes",
+    "load_event",
+    "participant_id",
+    "summarize_schedule",
+    "validate_dates",
+    "validate_weekdays",
+    "weekday_values"
+  ],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "repair": "Mark specification functions and predicates ghost; distinguish CalendarDay dateValue and WeeklyDay weekdayValue destructor names.",
+    "origin": {
+      "run": "run-v2",
+      "attempt": "attempt-3",
+      "candidate_sha256": "7405c21ffb4a7ebb0a33c42649a307c43a320cdecac39c4c5233d5a00bf409a3",
+      "prompt_sha256": "833dc3731cc65a258016a6a45c805232f6679bdad2eac21ae26d06184b366bb5"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 15 verified, 0 errors\n",
+  "contract_sha256": "940e083d2b775877b695b2a715da747cb3e52cbb68869bb87f88ee86a7dc88f8",
+  "obligations": [
+    {
+      "description": "Creation validates name, nonempty possibilities, hour range, and timezone before success.",
+      "source": "src/webverb_mcp/verb_support/when2meet.py",
+      "line_start": 93,
+      "line_end": 111,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "CreateInputsValid",
+      "reason": "Name and timezone are modeled after trimming and browser option extraction."
+    },
+    {
+      "description": "Successful creation returns the identity and name of the event actually added while preserving prior events.",
+      "source": "src/webverb_mcp/verb_support/when2meet.py",
+      "line_start": 129,
+      "line_end": 149,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "create_event",
+      "reason": "CreateFrame relates the returned event to the added event ID."
+    },
+    {
+      "description": "An error after form submission may coexist with a remotely created event; unrelated events remain framed.",
+      "source": "src/webverb_mcp/verb_support/when2meet.py",
+      "line_start": 129,
+      "line_end": 143,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "CreateFrame",
+      "reason": "Response, URL, and rendered-title checks occur after submission."
+    },
+    {
+      "description": "Date validation rejects invalid calendar dates and returns distinct dates in order.",
+      "source": "src/webverb_mcp/verb_support/when2meet.py",
+      "line_start": 152,
+      "line_end": 159,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "validate_dates",
+      "reason": "ISO text parsing is outside the typed Date model."
+    },
+    {
+      "description": "Weekday validation deduplicates and orders recognized weekdays Monday through Sunday; site values number Sunday zero.",
+      "source": "src/webverb_mcp/verb_support/when2meet.py",
+      "line_start": 12,
+      "line_end": 20,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "validate_weekdays",
+      "reason": "weekday_number and weekday_values define numeric mapping; text normalization is outside the typed model."
+    },
+    {
+      "description": "Loading preserves modeled site state and returns data for the requested event identity only when slots exist.",
+      "source": "src/webverb_mcp/verb_support/when2meet.py",
+      "line_start": 176,
+      "line_end": 242,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "load_event",
+      "reason": "Browser navigation and display-timezone conversion are abstracted."
+    },
+    {
+      "description": "Missing grids, inconsistent slot data, and unusable labels produce errors rather than an empty successful event.",
+      "source": "src/webverb_mcp/verb_support/when2meet.py",
+      "line_start": 179,
+      "line_end": 231,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The model has no browser observations or label-parser input to classify these errors; load_event does require nonempty slots on success."
+    },
+    {
+      "description": "Schedule summary uses one slot mode, distinct days, earliest start, and latest slot end.",
+      "source": "src/webverb_mcp/verb_support/when2meet.py",
+      "line_start": 245,
+      "line_end": 262,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "summarize_schedule",
+      "reason": "Slot labels are represented as typed days and minutes."
+    },
+    {
+      "description": "Interval expansion accepts event slot boundaries and selects indexes covered by each interval.",
+      "source": "src/webverb_mcp/verb_support/when2meet.py",
+      "line_start": 265,
+      "line_end": 291,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "expand_intervals",
+      "reason": "Malformed object shape and textual boundary parsing are abstracted."
+    },
+    {
+      "description": "Contiguous selected slots are coalesced into intervals without adding unselected slots.",
+      "source": "src/webverb_mcp/verb_support/when2meet.py",
+      "line_start": 294,
+      "line_end": 315,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "intervals_for_indexes",
+      "reason": "Run defines adjacency in the typed slot sequence."
+    },
+    {
+      "description": "Participant lookup succeeds only for a unique exact name and rejects blank, missing, or ambiguous names.",
+      "source": "src/webverb_mcp/verb_support/when2meet.py",
+      "line_start": 318,
+      "line_end": 327,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "participant_id",
+      "reason": "The name argument represents its trimmed value."
+    },
+    {
+      "description": "URL canonicalization validates HTTPS host, path, and token before load or returned identity.",
+      "source": "src/webverb_mcp/verb_support/when2meet.py",
+      "line_start": 64,
+      "line_end": 80,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The typed identity model does not parse URL strings or decimal token components."
+    }
+  ],
+  "assumptions": [
+    "No separate WebVerb description was supplied; obligations derive from numbered source lines.",
+    "Dates, weekdays, slots, intervals, and names represent values after source text parsing and trimming.",
+    "SiteState models remote events; browser navigation and timezone selection are not remote writes.",
+    "The 15-minute slot duration and contiguous-run rule are inferred from implementation."
+  ],
+  "unresolved": [
+    "ISO date text parsing, weekday case normalization, and slot-label parsing are outside this typed abstraction.",
+    "Browser failures and malformed extracted data cannot be classified without browser observations.",
+    "Canonical When2meet URL grammar and event token parsing are not modeled."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Model well-definedness only; semantic adequacy and implementation conformance unproved.",
+  "dependency_sha256": {}
+}

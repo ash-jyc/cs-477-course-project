@@ -1,0 +1,152 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/mail_google_com/update_draft/update_gmail_draft.py",
+  "source_sha256": "3c1f0b61ebde553a915a557958e5a76c00392b616de93b03b927447446a047e5",
+  "specification_sha256": {
+    "verbs/google_com/mail_google_com/update_draft/update_gmail_draft.py": "3c1f0b61ebde553a915a557958e5a76c00392b616de93b03b927447446a047e5",
+    "verbs/google_com/mail_google_com/update_draft/ParameterizedDescription.txt": "faac700fbea3f45504901dff647019efcb0a785e32268433048d154d96b7f9d8"
+  },
+  "entry": "update_gmail_draft",
+  "module": "Contract_update_gmail_draft_37eb090b",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "9f3597105a9c7f144f080fd251331597c63e162e2859329a8a4430666c0f014b",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 40 verified, 0 errors\n",
+  "contract_sha256": "c888c23197bfac02ae05ba1a0a0e74803e77e7f4e0156834bef1714f057f0f9a",
+  "obligations": [
+    {
+      "description": "Validate the Gmail draft URL and distinguish invalid URL, authentication, and missing editable draft errors.",
+      "source": "verbs/google_com/mail_google_com/update_draft/ParameterizedDescription.txt",
+      "line_start": 20,
+      "line_end": 26,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidLink, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Require a nonempty To list and replacement subject, matching request validation.",
+      "source": "verbs/google_com/mail_google_com/update_draft/update_gmail_draft.py",
+      "line_start": 368,
+      "line_end": 372,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "GoodInput, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Replace all three complete recipient sets, subject, and body without stale content on success.",
+      "source": "verbs/google_com/mail_google_com/update_draft/ParameterizedDescription.txt",
+      "line_start": 27,
+      "line_end": 28,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Desired, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Abort on a rejected supplied address without saving a substituted draft.",
+      "source": "verbs/google_com/mail_google_com/update_draft/ParameterizedDescription.txt",
+      "line_start": 28,
+      "line_end": 30,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Rejected, NoSave, Contract",
+      "reason": "The rejected set abstracts Gmail's recipient acceptance observation."
+    },
+    {
+      "description": "Save and close, reopen the same draft, inspect its persisted contents, and close it again.",
+      "source": "verbs/google_com/mail_google_com/update_draft/ParameterizedDescription.txt",
+      "line_start": 31,
+      "line_end": 32,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SavedVerified, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Return only subject, deduplicated combined recipients, an absolute permalink for the affected draft, and an updated flag based on prior content.",
+      "source": "verbs/google_com/mail_google_com/update_draft/ParameterizedDescription.txt",
+      "line_start": 33,
+      "line_end": 35,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Combined, CanonicalUrl, SameBefore, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Never send, discard, attach, insert links or Drive files, enable confidential mode, or add a signature, including on failure.",
+      "source": "verbs/google_com/mail_google_com/update_draft/ParameterizedDescription.txt",
+      "line_start": 36,
+      "line_end": 37,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeEffects, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Preserve every other draft and keep all modeled actions scoped to the selected account and draft.",
+      "source": "verbs/google_com/mail_google_com/update_draft/ParameterizedDescription.txt",
+      "line_start": 36,
+      "line_end": 37,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Target, Frame, SafeEffects, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Exact body persistence and updated=false for every identical supplied value are not enforced by the source's comparison: it strips trailing whitespace and blank lines.",
+      "source": "verbs/google_com/mail_google_com/update_draft/update_gmail_draft.py",
+      "line_start": 328,
+      "line_end": 330,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source compares normalized bodies at lines 384-386 and 444-445, while the description promises exact body values."
+    },
+    {
+      "description": "Exact recipient spelling is not verified by the source, which compares case-insensitive recipient sets.",
+      "source": "verbs/google_com/mail_google_com/update_draft/update_gmail_draft.py",
+      "line_start": 433,
+      "line_end": 440,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The description says exact recipients; the implementation lowercases addresses before verification."
+    },
+    {
+      "description": "The returned permalink may identify a different account when the active account is not Gmail slot 0.",
+      "source": "verbs/google_com/mail_google_com/update_draft/update_gmail_draft.py",
+      "line_start": 451,
+      "line_end": 456,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source uses the fixed /u/0/ base at line 84; the modeled permalink is tied to the active account slot."
+    }
+  ],
+  "assumptions": [
+    "DraftLink fields are the parsed representation of the supplied URL; ValidLink binds them to its raw string.",
+    "The State account and slot identify the existing browser profile; rejected records Gmail's observed address rejection.",
+    "Desired and SameBefore use exact string equality to represent the description's exact-value promise. The source's normalization differences are reported as unresolved.",
+    "RuntimeFailure covers other observed failures such as save or verification errors; the frame and forbidden-effect conditions still apply."
+  ],
+  "unresolved": [
+    "Source body normalization can report success and updated=false despite trailing whitespace differences.",
+    "Source recipient verification ignores case differences, so exact recipient spelling is unverified.",
+    "The fixed /u/0/ return URL is not proven to reference the affected draft in another account slot."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

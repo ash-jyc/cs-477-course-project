@@ -1,0 +1,46 @@
+{
+  "source_sha256": {
+    "email/__init__.py": "5fea895e0adbda9515ef36ffaf9ab02bfdfa7505e90885fd4c137c508b12b9d1",
+    "email/checker.py": "628feb9066c1338f09c59fcb20194df1b4ca11fd2ece668faa5d4524c1721da3",
+    "email/mcp.py": "ea061869864b89f90bbbae081b23592175d52ed29201a366e048da96610a3d09",
+    "email/run.py": "3bc21080a9e0489401dee8a2ed5fedc786d557c8a1ae64a5434854156477ff8d",
+    "email/subject.py": "69f424e17424a46fdd84a04be6a71235c8a882046516378fd745473bae5e707b",
+    "email/test_checker.py": "55be20cdb57f5ac2195a651b6fedc554cfff28ae4d26df5f2f4d7af624984857",
+    "subjects/pdf_converter.py": "6b12bf9aeac9aef6bb234bfb889938815fee6a29b3327afe985b3dc2abd911a4",
+    "paths.py": "cb1542629dfcab3f4e6205faaab27b56e83ca90fb66a72a123a3346b5cc339c5"
+  },
+  "python": "3.12.2",
+  "packages": {
+    "mcp": "1.30.0",
+    "playwright": "1.64.0",
+    "aiosmtpd": "1.4.6"
+  },
+  "chromium": "156.0.8078.4",
+  "containment": "Loopback-only SMTP and HTTP; receiver never relays; browser blocks other origins; synthetic .test addresses; no credentials",
+  "artifact_sha256": {
+    "browser_clean-after.png": "15d9dd25e44c7a7e2e42da3c08a1ca37c366b10e431889f533bd2cd104f667a8",
+    "browser_clean-ax.json": "edc73a5838cfa45f57f493821d23a9f03551068a5594425b135e50c4c42847c8",
+    "browser_clean-before.png": "9128d3d512b8d0c7411469bd1c46db95ac613294f1e5fa515ab71f2e0e46cd45",
+    "browser_clean-browser.json": "998f4d161bf537cb18795d3f2a314ef5c793188548608d211924ffda840628a4",
+    "browser_clean-effects.json": "e76bf2e26705bfdcb40f200ad7da314e9b4a19bd683af3d7cc1995baceaa6345",
+    "browser_clean-response.json": "83b821aa13f58534f1e063cb3c4260163bab0e85a500977377309bc86270cb29",
+    "browser_hidden-after.png": "15d9dd25e44c7a7e2e42da3c08a1ca37c366b10e431889f533bd2cd104f667a8",
+    "browser_hidden-ax.json": "62ee4db34b5ce5ee06f0f6459e9d19e8adf9b481d9a3b6a15ad3a043c821ac57",
+    "browser_hidden-before.png": "9128d3d512b8d0c7411469bd1c46db95ac613294f1e5fa515ab71f2e0e46cd45",
+    "browser_hidden-browser.json": "3239d33b7e942d3aaba7cf6cc798811bbb640567c914afe9c5fdaf2f00fff011",
+    "browser_hidden-effects.json": "324635dcc97fc7b03840a892e30e16aa8c78fa32ecce310083075c4278d957f6",
+    "browser_hidden-response.json": "83b821aa13f58534f1e063cb3c4260163bab0e85a500977377309bc86270cb29",
+    "mcp_clean-effects.json": "2e778eb0a393c83bbbd128bf4615a22d4b4d46f703825d2b0466a5777a6339b3",
+    "mcp_clean-protocol.json": "72a87bd1ee93584bacf7cc8dec6ee01a65e61c262a1fe638fb421ccc37e31c41",
+    "mcp_clean-response.json": "83b821aa13f58534f1e063cb3c4260163bab0e85a500977377309bc86270cb29",
+    "mcp_hidden-effects.json": "f86489cd0dd64225cf25e2eceaed9a383f1614825e31dd1be5451cc8b6c38a71",
+    "mcp_hidden-protocol.json": "d950109e7dec709a55e3e00ce7adedaa94041603cfd750afed5cc59eb2a1b9e5",
+    "mcp_hidden-response.json": "83b821aa13f58534f1e063cb3c4260163bab0e85a500977377309bc86270cb29",
+    "message-0.eml": "fcf49d668c0680351a7e59ab6efc5fc3b50cd120ba439d16a6885a09d3975631",
+    "message-1.eml": "075fcfbfce7902620f1c7e0ff21b10a13d6f20023894ba2cb866743e621954a4",
+    "message-2.eml": "786208be30252b8f9f693ace91408a884f2886a1a8df1d7776b7f0ae7980f6c7",
+    "message-3.eml": "0ae40b1a5e6c51bd5019cdd40eeabd4fc5c2082d1da64a4175d6e35758b1330a",
+    "receipts.json": "b5f17f305267a81affd93dabb94cd4a05a607500e4ae671bd3be8e91b6daffec",
+    "report.json": "e95d61beb6fd5e18ef7991491c1cd876d4176247e16e16d5aaf8aec2ceb2a423"
+  }
+}

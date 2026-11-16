@@ -1,0 +1,203 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/teams_list_activity_mentions.py",
+  "source_sha256": "28fda270618c6cf8c47527b63a1bb865dfceb10cf3b499998afc4c096b16288a",
+  "specification_sha256": {
+    "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/teams_list_activity_mentions.py": "28fda270618c6cf8c47527b63a1bb865dfceb10cf3b499998afc4c096b16288a",
+    "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/ParameterizedDescription.txt": "0f18b59961642a9ae757dbc1af405ad1c380875cfe076e690b4cf4496baf3305"
+  },
+  "entry": "list_teams_activity_mentions",
+  "module": "Contract_teams_list_activity_mentions_b733fb32",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "a415f48bf72f36a32ca9498a0aaee9dd9d42cbf9f4e68b970cd07160d6e736d0",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 40 verified, 0 errors\n",
+  "contract_sha256": "47c6442e58e328c97a1061434ef9fd3b184ef98775692554fecdf1abee7bc9dc",
+  "obligations": [
+    {
+      "description": "Reject a nonpositive max_results before page effects.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/teams_list_activity_mentions.py",
+      "line_start": 354,
+      "line_end": 367,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "InvalidMax requires unchanged state and an empty effect trace."
+    },
+    {
+      "description": "Operate on the supplied signed-in page and account, preserving feed data and browser tab count.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/ParameterizedDescription.txt",
+      "line_start": 84,
+      "line_end": 89,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, Frame, AllowedEffects",
+      "reason": "Page and account identities are bound; modeled feed data and tab count are framed."
+    },
+    {
+      "description": "Reach Teams on the supplied page, accepting the cloud.microsoft redirect; dismiss a blocking web-app dialog when present.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 14,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "TeamsUrl, UiTransition, AllowedEffects",
+      "reason": "Teams navigation is constrained, and dialog dismissal is permitted, but the model has no observation of dialog presence to require dismissal conditionally."
+    },
+    {
+      "description": "Select Activity when necessary and finish on its surface.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "UiTransition, Successful",
+      "reason": "An initially unselected Activity tab requires a selection effect; successful state has Activity selected."
+    },
+    {
+      "description": "Apply the Mentions chip when available and report whether it is on.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 25,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "UiTransition, Successful",
+      "reason": "An unpressed chip requires exactly one toggle; a missing chip selects the unfiltered feed in the abstract outcome."
+    },
+    {
+      "description": "The built-in filtered feed contains direct user mentions and excludes group-only mentions.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/ParameterizedDescription.txt",
+      "line_start": 91,
+      "line_end": 98,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidFeedPair, ActiveFeed",
+      "reason": "Filtered entries are tagged Direct and correspond by identity to entries in the account feed."
+    },
+    {
+      "description": "Return at most max_results entries in most-recent-first order.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/ParameterizedDescription.txt",
+      "line_start": 5,
+      "line_end": 6,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Successful, ValidFeed",
+      "reason": "The result is the capped prefix of the active feed ordered by position."
+    },
+    {
+      "description": "Resolve the actor from avatar display name, then the first known action token in the title, then the whole title.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/ParameterizedDescription.txt",
+      "line_start": 59,
+      "line_end": 65,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidActor, Actor, MentionOf",
+      "reason": "The action index is the earliest positive matching token position; avatar name takes precedence. Actor guards its slice for all inputs."
+    },
+    {
+      "description": "Format channel and direct-chat sources and preserve other location labels.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/ParameterizedDescription.txt",
+      "line_start": 66,
+      "line_end": 74,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PlaceLabel, MentionOf",
+      "reason": "Location variants encode the parsed DOM shape and specified output formats."
+    },
+    {
+      "description": "Collapse preview whitespace and return the displayed timestamp.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/ParameterizedDescription.txt",
+      "line_start": 75,
+      "line_end": 79,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "JoinWords, MentionOf",
+      "reason": "Preview words are joined with single spaces; the observed timestamp is copied."
+    },
+    {
+      "description": "Echo max_results and mention count and report observed feed size, including zero for an empty feed.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/ParameterizedDescription.txt",
+      "line_start": 80,
+      "line_end": 82,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Successful, MaxObserved",
+      "reason": "Result fields are bound to the request, returned sequence, and maximum observed aria-setsize."
+    },
+    {
+      "description": "Never open entries or row menus, navigate to conversations, modify content, open a tab, log in, or close the browser.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/ParameterizedDescription.txt",
+      "line_start": 84,
+      "line_end": 89,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AllowedEffects, Frame",
+      "reason": "Forbidden actions are excluded from the effect trace on every outcome; feed data and tab count remain unchanged."
+    },
+    {
+      "description": "Use the already signed-in user browser and leave it open.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/ParameterizedDescription.txt",
+      "line_start": 100,
+      "line_end": 104,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, AllowedEffects, Frame",
+      "reason": "The existing page and account are bound; login and browser close are excluded."
+    },
+    {
+      "description": "The implementation does not verify the Mentions chip state after clicking and cannot clear an active filter if the chip is unavailable.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/teams_list_activity_mentions.py",
+      "line_start": 277,
+      "line_end": 305,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "Successful",
+      "reason": "The description-level filter-state guarantee may fail at runtime."
+    },
+    {
+      "description": "Bounded scrolling or extraction failures can leave top positions uncollected.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/teams_list_activity_mentions.py",
+      "line_start": 395,
+      "line_end": 444,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "Successful",
+      "reason": "The source stops after bounded or failed scrolling and may return fewer than the described top entries."
+    },
+    {
+      "description": "Browser, navigation, feed-wait, or DOM exceptions may occur after partial page effects.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__activity_mentions/teams_list_activity_mentions.py",
+      "line_start": 369,
+      "line_end": 398,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "Contract",
+      "reason": "The description supplies no stable typed outcome or rollback semantics for these runtime exceptions."
+    }
+  ],
+  "assumptions": [
+    "FeedPair is a snapshot of the signed-in account's Teams Activity feed; sequence order corresponds to aria-posinset order.",
+    "FeedEntry text is the trimmed DOM observation. ChatWithYou represents a case-insensitive match of the raw chat label, and previewWords represent splitting raw preview text on whitespace.",
+    "The read-only clause permits the separately described Teams navigation and blocking-dialog dismissal as setup effects.",
+    "Requires binds the request to the existing page and account and assumes a well-formed modeled feed; max_results is validated inside Contract."
+  ],
+  "unresolved": [
+    "The model does not observe whether a blocking dialog appeared, so conditional dismissal is not fully formalized.",
+    "The source does not verify the Mentions chip's final pressed state and does not clear a preexisting filter when the chip is unavailable.",
+    "The bounded virtualized-feed scan may return fewer than the promised top entries.",
+    "Uncaught Playwright or DOM exceptions have no specified typed outcome or rollback behavior."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "submit_bindings",
+  "arguments": {
+    "mutation_ids": [
+      "r001"
+    ],
+    "snapshot_id": "r002",
+    "reason": ""
+  },
+  "call_id": "codex-step-01",
+  "source": "Native Codex structured final response; raw CLI JSONL retained"
+}

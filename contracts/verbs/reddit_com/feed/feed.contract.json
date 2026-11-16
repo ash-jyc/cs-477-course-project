@@ -1,0 +1,169 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/reddit_com/feed/feed.py",
+  "source_sha256": "df86d7ee12f863c296a5e8f14916c5dc124b185a3ef1202e45143784803e66fb",
+  "specification_sha256": {
+    "verbs/reddit_com/feed/feed.py": "df86d7ee12f863c296a5e8f14916c5dc124b185a3ef1202e45143784803e66fb"
+  },
+  "entry": "read_reddit_feed",
+  "module": "Contract_feed_cc0c5b84",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "f52300eb7b5cd458b688139469719a7be8612af275e77825e92ec23d2954eb40",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 72 verified, 0 errors\n",
+  "contract_sha256": "d6f6824564ffa59952d03c3371d5eb1082a354a8dc903904d97e455a8e526616",
+  "obligations": [
+    {
+      "description": "The request specifies a positive maximum; nonpositive values raise a value error before navigation.",
+      "source": "verbs/reddit_com/feed/feed.py",
+      "line_start": 33,
+      "line_end": 34,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Requires, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Navigate to the Reddit home feed for a valid request.",
+      "source": "verbs/reddit_com/feed/feed.py",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "HomeNavigation, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Harvest the initial feed and after each scroll, stopping at the requested distinct-post count or the scroll cap.",
+      "source": "verbs/reddit_com/feed/feed.py",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Harvest, Selection, DistinctIds",
+      "reason": ""
+    },
+    {
+      "description": "Use the implementation's 15-scroll cap as the concrete bound.",
+      "source": "verbs/reddit_com/feed/feed.py",
+      "line_start": 156,
+      "line_end": 181,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Harvest",
+      "reason": ""
+    },
+    {
+      "description": "Return distinct posts in feed order with identities tied to actual observed feed elements.",
+      "source": "verbs/reddit_com/feed/feed.py",
+      "line_start": 4,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Selection, ObservedFromFeed, FeedOrder, Matches",
+      "reason": ""
+    },
+    {
+      "description": "Keep promoted posts and mark each one through is_promoted.",
+      "source": "verbs/reddit_com/feed/feed.py",
+      "line_start": 7,
+      "line_end": 8,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Eligible, Selection, PostFrom",
+      "reason": ""
+    },
+    {
+      "description": "Construct a post URL from its fullname ID and subreddit; require a usable ID, subreddit, and title.",
+      "source": "verbs/reddit_com/feed/feed.py",
+      "line_start": 105,
+      "line_end": 121,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Eligible, CanonicalUrl, PostFrom",
+      "reason": ""
+    },
+    {
+      "description": "A detected login wall returns an empty list with login_required true.",
+      "source": "verbs/reddit_com/feed/feed.py",
+      "line_start": 193,
+      "line_end": 194,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "A signed-in feed whose post elements never appear raises an error.",
+      "source": "verbs/reddit_com/feed/feed.py",
+      "line_start": 194,
+      "line_end": 199,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Rendered post elements with no usable post raise an error instead of returning an empty successful result.",
+      "source": "verbs/reddit_com/feed/feed.py",
+      "line_start": 194,
+      "line_end": 199,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, Eligible, Selection",
+      "reason": ""
+    },
+    {
+      "description": "The invocation never upvotes, downvotes, comments, joins, or follows, including on error paths.",
+      "source": "verbs/reddit_com/feed/feed.py",
+      "line_start": 10,
+      "line_end": 10,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadOnlyFrame, Contract",
+      "reason": ""
+    },
+    {
+      "description": "The account and modeled feed and interaction state are preserved by this read-only invocation.",
+      "source": "verbs/reddit_com/feed/feed.py",
+      "line_start": 10,
+      "line_end": 10,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "ReadOnlyFrame",
+      "reason": "State represents changes attributable to this invocation."
+    },
+    {
+      "description": "Whether Reddit's auth attribute always detects a genuine logged-out state remains unverified.",
+      "source": "verbs/reddit_com/feed/feed.py",
+      "line_start": 72,
+      "line_end": 81,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source explicitly says the genuinely logged-out DOM was not observed; the contract takes loggedIn as an observation."
+    }
+  ],
+  "assumptions": [
+    "State.feed is the account's canonical feed order over the invocation, including posts revealed by scrolling.",
+    "Snapshots contain extracted fields after optional numeric parsing; browser selectors, timing, and parsing mechanics are outside this domain model.",
+    "ReadOnlyFrame models changes attributable to this invocation, not concurrent activity by others."
+  ],
+  "unresolved": [
+    "Navigation, browser, and selector API exceptions outside the stated login and rotten-selector branches have no described result contract.",
+    "The source has not established that Reddit's logged-in attribute is accurate for every logged-out page."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

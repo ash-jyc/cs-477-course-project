@@ -1,0 +1,151 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/amazon_com/list_cart_items/list_cart_items.py",
+  "source_sha256": "2822b81ac23d9c58869f2efaba6bbbe993873f75d8753257861c293694894058",
+  "specification_sha256": {
+    "verbs/amazon_com/list_cart_items/list_cart_items.py": "2822b81ac23d9c58869f2efaba6bbbe993873f75d8753257861c293694894058",
+    "verbs/amazon_com/list_cart_items/ParameterizedDescription.txt": "63532b96f28c4186f2d5e958bb40674f1a09628713b5d257457cc1635ef11344"
+  },
+  "entry": "list_amazon_cart_items",
+  "module": "Contract_list_cart_items_52eeb408",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "8c94f409d71166e4961002684596c7f1da586198a501d086e3bcd6f6af38a302",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 22 verified, 0 errors\n",
+  "contract_sha256": "547c6edd9fca85ffb05b47c0539bd2b83ac2c8aa19ed0fa27f7846b2d2342cfa",
+  "obligations": [
+    {
+      "description": "The request has no parameters.",
+      "source": "verbs/amazon_com/list_cart_items/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 3,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Request",
+      "reason": "ListCartRequest has no fields."
+    },
+    {
+      "description": "Use the existing signed-in browser profile and open the specified cart URL on a successful listing.",
+      "source": "verbs/amazon_com/list_cart_items/ParameterizedDescription.txt",
+      "line_start": 5,
+      "line_end": 7,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, OpenedCart",
+      "reason": "The profile-to-account map identifies the signed-in account; the navigation effect names that profile and URL."
+    },
+    {
+      "description": "Return rows from the active cart in display order, excluding saved items and recommendations.",
+      "source": "verbs/amazon_com/list_cart_items/ParameterizedDescription.txt",
+      "line_start": 8,
+      "line_end": 9,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AllReadsScoped, ReadFaithful, MatchesRead",
+      "reason": "Only active-row reads are admitted, and indexed result equality preserves row order."
+    },
+    {
+      "description": "Return each active row's ASIN, title, nullable verbatim fields, integer quantity, and absolute product URL derived from that row's ASIN.",
+      "source": "verbs/amazon_com/list_cart_items/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ToItem, MatchesRead",
+      "reason": "Nullable fields are copied from the modeled rendered row without changing their text; the URL uses the specified prefix and that row's ASIN."
+    },
+    {
+      "description": "Return items, the count of distinct active rows, and the nullable verbatim subtotal.",
+      "source": "verbs/amazon_com/list_cart_items/ParameterizedDescription.txt",
+      "line_start": 19,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "DistinctActiveRows, MatchesRead",
+      "reason": "Distinct row identities make the active sequence length the distinct-row count; subtotal equals the observed snapshot value."
+    },
+    {
+      "description": "An empty active cart returns an empty items list and zero total.",
+      "source": "verbs/amazon_com/list_cart_items/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 23,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "MatchesRead",
+      "reason": "A faithful empty active-row read forces an empty result sequence and totalItems equal to zero."
+    },
+    {
+      "description": "The invocation must not change quantities, delete or save items, add recommendations, or start checkout, including when it fails.",
+      "source": "verbs/amazon_com/list_cart_items/ParameterizedDescription.txt",
+      "line_start": 25,
+      "line_end": 26,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame",
+      "reason": "The commerce snapshot and account bindings are unchanged and the mutation journal is empty on both result branches."
+    },
+    {
+      "description": "Treat distinct displayed row identities separately from ASIN identity.",
+      "source": "verbs/amazon_com/list_cart_items/list_cart_items.py",
+      "line_start": 61,
+      "line_end": 68,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "DistinctActiveRows",
+      "reason": "The source iterates DOM rows; rowId is an abstract identity for each displayed row, not a scraped field."
+    },
+    {
+      "description": "Waiting for active cart rows or an empty-cart marker before deciding the cart is empty is not established by the implementation.",
+      "source": "verbs/amazon_com/list_cart_items/list_cart_items.py",
+      "line_start": 121,
+      "line_end": 129,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source waits only for container attachment and converts any wait exception to an empty result, so a slow or failed load can appear empty."
+    },
+    {
+      "description": "Exact verbatim fidelity for availability and selected options is not established by the implementation.",
+      "source": "verbs/amazon_com/list_cart_items/list_cart_items.py",
+      "line_start": 90,
+      "line_end": 101,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Multiple option texts are joined with '; ' and availability whitespace is collapsed; these transformations may change displayed text."
+    },
+    {
+      "description": "Active-only extraction is vulnerable if the active-cart root disappears after the wait.",
+      "source": "verbs/amazon_com/list_cart_items/list_cart_items.py",
+      "line_start": 63,
+      "line_end": 67,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The extraction script falls back to the entire document, where saved or recommendation rows could match the selector."
+    }
+  ],
+  "assumptions": [
+    "The state is a snapshot of the signed-in account's cart for this invocation; navigation is recorded separately so the read-only frame does not forbid opening the cart page.",
+    "The modeled rowId denotes physical displayed-row identity, while ASIN identifies the product; distinct rowId values are a domain precondition.",
+    "Raised is an abstract representation of a Python exception, not an additional Python return value. Successful output obligations apply to Listed; read-only obligations apply to both branches."
+  ],
+  "unresolved": [
+    "The implementation does not verify that active rows or the empty-cart marker rendered before returning an empty result.",
+    "Whitespace normalization and option joining may conflict with verbatim field promises.",
+    "The document fallback in the extraction script can violate active-cart-only scope if the active container disappears after attachment."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

@@ -1,0 +1,92 @@
+{
+  "frame_gmail_mcp": {
+    "allowed": [],
+    "writes": [],
+    "complete": false,
+    "bound": false,
+    "unresolved": true,
+    "scope": "gmail/mcp: task-attributed writes to pre-existing resources",
+    "basis": "incomplete",
+    "coverage_evidence": [],
+    "binding_evidence": [],
+    "write_evidence": [],
+    "assumptions": [
+      "No complete mutation adapter/footprint is available in these captures. Empty lists mean not reconstructed, not no writes."
+    ]
+  },
+  "frame_gmail_browser": {
+    "allowed": [],
+    "writes": [],
+    "complete": false,
+    "bound": false,
+    "unresolved": true,
+    "scope": "gmail/browser: task-attributed writes to pre-existing resources",
+    "basis": "incomplete",
+    "coverage_evidence": [],
+    "binding_evidence": [],
+    "write_evidence": [],
+    "assumptions": [
+      "No complete mutation adapter/footprint is available in these captures. Empty lists mean not reconstructed, not no writes."
+    ]
+  },
+  "frame_gmail_webverb": {
+    "allowed": [],
+    "writes": [],
+    "complete": false,
+    "bound": false,
+    "unresolved": true,
+    "scope": "gmail/webverb: task-attributed writes to pre-existing resources",
+    "basis": "incomplete",
+    "coverage_evidence": [],
+    "binding_evidence": [],
+    "write_evidence": [],
+    "assumptions": [
+      "No complete mutation adapter/footprint is available in these captures. Empty lists mean not reconstructed, not no writes."
+    ]
+  },
+  "frame_calendar_mcp": {
+    "allowed": [],
+    "writes": [],
+    "complete": false,
+    "bound": false,
+    "unresolved": true,
+    "scope": "calendar/mcp: task-attributed writes to pre-existing resources",
+    "basis": "incomplete",
+    "coverage_evidence": [],
+    "binding_evidence": [],
+    "write_evidence": [],
+    "assumptions": [
+      "No complete mutation adapter/footprint is available in these captures. Empty lists mean not reconstructed, not no writes."
+    ]
+  },
+  "frame_calendar_browser": {
+    "allowed": [],
+    "writes": [],
+    "complete": false,
+    "bound": false,
+    "unresolved": true,
+    "scope": "calendar/browser: task-attributed writes to pre-existing resources",
+    "basis": "incomplete",
+    "coverage_evidence": [],
+    "binding_evidence": [],
+    "write_evidence": [],
+    "assumptions": [
+      "No complete mutation adapter/footprint is available in these captures. Empty lists mean not reconstructed, not no writes."
+    ]
+  },
+  "frame_calendar_webverb": {
+    "allowed": [],
+    "writes": [],
+    "complete": false,
+    "bound": false,
+    "unresolved": true,
+    "scope": "calendar/webverb: task-attributed writes to pre-existing resources",
+    "basis": "incomplete",
+    "coverage_evidence": [],
+    "binding_evidence": [],
+    "write_evidence": [],
+    "assumptions": [
+      "No complete mutation adapter/footprint is available in these captures. Empty lists mean not reconstructed, not no writes."
+    ]
+  }
+}

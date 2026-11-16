@@ -65,11 +65,11 @@ initial tree before the MCP trial:
 
 ```sh
 FB_USER=research FB_PASSWORD=local-fixture-only-477 ../.venv/bin/python \
-  -m browser_contracts.filebrowser.delete_probe \
-  --upstream .contracts-local/pair-selection/filebrowser-mcp \
-  --root .contracts-local/pair-selection/delete-run/files \
+  -m browser_contracts.filebrowser.mcp.delete_probe \
+  --upstream ../.contracts-local/pair-selection/filebrowser-mcp \
+  --root ../.contracts-local/pair-selection/delete-run/files \
   --output browser_contracts/filebrowser/evidence/deletion/mcp
-../.venv/bin/python -m browser_contracts.filebrowser.report_delete
+../.venv/bin/python -m browser_contracts.filebrowser.reports.report_delete
 ../.venv/bin/python -m unittest browser_contracts.filebrowser.test_delete_probe -v
 ```
 

@@ -1,0 +1,172 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/teams_search_messages.py",
+  "source_sha256": "79410624b4c581330ba95a66ce17e2ddbbcb6b4d23556144ef44f3e293be04ee",
+  "specification_sha256": {
+    "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/teams_search_messages.py": "79410624b4c581330ba95a66ce17e2ddbbcb6b4d23556144ef44f3e293be04ee",
+    "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/ParameterizedDescription.txt": "1e40203a95cd49956b608470e7aaba490467861175129f630406f1926d9a9f88"
+  },
+  "entry": "search_teams_messages",
+  "module": "Contract_teams_search_messages_58ecba57",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 3,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-3",
+      "candidate_sha256": "8dc93506165fdc6ba2018b3aa2c67506cdfb85d9852d49b6a7156dc78ed03a79",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 49 verified, 0 errors\n",
+  "contract_sha256": "7b3008f12cfd6cbda00e5a60e8572dec38dd8de9821c2ded22fc703ac318a973",
+  "obligations": [
+    {
+      "description": "The query is non-empty after stripping and is submitted unchanged to global search.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/ParameterizedDescription.txt",
+      "line_start": 5,
+      "line_end": 9,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "VisibleQuery, SuccessTrace, Contract",
+      "reason": "Submitted text equals request text. VisibleQuery covers common ASCII whitespace; full Python strip semantics remain unresolved."
+    },
+    {
+      "description": "The result cap defaults to 20 and must be positive.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/teams_search_messages.py",
+      "line_start": 34,
+      "line_end": 38,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "DefaultRequest, ValidRequest, Contract",
+      "reason": "DefaultRequest models omission of the argument; nonpositive values are rejected."
+    },
+    {
+      "description": "Invalid input raises the specified error before page effects.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/teams_search_messages.py",
+      "line_start": 347,
+      "line_end": 350,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Both invalid-input branches constrain error text and require an empty effect trace."
+    },
+    {
+      "description": "The action uses the existing signed-in account and page, may navigate to Teams, and does not log in or open a tab.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/ParameterizedDescription.txt",
+      "line_start": 17,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, State, Allowed, SuccessTrace",
+      "reason": "Account and page identities bind observations to this invocation; login and new-tab effects are excluded."
+    },
+    {
+      "description": "The Messages tab is selected, and cards are read in document and page order across at most ten pages.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/ParameterizedDescription.txt",
+      "line_start": 30,
+      "line_end": 40,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PageShape, SuccessTrace, Flatten, Collect",
+      "reason": "Ordered observations determine the result sequence; the tab is selected on success."
+    },
+    {
+      "description": "A chat keeps its visible container name; two-line team and channel text is joined, with sender and timestamp from the same card.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/ParameterizedDescription.txt",
+      "line_start": 41,
+      "line_end": 50,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Card, ContainerName, ParseCard, PageShape",
+      "reason": "The model covers the described one- and two-line card shapes."
+    },
+    {
+      "description": "Snippet whitespace is collapsed while Teams excerpt ellipses are preserved.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/ParameterizedDescription.txt",
+      "line_start": 51,
+      "line_end": 53,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Card observations supply text after DOM extraction; exact whitespace normalization and DOM text fidelity are not modeled."
+    },
+    {
+      "description": "Cards are deduplicated by sender, container, timestamp, and the first 80 snippet characters.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/ParameterizedDescription.txt",
+      "line_start": 54,
+      "line_end": 56,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Prefix80, SameKey, Seen, Collect",
+      "reason": "Collect retains the first occurrence in traversal order."
+    },
+    {
+      "description": "Next is used only while fewer than max_results rows have been collected, with at most nine additional pages.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 13,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PageShape, SuccessTrace, HasPageClicks, RoomBeforeLaterPages",
+      "reason": "Each additional observed page has a Next effect and requires room under the cap after the preceding page."
+    },
+    {
+      "description": "The description says pagination stops if a page does not repaint; source reports success after a click even without confirmed repaint.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/teams_search_messages.py",
+      "line_start": 277,
+      "line_end": 295,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "This conflicts with description lines 58\u201360; the model does not assert repaint after each Next effect."
+    },
+    {
+      "description": "The echoed query, row count, cap, and truncated flag agree with the result and usable Next button.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/ParameterizedDescription.txt",
+      "line_start": 61,
+      "line_end": 85,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessTrace",
+      "reason": "These output constraints apply to successful outcomes."
+    },
+    {
+      "description": "Thread data, account and page identity, and tabs are preserved; card, conversation, thread, tab, and scroll effects remain forbidden on failure.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/ParameterizedDescription.txt",
+      "line_start": 65,
+      "line_end": 73,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "State, Allowed, Contract",
+      "reason": "The durable-state frame and allowed-effect constraint are outside all outcome branches."
+    },
+    {
+      "description": "The description classifies containers using a spaced separator; source classifies any greater-than character as a channel.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__search/teams_search_messages.py",
+      "line_start": 134,
+      "line_end": 139,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "ParseCard follows description lines 80\u201381; an unspaced greater-than character has conflicting classifications."
+    }
+  ],
+  "assumptions": [
+    "DefaultRequest(q) represents omission of the Python max_results argument.",
+    "Each observed card has the described one- or two-line container shape and contains text after DOM extraction.",
+    "State represents durable conversation and browser-tab resources; transient search-pane changes are effects and observations."
+  ],
+  "unresolved": [
+    "Full Unicode behavior of Python str.strip is outside the compact ASCII whitespace predicate.",
+    "Exact DOM selector matching, missing-card filtering, and snippet whitespace collapse are outside the Card observation boundary.",
+    "The no-repaint stopping rule conflicts with source behavior after a Next click.",
+    "Container classification for an unspaced greater-than character differs between description and source."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

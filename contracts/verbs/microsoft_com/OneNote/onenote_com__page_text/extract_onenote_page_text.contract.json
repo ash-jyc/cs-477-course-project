@@ -1,0 +1,172 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/OneNote/onenote_com__page_text/extract_onenote_page_text.py",
+  "source_sha256": "2c5dea653335a1832ef9b06cb432bfcf57636eebeb6f482a26c0166da3b3c51a",
+  "specification_sha256": {
+    "verbs/microsoft_com/OneNote/onenote_com__page_text/extract_onenote_page_text.py": "2c5dea653335a1832ef9b06cb432bfcf57636eebeb6f482a26c0166da3b3c51a",
+    "verbs/microsoft_com/OneNote/onenote_com__page_text/ParameterizedDescription.txt": "186506919e0cc5211591d8106d85c1815e89ac89d57525a91d694116efa118bc"
+  },
+  "entry": "extract_onenote_page_text",
+  "module": "Contract_extract_onenote_page_text_534dcfb9",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "f79fa8db781207168a4bad62dc848aada7581c3eed67833d5cb88067fef1871f",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 121 verified, 0 errors\n",
+  "contract_sha256": "fb07eccd29400a5c5c306962b27b89b779859acc87b048c02eccb3952bf2f96b",
+  "obligations": [
+    {
+      "description": "Reject a blank page URL or nonpositive max_chars before navigation.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__page_text/extract_onenote_page_text.py",
+      "line_start": 428,
+      "line_end": 442,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "ValidInput, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Use a signed-in attached browser and retain the distinction between the requested URL and the resolved account-scoped page.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__page_text/ParameterizedDescription.txt",
+      "line_start": 4,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, Ready, PageKey",
+      "reason": ""
+    },
+    {
+      "description": "Navigate the supplied URL and wait for a WAC frame, mounted panel, and nonempty readiness title before extracting that resolved page.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__page_text/ParameterizedDescription.txt",
+      "line_start": 32,
+      "line_end": 38,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contains, Ready, Successful",
+      "reason": ""
+    },
+    {
+      "description": "Wait for two successive equal body-length comparisons or proceed after the 30-second cap.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__page_text/ParameterizedDescription.txt",
+      "line_start": 39,
+      "line_end": 42,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "WaitSatisfied",
+      "reason": ""
+    },
+    {
+      "description": "Never click, type, toggle a section, close the attached browser, or modify OneNote page state, including on failure.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__page_text/ParameterizedDescription.txt",
+      "line_start": 44,
+      "line_end": 47,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeFrame, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Read visible WAC panel innerText in reading order, excluding hidden subtrees and retaining browser-inserted block and cell boundaries.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__page_text/ParameterizedDescription.txt",
+      "line_start": 49,
+      "line_end": 54,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "CSS visibility, layout, and innerText rendering are browser semantics; rawLines represents the captured browser output."
+    },
+    {
+      "description": "Remove icon and zero-width glyphs, collapse horizontal whitespace, trim lines, omit blank lines, and join remaining lines with single newlines.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__page_text/ParameterizedDescription.txt",
+      "line_start": 55,
+      "line_end": 63,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Noise, Horizontal, CleanLine, CleanBody",
+      "reason": ""
+    },
+    {
+      "description": "Read the title from the Page Title aria-label and use the title paragraph if the extraction-time label no longer yields a title.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__page_text/extract_onenote_page_text.py",
+      "line_start": 249,
+      "line_end": 263,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "ChosenTitle, Observation",
+      "reason": ""
+    },
+    {
+      "description": "Prefer the loaded top URL section name, then the WAC frame section name, then the addin document section stem.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__page_text/ParameterizedDescription.txt",
+      "line_start": 69,
+      "line_end": 81,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ChosenSection, TargetName, DocSectionName",
+      "reason": ""
+    },
+    {
+      "description": "Use the addin document parent folder as notebook name; otherwise use an eligible parent title, defaulting to empty.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__page_text/ParameterizedDescription.txt",
+      "line_start": 83,
+      "line_end": 98,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ChosenNotebook, DocNotebookName",
+      "reason": ""
+    },
+    {
+      "description": "Decode and classify URL wd targets, addin _docUrl paths, and parent titles, including malformed and mixed-case inputs.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__page_text/extract_onenote_page_text.py",
+      "line_start": 301,
+      "line_end": 408,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Target, DocPath, and ParentTitle are typed parsed observations; exact URL decoding, JSON parsing, and case-insensitive .one recognition are outside this model."
+    },
+    {
+      "description": "Truncate cleaned text to max_chars, indicate whether its original length exceeded the cap, and report emitted character count.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__page_text/ParameterizedDescription.txt",
+      "line_start": 100,
+      "line_end": 104,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Clip, Successful",
+      "reason": ""
+    },
+    {
+      "description": "Preserve account, browser, other tabs, page records, and URL-to-page bindings while allowing target-tab navigation.",
+      "source": "verbs/microsoft_com/OneNote/onenote_com__page_text/ParameterizedDescription.txt",
+      "line_start": 106,
+      "line_end": 113,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeFrame",
+      "reason": ""
+    }
+  ],
+  "assumptions": [
+    "Inference: resolvedPages links each final loaded URL to its actual account-scoped OneNote page.",
+    "Inference: rawLines is the browser's visible innerText split into lines after CR and CRLF normalization.",
+    "Inference: Target, DocPath, and ParentTitle are typed parser outputs for the observed loaded URLs and frame metadata.",
+    "Inference: Capped elapsedMs >= 30000 abstracts the timeout; scheduling and polling overhead are outside the model.",
+    "Inference: a valid request outside Requires has a raised outcome, without specifying a particular browser or authentication exception."
+  ],
+  "unresolved": [
+    "Browser innerText layout, hidden-subtree exclusion, and reading order require browser-level semantics or runtime observation.",
+    "Exact URL decoding, JSON host-info extraction, and mixed-case .one classification remain at the typed observation boundary."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

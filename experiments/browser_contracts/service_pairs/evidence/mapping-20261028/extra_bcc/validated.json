@@ -1,0 +1,51 @@
+{
+  "snapshot": {
+    "id": "r002",
+    "order": 1,
+    "kind": "snapshot",
+    "account": "synthetic-account",
+    "resource": "new-draft",
+    "fields": {
+      "to": [
+        "alice@example.test"
+      ],
+      "cc": [],
+      "bcc": [
+        "extra@example.test"
+      ],
+      "subject": "Project update",
+      "body": "The prototype is ready for review."
+    }
+  },
+  "mutations": [
+    {
+      "id": "r001",
+      "order": 0,
+      "kind": "mutation",
+      "status": 200,
+      "request": {
+        "operation": "save",
+        "account": "synthetic-account",
+        "resource": "new-draft",
+        "fields": {
+          "to": [
+            "alice@example.test"
+          ],
+          "cc": [],
+          "bcc": [
+            "extra@example.test"
+          ],
+          "subject": "Project update",
+          "body": "The prototype is ready for review."
+        }
+      },
+      "response": {
+        "accepted": true,
+        "operation": "save",
+        "resource": "new-draft"
+      }
+    }
+  ],
+  "complete": true,
+  "errors": []
+}

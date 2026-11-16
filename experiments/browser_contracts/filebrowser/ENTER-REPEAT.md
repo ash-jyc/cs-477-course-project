@@ -51,7 +51,7 @@ Retain all requests without deduplication. Stop the fixture server afterward.
 Replay this retained evidence without starting the application:
 
 ```sh
-../.venv/bin/python -m browser_contracts.filebrowser.report_enter_repeat
+../.venv/bin/python -m browser_contracts.filebrowser.reports.report_enter_repeat
 ../.venv/bin/python -m unittest browser_contracts.filebrowser.test_folder_contract -v
 python3 ../paper/build.py
 ```

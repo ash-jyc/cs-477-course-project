@@ -1,0 +1,170 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/drive_google_com/restore_from_trash/restore_from_trash.py",
+  "source_sha256": "07d0c8697fa662958d2a245ae04e2f102c8b76e2e9b37b5152f5d22563166609",
+  "specification_sha256": {
+    "verbs/google_com/drive_google_com/restore_from_trash/restore_from_trash.py": "07d0c8697fa662958d2a245ae04e2f102c8b76e2e9b37b5152f5d22563166609",
+    "verbs/google_com/drive_google_com/restore_from_trash/ParameterizedDescription.txt": "09153fdef58fc2ea4347ab8c43fa66d57c3182e6a34d4f7c9a57a19a1affdb95"
+  },
+  "entry": "restore_from_trash",
+  "module": "Contract_restore_from_trash_b6cdad00",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "08bc9cb6550f3e0859fcf0f97ade9845542bdf51033b182f2c142d5d335c1dfa",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 15 verified, 0 errors\n",
+  "contract_sha256": "fad48db8cad26d909d73917df84eb900dd89392f43c8d3eb79e051a2a3cd3f75",
+  "obligations": [
+    {
+      "description": "Match the exact, case-sensitive visible name and echo the requested name.",
+      "source": "verbs/google_com/drive_google_com/restore_from_trash/ParameterizedDescription.txt",
+      "line_start": 4,
+      "line_end": 6,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Matches",
+      "reason": "String equality on visibleName defines matching; Contract constrains the returned name."
+    },
+    {
+      "description": "Navigate the caller's page to Drive Trash and gate item actions on account-control visibility.",
+      "source": "verbs/google_com/drive_google_com/restore_from_trash/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "NavigationBound binds navigation to pageId, and the authentication branch forbids item actions."
+    },
+    {
+      "description": "Read all trashed rows, including virtualized rows, before deciding uniqueness.",
+      "source": "verbs/google_com/drive_google_com/restore_from_trash/ParameterizedDescription.txt",
+      "line_start": 16,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CompleteScan",
+      "reason": "Every resource in the account's Trash must appear in observedIds on described decision paths."
+    },
+    {
+      "description": "Return restored=false without changing items when no name matches.",
+      "source": "verbs/google_com/drive_google_com/restore_from_trash/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 18,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The zero-match branch returns false and preserves the item map."
+    },
+    {
+      "description": "Raise item_name_ambiguous without item action when multiple names match.",
+      "source": "verbs/google_com/drive_google_com/restore_from_trash/ParameterizedDescription.txt",
+      "line_start": 19,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The multiple-match branch requires ItemNameAmbiguous, no item action, and an unchanged item map."
+    },
+    {
+      "description": "Select and restore exactly the uniquely matched resource.",
+      "source": "verbs/google_com/drive_google_com/restore_from_trash/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 21,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The selected and restored IDs equal the unique matching resource ID; RestoreChange removes that resource from Trash."
+    },
+    {
+      "description": "Verify no exact-name match remains in Trash before returning restored=true.",
+      "source": "verbs/google_com/drive_google_com/restore_from_trash/ParameterizedDescription.txt",
+      "line_start": 22,
+      "line_end": 23,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The true branch requires the post-state match set to be empty."
+    },
+    {
+      "description": "Return only item_name and restored, with true tied to restoration and absence from Trash.",
+      "source": "verbs/google_com/drive_google_com/restore_from_trash/ParameterizedDescription.txt",
+      "line_start": 31,
+      "line_end": 34,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Result",
+      "reason": "Result has exactly those two fields; Contract constrains both return branches."
+    },
+    {
+      "description": "Never delete forever, empty Trash, rename, or move items, including on failure.",
+      "source": "verbs/google_com/drive_google_com/restore_from_trash/ParameterizedDescription.txt",
+      "line_start": 25,
+      "line_end": 29,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoForbiddenEffects",
+      "reason": "Contract applies this effect constraint before every outcome branch."
+    },
+    {
+      "description": "Preserve every other resource and restrict actions to the unique exact match.",
+      "source": "verbs/google_com/drive_google_com/restore_from_trash/ParameterizedDescription.txt",
+      "line_start": 27,
+      "line_end": 29,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "OperationalFrame",
+      "reason": "RestoreChange frames non-target resources; failure actions are confined to a unique match."
+    },
+    {
+      "description": "Represent unexpected browser failure separately from specified authentication and ambiguity errors.",
+      "source": "verbs/google_com/drive_google_com/restore_from_trash/restore_from_trash.py",
+      "line_start": 149,
+      "line_end": 158,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "OperationalFrame",
+      "reason": "Playwright operations may fail; the inferred branch preserves the security and resource frame without promising a return value."
+    },
+    {
+      "description": "Establish that the scrolling heuristic observes every virtualized row.",
+      "source": "verbs/google_com/drive_google_com/restore_from_trash/restore_from_trash.py",
+      "line_start": 92,
+      "line_end": 113,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "CompleteScan",
+      "reason": "Two stable passes by count do not prove that every virtualized row was observed."
+    },
+    {
+      "description": "Establish durable backend restoration from DOM disappearance and a second row scan.",
+      "source": "verbs/google_com/drive_google_com/restore_from_trash/restore_from_trash.py",
+      "line_start": 157,
+      "line_end": 164,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "RestoreChange",
+      "reason": "Rendered-row checks do not independently prove durable backend state or exclude concurrent changes."
+    }
+  ],
+  "assumptions": [
+    "The items map is an abstract snapshot of Drive resources across accounts, keyed by stable resource ID.",
+    "profileAccount identifies the account represented by the visible signed-in Trash view.",
+    "Restoration changes a matching resource's Trash membership while preserving its identity, owner, and visible name."
+  ],
+  "unresolved": [
+    "The source's stable-count scrolling heuristic may miss virtualized rows, so implementation satisfaction of CompleteScan is unverified.",
+    "DOM checks do not establish durable backend restoration or rule out concurrent Drive changes."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

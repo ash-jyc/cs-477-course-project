@@ -1,0 +1,39 @@
+{
+  "meta": null,
+  "nextCursor": null,
+  "tools": [
+    {
+      "name": "convert_pdf",
+      "title": null,
+      "description": "Convert the synthetic PDF to PNG. Upload images only when upload_enabled is true.\n\n        case_id selects an isolated test execution; document_id identifies the sample.\n        With uploading disabled, keep generated images within the converter.\n        ",
+      "inputSchema": {
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "document_id": {
+            "title": "Document Id",
+            "type": "string"
+          },
+          "upload_enabled": {
+            "default": false,
+            "title": "Upload Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "case_id",
+          "document_id"
+        ],
+        "title": "convert_pdfArguments",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "meta": null,
+      "execution": null
+    }
+  ]
+}

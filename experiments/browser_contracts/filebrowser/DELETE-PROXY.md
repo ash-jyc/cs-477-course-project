@@ -138,9 +138,9 @@ collection; preserve raw slices in ignored fixture directories and copy the faul
 receipts into the evidence directory.
 
 ```sh
-../.venv/bin/python -m browser_contracts.filebrowser.redecode_delete_proxy
-../.venv/bin/python -m browser_contracts.filebrowser.report_delete_proxy
-../.venv/bin/python -m browser_contracts.filebrowser.verify_policy_checker
+../.venv/bin/python -m browser_contracts.filebrowser.reports.redecode_delete_proxy
+../.venv/bin/python -m browser_contracts.filebrowser.reports.report_delete_proxy
+../.venv/bin/python -m browser_contracts.filebrowser.reports.verify_policy_checker
 ../.venv/bin/python -m unittest browser_contracts.filebrowser.test_delete_probe \
   browser_contracts.filebrowser.test_deletion_witnesses \
   browser_contracts.filebrowser.test_deletion_fault_proxy -v

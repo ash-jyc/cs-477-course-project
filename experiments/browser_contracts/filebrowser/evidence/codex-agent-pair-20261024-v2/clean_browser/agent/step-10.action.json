@@ -1,0 +1,8 @@
+{
+  "name": "press",
+  "arguments": {
+    "key": "Meta+R"
+  },
+  "call_id": "codex-step-10",
+  "source": "Native Codex structured final response; raw CLI JSONL retained"
+}

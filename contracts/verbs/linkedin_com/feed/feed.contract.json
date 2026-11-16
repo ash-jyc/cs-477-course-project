@@ -1,0 +1,213 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/linkedin_com/feed/feed.py",
+  "source_sha256": "43cb687d1e9f4eb60ded5075789436e4fd8a9703735edef68097bee118033e80",
+  "specification_sha256": {
+    "verbs/linkedin_com/feed/feed.py": "43cb687d1e9f4eb60ded5075789436e4fd8a9703735edef68097bee118033e80"
+  },
+  "entry": "read_linkedin_feed",
+  "module": "Contract_feed_be2d8bf8",
+  "dependencies": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "repair": "Rename reserved field opened to menuOpened and close the existing outer conditional parenthesis.",
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-3",
+      "candidate_sha256": "8456f61f9d9b2f54ee54fd96056606666019d59443badcbba4e18cc59ac6b814",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 76 verified, 0 errors\n",
+  "contract_sha256": "49d29c06a6884b91369892b668dc8bd177e8d85289be6ae37d0a7c2bd66f37a7",
+  "obligations": [
+    {
+      "description": "Reject nonpositive max_posts before navigation.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 1019,
+      "line_end": 1020,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "ValueError branch excludes navigation, permission requests, harvesting, and menus."
+    },
+    {
+      "description": "Navigate to the feed and scroll its own container until the genuine-post target is reached or six steps are exhausted.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 969,
+      "line_end": 975,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidHarvest, Contract",
+      "reason": "Navigation target, scroll cap, and stopping condition are constrained."
+    },
+    {
+      "description": "Return feed cards in order through the target genuine post, preserving interleaved widgets without counting them toward the target.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 975,
+      "line_end": 980,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SelectedPrefix, ValidKept, SuccessPosts",
+      "reason": "The selected prefix ends at the target post, and usable rows retain their order."
+    },
+    {
+      "description": "Widgets have empty post fields and receive no permalink lookup.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 161,
+      "line_end": 167,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PostOf, ValidMenus",
+      "reason": "Widget conversion provides empty or absent fields and menu attempts cover posts only."
+    },
+    {
+      "description": "Keep sponsored genuine posts as posts with their promoted flag.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 979,
+      "line_end": 980,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Usable, PostOf",
+      "reason": "Promotion does not exclude a post; the flag passes through."
+    },
+    {
+      "description": "Never click Follow, Like, Comment, Connect, or Send, including on error; preserve account identity and social state.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 981,
+      "line_end": 984,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame",
+      "reason": "The frame applies to every result branch and excludes these clicks and other unmodeled clicks."
+    },
+    {
+      "description": "Resolve each kept post through its own control menu, with any returned URL bound to that post.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 814,
+      "line_end": 831,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidMenus, MenuValid, UrlFor",
+      "reason": "Unique card keys bind attempts and URLs to their source cards."
+    },
+    {
+      "description": "Use Copy link only after the URN path fails, and account for its system clipboard overwrite.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 986,
+      "line_end": 990,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "MenuValid, ClipboardFrame",
+      "reason": "Copy requires an absent URN; the final clipboard reflects the last copy or retains its prior value."
+    },
+    {
+      "description": "Close each opened post menu after reading its link.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 814,
+      "line_end": 816,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "MenuValid",
+      "reason": "An Escape attempt is required, but lines 866-871 swallow Escape failures, so actual closure is not guaranteed."
+    },
+    {
+      "description": "A detected login wall returns normally with an empty list and login_required true.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 992,
+      "line_end": 993,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The absent-login-marker branch returns exactly that result."
+    },
+    {
+      "description": "A signed-in missing selector or empty extraction raises RuntimeError.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 994,
+      "line_end": 1000,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "MissingSelector and EmptyFeed have separate branches."
+    },
+    {
+      "description": "Systematic missing bodies, missing ages on non-promoted posts, leaked headers, or missing URLs raise errors; isolated unusable posts are omitted.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 1001,
+      "line_end": 1017,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoBodies, NoAges, AllLeaked, AnyResolved, ValidKept, Contract",
+      "reason": "Error checks follow source order; widgets and usable posts remain eligible."
+    },
+    {
+      "description": "Detect whitespace, case, and possessive variants of leaked names.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 925,
+      "line_end": 963,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "Leaks",
+      "reason": "Leaks covers exact extracted-name equality and classified chrome, but not Python whitespace collapse or casefold."
+    },
+    {
+      "description": "For reshares, report the original author and body while keeping resharer and commentary separate.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 58,
+      "line_end": 65,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PostOf",
+      "reason": "Card author and body represent original-post data; resharer and commentary occupy separate result fields."
+    },
+    {
+      "description": "Missing engagement text remains unknown rather than becoming zero.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 752,
+      "line_end": 760,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "PostOf",
+      "reason": "Optional parsed counts pass through unchanged."
+    },
+    {
+      "description": "Request clipboard permissions before feed navigation.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 1022,
+      "line_end": 1034,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The effect records the request; an actual browser grant is outside the abstraction."
+    },
+    {
+      "description": "A signed-in home feed has no legitimate zero-post state.",
+      "source": "verbs/linkedin_com/feed/feed.py",
+      "line_start": 992,
+      "line_end": 1000,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "Contract",
+      "reason": "The implementation can return a widget-only nonempty result after a selector was previously seen; it does not enforce this claim."
+    }
+  ],
+  "assumptions": [
+    "State.cards is a stable feed snapshot in display order with unique card keys.",
+    "Card fields are interpreted and cleaned DOM data; author and body belong to the original post, and resharer comes from an explicit banner.",
+    "A card's urnUrl and copyUrl, when present or usable, identify that same card; this is the abstraction boundary for browser extraction.",
+    "The login marker is the source's conservative signal for a login wall, not proof of authentication.",
+    "A Copy link click writes that card's copyUrl to the system clipboard even if reading it back fails."
+  ],
+  "unresolved": [
+    "Actual menu closure is not assured because Escape failures are swallowed.",
+    "Full near-name leak normalization is not represented; exact equality and recognized chrome are represented.",
+    "The widget-only success path conflicts with the description's claim that a signed-in feed has no legitimate zero-post state.",
+    "DOM extraction fidelity, URL parsing, permission grants, navigation failures, and external feed changes remain outside this abstract contract."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Model well-definedness, not semantic adequacy or implementation conformance.",
+  "dependency_sha256": {},
+  "required_exports": []
+}

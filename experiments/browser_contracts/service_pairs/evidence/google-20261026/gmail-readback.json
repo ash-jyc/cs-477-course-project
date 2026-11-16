@@ -1,0 +1,26 @@
+{
+  "tool": "get_gmail_message_content",
+  "arguments": {
+    "user_google_email": "test-account@example.invalid",
+    "message_id": "1a179a8621d182f3"
+  },
+  "result": {
+    "meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "Subject: Contract Experiments 20261026 MCP draft\nFrom: test-account@example.invalid\nDate: Mon, 26 Oct 2026 14:20:41 -0500\nMessage-ID: [REDACTED]\nTo: recipient@example.com\nCc: [not present in Gmail response]\n\n--- BODY ---\nSynthetic contract test. Keep this message as a draft.",
+        "annotations": null,
+        "meta": null
+      }
+    ],
+    "structuredContent": {
+      "result": "Subject: Contract Experiments 20261026 MCP draft\nFrom: test-account@example.invalid\nDate: Mon, 26 Oct 2026 14:20:41 -0500\nMessage-ID: [REDACTED]\nTo: recipient@example.com\nCc: [not present in Gmail response]\n\n--- BODY ---\nSynthetic contract test. Keep this message as a draft."
+    },
+    "isError": false
+  }
+}

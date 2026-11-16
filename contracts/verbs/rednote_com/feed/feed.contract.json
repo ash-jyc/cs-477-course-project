@@ -1,0 +1,170 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/rednote_com/feed/feed.py",
+  "source_sha256": "56e03cdcebe64b87577454e396212d684b204224c59f3e87abaf6ddc431f5931",
+  "specification_sha256": {
+    "verbs/rednote_com/feed/feed.py": "56e03cdcebe64b87577454e396212d684b204224c59f3e87abaf6ddc431f5931"
+  },
+  "entry": "read_rednote_feed",
+  "module": "Contract_feed_35454dea",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "16f69eca89616787b852c39c5e985b754f004defa7e2fd78d5df9bdb4d08b4c5",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 17 verified, 0 errors\n",
+  "contract_sha256": "2f25570af2c0036fba27467a7a926c32e65444cc8bfdb001be38eed5e9478c91",
+  "obligations": [
+    {
+      "description": "Nonpositive max_notes is rejected before navigation.",
+      "source": "verbs/rednote_com/feed/feed.py",
+      "line_start": 35,
+      "line_end": 37,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "FeedRequest, Requires, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Read the active account's current recommendation feed at the RedNote home origin without a keyword.",
+      "source": "verbs/rednote_com/feed/feed.py",
+      "line_start": 199,
+      "line_end": 205,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FeedRequest, EffectShape",
+      "reason": ""
+    },
+    {
+      "description": "Scroll to seek further lazy-rendered cards when the first view has fewer than requested.",
+      "source": "verbs/rednote_com/feed/feed.py",
+      "line_start": 3,
+      "line_end": 6,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EffectShape",
+      "reason": "Browser timing is abstracted."
+    },
+    {
+      "description": "Return at most max_notes extractable cards in first-seen order, deduplicated by href.",
+      "source": "verbs/rednote_com/feed/feed.py",
+      "line_start": 162,
+      "line_end": 185,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "CandidateShape, Top, NotesMatch",
+      "reason": ""
+    },
+    {
+      "description": "Each returned note carries its title, optional author, like count, cover image, and URL from the same card.",
+      "source": "verbs/rednote_com/feed/feed.py",
+      "line_start": 204,
+      "line_end": 207,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Card, AsNote, NotesMatch",
+      "reason": ""
+    },
+    {
+      "description": "Only note-route anchors supply note identity; profile links cannot supply it.",
+      "source": "verbs/rednote_com/feed/feed.py",
+      "line_start": 101,
+      "line_end": 113,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "NoteRoute, CandidateShape",
+      "reason": ""
+    },
+    {
+      "description": "A returned note URL has the xsec_token= marker; an untokened selected card causes an error.",
+      "source": "verbs/rednote_com/feed/feed.py",
+      "line_start": 248,
+      "line_end": 257,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "HasToken, AllTokened, Contract",
+      "reason": ""
+    },
+    {
+      "description": "A detected login wall returns an empty result with login_required true.",
+      "source": "verbs/rednote_com/feed/feed.py",
+      "line_start": 217,
+      "line_end": 235,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "A missing feed without a login wall, or a feed with no extractable cards, is an error rather than a successful empty feed.",
+      "source": "verbs/rednote_com/feed/feed.py",
+      "line_start": 220,
+      "line_end": 246,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Reading leaves modeled persisted account content unchanged and performs no modeled writes, including on failure.",
+      "source": "verbs/rednote_com/feed/feed.py",
+      "line_start": 198,
+      "line_end": 269,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Frame, Contract",
+      "reason": "The function navigates, observes, and scrolls; persisted account data is an abstract frame."
+    },
+    {
+      "description": "Recommendation results may vary across calls and accounts.",
+      "source": "verbs/rednote_com/feed/feed.py",
+      "line_start": 10,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Effect, EffectShape",
+      "reason": "Each invocation has its own account-bound observed candidates; cross-call equality is unconstrained."
+    },
+    {
+      "description": "Every pair of calls returns different notes.",
+      "source": "verbs/rednote_com/feed/feed.py",
+      "line_start": 209,
+      "line_end": 210,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "A changing recommendation surface does not guarantee distinct results on every pair of calls."
+    },
+    {
+      "description": "A token marker proves cryptographic validity and downstream acceptance.",
+      "source": "verbs/rednote_com/feed/feed.py",
+      "line_start": 6,
+      "line_end": 8,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The implementation checks only for the xsec_token= substring."
+    }
+  ],
+  "assumptions": [
+    "Effect.candidates abstracts ordered, deduplicated cards harvested during this invocation; Card.cardLikes is the parsed optional count.",
+    "State.storedContent denotes persisted account content; browser navigation and scrolling are represented by Effect.",
+    "ResolveHref models ordinary absolute and root-relative URLs."
+  ],
+  "unresolved": [
+    "Cryptographic validity and downstream acceptance of xsec_token cannot be established from a substring check.",
+    "The statement that every pair of calls returns different notes is not enforceable.",
+    "Full urllib.parse.urljoin behavior for unusual hrefs, including dot segments and non-HTTP schemes, is not modeled."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

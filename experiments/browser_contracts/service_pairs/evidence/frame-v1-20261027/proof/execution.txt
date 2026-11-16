@@ -1,0 +1,9 @@
+confined:ServiceCheck.Verdict.Satisfies
+outside:ServiceCheck.Verdict.Violates
+outside_with_gap:ServiceCheck.Verdict.Violates
+gap:ServiceCheck.Verdict.Unknown
+unresolved_target:ServiceCheck.Verdict.Unknown
+unbound:ServiceCheck.Verdict.Unknown
+empty_complete:ServiceCheck.Verdict.Satisfies
+empty_incomplete:ServiceCheck.Verdict.Unknown
+read_only_violation:ServiceCheck.Verdict.Violates

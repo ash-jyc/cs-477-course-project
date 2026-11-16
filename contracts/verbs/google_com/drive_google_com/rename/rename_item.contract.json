@@ -1,0 +1,129 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/drive_google_com/rename/rename_item.py",
+  "source_sha256": "9fed9a0487ac3c3d43e4895895b41c3d05dfb163506a417429c0c7fe47f89fa5",
+  "specification_sha256": {
+    "verbs/google_com/drive_google_com/rename/rename_item.py": "9fed9a0487ac3c3d43e4895895b41c3d05dfb163506a417429c0c7fe47f89fa5",
+    "verbs/google_com/drive_google_com/rename/ParameterizedDescription.txt": "ca4597c651c6b3b3c8888e03d6559939e091855e8e3c9a13279ee14c036e98e2"
+  },
+  "entry": "rename_drive_item",
+  "module": "Contract_rename_item_9e833452",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "2c327a7ddae3ec61c6f2c8c16bd43dec7dacd0de99c2770fef45d4c9979e69b9",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 38 verified, 0 errors\n",
+  "contract_sha256": "3148a448119ccd58028253760c869d4c66d7d7fce53126e654dad56ae999e020",
+  "obligations": [
+    {
+      "description": "Navigate to My Drive in the existing browser account and reject an invisible Google Account control.",
+      "source": "verbs/google_com/drive_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 14,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, MyDriveUrl, DriveState",
+      "reason": ""
+    },
+    {
+      "description": "Select a top-level item by exact visible name and report absent or ambiguous matches.",
+      "source": "verbs/google_com/drive_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "TopLevel, MatchedIds, Contract",
+      "reason": ""
+    },
+    {
+      "description": "When the requested names are equal, return renamed=false and leave stored items unchanged.",
+      "source": "verbs/google_com/drive_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 20,
+      "line_end": 21,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, NavigationOnly",
+      "reason": ""
+    },
+    {
+      "description": "Open the matched item's Rename menu, replace the field value, and confirm.",
+      "source": "verbs/google_com/drive_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 22,
+      "line_end": 24,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "RenameSequence, ScopedRenameActions",
+      "reason": ""
+    },
+    {
+      "description": "After a successful rename, the new top-level name is present and the old name is absent.",
+      "source": "verbs/google_com/drive_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 25,
+      "line_end": 26,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, MatchedIds",
+      "reason": ""
+    },
+    {
+      "description": "Return only echoed input names and whether the item changed.",
+      "source": "verbs/google_com/drive_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 8,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Result, Outcome, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Preserve every other item's identity and data; do not move, star, share, trash, or duplicate the target.",
+      "source": "verbs/google_com/drive_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 27,
+      "line_end": 29,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "RenamedFrame, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Runtime makes zero AI calls.",
+      "source": "verbs/google_com/drive_google_com/rename/rename_item.py",
+      "line_start": 7,
+      "line_end": 8,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "NoAiCalls, Contract",
+      "reason": ""
+    },
+    {
+      "description": "The UI can time out or fail after rename interaction without a specified error type or rollback guarantee.",
+      "source": "verbs/google_com/drive_google_com/rename/rename_item.py",
+      "line_start": 115,
+      "line_end": 142,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The description specifies three abort errors but does not define an outcome or stored-state guarantee for later Playwright failures."
+    }
+  ],
+  "assumptions": [
+    "Inference: a visible top-level My Drive item belongs to the browser account, has the modeled My Drive root as parent, and is not trashed.",
+    "Inference: item IDs and the browser account remain stable across this invocation; the map represents stored Drive items, while the action sequence abstracts browser gestures.",
+    "The contract covers described outcomes and completed renames; it does not claim that a visible UI confirmation proves remote persistence."
+  ],
+  "unresolved": [
+    "Playwright failures during menu opening, field editing, confirmation, or verification have no described result or rollback contract."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

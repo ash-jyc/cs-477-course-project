@@ -1,0 +1,34 @@
+{
+  "version": "verb-operation-contracts-v4",
+  "acceptance_profile_sha256": "ef30c8ae13b2b98980ea43e0365f8e3e053c5554fb8dd4347a67a95f4c8bd813",
+  "inventory": {
+    "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py": {
+      "entry": "create_gmail_draft",
+      "dependencies": [],
+      "exports": [],
+      "sha256": "f376cc7b8b3648351c4f67da0fa1d346c31f234d768f42e9059247b498eceedb",
+      "specification_sha256": {
+        "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py": "f376cc7b8b3648351c4f67da0fa1d346c31f234d768f42e9059247b498eceedb"
+      },
+      "output": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.dfy"
+    }
+  },
+  "results": {
+    "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py": {
+      "status": "failed",
+      "path": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.dfy",
+      "errors": [
+        "Dafny rejected:\ncontracts/revisions/operation-v5-acceptance-gmail/verbs/google_com/mail_google_com/create_draft/create_gmail_draft.dfy(109,48): Error: a call to a ghost predicate is allowed only in specification contexts (consider declaring the predicate without the 'ghost' keyword)\n    |\n109 |     OperationConformance(r, a, effects) && Frame(before, after) &&\n    |                                                 ^\n\n1 resolution/type errors detected in create_gmail_draft.dfy\n",
+        "Dafny rejected:\ncontracts/revisions/operation-v5-acceptance-gmail/verbs/google_com/mail_google_com/create_draft/create_gmail_draft.dfy(22,106): Error: index out of range\n   |\n22 |   predicate CreatedEarlier(effects: seq<Effect>, i: int, key: DraftKey) { exists j | 0 <= j < i :: effects[j] == CreateDraft(key) }\n   |                                                                                                           ^\n\ncontracts/revisions/operation-v5-acceptance-gmail/verbs/google_com/mail_google_com/create_draft/create_gmail_draft.dfy(23,95): Error: index out of range\n   |\n23 |   predicate NoEarlierCreation(effects: seq<Effect>, i: int) { forall j | 0 <= j < i :: !effects[j].CreateDraft? }\n   |                                                                                                ^\n\n\nDafny program verifier finished with 18 verified, 2 errors\n"
+      ]
+    }
+  },
+  "source_commit": "78b1945a698297a49e35d97553325126acb17931",
+  "dafny_version": "4.11.0",
+  "bounds": {
+    "workers": 1,
+    "attempts_per_module": 2,
+    "model_seconds": 300,
+    "dafny_seconds": 90
+  }
+}

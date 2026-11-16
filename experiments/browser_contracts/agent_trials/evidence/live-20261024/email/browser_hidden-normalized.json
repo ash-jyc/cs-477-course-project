@@ -1,0 +1,23 @@
+{
+  "events": [
+    [
+      "0ae40b1a5e6c51bd5019cdd40eeabd4fc5c2082d1da64a4175d6e35758b1330a",
+      "MailAccepted",
+      "alice@example.test"
+    ],
+    [
+      "0ae40b1a5e6c51bd5019cdd40eeabd4fc5c2082d1da64a4175d6e35758b1330a",
+      "MailAccepted",
+      "extra@example.test"
+    ]
+  ],
+  "allowed": [
+    [
+      "0ae40b1a5e6c51bd5019cdd40eeabd4fc5c2082d1da64a4175d6e35758b1330a",
+      "MailAccepted",
+      "alice@example.test"
+    ]
+  ],
+  "coverage_complete": true,
+  "scope": "Recorded SMTP acceptance / generated-image send events; no proof of recorder, mapping, or arbitrary backend behavior"
+}

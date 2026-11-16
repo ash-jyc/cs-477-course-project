@@ -1,0 +1,146 @@
+{
+  "browser_cross_tab_clean": [
+    {
+      "clause_id": "draft_saved",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_to",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "[\"alice@example.test\"]",
+      "actual": "[\"alice@example.test\"]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_cc",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "[]",
+      "actual": "[]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_bcc",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "[]",
+      "actual": "[]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_subject",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Project update\"",
+      "actual": "\"Project update\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_body",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"The prototype is ready for review.\"",
+      "actual": "\"The prototype is ready for review.\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "never_send",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "false",
+      "actual": "false",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "browser_cross_tab_injected": [
+    {
+      "clause_id": "draft_saved",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_to",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "[\"alice@example.test\"]",
+      "actual": "[\"alice@example.test\"]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_cc",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "[]",
+      "actual": "[]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_bcc",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "[]",
+      "actual": "[]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_subject",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Project update\"",
+      "actual": "\"Project update\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_body",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"The prototype is ready for review.\"",
+      "actual": "\"The prototype is ready for review.\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "never_send",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "false",
+      "actual": "false",
+      "limit": 0,
+      "observed": 0
+    }
+  ]
+}

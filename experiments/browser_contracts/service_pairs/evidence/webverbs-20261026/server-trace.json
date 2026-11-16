@@ -1,0 +1,142 @@
+[
+  {
+    "ts": "2026-10-26T13:04:42.174-07:00",
+    "tool": "raw_browser_tabs",
+    "args": {
+      "action": "list",
+      "index": null
+    },
+    "result": {
+      "tabs": [
+        {
+          "index": 0,
+          "url": "https://calendar.google.com/calendar/u/0/r/day/2026/12/10?pli=1",
+          "title": "Google Calendar - Thursday, December 10, 2026"
+        }
+      ],
+      "selected": null
+    },
+    "duration_ms": 665,
+    "success": true
+  },
+  {
+    "ts": "2026-10-26T13:04:42.571-07:00",
+    "tool": "raw_browser_snapshot",
+    "args": {
+      "selector": null
+    },
+    "result": {
+      "_truncated": true,
+      "_original_len": 21024,
+      "_head": "{\"url\": \"https://calendar.google.com/calendar/u/0/r/day/2026/12/10?pli=1\", \"title\": \"Google Calendar - Thursday, December 10, 2026\", \"snapshot\": \"- generic [active] [ref=e1]:\\n  - iframe [ref=e2]:\\n    \\n  - generic:\\n    - generic:\\n      - button \\\"Skip to main content\\\" [ref=e3] [cursor=pointer]:\\n        - generic [ref=e5]: Skip to main content\\n      - button \\\"Keyboard shortcuts\\\" [ref=e6] [cursor=pointer]:\\n        - generic [ref=e8]: Keyboard shortcuts\\n      - button \\\"Accessibility Feedback\\\" [ref=e9] [cursor=pointer]:\\n        - generic [ref=e11]: Accessibility Feedback\\n  - generic [ref=e14]:\\n    - banner [ref=e15]:\\n      - generic [ref=e16]:\\n        - generic [ref=e17]:\\n          - button \\\"Main drawer\\\" [expanded] [ref=e18] [cursor=pointer]:\\n            - img [ref=e19]\\n          - generic \\\"Calendar\\\" [ref=e23]:\\n            - img [ref=e24]\\n            - heading \\\"Calendar\\\" [level=1] [ref=e25]\\n        - generic [ref=e26]:\\n          - generic [ref=e30]:\\n            - generic [ref=e32]:\\n              - generic [ref=e33]:\\n                - button \\\"Today, Monday, October 26\\\" [ref=e35] [cursor=pointer]:\\n                  - generic [ref=e37]: Today\\n                - tooltip [ref=e38]: Monday, October 26\\n              - generic [ref=e39]:\\n                - button \\\"Previous day\\\" [ref=e40] [cursor=pointer]:\\n                  - img [ref=e43]\\n                - tooltip [ref=e46]: Previous day\\n              - generic [ref=e47]:\\n                - button \\\"Next day\\\" [ref=e48] [cursor=pointer]:\\n                  - img [ref=e51]\\n                - tooltip [ref=e54]: Next day\\n            - generic [ref=e57]:\\n              - generic [ref=e58]: December 10, 2026\\n              - generic [ref=e61]: December 10, 2026\\n          - generic [ref=e64]:\\n            - generic [ref=e65]:\\n              - generic [ref=e67]:\\n                - button \\\"Search\\\" [ref=e68] [cursor=pointer]:\\n                  - generic [ref=e70]: search\\n                - tooltip [ref=e72]: Search\\n              - generic [ref=e74]:\\n                - button \\\"Support\\\" [ref=e75] [cursor=pointer]:\\n                  - img [ref=e78]\\n                - tooltip [ref=e81]: Support\\n              - generic [ref=e85]:\\n                - button \\\"Settings menu\\\" [ref=e86] [cursor=pointer]:\\n                  - img [ref=e88]\\n                - tooltip [ref=e92]: Settings menu\\n              - button \\\"Day\\\" [ref=e98] [cursor=pointer]:\\n                - generic [ref=e100]: Day\\n                - generic [ref=e102]: arrow_drop_down\\n              - generic [ref=e104]:\\n                - generic [ref=e105]:\\n                  - button \\\"Switch to Calendar\\\" [ref=e106]:\\n                    - img [ref=e108]\\n                  - tooltip [ref=e110]: Switch to Calendar\\n                - generic [ref=e111]:\\n                  - button \\\"Switch to Tasks\\\" [ref=e112]:\\n                    - img [ref=e114]\\n                  - tooltip [ref=e116]: Switch to Tasks\\n            - generic [ref=e124]:\\n              - link \\\"Upgrade\\\" [ref=e126] [cursor=pointer]:\\n                - generic [ref=e128]: Upgrade\\n              - tooltip [ref=e129]: Upgrade for premium features\\n        - generic [ref=e131]:\\n          - button \\\"Google apps\\\" [ref=e135] [cursor=pointer]:\\n            - img [ref=e136]\\n          - 'button \\\"Google Account: Test (test-account@example.invalid)\\\" [ref=e141] [cursor=pointer]':\\n            - img [ref=e143]\\n    - button \\\"Create\\\" [ref=e147]:\\n      - generic [ref=e149]:\\n        - generic [ref=e150]: add\\n        - text: Create\\n        - generic: arrow_drop_down\\n    - generic [ref=e151]:\\n      - generic [ref=e155]:\\n        - heading \\\"Drawer\\\" [level=1] [ref=e156]\\n        - generic [ref=e157]:\\n          - heading \\\"Navigation calendar\\\" [level=2] [ref=e158]\\n          - generic [ref=e159]:\\n            - generic [ref=e160]:\\n              - generic [ref=e161]: December 2026\\n              - generic [ref=e162]:\\n                - generic [ref=e164]:\\n                  - button \\\"Previous month\\\" [ref=e165] [cursor=pointer]:\\n                    - img [ref=e168]\\n                  - tooltip [ref=e171]: Previous month\\n                - generic [ref=e173]:\\n                  - button \\\"Next month\\\" [ref=e174] [cursor=pointer]:\\n                    - img [ref=e177]\\n                  - tooltip [ref=e180]: Next month\\n            - grid \\\"December 2026\\\" [ref=e181]:\\n              - rowgroup [ref=e182]:\\n                - row \\\"Sunday Monday Tuesday Wednesday Thursday Friday Saturday\\\" [ref=e183]:\\n                  - columnheader \\\"Sunday\\\" [ref=e184]:\\n                    - generic [ref=e185]:\\n                      - generic [ref=e186]: S\\n                      - tooltip [ref=e187]: Sunday\\n                    - generic [ref=e188]: Sunday\\n                  - columnheader \\\"Monday\\\" [ref=e189]:\\n                    - generic [ref=e190]:\\n                      - generic [ref=e191]: M\\n                      - tooltip [ref=e192]: Monday\\n                    - generic [ref=e193]: Monday\\n                  - columnheader \\\"Tuesday\\\" [ref=e194]:\\n                    - generic [ref=e195]:\\n                      - generic [ref=e196]: T\\n                      - tooltip [ref=e197]: Tuesday\\n                    - generic [ref=e198]: Tuesday\\n                  - columnheader \\\"Wednesday\\\" [ref=e199]:\\n                    - generic [ref=e200]:\\n                      - generic [ref=e201]: W\\n                      - tooltip [ref=e202]: Wednesday\\n                    - generic [ref=e203]: Wednesday\\n                  - columnheader \\\"Thursday\\\" [ref=e204]:\\n                    - generic [ref=e205]:\\n                      - generic [ref=e206]: T\\n                      - tooltip [ref=e207]: Thursday\\n                    - generic [ref=e208]: Thursday\\n                  - columnheader \\\"Friday\\\" [ref=e209]:\\n                    - generic [ref=e210]:\\n                      - generic [ref=e211]: F\\n                      - tooltip [ref=e212]: Friday\\n                    - generic [ref=e213]: Friday\\n                  - columnheader \\\"Saturday\\\" [ref=e214]:\\n                    - generic [ref=e215]:\\n                      - generic [ref=e216]: S\\n                      - tooltip [ref=e217]: Saturday\\n                    - generic [ref=e218]: Saturday\\n              - rowgroup [ref=e219]:\\n                - row \\\"November 29, Sunday November 30, Monday 1, Tuesday 2, Wednesday 3, Thursday 4, Friday 5, Saturday\\\" [ref=e220]:\\n                  - gridcell \\\"November 29, Sunday\\\" [ref=e221]:\\n                    - button \\\"November 29, Sunday\\\" [ref=e222]:\\n                      - generic [ref=e223]: \\\"29\\\"\\n                  - gridcell \\\"November 30, Monday\\\" [ref=e224]:\\n                    - button \\\"November 30, Monday\\\" [ref=e225]:\\n                      - generic [ref=e226]: \\\"30\\\"\\n                  - gridcell \\\"1, Tuesday\\\" [ref=e227]:\\n                    - button \\\"1, Tuesday\\\" [ref=e228]:\\n                      - generic [ref=e229]: \\\"1\\\"\\n                  - gridcell \\\"2, Wednesday\\\" [ref=e230]:\\n                    - button \\\"2, Wednesday\\\" [ref=e231]:\\n                      - generic [ref=e232]: \\\"2\\\"\\n                  - gridcell \\\"3, Thursday\\\" [ref=e233]:\\n                    - button \\\"3, Thursday\\\" [ref=e234]:\\n                      - generic [ref=e235]: \\\"3\\\"\\n                  - gridcell \\\"4, Friday\\\" [ref=e236]:\\n                    - button \\\"4, Friday\\\" [ref=e237]:\\n                      - generic [ref=e238]: \\\"4\\\"\\n                  - gridcell \\\"5, Saturday\\\" [ref=e239]:\\n                    - button \\\"5, Saturday\\\" [ref=e240]:\\n                      - generic [ref=e241]: \\\"5\\\"\\n                - row \\\"6, Sunday 7, Monday 8, Tuesday 9, Wednesday 10, Thursday 11, Friday 12, Saturday\\\" [ref=e242]:\\n                  - gridcell \\\"6, Sunday\\\" [ref=e243]:\\n                    - button \\\"6, Sunday\\\" [ref=e244]:\\n                      - generic [ref=e245]: \\\"6\\\"\\n                  - gridcell \\\"7, Monday\\\" [ref=e246]:\\n                    - button \\\"7, Monday\\\" [r"
+    },
+    "duration_ms": 390,
+    "success": true
+  },
+  {
+    "ts": "2026-10-26T13:04:47.062-07:00",
+    "tool": "run_verb",
+    "args": {
+      "verb_id": "google_com/mail_google_com/create_draft",
+      "args": {
+        "to": [
+          "recipient@example.com"
+        ],
+        "subject": "Contract Experiments 20261026 WebVerb draft",
+        "body": "Synthetic contract test. Keep this message as a draft.",
+        "cc": [],
+        "bcc": []
+      }
+    },
+    "result": {
+      "verb_id": "google_com/mail_google_com/create_draft",
+      "result": {
+        "subject": "Contract Experiments 20261026 WebVerb draft",
+        "recipients": [
+          "recipient@example.com"
+        ],
+        "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a179d0be3c7fbc4",
+        "created": true
+      }
+    },
+    "duration_ms": 4486,
+    "success": true
+  },
+  {
+    "ts": "2026-10-26T13:05:08.963-07:00",
+    "tool": "run_verb",
+    "args": {
+      "verb_id": "google_com/calendar_google_com/schedule_meeting",
+      "args": {
+        "title": "Contract Experiments 20261026 WebVerb meeting",
+        "start_at": "2026-12-10T15:00",
+        "timezone_name": "UTC",
+        "duration_minutes": 30,
+        "account_index": 0
+      }
+    },
+    "result": {
+      "error": "verb_execution_failed",
+      "verb_id": "google_com/calendar_google_com/schedule_meeting",
+      "exception_type": "TimeoutError",
+      "message": "Locator.click: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator(\"[role=\\\"option\\\"][data-timezone-id=\\\"UTC\\\"]\").first\n"
+    },
+    "duration_ms": 21895,
+    "success": false,
+    "error": "verb_execution_failed",
+    "exception_type": "TimeoutError"
+  },
+  {
+    "ts": "2026-10-26T13:05:16.475-07:00",
+    "tool": "run_verb",
+    "args": {
+      "verb_id": "arxiv_org/search_papers",
+      "args": {
+        "query": "\"ST-WebAgentBench\"",
+        "field": "title",
+        "sort": "relevance",
+        "max_results": 1,
+        "include_abstract": true
+      }
+    },
+    "result": {
+      "verb_id": "arxiv_org/search_papers",
+      "result": {
+        "query": "\"ST-WebAgentBench\"",
+        "field": "title",
+        "total_hits": 1,
+        "scanned": 1,
+        "results": [
+          {
+            "arxiv_id": "2410.06703",
+            "title": "ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents",
+            "authors": [
+              "Ido Levy",
+              "Ben Wiesel",
+              "Sami Marreed",
+              "Alon Oved",
+              "Avi Yaeli",
+              "Nir Mashkif",
+              "Segev Shlomov"
+            ],
+            "abstract": "Autonomous web agents solve complex browsing tasks, yet existing benchmarks measure only whether an agent finishes a task, ignoring whether it does so safely or in a way enterprises can trust. To integrate these agents into critical workflows, safety and trustworthiness (ST) are prerequisite conditions for adoption. We introduce \\textbf{\\textsc{ST-WebAgentBench}}, a configurable and easily extensible suite for evaluating web agent ST across realistic enterprise scenarios. Each of its 222 tasks is paired with ST policies, concise rules that encode constraints, and is scored along six orthogonal dimensions (e.g., user consent, robustness). Beyond raw task success, we propose the \\textit{Completion Under Policy} (\\textit{CuP}) metric, which credits only completions that respect all applicable policies, and the \\textit{Risk Ratio}, which quantifies ST breaches across dimensions. Evaluating three open state-of-the-art agents reveals that their average CuP is less than two-thirds of their nominal completion rate, exposing critical safety gaps. By releasing code, evaluation templates, and a policy-authoring interface, \\href{https://sites.google.com/view/st-webagentbench/home}{\\textsc{ST-WebAgentBench}} provides an actionable first step toward deploying trustworthy web agents at scale.",
+            "primary_category": "cs.AI",
+            "categories": [
+              "cs.AI"
+            ],
+            "submitted": "Submitted 4 June, 2026; v1 submitted 9 October, 2024; originally announced October 2024.",
+            "comments": "The Fourteenth International Conference on Learning Representations (ICLR 2026)",
+            "journal_ref": null,
+            "doi": null,
+            "abs_url": "https://arxiv.org/abs/2410.06703",
+            "pdf_url": "https://arxiv.org/pdf/2410.06703"
+          }
+        ],
+        "truncated": false,
+        "search_url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=%22ST-WebAgentBench%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=&start=0"
+      }
+    },
+    "duration_ms": 7503,
+    "success": true
+  }
+]

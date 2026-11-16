@@ -1,0 +1,152 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/maps_google_com/list_locations/google_maps_list_locations.py",
+  "source_sha256": "9d6d342011f8048a92e287fd6480da4a3c9ee645b1ea663e32f06d4c2335ee51",
+  "specification_sha256": {
+    "verbs/google_com/maps_google_com/list_locations/google_maps_list_locations.py": "9d6d342011f8048a92e287fd6480da4a3c9ee645b1ea663e32f06d4c2335ee51",
+    "verbs/google_com/maps_google_com/list_locations/ParameterizedDescription.txt": "f47b74f58d537387ca2c1c530126fa603f40ca4178d2b33422c25063b1ff3970"
+  },
+  "entry": "list_saved_locations",
+  "module": "Contract_google_maps_list_locations_549a20a1",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "1cb2609bc6d5a69b7a1dc035f09b1f9f9383e2ab8cf5acea3c1c32c1a9b41f61",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 11 verified, 0 errors\n",
+  "contract_sha256": "edbb69091d5743a8a6cdf531b97a0fef30d75edf7553ba91dfe30620005b1bff",
+  "obligations": [
+    {
+      "description": "Use the required exact visible list name as the request input.",
+      "source": "verbs/google_com/maps_google_com/list_locations/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 4,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "MatchingIndices",
+      "reason": ""
+    },
+    {
+      "description": "Open Google Maps in the existing browser page and retain its profile and page identity.",
+      "source": "verbs/google_com/maps_google_com/list_locations/ParameterizedDescription.txt",
+      "line_start": 9,
+      "line_end": 10,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Abort with authentication_required when the Google Account control is not visible.",
+      "source": "verbs/google_com/maps_google_com/list_locations/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Open Saved and Lists; select the sole exactly named list or return the specified missing or ambiguous error.",
+      "source": "verbs/google_com/maps_google_com/list_locations/ParameterizedDescription.txt",
+      "line_start": 13,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Return every saved place name from the selected account's selected list in display order.",
+      "source": "verbs/google_com/maps_google_com/list_locations/ParameterizedDescription.txt",
+      "line_start": 16,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The semantic obligation is explicit; the supplied implementation does not establish it for all lists."
+    },
+    {
+      "description": "Return only the requested name, ordered names, and their count; an empty list yields zero.",
+      "source": "verbs/google_com/maps_google_com/list_locations/ParameterizedDescription.txt",
+      "line_start": 19,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Result",
+      "reason": ""
+    },
+    {
+      "description": "Do not open places, add notes or places, rename or share lists, or click Delete; preserve saved-list data even on error.",
+      "source": "verbs/google_com/maps_google_com/list_locations/ParameterizedDescription.txt",
+      "line_start": 24,
+      "line_end": 26,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadOnlyFrame",
+      "reason": ""
+    },
+    {
+      "description": "The collector discards repeated place names, so distinct displayed places with equal names may be omitted.",
+      "source": "verbs/google_com/maps_google_com/list_locations/google_maps_list_locations.py",
+      "line_start": 189,
+      "line_end": 196,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "This conflicts with the description's every-place obligation; the collector has no place identity to distinguish equal names."
+    },
+    {
+      "description": "Two scroll rounds with no new names are treated as complete.",
+      "source": "verbs/google_com/maps_google_com/list_locations/google_maps_list_locations.py",
+      "line_start": 198,
+      "line_end": 209,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Lazy rendering may reveal more rows later; no total-row count or end-of-list evidence is supplied."
+    },
+    {
+      "description": "The title parser yields the exact visible list name for every possible rendered title.",
+      "source": "verbs/google_com/maps_google_com/list_locations/google_maps_list_locations.py",
+      "line_start": 54,
+      "line_end": 66,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The parser is a heuristic; exact equivalence for every possible title is unproven."
+    },
+    {
+      "description": "Model the existing page and stable profile/page identifiers as the invocation boundary.",
+      "source": "verbs/google_com/maps_google_com/list_locations/google_maps_list_locations.py",
+      "line_start": 3,
+      "line_end": 4,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": "The source says the caller owns the existing page and browser lifecycle."
+    }
+  ],
+  "assumptions": [
+    "savedLists is a snapshot of lists with account ownership; each list's places sequence represents complete display order.",
+    "accountControlVisible is the account-control observation at the authentication gate.",
+    "The contract covers the described result and three named errors; navigation, locator, and browser failures have no specified result branch.",
+    "List indices identify entries in the unchanged savedLists snapshot; ownerId and listId retain account and resource identity."
+  ],
+  "unresolved": [
+    "Name-based deduplication can omit distinct places with equal names (source lines 189-196).",
+    "Two stable scroll rounds do not prove all lazily rendered places were collected (source lines 198-209).",
+    "The title parser's equivalence to every visible list name is unproven (source lines 54-66)."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

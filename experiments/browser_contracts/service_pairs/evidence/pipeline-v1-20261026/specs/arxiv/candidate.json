@@ -1,0 +1,251 @@
+{
+  "verb": "arxiv",
+  "clauses": [
+    {
+      "id": "max_results_upper",
+      "phase": "requires",
+      "text": "max_results is at most 200.",
+      "field": "requested maximum result count",
+      "op": "le",
+      "expected_kind": "literal",
+      "expected": "200",
+      "on_success": false,
+      "citations": [
+        "request_type"
+      ]
+    },
+    {
+      "id": "max_results_lower",
+      "phase": "requires",
+      "text": "max_results is at least 1; this lower bound cannot be expressed with eq or le.",
+      "field": "requested maximum result count lower bound",
+      "op": "unsupported",
+      "expected_kind": "unsupported",
+      "expected": "null",
+      "on_success": false,
+      "citations": [
+        "request_type"
+      ]
+    },
+    {
+      "id": "field_values",
+      "phase": "requires",
+      "text": "field is one of all, title, author, abstract, comments, or journal_ref; set membership cannot be expressed faithfully with eq or le.",
+      "field": "requested metadata field validity",
+      "op": "unsupported",
+      "expected_kind": "unsupported",
+      "expected": "null",
+      "on_success": false,
+      "citations": [
+        "request_type"
+      ]
+    },
+    {
+      "id": "sort_values",
+      "phase": "requires",
+      "text": "sort is one of relevance, newest, or oldest; set membership cannot be expressed faithfully with eq or le.",
+      "field": "requested sort validity",
+      "op": "unsupported",
+      "expected_kind": "unsupported",
+      "expected": "null",
+      "on_success": false,
+      "citations": [
+        "request_type"
+      ]
+    },
+    {
+      "id": "date_format",
+      "phase": "requires",
+      "text": "Each supplied date bound has YYYY-MM-DD format; format validation cannot be expressed with eq or le.",
+      "field": "requested date bound format validity",
+      "op": "unsupported",
+      "expected_kind": "unsupported",
+      "expected": "null",
+      "on_success": false,
+      "citations": [
+        "request_type"
+      ]
+    },
+    {
+      "id": "search_source",
+      "phase": "ensures",
+      "text": "The search source is arXiv.",
+      "field": "search source",
+      "op": "eq",
+      "expected_kind": "literal",
+      "expected": "\"https://arxiv.org\"",
+      "on_success": true,
+      "citations": [
+        "description"
+      ]
+    },
+    {
+      "id": "query_used",
+      "phase": "ensures",
+      "text": "The searched term is the requested query.",
+      "field": "searched query",
+      "op": "eq",
+      "expected_kind": "parameter",
+      "expected": "\"query\"",
+      "on_success": true,
+      "citations": [
+        "description",
+        "request_type"
+      ]
+    },
+    {
+      "id": "field_used",
+      "phase": "ensures",
+      "text": "The searched metadata field is the requested field.",
+      "field": "searched metadata field",
+      "op": "eq",
+      "expected_kind": "parameter",
+      "expected": "\"field\"",
+      "on_success": true,
+      "citations": [
+        "description",
+        "request_type"
+      ]
+    },
+    {
+      "id": "sort_used",
+      "phase": "ensures",
+      "text": "The selected sort is the requested sort.",
+      "field": "selected sort",
+      "op": "eq",
+      "expected_kind": "parameter",
+      "expected": "\"sort\"",
+      "on_success": true,
+      "citations": [
+        "description",
+        "request_type"
+      ]
+    },
+    {
+      "id": "result_limit",
+      "phase": "ensures",
+      "text": "The number of returned papers does not exceed max_results.",
+      "field": "returned paper count",
+      "op": "le",
+      "expected_kind": "parameter",
+      "expected": "\"max_results\"",
+      "on_success": true,
+      "citations": [
+        "request_type"
+      ]
+    },
+    {
+      "id": "paper_details",
+      "phase": "ensures",
+      "text": "Each returned paper carries its arXiv id, title, authors, categories, submission date, and the described available details. Per-result structure and completeness cannot be expressed faithfully with eq or le.",
+      "field": "returned paper details",
+      "op": "unsupported",
+      "expected_kind": "unsupported",
+      "expected": "null",
+      "on_success": true,
+      "citations": [
+        "description"
+      ]
+    },
+    {
+      "id": "category_filter",
+      "phase": "ensures",
+      "text": "When category is supplied, only papers carrying that exact tag as a primary or cross-listed category are kept, case-insensitively. This per-paper matching rule cannot be expressed faithfully with eq or le.",
+      "field": "returned paper category eligibility",
+      "op": "unsupported",
+      "expected_kind": "unsupported",
+      "expected": "null",
+      "on_success": true,
+      "citations": [
+        "description",
+        "request_type"
+      ]
+    },
+    {
+      "id": "date_window",
+      "phase": "ensures",
+      "text": "Supplied submission-date bounds are applied inclusively, with either bound optional. Range membership cannot be expressed faithfully with eq or le.",
+      "field": "returned paper submission date eligibility",
+      "op": "unsupported",
+      "expected_kind": "unsupported",
+      "expected": "null",
+      "on_success": true,
+      "citations": [
+        "description",
+        "request_type"
+      ]
+    },
+    {
+      "id": "abstract_option",
+      "phase": "ensures",
+      "text": "Returned papers include abstract text according to include_abstract.",
+      "field": "returned paper abstract inclusion",
+      "op": "eq",
+      "expected_kind": "parameter",
+      "expected": "\"include_abstract\"",
+      "on_success": true,
+      "citations": [
+        "description",
+        "request_type"
+      ]
+    },
+    {
+      "id": "zero_hits",
+      "phase": "ensures",
+      "text": "Zero hits are reported only when arXiv shows its own no-results heading. This implication cannot be expressed faithfully with eq or le.",
+      "field": "zero-hit report justification",
+      "op": "unsupported",
+      "expected_kind": "unsupported",
+      "expected": "null",
+      "on_success": true,
+      "citations": [
+        "description"
+      ]
+    },
+    {
+      "id": "query_matching",
+      "phase": "ensures",
+      "text": "Plain query words are ANDed by arXiv, while double quotes request an exact phrase. These matching semantics cannot be expressed faithfully with eq or le.",
+      "field": "query matching semantics",
+      "op": "unsupported",
+      "expected_kind": "unsupported",
+      "expected": "null",
+      "on_success": true,
+      "citations": [
+        "request_type"
+      ]
+    },
+    {
+      "id": "ranking",
+      "phase": "ensures",
+      "text": "Relevance uses arXiv's default ranking; newest and oldest order by announcement date. Ordering cannot be expressed faithfully with eq or le.",
+      "field": "result ranking semantics",
+      "op": "unsupported",
+      "expected_kind": "unsupported",
+      "expected": "null",
+      "on_success": true,
+      "citations": [
+        "request_type"
+      ]
+    },
+    {
+      "id": "no_login",
+      "phase": "forbids",
+      "text": "The operation does not log in.",
+      "field": "login performed",
+      "op": "eq",
+      "expected_kind": "literal",
+      "expected": "false",
+      "on_success": false,
+      "citations": [
+        "description"
+      ]
+    }
+  ],
+  "ambiguities": [
+    "The descriptions do not specify normalization of titles, authors, abstracts, dates, or category tags beyond case-insensitive category filtering.",
+    "The descriptions identify ranking modes but provide no evidence standard for verifying relevance or ordering when announcement dates tie.",
+    "No explicit obligation preserves pre-existing application or account state. The no-login statement is represented as a forbidden effect; broader preservation would be invented.",
+    "The description lists comments, journal reference, and DOI as read from each hit but does not specify how missing values appear in returned papers."
+  ]
+}

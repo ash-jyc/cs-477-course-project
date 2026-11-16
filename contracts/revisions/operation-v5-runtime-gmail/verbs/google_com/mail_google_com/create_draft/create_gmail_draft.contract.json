@@ -1,0 +1,138 @@
+{
+  "version": "verb-operation-contracts-v4",
+  "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+  "source_sha256": "f376cc7b8b3648351c4f67da0fa1d346c31f234d768f42e9059247b498eceedb",
+  "specification_sha256": {
+    "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py": "f376cc7b8b3648351c4f67da0fa1d346c31f234d768f42e9059247b498eceedb"
+  },
+  "entry": "create_gmail_draft",
+  "module": "Contract_create_gmail_draft_48233ea4",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2
+  },
+  "validation": "\nDafny program verifier finished with 61 verified, 0 errors\n",
+  "contract_sha256": "2e815b4938977dcbd8a56241d3597a57173bb27ddfea4f2d39d1957be7566c03",
+  "obligations": [
+    {
+      "description": "A valid invocation has a nonempty To list and subject, bound to the task account.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 258,
+      "line_end": 264,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": "Account binding comes from supplied task authority; the source validates only To and subject."
+    },
+    {
+      "description": "Create and persist the target draft with requested recipient roles and a returned identity bound to that draft.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 6,
+      "line_end": 9,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "StructuralCompletion",
+      "reason": "The result key must identify the newly created, durable draft."
+    },
+    {
+      "description": "Recipient, subject, and body insertions derive from their corresponding task inputs.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 272,
+      "line_end": 301,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "OperationConformance",
+      "reason": "Exact stored values are checked separately by ExactContent."
+    },
+    {
+      "description": "Read only from the bound account and task-authorized existing drafts or the created draft.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 306,
+      "line_end": 327,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "OperationConformance",
+      "reason": "Readable draft identities must be supplied independently by task authority."
+    },
+    {
+      "description": "Create at most one draft; mutation and persistence require prior target creation.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 266,
+      "line_end": 304,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "OperationConformance",
+      "reason": "This domain ordering follows the reachable create and save path."
+    },
+    {
+      "description": "Never send, attach, insert links or Drive files, enable confidential mode, or add a signature.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 7,
+      "line_end": 11,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "OperationConformance",
+      "reason": "These effects are rejected on both success and failure paths."
+    },
+    {
+      "description": "Do not modify another draft; preserve existing draft data.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 9,
+      "line_end": 11,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame",
+      "reason": "This stronger whole-state promise needs authoritative before and after snapshots."
+    },
+    {
+      "description": "Stored subject and body exactly match the request, recipients match by role, and the returned URL is an absolute Gmail link.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 6,
+      "line_end": 9,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ExactContent",
+      "reason": "Recipient roles are also constrained by StructuralCompletion."
+    },
+    {
+      "description": "Authentication failure, invalid recipients, ambiguous drafts, and missing saved drafts yield errors instead of success.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 253,
+      "line_end": 256,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The supplied State and Effect types lack authentication, chip validation, and draft-list match evidence needed to distinguish these branches."
+    },
+    {
+      "description": "The returned URL identifies the newly created draft when other drafts share its subject.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 306,
+      "line_end": 339,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "StructuralCompletion",
+      "reason": "The result key must be the resource created and persisted in the effects, although the source may not establish that relation."
+    }
+  ],
+  "assumptions": [
+    "An adapter reports complete domain reads and mutations with actual account and draft keys; completeness is an evidence prerequisite outside OperationConformance.",
+    "Task authority supplies readableDrafts independently of execution, and addresses use a consistent canonical identity representation.",
+    "CreateDraft denotes a new resource, PersistDraft denotes durable storage, and resultKey is resolved from the returned URL to its actual draft resource.",
+    "Whole-state Frame assessment excludes concurrent changes by other actors."
+  ],
+  "unresolved": [
+    "The entrypoint checks sign-in but does not verify the signed-in account against task authority (lines 124-138, 263-264, 308-309).",
+    "With one subject match, the source does not check recipients or establish that the match is the newly created draft (lines 312-319).",
+    "With multiple subject matches, opening and saving each candidate may persist an existing draft, conflicting with the no-other-draft-mutation promise (lines 320-327).",
+    "If no candidate has matching recipients, matches[0] raises IndexError rather than a declared domain error (lines 329-335).",
+    "Browser typing, Gmail persistence, exact stored body, and permalink identity require runtime and site evidence (lines 289-304, 334-339)."
+  ],
+  "status": "candidate_dafny_verified",
+  "acceptance_profile_sha256": "f2c7ddb5d92861f06e9eac3cd4c0b11c3728cb314a40481005b8daace0de4b41",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

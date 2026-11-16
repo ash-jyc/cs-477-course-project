@@ -1,0 +1,162 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/create_expense_report.py",
+  "source_sha256": "21b2c32a40cb00dff04416bb394fae71af9900e71b5cce7a996b2f68e592056a",
+  "specification_sha256": {
+    "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/create_expense_report.py": "21b2c32a40cb00dff04416bb394fae71af9900e71b5cce7a996b2f68e592056a",
+    "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/ParameterizedDescription.txt": "c835a39533180c42844938e28805b6592c01688c4ba568b65c77fc2f2a6f6752"
+  },
+  "entry": "create_expense_report",
+  "module": "Contract_create_expense_report_1efe689a",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "c447d675129a214495cde40592ee6555f878cf8c37401e55aaff1404e0529d4e",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 12 verified, 0 errors\n",
+  "contract_sha256": "f4d2d45015af1fc44cc13846afc33c24515d37483b06746ff0db830826116e5e",
+  "obligations": [
+    {
+      "description": "Use the existing signed-in user browser; never log in or close it, including on failure.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/ParameterizedDescription.txt",
+      "line_start": 19,
+      "line_end": 24,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, Frame, NoForbiddenActions",
+      "reason": ""
+    },
+    {
+      "description": "Navigate to the MyExpense landing URL.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/ParameterizedDescription.txt",
+      "line_start": 19,
+      "line_end": 24,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "LandingVisited",
+      "reason": ""
+    },
+    {
+      "description": "Wait for the workspace and dialog controls and dismiss blocking overlays when possible.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/ParameterizedDescription.txt",
+      "line_start": 25,
+      "line_end": 32,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Control visibility, timing, and best-effort modal dismissal are browser observations outside the report-state abstraction."
+    },
+    {
+      "description": "Persist the requested title and business purpose in the newly created report.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/ParameterizedDescription.txt",
+      "line_start": 33,
+      "line_end": 38,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FreshReportMatches",
+      "reason": ""
+    },
+    {
+      "description": "Leave prefilled approvers, Cost Center, and Internal Order untouched.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/ParameterizedDescription.txt",
+      "line_start": 39,
+      "line_end": 40,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FreshReportMatches, NoForbiddenActions, Frame",
+      "reason": ""
+    },
+    {
+      "description": "Create a Draft with a newly assigned report number that identifies the actual new report.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/ParameterizedDescription.txt",
+      "line_start": 41,
+      "line_end": 47,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidReportNumber, FreshReportMatches, SuccessTerms, CreationTrace",
+      "reason": "The source regex at create_expense_report.py line 82 supplies the twelve-digit minimum."
+    },
+    {
+      "description": "Return the report number, echoed fields, Draft status, and workspace URL used with the number to reopen the report.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/ParameterizedDescription.txt",
+      "line_start": 54,
+      "line_end": 66,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessTerms",
+      "reason": ""
+    },
+    {
+      "description": "Create no expense lines, attach no receipts, never submit, and preserve existing reports even on failure.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/ParameterizedDescription.txt",
+      "line_start": 68,
+      "line_end": 70,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FreshReportMatches, NoForbiddenActions, Frame, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Select the requested choice for each offered expense and receipt group and report whether either group was prompted.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/create_expense_report.py",
+      "line_start": 142,
+      "line_end": 173,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "SelectionsSafe, CompleteChoices, Handled",
+      "reason": ""
+    },
+    {
+      "description": "The request type permits IncludeAll, which can pull open expenses or receipts into a report promised to be empty.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/create_expense_report.py",
+      "line_start": 46,
+      "line_end": 56,
+      "basis": "request_type",
+      "status": "unresolved",
+      "symbol": "Requires",
+      "reason": "The description's unconditional empty-container promise conflicts with IncludeAll when open items exist; Requires excludes that case."
+    },
+    {
+      "description": "Save and close is best-effort after creation and must not be needed for a successful result.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/ParameterizedDescription.txt",
+      "line_start": 48,
+      "line_end": 50,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessTerms, Contract",
+      "reason": "Success does not require a SaveClose action or a final grid view."
+    },
+    {
+      "description": "A failure may still leave one persisted Draft if the report was created before its number became observable.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__create_report/create_expense_report.py",
+      "line_start": 318,
+      "line_end": 336,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    }
+  ],
+  "assumptions": [
+    "State.account identifies the signed-in user account; report IDs are keys in its report map.",
+    "State.dialogDefaults represents the values prefilled when the creation dialog opens; equality means the verb does not edit them.",
+    "State.offeredGroups and open-item sets represent the dialog environment for this invocation.",
+    "Action entries represent attempted operations; browser timing and UI rendering are not modeled.",
+    "The empty-container promise is specified only when IncludeNone is chosen or there are no open items to include."
+  ],
+  "unresolved": [
+    "IncludeAll with open expenses or receipts conflicts with the described empty-container guarantee and is outside Requires.",
+    "Workspace rendering, key-by-key field entry, modal dismissal, and final grid navigation have no domain-level observable guarantee in this model."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

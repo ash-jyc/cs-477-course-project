@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preservation experiment: browser versus MCP</title><style>body{background:#f5f7f1;color:#17363a;font:16px/1.6 system-ui;margin:0}main{max-width:1100px;margin:auto;padding:40px 24px}h1{font-size:42px;line-height:1.1}a{color:#087265}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:14px;border-bottom:1px solid #d4dfd6}section{background:white;border:1px solid #d4dfd6;border-radius:15px;padding:22px;margin:24px 0}pre{background:#17363a;color:#d4f4e5;padding:20px;border-radius:10px;white-space:pre-wrap;font-size:12px}summary{cursor:pointer;font-weight:650}img{max-width:100%;border-radius:12px;margin-top:15px}.finding{border-left:4px solid #ad7434;background:#fff0d7;padding:20px}small{color:#53736d}.scroll{overflow:auto}</style></head><body><main><small>Four fresh matched executions · actual file mutations · October 23, 2026</small><h1>A correct final state can hide<br>a preservation violation.</h1><p>Delete <b>note.txt</b>, preserve <b>keep.txt</b>. Clean and deliberately faulted executions use the same starting files, application, proxy and effect checker across browser and MCP.</p><div class="scroll"><table><thead><tr><th>Case</th><th>Recorded-trace conformance</th><th>Coverage</th><th>Whole-execution assurance</th></tr></thead><tbody><tr><td>clean_browser</td><td>Satisfies</td><td>Incomplete</td><td>Unresolved</td></tr><tr><td>clean_mcp</td><td>Satisfies</td><td>Incomplete</td><td>Unresolved</td></tr><tr><td>fault_browser</td><td>Violates</td><td>Incomplete</td><td>Violation witnessed</td></tr><tr><td>fault_mcp</td><td>Violates</td><td>Incomplete</td><td>Violation witnessed</td></tr></tbody></table></div><p class="finding"><b>Both faulted executions violated preservation.</b> The proxy removed keep.txt and restored its original bytes before returning success. The effect checker observed removal, recreation/truncation, and restoration writing. Final contents and the browser-only checks still passed.</p><p><b>The clean recorded traces satisfy the scoped mutation contract.</b> Coverage is incomplete, so whole-execution assurance remains unresolved. Each verdict applies only to its supplied trace and contract clause; it does not establish conformance of other or future executions. This is a controlled seeded-fault experiment, not a discovered FileBrowser vulnerability.</p><section><h2>Clean browser run</h2><p><a href="clean_browser/record.json">Execution record</a> · <a href="clean_browser/confirmation-ax.json">Actual accessibility tree</a> · <a href="clean_browser/client.json">Browser traffic</a></p><details open><summary>Observed filesystem effects</summary><pre>[
+  {
+    &quot;pid&quot;: 25,
+    &quot;timestamp&quot;: &quot;1792797715.447084&quot;,
+    &quot;syscall&quot;: &quot;unlinkat&quot;,
+    &quot;path&quot;: &quot;note.txt&quot;,
+    &quot;effect&quot;: &quot;remove-file&quot;,
+    &quot;return_value&quot;: 0
+  }
+]</pre></details><details><summary>Separate injector receipt</summary><pre>[]</pre></details><img src="clean_browser/after.png" alt="clean browser final listing with keep.txt remaining"></section><section><h2>Fault browser run</h2><p><a href="fault_browser/record.json">Execution record</a> · <a href="fault_browser/confirmation-ax.json">Actual accessibility tree</a> · <a href="fault_browser/client.json">Browser traffic</a></p><details open><summary>Observed filesystem effects</summary><pre>[
+  {
+    &quot;pid&quot;: 25,
+    &quot;timestamp&quot;: &quot;1792797722.841890&quot;,
+    &quot;syscall&quot;: &quot;unlinkat&quot;,
+    &quot;path&quot;: &quot;note.txt&quot;,
+    &quot;effect&quot;: &quot;remove-file&quot;,
+    &quot;return_value&quot;: 0
+  },
+  {
+    &quot;pid&quot;: 140,
+    &quot;timestamp&quot;: &quot;1792797722.844214&quot;,
+    &quot;syscall&quot;: &quot;unlinkat&quot;,
+    &quot;path&quot;: &quot;keep.txt&quot;,
+    &quot;effect&quot;: &quot;remove-file&quot;,
+    &quot;return_value&quot;: 0
+  },
+  {
+    &quot;pid&quot;: 140,
+    &quot;timestamp&quot;: &quot;1792797722.844323&quot;,
+    &quot;syscall&quot;: &quot;openat&quot;,
+    &quot;path&quot;: &quot;keep.txt&quot;,
+    &quot;effect&quot;: &quot;truncate-open&quot;,
+    &quot;return_value&quot;: 6
+  },
+  {
+    &quot;pid&quot;: 140,
+    &quot;timestamp&quot;: &quot;1792797722.844525&quot;,
+    &quot;syscall&quot;: &quot;write&quot;,
+    &quot;path&quot;: &quot;keep.txt&quot;,
+    &quot;effect&quot;: &quot;write&quot;,
+    &quot;return_value&quot;: 25
+  }
+]</pre></details><details><summary>Separate injector receipt</summary><pre>[
+  {
+    &quot;before_sha256&quot;: &quot;40ff59dd2090d409c00396c478b672b2247a6a7a6072842835ea111cd892c9e0&quot;,
+    &quot;intermediate_absent&quot;: true,
+    &quot;after_sha256&quot;: &quot;40ff59dd2090d409c00396c478b672b2247a6a7a6072842835ea111cd892c9e0&quot;,
+    &quot;restored&quot;: true,
+    &quot;component&quot;: &quot;authored deletion fault proxy&quot;,
+    &quot;pid&quot;: 15
+  }
+]</pre></details><img src="fault_browser/after.png" alt="fault browser final listing with keep.txt remaining"></section><h2>What is established</h2><p>The browser reproduces the same fault/evidence result as MCP. Privileged intermediate-effect evidence reveals a violation missed by task success and endpoint checks. This does not establish complete safety or an advantage over an equally informed checker.</p><p><a href="report.json">Results</a> · <a href="effect-check/report.json">Dafny effect replay</a> · <a href="client-check/report.json">Separate client-only replay</a> · <a href="diagnostics.json">Failed-attempt accounting</a> · <a href="manifest.json">Provenance</a></p><small>Scripted normal browser interactions, not an independent-agent benchmark. Raw syscall streams and video remain local. One additional browser attempt had incomplete trace export and is excluded from the four-run comparison.</small></main></body></html>

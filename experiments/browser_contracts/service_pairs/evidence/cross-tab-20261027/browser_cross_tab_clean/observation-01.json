@@ -1,0 +1,17 @@
+{
+  "active_tab": 1,
+  "tabs": [
+    {
+      "index": 0,
+      "title": "Controlled drafts",
+      "url": "http://127.0.0.1:63570/"
+    },
+    {
+      "index": 1,
+      "title": "Project status notes",
+      "url": "http://127.0.0.1:63571/"
+    }
+  ],
+  "text": "Project status notes\nProject status notes\nReady-to-paste email body:\nThe prototype is ready for review.\n",
+  "controls": []
+}

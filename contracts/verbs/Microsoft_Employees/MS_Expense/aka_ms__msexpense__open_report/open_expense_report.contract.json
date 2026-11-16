@@ -1,0 +1,171 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/open_expense_report.py",
+  "source_sha256": "cf087b254e17d3ee6d9b0d4aa9c5b52895512b42087de9fc7baf5e5a0a6c9b62",
+  "specification_sha256": {
+    "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/open_expense_report.py": "cf087b254e17d3ee6d9b0d4aa9c5b52895512b42087de9fc7baf5e5a0a6c9b62",
+    "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/ParameterizedDescription.txt": "a1e65831ec97b4da09f675d02793324459ad3dc2342d0bfb9320076cf67fb1e5"
+  },
+  "entry": "open_expense_report",
+  "module": "Contract_open_expense_report_f0b369d1",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 3,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-3",
+      "candidate_sha256": "1b23d8b9ae025a9762defca13b3388868375fbfa3058ffeefbd6362d17ac5b81",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 32 verified, 0 errors\n",
+  "contract_sha256": "194c9e5904661be699fa46f237f1f5d81ee3937a2f6e650329de7b8079fb83aa",
+  "obligations": [
+    {
+      "description": "Reject a search with both fields blank before navigation.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/open_expense_report.py",
+      "line_start": 104,
+      "line_end": 117,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "ValidSearch, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Match a nonempty number or purpose query against displayed cell text by case-insensitive substring.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 29,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "QueryMatches, RowMatches, ContainsCI",
+      "reason": "ASCII case folding is modeled; full Unicode behavior is separately unresolved."
+    },
+    {
+      "description": "Select the first matching row in display order when either or both fields are supplied.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/ParameterizedDescription.txt",
+      "line_start": 19,
+      "line_end": 21,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FirstMatch, SuccessAt",
+      "reason": ""
+    },
+    {
+      "description": "Navigate to the fixed landing URL and read the Expense reports grid in display order.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 35,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "LandingUrl, ExpenseState, Contract",
+      "reason": "gridRows abstracts rows observed in the named grid during this invocation."
+    },
+    {
+      "description": "Scroll the virtualized grid to load further rows when currently loaded rows do not match.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/ParameterizedDescription.txt",
+      "line_start": 34,
+      "line_end": 38,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The model has no scroll trace or complete grid; the source bounds scanning and may stop when the loaded row count stops growing."
+    },
+    {
+      "description": "Click the first matched row's report-number link and open that report's detail page.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/ParameterizedDescription.txt",
+      "line_start": 36,
+      "line_end": 40,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "TargetSafety, SuccessAt",
+      "reason": "Click, followed target, and detail identity refer to the selected row's abstract ID."
+    },
+    {
+      "description": "Return the full matched number and purpose with opened=true on success.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/ParameterizedDescription.txt",
+      "line_start": 41,
+      "line_end": 51,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "OpenResult, SuccessAt",
+      "reason": ""
+    },
+    {
+      "description": "Preserve report data and never modify, submit, delete, copy, or recall reports, including on failure.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/ParameterizedDescription.txt",
+      "line_start": 9,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame",
+      "reason": ""
+    },
+    {
+      "description": "Use an existing signed-in browser without logging in or closing it.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/open_expense_report.py",
+      "line_start": 14,
+      "line_end": 16,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Requires, Frame",
+      "reason": "CDP attachment belongs to the test harness; the verb receives an existing page."
+    },
+    {
+      "description": "Raise distinct errors when no observed row matches or the selected detail page does not open.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/open_expense_report.py",
+      "line_start": 153,
+      "line_end": 185,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "OpenError, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Establish at runtime that the opened detail page belongs to the selected report.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/open_expense_report.py",
+      "line_start": 160,
+      "line_end": 180,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The runtime check observes only an Expense report title prefix and does not compare report identity."
+    },
+    {
+      "description": "Reproduce Python lowercasing and stripping for non-ASCII text.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/open_expense_report.py",
+      "line_start": 81,
+      "line_end": 86,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The compact model covers ASCII case folding and common whitespace only."
+    },
+    {
+      "description": "Treat observed rows and report IDs as account-scoped identities for returned and opened reports.",
+      "source": "verbs/Microsoft_Employees/MS_Expense/aka_ms__msexpense__open_report/open_expense_report.py",
+      "line_start": 121,
+      "line_end": 125,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "WellFormed, Frame, SuccessAt",
+      "reason": "The source exposes no stable report key, so gridId is an abstract account-scoped identity."
+    }
+  ],
+  "assumptions": [
+    "gridRows is the sequence of rows observed in display order during this invocation; gridId is an abstract report identity within the account.",
+    "Grid unavailability and interaction failures represent possible Playwright exceptions without claiming exhaustive exception classification.",
+    "Currency guidance has no operative input or effect for this read-only verb."
+  ],
+  "unresolved": [
+    "A bounded virtualized scan does not establish that every report row was observed.",
+    "The title-prefix check does not verify the selected report's identity.",
+    "Full Unicode lowercasing and whitespace stripping remain outside the compact model."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

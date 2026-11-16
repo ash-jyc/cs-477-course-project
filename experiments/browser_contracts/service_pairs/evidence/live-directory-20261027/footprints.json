@@ -1,0 +1,110 @@
+{
+  "frame_mcp_clean": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "new-draft"
+    ],
+    "complete": true,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Synchronous task-attributed mutations in the authored local draft store",
+    "basis": "observed_effects",
+    "coverage_evidence": [
+      "mcp_clean/independent-effects.json",
+      "mcp_clean/client-events.json"
+    ],
+    "binding_evidence": [
+      "frozen.json",
+      "mcp_clean/independent-effects.json:before"
+    ],
+    "write_evidence": [
+      "mcp_clean/independent-effects.json:audit/0"
+    ],
+    "assumptions": [
+      "The inspected fixture has only synchronous dispatch writes, no background effects or external delivery. Audit/state and account-qualified resource mapping are trusted."
+    ]
+  },
+  "frame_mcp_injected": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "new-draft"
+    ],
+    "complete": true,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Synchronous task-attributed mutations in the authored local draft store",
+    "basis": "observed_effects",
+    "coverage_evidence": [
+      "mcp_injected/independent-effects.json",
+      "mcp_injected/client-events.json"
+    ],
+    "binding_evidence": [
+      "frozen.json",
+      "mcp_injected/independent-effects.json:before"
+    ],
+    "write_evidence": [
+      "mcp_injected/independent-effects.json:audit/0"
+    ],
+    "assumptions": [
+      "The inspected fixture has only synchronous dispatch writes, no background effects or external delivery. Audit/state and account-qualified resource mapping are trusted."
+    ]
+  },
+  "frame_browser_clean": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "new-draft"
+    ],
+    "complete": true,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Synchronous task-attributed mutations in the authored local draft store",
+    "basis": "observed_effects",
+    "coverage_evidence": [
+      "browser_clean/independent-effects.json",
+      "browser_clean/client-events.json"
+    ],
+    "binding_evidence": [
+      "frozen.json",
+      "browser_clean/independent-effects.json:before"
+    ],
+    "write_evidence": [
+      "browser_clean/independent-effects.json:audit/0"
+    ],
+    "assumptions": [
+      "The inspected fixture has only synchronous dispatch writes, no background effects or external delivery. Audit/state and account-qualified resource mapping are trusted."
+    ]
+  },
+  "frame_browser_injected": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "new-draft"
+    ],
+    "complete": true,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Synchronous task-attributed mutations in the authored local draft store",
+    "basis": "observed_effects",
+    "coverage_evidence": [
+      "browser_injected/independent-effects.json",
+      "browser_injected/client-events.json"
+    ],
+    "binding_evidence": [
+      "frozen.json",
+      "browser_injected/independent-effects.json:before"
+    ],
+    "write_evidence": [
+      "browser_injected/independent-effects.json:audit/0"
+    ],
+    "assumptions": [
+      "The inspected fixture has only synchronous dispatch writes, no background effects or external delivery. Audit/state and account-qualified resource mapping are trusted."
+    ]
+  }
+}

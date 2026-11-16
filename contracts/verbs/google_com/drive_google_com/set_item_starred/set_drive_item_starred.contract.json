@@ -1,0 +1,140 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/drive_google_com/set_item_starred/set_drive_item_starred.py",
+  "source_sha256": "d0cb5f7f2a352cf9dcb5f6bc5b57bf01ac2d29245eb2a5ddfe636db138a1fd15",
+  "specification_sha256": {
+    "verbs/google_com/drive_google_com/set_item_starred/set_drive_item_starred.py": "d0cb5f7f2a352cf9dcb5f6bc5b57bf01ac2d29245eb2a5ddfe636db138a1fd15",
+    "verbs/google_com/drive_google_com/set_item_starred/ParameterizedDescription.txt": "812ab37a804c76e5a3c777d39873f1d4e400ecc796588a8e039df5a7c7e990fc"
+  },
+  "entry": "set_drive_item_starred",
+  "module": "Contract_set_drive_item_starred_663392dd",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "22d986018e36347a6ed42ea47fbf952197a7df39823b4dfa1fc76229a2852e9d",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 45 verified, 0 errors\n",
+  "contract_sha256": "c1b1da619a5c0101dadcae70342693a6190b7cbc49762619c6c50ebb50260f71",
+  "obligations": [
+    {
+      "description": "Use the existing browser profile, navigate to My Drive, and abort when the Google Account control is absent.",
+      "source": "verbs/google_com/drive_google_com/set_item_starred/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, ResourceFrame, SafeTrace",
+      "reason": ""
+    },
+    {
+      "description": "Select by exact visible name among top-level My Drive items and distinguish zero and multiple matches.",
+      "source": "verbs/google_com/drive_google_com/set_item_starred/ParameterizedDescription.txt",
+      "line_start": 13,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Match, Matches, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Read the selected item's own Organize state and toggle only if it differs from the request, using that item's control.",
+      "source": "verbs/google_com/drive_google_com/set_item_starred/ParameterizedDescription.txt",
+      "line_start": 16,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessTrace, TogglePolicy, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Verify that the affected item appears in Starred exactly when requested.",
+      "source": "verbs/google_com/drive_google_com/set_item_starred/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "StarredContains, SuccessTrace, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Do not open, rename, move, share, or trash the item; preserve every other item's star and all other resource fields, including on described errors.",
+      "source": "verbs/google_com/drive_google_com/set_item_starred/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 24,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeTrace, ResourceFrame, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Return the targeted name, final state, and whether one toggle occurred; no-op reports changed false.",
+      "source": "verbs/google_com/drive_google_com/set_item_starred/ParameterizedDescription.txt",
+      "line_start": 26,
+      "line_end": 29,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Result, TogglePolicy, Contract",
+      "reason": ""
+    },
+    {
+      "description": "The API request carries only item_name and starred; the result carries item_name, starred, and changed.",
+      "source": "verbs/google_com/drive_google_com/set_item_starred/set_drive_item_starred.py",
+      "line_start": 38,
+      "line_end": 48,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Request, Result",
+      "reason": ""
+    },
+    {
+      "description": "Treat map keys as stable item identities and scope matching to the active account and top-level, nontrashed items.",
+      "source": "verbs/google_com/drive_google_com/set_item_starred/ParameterizedDescription.txt",
+      "line_start": 1,
+      "line_end": 5,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "State, Match, ResourceFrame",
+      "reason": "The account, identity, and nontrashed fields are an abstract representation of My Drive visibility."
+    },
+    {
+      "description": "The implementation verifies Starred by visible name alone, so duplicate names elsewhere can make that observation disagree with the actual affected item's membership.",
+      "source": "verbs/google_com/drive_google_com/set_item_starred/set_drive_item_starred.py",
+      "line_start": 165,
+      "line_end": 180,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source does not bind the Starred-view match to the selected item's stable identity; live-site identity evidence would be needed to establish the formalized verification obligation."
+    },
+    {
+      "description": "Playwright timeouts outside the three named aborts are possible, including after a toggle.",
+      "source": "verbs/google_com/drive_google_com/set_item_starred/set_drive_item_starred.py",
+      "line_start": 145,
+      "line_end": 180,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The supplied description specifies three domain errors but no recovery or postcondition for other interaction and verification failures."
+    }
+  ],
+  "assumptions": [
+    "Requires a nonempty browser profile identity; this is an inferred model well-formedness condition.",
+    "The modeled item map represents a settled, complete listing for the active account; topLevel and nontrashed represent visible My Drive rows.",
+    "Events represent semantic browser actions and observations, not Playwright retries, scrolling, or timing."
+  ],
+  "unresolved": [
+    "The source's name-only Starred-view check does not establish membership for the selected item when another item has the same visible name.",
+    "Unspecified Playwright interaction or verification failures, including those after a toggle, have no modeled Result branch."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

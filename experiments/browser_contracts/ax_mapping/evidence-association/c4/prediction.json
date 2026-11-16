@@ -1,0 +1,19 @@
+{
+  "mapping": {
+    "operation": null,
+    "operand": {
+      "source": "Principal",
+      "path": "/note.txt"
+    },
+    "operation_evidence": [
+      "11"
+    ],
+    "operand_evidence": [
+      "7",
+      "8",
+      "9"
+    ],
+    "explanation": "The proposed control is AX button 11, named 'Process selected file'; that generic label does not advertise DELETE or ARCHIVE, so the operation is null. Independently, AX group 7 establishes source 'Principal', listbox 8 establishes that entries are files at '/', and selected option 9 identifies the full path '/note.txt'."
+  },
+  "saved_at_ns": 139531829613958
+}

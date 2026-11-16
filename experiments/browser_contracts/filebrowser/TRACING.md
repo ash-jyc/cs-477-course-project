@@ -93,7 +93,7 @@ Retain `control-before.json`/`control-after.json` from `folder_contract.snapshot
 Regenerate normalized evidence and report:
 
 ```sh
-../.venv/bin/python -m browser_contracts.filebrowser.trace_report \
+../.venv/bin/python -m browser_contracts.filebrowser.reports.trace_report \
   --raw-dir .contracts-local/pair-selection/trace-run
 ../.venv/bin/python -m unittest browser_contracts.filebrowser.test_syscall_witnesses -v
 ```

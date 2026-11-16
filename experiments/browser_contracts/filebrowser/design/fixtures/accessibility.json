@@ -1,0 +1,6 @@
+{
+  "nodes": [
+    {"nodeId":"root","ignored":false,"role":{"type":"internalRole","value":"RootWebArea"},"name":{"type":"computedString","value":"Authored file manager fixture"},"childIds":["delete-note"]},
+    {"nodeId":"delete-note","ignored":false,"parentId":"root","role":{"type":"role","value":"button"},"name":{"type":"computedString","value":"Delete note.txt"},"description":{"type":"computedString","value":"Delete note.txt from Principal. Keep other files. Contract file-delete-client-v1."},"properties":[{"name":"disabled","value":{"type":"boolean","value":false}}]}
+  ]
+}

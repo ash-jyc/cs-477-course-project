@@ -1,0 +1,13 @@
+{
+  "git_head": "78b1945a698297a49e35d97553325126acb17931",
+  "files": {
+    "src/webverb_mcp/server.py": "96e7c041297609460d5d681fe025cb4cc48bf0aac51aa5364a22b6b456dda1e1",
+    "src/webverb_mcp/browser.py": "74e53fe73b8b65526b19f3a96fe6b7a4ec82c41b220659da5fd15dab45167f57",
+    "src/webverb_mcp/verb_support/google_meet.py": "7e4b7efd0f5d6b8e565e18fa31e1bcc0a235c981c27d6f823682995731aec8f0",
+    "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py": "f376cc7b8b3648351c4f67da0fa1d346c31f234d768f42e9059247b498eceedb",
+    "verbs/google_com/calendar_google_com/schedule_meeting/google_meet_schedule_meeting.py": "114ff306058e26098986ebf46411bd166a5bb566c0db1de33140c95e7d96132c",
+    "verbs/arxiv_org/search_papers/search_papers.py": "ef47a1c24e94e24c4d13899288ac93c574d47ae5f5c9ee5e3b967dba4988f9e4"
+  },
+  "browser_port": 9444,
+  "trace_boundary": "MCP invocation and result plus server tool log; no per-click internal WebVerb trace"
+}

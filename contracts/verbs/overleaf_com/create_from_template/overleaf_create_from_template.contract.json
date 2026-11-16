@@ -1,0 +1,153 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/overleaf_com/create_from_template/overleaf_create_from_template.py",
+  "source_sha256": "16bd81581d24137b13795aca61450b85ef922799400c519d44cb3ccc5d975a51",
+  "specification_sha256": {
+    "verbs/overleaf_com/create_from_template/overleaf_create_from_template.py": "16bd81581d24137b13795aca61450b85ef922799400c519d44cb3ccc5d975a51"
+  },
+  "entry": "create_overleaf_project_from_template",
+  "module": "Contract_overleaf_create_from_template_530b1f6e",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "2bd4e482bdd143d4536e5fb4d4551b9d0e0e9ac3b19719398e2364250acb60b7",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 30 verified, 0 errors\n",
+  "contract_sha256": "82ec66f1ee333b71f47dd1699dc40af918483d7c55606f9de9f9fbccb81694e8",
+  "obligations": [
+    {
+      "description": "Reject an invalid Overleaf template-gallery URL before project creation.",
+      "source": "verbs/overleaf_com/create_from_template/overleaf_create_from_template.py",
+      "line_start": 77,
+      "line_end": 86,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidGalleryUrl, Contract, NoCreation",
+      "reason": "Request.templateUrl models the URL after the source's whitespace stripping."
+    },
+    {
+      "description": "Use an attached browser page and report authentication redirects as errors.",
+      "source": "verbs/overleaf_com/create_from_template/overleaf_create_from_template.py",
+      "line_start": 3,
+      "line_end": 4,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, Contract",
+      "reason": "Attachment is a precondition; signed-in state determines the modeled authentication error branches."
+    },
+    {
+      "description": "Attach to Chrome over CDP on port 9222.",
+      "source": "verbs/overleaf_com/create_from_template/overleaf_create_from_template.py",
+      "line_start": 149,
+      "line_end": 175,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "CDP attachment is in the test harness; the assigned entry function receives an existing Page."
+    },
+    {
+      "description": "Create a fresh project copied from the requested template under the requesting account.",
+      "source": "verbs/overleaf_com/create_from_template/overleaf_create_from_template.py",
+      "line_start": 8,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessfulCopy, NewProjectsAreCopies, ProjectFrame",
+      "reason": "Success binds the result to one newly added project with the template's files, title, origin, and account owner."
+    },
+    {
+      "description": "Return created=true, the template URL and title, and the actual new project's editor URL on success.",
+      "source": "verbs/overleaf_com/create_from_template/overleaf_create_from_template.py",
+      "line_start": 69,
+      "line_end": 75,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessfulCopy, EditorUrlFor",
+      "reason": "The result URL equals the newly stored project's editor URL; the editor path contains that project's identifier."
+    },
+    {
+      "description": "Confirm the editor has loaded before reporting success.",
+      "source": "verbs/overleaf_com/create_from_template/overleaf_create_from_template.py",
+      "line_start": 10,
+      "line_end": 12,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source accepts a project URL even when the editor name header fails to appear at lines 130-138."
+    },
+    {
+      "description": "Report a gallery page without an Open as Template control as TemplateNotAvailable.",
+      "source": "verbs/overleaf_com/create_from_template/overleaf_create_from_template.py",
+      "line_start": 77,
+      "line_end": 79,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, NoCreation",
+      "reason": "The template map represents pages with a usable control."
+    },
+    {
+      "description": "Do not edit copied source, recompile, share, trash, or rename on success or failure.",
+      "source": "verbs/overleaf_com/create_from_template/overleaf_create_from_template.py",
+      "line_start": 14,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PermittedEffects",
+      "reason": "Every contract branch permits only navigation and project creation effects."
+    },
+    {
+      "description": "Preserve existing projects, gallery templates, and account identity.",
+      "source": "verbs/overleaf_com/create_from_template/overleaf_create_from_template.py",
+      "line_start": 8,
+      "line_end": 17,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "ProjectFrame",
+      "reason": "This frame makes the promised fresh copy and absence of edits, sharing, and trashing precise across all branches."
+    },
+    {
+      "description": "After clicking, an editor timeout can leave a created project despite returning an error.",
+      "source": "verbs/overleaf_com/create_from_template/overleaf_create_from_template.py",
+      "line_start": 112,
+      "line_end": 127,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract, ProjectFrame",
+      "reason": "EditorUnavailable permits zero or one new copied project while retaining effect and frame obligations."
+    },
+    {
+      "description": "Account for uncaught browser navigation and click failures.",
+      "source": "verbs/overleaf_com/create_from_template/overleaf_create_from_template.py",
+      "line_start": 88,
+      "line_end": 112,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Uncaught Playwright exceptions have no specified result shape or post-state guarantee."
+    }
+  ],
+  "assumptions": [
+    "Request.templateUrl is the source's whitespace-trimmed URL.",
+    "State.templates contains exactly gallery pages exposing a usable Open as Template control, with their title and copied files.",
+    "State.pageUrl is the editor URL after query and fragment removal on success.",
+    "Project.editorMatchOffset records where the observed editor URL contains the created project's path; this witness replaces an existential substring search.",
+    "The copy relation and one-project-per-invocation bound express the description's server behavior, which was not independently observed."
+  ],
+  "unresolved": [
+    "CDP attachment is outside the assigned entry function.",
+    "Editor readiness is unproven when the name header times out.",
+    "The source can return an empty template_name if neither heading nor editor header yields text, despite the title promise.",
+    "Uncaught navigation or click exceptions are outside the modeled error variants."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

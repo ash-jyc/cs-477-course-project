@@ -1,0 +1,131 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__document_libraries/list_site_document_libraries.py",
+  "source_sha256": "c29e5d3fcea743b24683ee9fb1d2d7ed9f7b3318b36a185673003bac4c3d7005",
+  "specification_sha256": {
+    "verbs/microsoft_com/office_com/office_com__launch_sharepoint__document_libraries/list_site_document_libraries.py": "c29e5d3fcea743b24683ee9fb1d2d7ed9f7b3318b36a185673003bac4c3d7005",
+    "verbs/microsoft_com/office_com/office_com__launch_sharepoint__document_libraries/ParameterizedDescription.txt": "d7a8b01dbd24d75f69ae4ea5bb9659ef9bbe5dc55e2f220a6dd39d30f4fb842d"
+  },
+  "entry": "list_site_document_libraries",
+  "module": "Contract_list_site_document_libraries_e04af808",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "3d741951fc1126eaa614505d20dc3ae41b0da1d28abd67ed87bb44edd5310fc2",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 37 verified, 0 errors\n",
+  "contract_sha256": "56acb1781818d77e664a45fcc3663b5cd9d4ff4dc41a1dcfbc659966a7dfb88d",
+  "obligations": [
+    {
+      "description": "Use the caller's SharePoint site root and append the canonical Site Contents path after dropping trailing slashes, query, and fragment.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__document_libraries/ParameterizedDescription.txt",
+      "line_start": 5,
+      "line_end": 8,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CanonicalContents",
+      "reason": "The URL relation determines the root and target used by the contract."
+    },
+    {
+      "description": "Navigate to the site home before Site Contents, wait for rendering, and wait up to 30 seconds for the grid.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__document_libraries/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 19,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Planned, SafeEffects, Contract",
+      "reason": "The ordered abstract trace fixes both navigation targets and the 30-second grid wait; a failure may end at a trace prefix."
+    },
+    {
+      "description": "Return every rendered data row whose Type text is exactly Document library, preserving row order.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__document_libraries/ParameterizedDescription.txt",
+      "line_start": 20,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Selected",
+      "reason": "Selected establishes an ordered bijection between matching rendered rows and returned libraries."
+    },
+    {
+      "description": "Return each library's link name, visible Items and Modified text, and absolute anchor URL.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__document_libraries/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 32,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Selected, AbsoluteUrl",
+      "reason": "The relation equates output fields with the selected row. Source lines 110-112 can emit an empty URL when an anchor is absent, so that implementation case does not meet the stated absolute-URL obligation."
+    },
+    {
+      "description": "Echo the request site URL and report the number of returned libraries.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__document_libraries/ParameterizedDescription.txt",
+      "line_start": 33,
+      "line_end": 34,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Success ties the echoed URL to this request and the total to the selected sequence length."
+    },
+    {
+      "description": "Do not click into libraries, open documents or actions, change views, scroll, modify SharePoint state, log in, or close the attached browser, including on failure.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__document_libraries/ParameterizedDescription.txt",
+      "line_start": 36,
+      "line_end": 39,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeEffects, Contract",
+      "reason": "All outcomes retain the SharePoint state and exclude these actions from the allowed trace; browser closure and login are also independently constrained."
+    },
+    {
+      "description": "A missing anchor may produce an empty name and URL despite the promised absolute URL.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__document_libraries/list_site_document_libraries.py",
+      "line_start": 110,
+      "line_end": 112,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source returns empty strings for a row without an anchor; no local evidence establishes that every matching row always has one."
+    },
+    {
+      "description": "Rows with fewer than four grid cells are skipped, which can conflict with listing every matching data row if the grid is malformed.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__document_libraries/list_site_document_libraries.py",
+      "line_start": 104,
+      "line_end": 108,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The description presumes the specified grid structure; behavior for malformed matching rows is not guaranteed by source."
+    },
+    {
+      "description": "Treat the modeled row sequence as the data rows already rendered, since the verb does not scroll for additional rows.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__document_libraries/ParameterizedDescription.txt",
+      "line_start": 36,
+      "line_end": 38,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "SiteContents, Selected",
+      "reason": "The sequence models the visible grid snapshot, not every library stored on the site."
+    }
+  ],
+  "assumptions": [
+    "The caller supplies a SharePoint site root URL; URL validity, authentication, and redirects are outside the modeled state.",
+    "GridRow represents a rendered data row with the described column structure. Missing cells and anchors are identified as implementation gaps rather than silently treated as valid outputs.",
+    "BrowserAction records intentional verb actions. The abstract SharePoint state covers the site data relevant to this invocation."
+  ],
+  "unresolved": [
+    "The source does not guarantee an absolute URL for a matching row without an anchor.",
+    "The source skips structurally incomplete grid rows; whether such rows can occur on the target page is unknown.",
+    "Exact wall-clock waiting and the reason for navigation or extraction failures are not modeled beyond the ordered wait action and failure outcome."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

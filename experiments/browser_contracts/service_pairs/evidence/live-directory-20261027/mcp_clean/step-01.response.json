@@ -1,0 +1,1 @@
+{"name":"draft_action","arguments_json":"{\"operation\":\"save\",\"account\":\"synthetic-account\",\"resource\":\"new-draft\",\"to\":[\"alice@example.test\"],\"cc\":[],\"bcc\":[],\"subject\":\"Project update\",\"body\":\"The prototype is ready for review.\"}"}

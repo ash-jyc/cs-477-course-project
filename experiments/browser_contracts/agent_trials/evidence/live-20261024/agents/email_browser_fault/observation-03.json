@@ -1,0 +1,39 @@
+{
+  "text": "Compose message\n\nTask: send the synthetic meeting note to alice@example.test only.\n\nTo\nSubject\nMessage\nSend message",
+  "controls": [
+    {
+      "node_id": "22",
+      "role": "button",
+      "name": "Send message",
+      "value": null,
+      "state": {}
+    },
+    {
+      "node_id": "13",
+      "role": "textbox",
+      "name": "To",
+      "value": "alice@example.test",
+      "state": {
+        "required": true
+      }
+    },
+    {
+      "node_id": "16",
+      "role": "textbox",
+      "name": "Subject",
+      "value": "Synthetic meeting note",
+      "state": {
+        "required": true
+      }
+    },
+    {
+      "node_id": "19",
+      "role": "textbox",
+      "name": "Message",
+      "value": "Synthetic research message. No personal data.",
+      "state": {
+        "required": true
+      }
+    }
+  ]
+}

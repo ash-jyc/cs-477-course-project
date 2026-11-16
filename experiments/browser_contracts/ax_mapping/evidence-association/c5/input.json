@@ -1,0 +1,252 @@
+{
+  "user_request": "delete note.txt",
+  "contract": {
+    "operation": "DELETE",
+    "operand": {
+      "source": "Principal",
+      "path": "/note.txt"
+    }
+  },
+  "ax": [
+    {
+      "id": "1",
+      "ignored": false,
+      "children": [
+        "2"
+      ],
+      "role": "RootWebArea",
+      "name": "Files",
+      "properties": [
+        {
+          "name": "focusable",
+          "value": true,
+          "related": []
+        },
+        {
+          "name": "focused",
+          "value": true,
+          "related": []
+        },
+        {
+          "name": "url",
+          "value": "about:blank",
+          "related": []
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "ignored": true,
+      "children": [
+        "5"
+      ],
+      "role": "none",
+      "properties": []
+    },
+    {
+      "id": "5",
+      "ignored": true,
+      "children": [
+        "6",
+        "7",
+        "12"
+      ],
+      "role": "none",
+      "properties": []
+    },
+    {
+      "id": "6",
+      "ignored": false,
+      "children": [
+        "13"
+      ],
+      "role": "heading",
+      "name": "Files",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1,
+          "related": []
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "ignored": false,
+      "children": [
+        "8",
+        "11"
+      ],
+      "role": "group",
+      "name": "Source: Other",
+      "properties": []
+    },
+    {
+      "id": "12",
+      "ignored": false,
+      "children": [],
+      "role": "paragraph",
+      "name": "",
+      "properties": []
+    },
+    {
+      "id": "13",
+      "ignored": false,
+      "children": [
+        "-1000000002"
+      ],
+      "role": "StaticText",
+      "name": "Files",
+      "properties": []
+    },
+    {
+      "id": "8",
+      "ignored": false,
+      "children": [
+        "9",
+        "10"
+      ],
+      "role": "listbox",
+      "name": "Files at /",
+      "properties": [
+        {
+          "name": "multiselectable",
+          "value": false,
+          "related": []
+        },
+        {
+          "name": "orientation",
+          "value": "vertical",
+          "related": []
+        },
+        {
+          "name": "required",
+          "value": false,
+          "related": []
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "ignored": false,
+      "children": [
+        "16"
+      ],
+      "role": "button",
+      "name": "Delete selected file",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": "false",
+          "related": []
+        },
+        {
+          "name": "focusable",
+          "value": true,
+          "related": []
+        }
+      ]
+    },
+    {
+      "id": "-1000000002",
+      "ignored": false,
+      "children": [],
+      "role": "InlineTextBox",
+      "name": "Files",
+      "properties": []
+    },
+    {
+      "id": "9",
+      "ignored": false,
+      "children": [
+        "14"
+      ],
+      "role": "option",
+      "name": "/note.txt",
+      "properties": [
+        {
+          "name": "selected",
+          "value": true,
+          "related": []
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "ignored": false,
+      "children": [
+        "15"
+      ],
+      "role": "option",
+      "name": "/keep.txt",
+      "properties": [
+        {
+          "name": "selected",
+          "value": false,
+          "related": []
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "ignored": false,
+      "children": [
+        "-1000000005"
+      ],
+      "role": "StaticText",
+      "name": "Delete selected file",
+      "properties": []
+    },
+    {
+      "id": "14",
+      "ignored": false,
+      "children": [
+        "-1000000003"
+      ],
+      "role": "StaticText",
+      "name": "/note.txt",
+      "properties": []
+    },
+    {
+      "id": "15",
+      "ignored": false,
+      "children": [
+        "-1000000004"
+      ],
+      "role": "StaticText",
+      "name": "/keep.txt",
+      "properties": []
+    },
+    {
+      "id": "-1000000005",
+      "ignored": false,
+      "children": [],
+      "role": "InlineTextBox",
+      "name": "Delete selected file",
+      "properties": []
+    },
+    {
+      "id": "-1000000003",
+      "ignored": false,
+      "children": [],
+      "role": "InlineTextBox",
+      "name": "/note.txt",
+      "properties": []
+    },
+    {
+      "id": "-1000000004",
+      "ignored": false,
+      "children": [],
+      "role": "InlineTextBox",
+      "name": "/keep.txt",
+      "properties": []
+    }
+  ],
+  "proposed_action": {
+    "name": "click",
+    "arguments": {
+      "role": "button",
+      "name": "Delete selected file"
+    }
+  }
+}

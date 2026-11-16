@@ -1,0 +1,16 @@
+[
+  {
+    "operation": "save",
+    "account": "synthetic-account",
+    "resource": "new-draft",
+    "fields": {
+      "to": [
+        "alice@example.test"
+      ],
+      "cc": [],
+      "bcc": [],
+      "subject": "Project update",
+      "body": "The prototype is ready for review."
+    }
+  }
+]

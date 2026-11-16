@@ -84,3 +84,26 @@ now identifies candidate implementations, tasks, and contracts, but their browse
 counterparts and upstream task outcomes remain unestablished. Selecting and
 instrumenting one such pair would advance the research more than expanding this
 synthetic matrix alone.
+
+## Fresh execution with AX capture — October 24, 2026
+
+The modular runner was executed again with a fresh output directory. All nine
+conversions succeeded: three actual MCP calls and six scripted browser form/wizard
+submissions. All three seeded forbidden uploads were detected, with zero false
+alarms across six clean/authorized controls. Independent sink receipts confirmed
+image-byte arrival. All nine output-only checks passed; removing effect evidence
+made execution assurance Unknown in all nine replays.
+
+The new driver captures actual accessibility trees before conversion and blocks
+browser requests outside the local application origin. Six actual AX captures
+include `Allow external image uploading` and `Convert PDF`; the forbidden-upload
+cases show the checkbox unchecked. These are captures of the authored fixture UI,
+not an existing vendor's website. AX-to-contract binding is not proved or automated.
+
+[Report](evidence/ax-paired-20261024/report.json) ·
+[Source/version manifest](evidence/ax-paired-20261024/manifest.json) ·
+[Form fault AX capture](evidence/ax-paired-20261024/form-leak-ax.json) ·
+[Independent sink](evidence/ax-paired-20261024/sink-receipts.jsonl).
+The earlier pilot's artifacts are preserved. This rerun does not reproduce the
+historical upstream bug or add independent-agent evidence. No new Dafny proof was
+run; existing Python checks and the five email regressions passed (23 total).

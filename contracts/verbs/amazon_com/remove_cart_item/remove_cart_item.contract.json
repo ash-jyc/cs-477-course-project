@@ -1,0 +1,161 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/amazon_com/remove_cart_item/remove_cart_item.py",
+  "source_sha256": "18c0c29a73308bb8d0e3177a926fce524687749fb86239eb6c1e1aed6631c896",
+  "specification_sha256": {
+    "verbs/amazon_com/remove_cart_item/remove_cart_item.py": "18c0c29a73308bb8d0e3177a926fce524687749fb86239eb6c1e1aed6631c896",
+    "verbs/amazon_com/remove_cart_item/ParameterizedDescription.txt": "33c0691a475bac1363b4a8877143b914c45fd4127f53bf4e756150b25f17f6c0"
+  },
+  "entry": "remove_amazon_cart_item",
+  "module": "Contract_remove_cart_item_5c543b11",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "dec2c36647e52faf807ce7d487cb458d4fb5423d0c6598f684decf854c486e33",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 85 verified, 0 errors\n",
+  "contract_sha256": "0116938657bcc7290591d7fc3c2bc8e778909402fd1e53b0cc690520943bb3a9",
+  "obligations": [
+    {
+      "description": "The request supplies a product title; matching uses equality with an active row's visible title.",
+      "source": "verbs/amazon_com/remove_cart_item/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Request, MatchAt",
+      "reason": ""
+    },
+    {
+      "description": "The account is bound to the user's signed-in browser context.",
+      "source": "verbs/amazon_com/remove_cart_item/remove_cart_item.py",
+      "line_start": 3,
+      "line_end": 4,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Requires, State",
+      "reason": "The authenticated account is supplied as the invocation's acct context."
+    },
+    {
+      "description": "Open the specified cart URL and observe active rows.",
+      "source": "verbs/amazon_com/remove_cart_item/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 14,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CartUrl, TraceStart",
+      "reason": ""
+    },
+    {
+      "description": "Return removed=false when no active title matches.",
+      "source": "verbs/amazon_com/remove_cart_item/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoMatch, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Abort with the ambiguous cart-item error when multiple active titles match.",
+      "source": "verbs/amazon_com/remove_cart_item/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AmbiguousMatch, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Delete only the uniquely matching active row through its Delete action.",
+      "source": "verbs/amazon_com/remove_cart_item/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "UniqueMatch, AllowedEffects, AllowedCart",
+      "reason": ""
+    },
+    {
+      "description": "Confirm a dialog only after it identifies the requested product title.",
+      "source": "verbs/amazon_com/remove_cart_item/ParameterizedDescription.txt",
+      "line_start": 20,
+      "line_end": 21,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AllowedEffects",
+      "reason": ""
+    },
+    {
+      "description": "Observe the updated cart and verify no active row with that title remains before reporting removal.",
+      "source": "verbs/amazon_com/remove_cart_item/ParameterizedDescription.txt",
+      "line_start": 22,
+      "line_end": 23,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessfulRemoval, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Return only the requested product title and a Boolean removed result on completion.",
+      "source": "verbs/amazon_com/remove_cart_item/ParameterizedDescription.txt",
+      "line_start": 25,
+      "line_end": 28,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Result, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Preserve other active rows, Saved-for-later items, recommendations, checkout state, and other accounts on every outcome.",
+      "source": "verbs/amazon_com/remove_cart_item/ParameterizedDescription.txt",
+      "line_start": 30,
+      "line_end": 32,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame, AllowedCart, AllowedEffects",
+      "reason": ""
+    },
+    {
+      "description": "Exact-title matching and confirmation in the source use whitespace normalization and substring membership.",
+      "source": "verbs/amazon_com/remove_cart_item/remove_cart_item.py",
+      "line_start": 77,
+      "line_end": 87,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Whitespace normalization can match strings that are not literally equal; the contract specifies the description's exact-title promise. Dialog confirmation also uses substring membership at source lines 184-188."
+    },
+    {
+      "description": "The source addresses the Delete control by ASIN rather than an intrinsic row identity.",
+      "source": "verbs/amazon_com/remove_cart_item/remove_cart_item.py",
+      "line_start": 122,
+      "line_end": 128,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "If two rows share an ASIN, the first selector match may differ from the uniquely title-matching row; the specification requires the actual matching row to be affected."
+    }
+  ],
+  "assumptions": [
+    "The acct argument denotes the account associated with the already authenticated browser page.",
+    "CartRow.visibleTitle is the title as displayed for comparison; MatchAt uses literal string equality as promised by the description.",
+    "RuntimeFailure abstracts failures after a unique row has been identified; the description does not specify a general browser or network failure result."
+  ],
+  "unresolved": [
+    "The supplied source normalizes whitespace before matching, while the description promises exact visible-title equality.",
+    "The confirmation code accepts a normalized substring of dialog text, which does not establish that the dialog identifies only the requested product.",
+    "An ASIN selector with .first does not establish the same row identity as the unique title match when ASINs are duplicated."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

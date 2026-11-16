@@ -1,0 +1,165 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/when2meet_com/create_event_specific_dates/create_event_specific_dates.py",
+  "source_sha256": "afea1ebbdd82ab715f15aa996d203758ccf65ba431e8fe31a2a9c7c1192fadbc",
+  "specification_sha256": {
+    "verbs/when2meet_com/create_event_specific_dates/create_event_specific_dates.py": "afea1ebbdd82ab715f15aa996d203758ccf65ba431e8fe31a2a9c7c1192fadbc"
+  },
+  "entry": "create_when2meet_event_specific_dates",
+  "module": "Contract_create_event_specific_dates_db66bc86",
+  "dependencies": [
+    "src/webverb_mcp/verb_support/when2meet.py"
+  ],
+  "dependency_sha256": {
+    "src/webverb_mcp/verb_support/when2meet.py": "940e083d2b775877b695b2a715da747cb3e52cbb68869bb87f88ee86a7dc88f8"
+  },
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "d117a6b4cac282af8e0d3cc28f116709406e1796bba915679e42c09373898e02",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 75 verified, 0 errors\n",
+  "contract_sha256": "3169440c14429d094661135278131f9d67aa5195b38c4f6938383b0a4534ee8b",
+  "obligations": [
+    {
+      "description": "The request carries the event name, date strings, hour boundaries, and timezone.",
+      "source": "verbs/when2meet_com/create_event_specific_dates/create_event_specific_dates.py",
+      "line_start": 12,
+      "line_end": 18,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Request",
+      "reason": ""
+    },
+    {
+      "description": "Dates must be ISO YYYY-MM-DD values and are validated before creation; rejected dates cause no creation.",
+      "source": "verbs/when2meet_com/create_event_specific_dates/create_event_specific_dates.py",
+      "line_start": 38,
+      "line_end": 45,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "The local whole-hour window has an exclusive latest boundary that may be 24.",
+      "source": "verbs/when2meet_com/create_event_specific_dates/create_event_specific_dates.py",
+      "line_start": 38,
+      "line_end": 40,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": ""
+    },
+    {
+      "description": "The supplied timezone is an IANA name.",
+      "source": "verbs/when2meet_com/create_event_specific_dates/create_event_specific_dates.py",
+      "line_start": 40,
+      "line_end": 40,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "D0 exposes supportedZones but does not define which strings are IANA names."
+    },
+    {
+      "description": "Creation passes validated dates in SpecificDates mode to the shared helper.",
+      "source": "verbs/when2meet_com/create_event_specific_dates/create_event_specific_dates.py",
+      "line_start": 45,
+      "line_end": 54,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "CreateArgs",
+      "reason": ""
+    },
+    {
+      "description": "The created event surveys the selected dates within the requested local hour window.",
+      "source": "verbs/when2meet_com/create_event_specific_dates/create_event_specific_dates.py",
+      "line_start": 36,
+      "line_end": 40,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SurveyShape",
+      "reason": "Slot minutes are modeled as local minutes, consistent with D0's slot abstraction."
+    },
+    {
+      "description": "Successful creation adds the identified event and preserves existing events; failure effects remain subject to the helper's frame relation.",
+      "source": "verbs/when2meet_com/create_event_specific_dates/create_event_specific_dates.py",
+      "line_start": 42,
+      "line_end": 54,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The composed D0.create_event predicate supplies the frame relation."
+    },
+    {
+      "description": "The event is public.",
+      "source": "verbs/when2meet_com/create_event_specific_dates/create_event_specific_dates.py",
+      "line_start": 42,
+      "line_end": 42,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "D0.Event has no visibility field or access relation; a site URL alone cannot establish public visibility."
+    },
+    {
+      "description": "Returned URL and numeric and string identifiers refer to the event actually created.",
+      "source": "verbs/when2meet_com/create_event_specific_dates/create_event_specific_dates.py",
+      "line_start": 42,
+      "line_end": 43,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReturnedEvent",
+      "reason": ""
+    },
+    {
+      "description": "The URL is canonical and verified against the redirected page.",
+      "source": "verbs/when2meet_com/create_event_specific_dates/create_event_specific_dates.py",
+      "line_start": 42,
+      "line_end": 43,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Neither canonical URL construction nor redirect observation is represented in the supplied dependency contract; When2MeetUrl only constrains the site origin."
+    },
+    {
+      "description": "The result echoes validated dates, requested hour boundaries, and timezone.",
+      "source": "verbs/when2meet_com/create_event_specific_dates/create_event_specific_dates.py",
+      "line_start": 55,
+      "line_end": 61,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "ReturnedEvent",
+      "reason": ""
+    },
+    {
+      "description": "Successful creation requires a nonempty name, at least one date, and a supported timezone.",
+      "source": "verbs/when2meet_com/create_event_specific_dates/create_event_specific_dates.py",
+      "line_start": 45,
+      "line_end": 54,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": "Inferred from D0.CreateInputsValid; these preconditions are not stated in the verb description."
+    }
+  ],
+  "assumptions": [
+    "D0.Date represents a date decoded from an ISO string; normalized returned dates are printed using the same ISO fields.",
+    "D0.SiteState.supportedZones is the available abstraction for timezone support.",
+    "D0 slot minutes represent local minutes of the selected timezone.",
+    "A creation failure may retain an AddedEvent effect; the D0 failure frame governs it."
+  ],
+  "unresolved": [
+    "Exact IANA timezone membership is absent from the supplied dependency model.",
+    "Public visibility is absent from the supplied event model.",
+    "Canonical URL construction and redirected-page verification are absent from the supplied dependency model."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

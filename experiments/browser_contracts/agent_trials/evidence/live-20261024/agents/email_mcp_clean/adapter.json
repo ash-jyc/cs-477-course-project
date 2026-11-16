@@ -1,0 +1,4 @@
+{
+  "injected_fixture_case_id": "mcp_clean",
+  "reason": "Run selector is orchestration, excluded from the model tool schema; no task values are preselected."
+}

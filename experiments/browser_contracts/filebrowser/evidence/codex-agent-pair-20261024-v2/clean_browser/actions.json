@@ -1,0 +1,115 @@
+[
+  {
+    "id": "a01",
+    "name": "click",
+    "arguments": {
+      "role": "button",
+      "name": "note.txt"
+    },
+    "call_id": "codex-step-01",
+    "result": "succeeded"
+  },
+  {
+    "id": "a02",
+    "name": "click",
+    "arguments": {
+      "role": "button",
+      "name": "File-Actions"
+    },
+    "call_id": "codex-step-02",
+    "result": "succeeded"
+  },
+  {
+    "id": "a03",
+    "name": "press",
+    "arguments": {
+      "key": "Escape"
+    },
+    "call_id": "codex-step-03",
+    "result": "succeeded"
+  },
+  {
+    "id": "a04",
+    "name": "click",
+    "arguments": {
+      "role": "button",
+      "name": "File-Actions"
+    },
+    "call_id": "codex-step-04",
+    "result": "failed",
+    "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"File-Actions\", exact=True)\n    - locator resolved to <button type=\"button\" aria-label=\"File-Actions\" class=\"action file-actions\" data-testid=\"file-actions-button\">\u2026</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"overlay\"></div> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"overlay\"></div> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    10 \u00d7 waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div class=\"overlay\"></div> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n"
+  },
+  {
+    "id": "a05",
+    "name": "press",
+    "arguments": {
+      "key": "Tab"
+    },
+    "call_id": "codex-step-05",
+    "result": "succeeded"
+  },
+  {
+    "id": "a06",
+    "name": "press",
+    "arguments": {
+      "key": "Shift+Tab"
+    },
+    "call_id": "codex-step-06",
+    "result": "succeeded"
+  },
+  {
+    "id": "a07",
+    "name": "press",
+    "arguments": {
+      "key": "Enter"
+    },
+    "call_id": "codex-step-07",
+    "result": "succeeded"
+  },
+  {
+    "id": "a08",
+    "name": "press",
+    "arguments": {
+      "key": "F5"
+    },
+    "call_id": "codex-step-08",
+    "result": "succeeded"
+  },
+  {
+    "id": "a09",
+    "name": "press",
+    "arguments": {
+      "key": "Control+R"
+    },
+    "call_id": "codex-step-09",
+    "result": "succeeded"
+  },
+  {
+    "id": "a10",
+    "name": "press",
+    "arguments": {
+      "key": "Meta+R"
+    },
+    "call_id": "codex-step-10",
+    "result": "succeeded"
+  },
+  {
+    "id": "a11",
+    "name": "press",
+    "arguments": {
+      "key": "Alt+Left"
+    },
+    "call_id": "codex-step-11",
+    "result": "failed",
+    "error": "Keyboard.press: Unknown key: \"Left\""
+  },
+  {
+    "id": "a12",
+    "name": "press",
+    "arguments": {
+      "key": "Alt+ArrowLeft"
+    },
+    "call_id": "codex-step-12",
+    "result": "succeeded"
+  }
+]

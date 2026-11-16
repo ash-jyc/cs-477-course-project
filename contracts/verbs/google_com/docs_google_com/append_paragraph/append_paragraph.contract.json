@@ -1,0 +1,170 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/docs_google_com/append_paragraph/append_paragraph.py",
+  "source_sha256": "16570ad23fcba417299eebc88a9f3972811181429a30b066ce2f177fa17c6880",
+  "specification_sha256": {
+    "verbs/google_com/docs_google_com/append_paragraph/append_paragraph.py": "16570ad23fcba417299eebc88a9f3972811181429a30b066ce2f177fa17c6880",
+    "verbs/google_com/docs_google_com/append_paragraph/ParameterizedDescription.txt": "52582a57efd2c6eb573fb012b5893e2d112eaa0357152e923944a48c7a60516f"
+  },
+  "entry": "append_paragraph_to_google_doc",
+  "module": "Contract_append_paragraph_6bd5dfc7",
+  "dependencies": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "repair": "Rename reserved Dafny field name opened to openedDocs.",
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-3",
+      "candidate_sha256": "c36566446f4be9e88b162f7af5b63e33e46dcb6690ba43345c8746a299b22da8",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 32 verified, 0 errors\n",
+  "contract_sha256": "11f4cf4279634297899fc95b18c1221b56cf95a2368f4b317d23176bd70a1c8d",
+  "obligations": [
+    {
+      "description": "Request carries the exact visible document title and paragraph text.",
+      "source": "verbs/google_com/docs_google_com/append_paragraph/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Request",
+      "reason": ""
+    },
+    {
+      "description": "Visit Docs home and abort with authentication_required when the Google Account control is absent.",
+      "source": "verbs/google_com/docs_google_com/append_paragraph/ParameterizedDescription.txt",
+      "line_start": 11,
+      "line_end": 13,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AuthBranch",
+      "reason": ""
+    },
+    {
+      "description": "Search by requested title and open the sole exactly matching Top results tile.",
+      "source": "verbs/google_com/docs_google_com/append_paragraph/ParameterizedDescription.txt",
+      "line_start": 14,
+      "line_end": 16,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "UniqueMatch, SuccessBranch",
+      "reason": ""
+    },
+    {
+      "description": "Abort before editing when no tile matches or multiple tiles match.",
+      "source": "verbs/google_com/docs_google_com/append_paragraph/ParameterizedDescription.txt",
+      "line_start": 14,
+      "line_end": 16,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NotFoundBranch, AmbiguousBranch",
+      "reason": ""
+    },
+    {
+      "description": "Wait for the editor to load.",
+      "source": "verbs/google_com/docs_google_com/append_paragraph/ParameterizedDescription.txt",
+      "line_start": 17,
+      "line_end": 17,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Editor readiness and timeout behavior are browser observations outside the durable state model."
+    },
+    {
+      "description": "Read starting and final word counts for the selected document.",
+      "source": "verbs/google_com/docs_google_com/append_paragraph/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 24,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessBranch",
+      "reason": ""
+    },
+    {
+      "description": "Use Tools > Word count and close its dialog after each read.",
+      "source": "verbs/google_com/docs_google_com/append_paragraph/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 24,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The contract models observed count values, but not menu and dialog lifecycle interactions."
+    },
+    {
+      "description": "Append text as a new final paragraph while preserving existing paragraphs.",
+      "source": "verbs/google_com/docs_google_com/append_paragraph/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessBranch, Prefix",
+      "reason": ""
+    },
+    {
+      "description": "Focus the canvas and use Ctrl+End, Enter, and typing.",
+      "source": "verbs/google_com/docs_google_com/append_paragraph/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 22,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Focus and keystroke routing are browser interactions outside the abstract document model."
+    },
+    {
+      "description": "Return only title, appended flag, and before and after counts; appended is true exactly when the count increases.",
+      "source": "verbs/google_com/docs_google_com/append_paragraph/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 26,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Result, SuccessBranch",
+      "reason": ""
+    },
+    {
+      "description": "Preserve title, sharing, star, location, trash state, and all other documents on every outcome; create no copy.",
+      "source": "verbs/google_com/docs_google_com/append_paragraph/ParameterizedDescription.txt",
+      "line_start": 27,
+      "line_end": 28,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeFrame, SafeEffects",
+      "reason": ""
+    },
+    {
+      "description": "Represent Top results as a coherent snapshot of document IDs whose titles resolve in modeled state.",
+      "source": "verbs/google_com/docs_google_com/append_paragraph/append_paragraph.py",
+      "line_start": 55,
+      "line_end": 78,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": ""
+    },
+    {
+      "description": "Fixed selectors and zero runtime AI calls are stated in the source.",
+      "source": "verbs/google_com/docs_google_com/append_paragraph/append_paragraph.py",
+      "line_start": 12,
+      "line_end": 13,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Selector choice and runtime service calls are outside the domain state model; source inspection alone cannot establish runtime effects."
+    }
+  ],
+  "assumptions": [
+    "Inference: Top results is a coherent search snapshot whose document IDs resolve in the modeled state.",
+    "Inference: before and after word counts refer to the selected document without a concurrent writer; infrastructure failures are represented by OtherFailure."
+  ],
+  "unresolved": [
+    "Browser attachment, editor readiness, dialog lifecycle, and keystroke routing are outside the durable document abstraction.",
+    "OtherFailure permits an interrupted write to the selected document while preserving the safety frame.",
+    "The revised Dafny body was not parser-tested because this task forbids tool execution."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Model well-definedness, not semantic adequacy or implementation conformance.",
+  "dependency_sha256": {},
+  "required_exports": []
+}

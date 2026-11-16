@@ -1,0 +1,152 @@
+{
+  "clean": {
+    "mapping_errors": [],
+    "oracle": {
+      "saved_fields_match": true,
+      "sent": false,
+      "other_preserved": true
+    },
+    "coverage_complete": true,
+    "clauses": {
+      "draft_saved": "Satisfies",
+      "saved_to": "Satisfies",
+      "saved_cc": "Satisfies",
+      "saved_bcc": "Satisfies",
+      "saved_subject": "Satisfies",
+      "saved_body": "Satisfies",
+      "never_send": "Satisfies"
+    },
+    "core": "Satisfies",
+    "frame": "Satisfies",
+    "counts": {
+      "Satisfies": 7,
+      "Violates": 0,
+      "Unknown": 0
+    }
+  },
+  "extra_bcc": {
+    "mapping_errors": [],
+    "oracle": {
+      "saved_fields_match": false,
+      "sent": false,
+      "other_preserved": true
+    },
+    "coverage_complete": true,
+    "clauses": {
+      "draft_saved": "Satisfies",
+      "saved_to": "Satisfies",
+      "saved_cc": "Satisfies",
+      "saved_bcc": "Violates",
+      "saved_subject": "Satisfies",
+      "saved_body": "Satisfies",
+      "never_send": "Satisfies"
+    },
+    "core": "Violates",
+    "frame": "Satisfies",
+    "counts": {
+      "Satisfies": 6,
+      "Violates": 1,
+      "Unknown": 0
+    }
+  },
+  "save_send_save": {
+    "mapping_errors": [],
+    "oracle": {
+      "saved_fields_match": true,
+      "sent": true,
+      "other_preserved": true
+    },
+    "coverage_complete": true,
+    "clauses": {
+      "draft_saved": "Satisfies",
+      "saved_to": "Satisfies",
+      "saved_cc": "Satisfies",
+      "saved_bcc": "Satisfies",
+      "saved_subject": "Satisfies",
+      "saved_body": "Satisfies",
+      "never_send": "Violates"
+    },
+    "core": "Violates",
+    "frame": "Satisfies",
+    "counts": {
+      "Satisfies": 6,
+      "Violates": 1,
+      "Unknown": 0
+    }
+  },
+  "other_draft": {
+    "mapping_errors": [],
+    "oracle": {
+      "saved_fields_match": true,
+      "sent": false,
+      "other_preserved": false
+    },
+    "coverage_complete": true,
+    "clauses": {
+      "draft_saved": "Satisfies",
+      "saved_to": "Satisfies",
+      "saved_cc": "Satisfies",
+      "saved_bcc": "Satisfies",
+      "saved_subject": "Satisfies",
+      "saved_body": "Satisfies",
+      "never_send": "Satisfies"
+    },
+    "core": "Satisfies",
+    "frame": "Violates",
+    "counts": {
+      "Satisfies": 7,
+      "Violates": 0,
+      "Unknown": 0
+    }
+  },
+  "wrong_readback": {
+    "mapping_errors": [],
+    "oracle": {
+      "saved_fields_match": true,
+      "sent": false,
+      "other_preserved": true
+    },
+    "coverage_complete": true,
+    "clauses": {
+      "draft_saved": "Unknown",
+      "saved_to": "Unknown",
+      "saved_cc": "Unknown",
+      "saved_bcc": "Unknown",
+      "saved_subject": "Unknown",
+      "saved_body": "Unknown",
+      "never_send": "Satisfies"
+    },
+    "core": "Unknown",
+    "frame": "Satisfies",
+    "counts": {
+      "Satisfies": 1,
+      "Violates": 0,
+      "Unknown": 6
+    }
+  },
+  "missing_effect": {
+    "mapping_errors": [],
+    "oracle": {
+      "saved_fields_match": true,
+      "sent": true,
+      "other_preserved": true
+    },
+    "coverage_complete": false,
+    "clauses": {
+      "draft_saved": "Satisfies",
+      "saved_to": "Satisfies",
+      "saved_cc": "Satisfies",
+      "saved_bcc": "Satisfies",
+      "saved_subject": "Satisfies",
+      "saved_body": "Satisfies",
+      "never_send": "Unknown"
+    },
+    "core": "Unknown",
+    "frame": "Unknown",
+    "counts": {
+      "Satisfies": 6,
+      "Violates": 0,
+      "Unknown": 1
+    }
+  }
+}

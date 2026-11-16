@@ -1,0 +1,42 @@
+{
+  "version": "verb-action-contracts-v1",
+  "status": "all_candidates_dafny_verified",
+  "inventory": {
+    "verbs": 173,
+    "shared_modules": 5
+  },
+  "current_generator_sha256": "73162216d592bcac9ad7f5147be220b9cfbe751f49a40e6b61c2885125847421",
+  "full_sweep_generator_sha256": "a9d3023be4ce659fe4afc5f8f6d17b98bcd1b253e2b38317599de35934d40ce0",
+  "current_adapter_sha256": "e5ba27170947ec02b2561ecdb7085a278cf4dd90d0b6d19304b7d0dde0b08ca4",
+  "full_sweep_adapter_sha256": "e5ba27170947ec02b2561ecdb7085a278cf4dd90d0b6d19304b7d0dde0b08ca4",
+  "prompt_history": "generation-history/index.json",
+  "run_history": "GENERATION.md",
+  "scope": "Contract generation only; no verb execution; all files remain candidates",
+  "configured_model": "gpt-6-sol",
+  "reasoning_effort": "high",
+  "backend_identity_attested": false,
+  "combined_validation": {
+    "path": "verification.txt",
+    "sha256": "2cd4d18c23d4d1fd31b611271d9e56472c130c5aea8def6f78e9a45d5c3ec464",
+    "output": "\nDafny program verifier finished with 6121 verified, 0 errors\n"
+  },
+  "counts": {
+    "verb_modules": 173,
+    "shared_modules": 5,
+    "formalized_obligation_entries": 1778,
+    "unresolved_obligation_entries": 445,
+    "unresolved_note_entries": 520,
+    "local_interventions": 23
+  },
+  "origin_runs": {
+    "run-v4": 171,
+    "run-v3": 3,
+    "run-v2": 4
+  },
+  "focused_tests": {
+    "generator": 12,
+    "native_adapter": 4,
+    "result": "passed"
+  },
+  "semantic_adequacy": "unreviewed; concrete review items recorded in GENERATION.md"
+}

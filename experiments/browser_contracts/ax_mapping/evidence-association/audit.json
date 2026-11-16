@@ -1,0 +1,13 @@
+{
+  "payloads_checked": 6,
+  "ordered_predictions": 6,
+  "valid_structured_associations": 6,
+  "configurations": [
+    [
+      "gpt-5.6-sol",
+      "medium",
+      "codex-cli 0.164.0"
+    ]
+  ],
+  "scope": "Receipt consistency, not semantic truth, independent reference review, or atomic race prevention."
+}

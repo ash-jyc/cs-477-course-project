@@ -1,0 +1,161 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/overleaf_com/trash_project/overleaf_trash_project.py",
+  "source_sha256": "653b980b42575a041f99668458a18574a8bed52607a2236e6b49fea2bf8a0730",
+  "specification_sha256": {
+    "verbs/overleaf_com/trash_project/overleaf_trash_project.py": "653b980b42575a041f99668458a18574a8bed52607a2236e6b49fea2bf8a0730"
+  },
+  "entry": "trash_overleaf_project",
+  "module": "Contract_overleaf_trash_project_f778465d",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "e824b722b141b031999aca9a7f76eeb8fc8ec8a38a6f43f5157e51050b6e42c4",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 37 verified, 0 errors\n",
+  "contract_sha256": "58322b32dfd15dca440e0070be7f9cb5f3a59d4b54b372fe4c42cf15847ff793",
+  "obligations": [
+    {
+      "description": "The request names a project and the result reports its normalized name and trash status.",
+      "source": "verbs/overleaf_com/trash_project/overleaf_trash_project.py",
+      "line_start": 33,
+      "line_end": 41,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Request, Result, Contract",
+      "reason": ""
+    },
+    {
+      "description": "An empty name after trimming is rejected before a trash effect.",
+      "source": "verbs/overleaf_com/trash_project/overleaf_trash_project.py",
+      "line_start": 103,
+      "line_end": 105,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Normalized, Contract",
+      "reason": ""
+    },
+    {
+      "description": "A login redirect raises an authentication error without a trash effect.",
+      "source": "verbs/overleaf_com/trash_project/overleaf_trash_project.py",
+      "line_start": 76,
+      "line_end": 81,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, Frame",
+      "reason": ""
+    },
+    {
+      "description": "Dashboard matching uses the exact visible project name; no match returns trashed=False without changing projects.",
+      "source": "verbs/overleaf_com/trash_project/overleaf_trash_project.py",
+      "line_start": 8,
+      "line_end": 9,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "MainMatch, NoMatch, Contract, Frame",
+      "reason": ""
+    },
+    {
+      "description": "More than one exact visible-name match aborts without a trash effect.",
+      "source": "verbs/overleaf_com/trash_project/overleaf_trash_project.py",
+      "line_start": 8,
+      "line_end": 9,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AmbiguousMatch, Contract",
+      "reason": ""
+    },
+    {
+      "description": "The trash action targets the uniquely matched project and confirmation lists its requested name.",
+      "source": "verbs/overleaf_com/trash_project/overleaf_trash_project.py",
+      "line_start": 10,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "BoundEffect, Contract",
+      "reason": "Intended behavior is formalized; implementation evidence is weaker, as separately reported."
+    },
+    {
+      "description": "A modal lacking the requested name aborts before confirmation.",
+      "source": "verbs/overleaf_com/trash_project/overleaf_trash_project.py",
+      "line_start": 125,
+      "line_end": 134,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, Frame",
+      "reason": ""
+    },
+    {
+      "description": "A true result requires the name absent from the main list and the affected project identity present in Trash.",
+      "source": "verbs/overleaf_com/trash_project/overleaf_trash_project.py",
+      "line_start": 13,
+      "line_end": 14,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoMatch, TrashContainsId, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Account identity and other projects are preserved; failure after confirmation may leave the target moved.",
+      "source": "verbs/overleaf_com/trash_project/overleaf_trash_project.py",
+      "line_start": 119,
+      "line_end": 165,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Frame, Contract",
+      "reason": "Sequential state abstraction; concurrent external changes are outside the model."
+    },
+    {
+      "description": "The modal substring check does not prove that the modal lists the exact project name.",
+      "source": "verbs/overleaf_com/trash_project/overleaf_trash_project.py",
+      "line_start": 127,
+      "line_end": 134,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Substring containment can succeed for a partial name or unrelated text; structured modal entries are unavailable."
+    },
+    {
+      "description": "Name-only postchecks do not prove the specific project identity moved to Trash.",
+      "source": "verbs/overleaf_com/trash_project/overleaf_trash_project.py",
+      "line_start": 137,
+      "line_end": 165,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source records names but no project ID across the action and verification."
+    },
+    {
+      "description": "Python str.strip recognizes more Unicode whitespace than the compact model.",
+      "source": "verbs/overleaf_com/trash_project/overleaf_trash_project.py",
+      "line_start": 103,
+      "line_end": 105,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The full Python Unicode whitespace classification is not encoded."
+    }
+  ],
+  "assumptions": [
+    "Project.title is the dashboard's extracted visible name; Project.id is a stable resource identity.",
+    "State.signedIn represents the authentication outcome at dashboard navigation.",
+    "Project state is observed sequentially; concurrent external changes are outside the frame model.",
+    "NoTrash and OpenedModal have no project mutation."
+  ],
+  "unresolved": [
+    "The source's modal substring check does not establish an exact structured name entry.",
+    "The source's name-only lookup and verification do not establish that the same project ID was trashed.",
+    "The compact trim model omits some Unicode whitespace recognized by Python str.strip."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

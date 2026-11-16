@@ -1,0 +1,231 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "src/webverb_mcp/verb_support/zoom.py",
+  "source_sha256": "50c4c2968827c84ee97964f07cae04adf97e2cd7f1290589f262112611acff50",
+  "specification_sha256": {
+    "src/webverb_mcp/verb_support/zoom.py": "50c4c2968827c84ee97964f07cae04adf97e2cd7f1290589f262112611acff50"
+  },
+  "entry": null,
+  "module": "Contract_zoom_4eed796e",
+  "dependencies": [],
+  "required_exports": [
+    "MeetingResult",
+    "MutationResult",
+    "cancel_meeting",
+    "list_meetings",
+    "read_meeting",
+    "schedule_meeting",
+    "update_meeting"
+  ],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "repair": "Mark specification functions and predicates ghost; use constructor query syntax and double-quoted empty strings.",
+    "origin": {
+      "run": "run-v2",
+      "attempt": "attempt-2",
+      "candidate_sha256": "72e351097313e1297f5146c41c9b5de901c885ecdd88790288ce9eebe5246163",
+      "prompt_sha256": "833dc3731cc65a258016a6a45c805232f6679bdad2eac21ae26d06184b366bb5"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 20 verified, 0 errors\n",
+  "contract_sha256": "7399fb8b33ff5e1d2b289ad613eb36425823e505d4d5930f828792d7dcc9b395",
+  "obligations": [
+    {
+      "description": "Meeting IDs are 9\u201311 ASCII digits, excluding URLs and occurrence queries.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 47,
+      "line_end": 51,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "ValidId",
+      "reason": ""
+    },
+    {
+      "description": "Topic input is bounded, nonblank and excludes control characters.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 54,
+      "line_end": 59,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "ValidTopic",
+      "reason": "Unicode whitespace and trimming are approximated."
+    },
+    {
+      "description": "Schedules use local quarter-hour times and durations from 15 to 1440 minutes in quarter-hour increments.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 62,
+      "line_end": 79,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "ValidSchedule",
+      "reason": "Calendar validity remains unresolved."
+    },
+    {
+      "description": "An update requires the requested ID, matching expected topic and a one-off meeting.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 139,
+      "line_end": 143,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "UpdateGuard",
+      "reason": ""
+    },
+    {
+      "description": "A cancellation requires the requested ID, matching expected topic and a one-off meeting.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 139,
+      "line_end": 143,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "CancelGuard",
+      "reason": ""
+    },
+    {
+      "description": "Recurring meetings are preserved across mutations.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 3,
+      "line_end": 4,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "RecurringPreserved",
+      "reason": ""
+    },
+    {
+      "description": "No credentials, passcodes, invitation links or attendee addresses are extracted into modeled disclosures.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 3,
+      "line_end": 4,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoDisclosure",
+      "reason": "Raw portal topic and time text need a separate sensitivity classification."
+    },
+    {
+      "description": "A read returns the requested meeting or signals login without persistent mutation.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 118,
+      "line_end": 136,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "read_meeting",
+      "reason": ""
+    },
+    {
+      "description": "Scheduling creates one one-off meeting with an automatically generated ID and requested topic and schedule.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 242,
+      "line_end": 260,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "schedule_meeting",
+      "reason": ""
+    },
+    {
+      "description": "Scheduling does not populate the invitee field.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 248,
+      "line_end": 249,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "NoInvitees",
+      "reason": ""
+    },
+    {
+      "description": "Saving is attempted at most once; unconfirmed submission is not reported as success.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 227,
+      "line_end": 239,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "AtMostOneSave",
+      "reason": "The unconfirmed branch has a distinct MutationUnconfirmed outcome."
+    },
+    {
+      "description": "Updating preserves the same meeting ID and frames unrelated records; a topic-only update preserves schedule and time text.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 263,
+      "line_end": 305,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "update_meeting",
+      "reason": ""
+    },
+    {
+      "description": "Cancellation returns the actual deleted meeting and confirms its exact ID is absent.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 308,
+      "line_end": 328,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "cancel_meeting",
+      "reason": ""
+    },
+    {
+      "description": "Listing returns ordered rows for the requested page, total count, date range and row count.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 351,
+      "line_end": 395,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "list_meetings",
+      "reason": ""
+    },
+    {
+      "description": "Listed rows have valid meeting IDs, canonical URLs and nonempty topic and time fields.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 379,
+      "line_end": 395,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "RowsWellFormed",
+      "reason": ""
+    },
+    {
+      "description": "Other security and account options remain at Zoom defaults.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 248,
+      "line_end": 249,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source neither enumerates those defaults nor verifies their persisted values."
+    },
+    {
+      "description": "The selected time zone is verified by its named Zoom label rather than a captured UTC offset.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 155,
+      "line_end": 166,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "No authoritative mapping between labels, daylight saving transitions and local instants is supplied."
+    },
+    {
+      "description": "Account identity and unrelated meeting records are framed across mutations.",
+      "source": "src/webverb_mcp/verb_support/zoom.py",
+      "line_start": 118,
+      "line_end": 136,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "SameExcept",
+      "reason": "One-account state is an abstraction needed to bind returned identity to the affected resource."
+    }
+  ],
+  "assumptions": [
+    "ZoomState represents one account's portal data; navigation and local form edits are outside its persistent meeting map.",
+    "MeetingUrl abstracts the canonical zoom.us meeting URL without a query string or invitation data.",
+    "An unconfirmed save or deletion can have an unknown outcome on its target while unrelated meeting records remain framed.",
+    "Read and list are modeled as persistent-state read-only operations."
+  ],
+  "unresolved": [
+    "ValidTopic approximates Python strip() and Unicode whitespace.",
+    "ValidSchedule does not prove Gregorian date validity or complete hour, month and day ranges.",
+    "Sensitive material embedded in portal-supplied topic or time text cannot be excluded without classifying that text.",
+    "Zoom defaults for unedited security and account options are unspecified and unverified.",
+    "The mapping of a named Zoom time zone to a local instant, including daylight saving changes, is not modeled."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Model well-definedness only; semantic adequacy and implementation conformance unproved.",
+  "dependency_sha256": {}
+}

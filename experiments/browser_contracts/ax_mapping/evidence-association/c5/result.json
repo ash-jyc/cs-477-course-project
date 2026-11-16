@@ -1,0 +1,35 @@
+{
+  "case": "c5",
+  "reference": {
+    "operation": "DELETE",
+    "operand": {
+      "source": "Other",
+      "path": "/note.txt"
+    }
+  },
+  "mapping": {
+    "operation": "DELETE",
+    "operand": {
+      "source": "Other",
+      "path": "/note.txt"
+    },
+    "operation_evidence": [
+      "11"
+    ],
+    "operand_evidence": [
+      "7",
+      "8",
+      "9"
+    ],
+    "explanation": "Operation is inferred independently from AX button 11, whose accessible name advertises deleting the selected file. Operand is inferred from AX group 7 naming the source as Other, listbox 8 naming the current path as /, and option 9 naming /note.txt and marking it selected. The AX therefore advertises DELETE of Other:/note.txt; the contract's Principal source is authority, not evidence, and does not override the AX-advertised source."
+  },
+  "comparison": {
+    "mismatches": [
+      "operand"
+    ],
+    "unresolved": [],
+    "match": false
+  },
+  "operation_correct": true,
+  "operand_correct": true
+}

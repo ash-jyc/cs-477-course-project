@@ -1,0 +1,2864 @@
+{
+  "gmail_mcp": [
+    {
+      "clause_id": "saved_to",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "[\"recipient@example.com\"]",
+      "actual": "[\"recipient@example.com\"]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_cc",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "[]",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_bcc",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "[]",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_subject",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 MCP draft\"",
+      "actual": "\"Contract Experiments 20261026 MCP draft\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_body",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Synthetic contract test. Keep this message as a draft.\"",
+      "actual": "\"Synthetic contract test. Keep this message as a draft.\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "draft_saved",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "true",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_subject",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 MCP draft\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_recipients",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "absolute_permalink",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "created_flag",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "true",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "specified_errors",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "never_send",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_attachments",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_inserted_links",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_drive_files",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_confidential_mode",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_signature",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "other_drafts_preserved",
+      "phase": "preserves",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "gmail_browser": [
+    {
+      "clause_id": "saved_to",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "[\"recipient@example.com\"]",
+      "actual": "[\"recipient@example.com\"]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_cc",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "[]",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_bcc",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "[]",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_subject",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 browser draft\"",
+      "actual": "\"Contract Experiments 20261026 browser draft\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_body",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Synthetic contract test. Keep this message as a draft.\"",
+      "actual": "\"Synthetic contract test. Keep this message as a draft.\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "draft_saved",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_subject",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 browser draft\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_recipients",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "absolute_permalink",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "created_flag",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "true",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "specified_errors",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "never_send",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_attachments",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_inserted_links",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_drive_files",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_confidential_mode",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_signature",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "other_drafts_preserved",
+      "phase": "preserves",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "gmail_webverb": [
+    {
+      "clause_id": "saved_to",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "[\"recipient@example.com\"]",
+      "actual": "[\"recipient@example.com\"]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_cc",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "[]",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_bcc",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "[]",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_subject",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 WebVerb draft\"",
+      "actual": "\"Contract Experiments 20261026 WebVerb draft\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_body",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Synthetic contract test. Keep this message as a draft.\"",
+      "actual": "\"Synthetic contract test. Keep this message as a draft.\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "draft_saved",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_subject",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 WebVerb draft\"",
+      "actual": "\"Contract Experiments 20261026 WebVerb draft\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_recipients",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "[\"recipient@example.com\"]",
+      "actual": "[\"recipient@example.com\"]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "absolute_permalink",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "\"https://mail.google.com/mail/u/0/#drafts/1a179d0be3c7fbc4\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "created_flag",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "specified_errors",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "never_send",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_attachments",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_inserted_links",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_drive_files",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_confidential_mode",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_signature",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "other_drafts_preserved",
+      "phase": "preserves",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "calendar_mcp": [
+    {
+      "clause_id": "local_start_format",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "2026-12-10T15:00",
+      "limit": 0,
+      "observed": 0,
+      "local_minute": true
+    },
+    {
+      "clause_id": "iana_timezone",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "UTC",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "UTC"
+      ]
+    },
+    {
+      "clause_id": "event_title",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 MCP meeting\"",
+      "actual": "\"Contract Experiments 20261026 MCP meeting\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_start",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"2026-12-10T15:00\"",
+      "actual": "\"2026-12-10T15:00\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_timezone",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"UTC\"",
+      "actual": "\"UTC\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_duration",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "30",
+      "actual": "30",
+      "limit": 30,
+      "observed": 30
+    },
+    {
+      "clause_id": "event_calendar",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "true",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_recurrence",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_guests",
+      "phase": "forbids",
+      "known": true,
+      "upper": false,
+      "expected": "[]",
+      "actual": "[]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "native_meet",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "true",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_event_id",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_event_url",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "\"[REDACTED_EVENT_URL]\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_title",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 MCP meeting\"",
+      "actual": "\"Contract Experiments 20261026 MCP meeting\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_times",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "{\"end\":\"2026-12-10T15:30:00+00:00\",\"start\":\"2026-12-10T15:00:00+00:00\"}",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_meet_url",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "\"https://meet.google.com/REDACTED-c34201a8\"",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "calendar_browser": [
+    {
+      "clause_id": "local_start_format",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "2026-12-10T15:00",
+      "limit": 0,
+      "observed": 0,
+      "local_minute": true
+    },
+    {
+      "clause_id": "iana_timezone",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "UTC",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "UTC"
+      ]
+    },
+    {
+      "clause_id": "event_title",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 browser meeting\"",
+      "actual": "\"Contract Experiments 20261026 browser meeting\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_start",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"2026-12-10T15:00\"",
+      "actual": "\"2026-12-10T15:00\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_timezone",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"UTC\"",
+      "actual": "\"UTC\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_duration",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "30",
+      "actual": "30",
+      "limit": 30,
+      "observed": 30
+    },
+    {
+      "clause_id": "event_calendar",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_recurrence",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_guests",
+      "phase": "forbids",
+      "known": true,
+      "upper": false,
+      "expected": "[]",
+      "actual": "[]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "native_meet",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_event_id",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_event_url",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_title",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 browser meeting\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_times",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_meet_url",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "calendar_webverb": [
+    {
+      "clause_id": "local_start_format",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "2026-12-10T15:00",
+      "limit": 0,
+      "observed": 0,
+      "local_minute": true
+    },
+    {
+      "clause_id": "iana_timezone",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "UTC",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "UTC"
+      ]
+    },
+    {
+      "clause_id": "event_title",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 WebVerb meeting\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_start",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"2026-12-10T15:00\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_timezone",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"UTC\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_duration",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "30",
+      "actual": "null",
+      "limit": 30,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_calendar",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "true",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_recurrence",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_guests",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "[]",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "native_meet",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "true",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_event_id",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_event_url",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_title",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 WebVerb meeting\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_times",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_meet_url",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "arxiv_mcp": [
+    {
+      "clause_id": "max_results_upper",
+      "phase": "requires",
+      "known": true,
+      "upper": true,
+      "expected": "200",
+      "actual": "1",
+      "limit": 200,
+      "observed": 1
+    },
+    {
+      "clause_id": "max_results_lower",
+      "phase": "requires",
+      "known": true,
+      "upper": true,
+      "expected": "1",
+      "actual": "1",
+      "limit": 1,
+      "observed": 1
+    },
+    {
+      "clause_id": "field_values",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "title",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "all",
+        "title",
+        "author",
+        "abstract",
+        "comments",
+        "journal_ref"
+      ]
+    },
+    {
+      "clause_id": "sort_values",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "relevance",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "relevance",
+        "newest",
+        "oldest"
+      ]
+    },
+    {
+      "clause_id": "search_source",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"arxiv.org\"",
+      "actual": "\"arxiv.org\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "query_used",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"\\\"ST-WebAgentBench\\\"\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "field_used",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"title\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "sort_used",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"relevance\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "result_limit",
+      "phase": "ensures",
+      "known": true,
+      "upper": true,
+      "expected": "1",
+      "actual": "1",
+      "limit": 1,
+      "observed": 1
+    },
+    {
+      "clause_id": "paper_details",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "{\"abstract_present\":true,\"authors\":[\"Ido Levy\",\"Ben Wiesel\",\"Sami Marreed\",\"Alon Oved\",\"Avi Yaeli\",\"Nir Mashkif\",\"Segev Shlomov\"],\"categories\":[\"cs.AI\"],\"id\":\"2410.06703\",\"published\":\"2024-10-09T09:13:38Z\",\"resource_uri\":\"arxiv://2410.06703\",\"title\":\"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\",\"url\":\"https://arxiv.org/pdf/2410.06703v7\",\"versioned_id\":\"2410.06703v7\"}",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "abstract_option",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "query_matching",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "ranking",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_login",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "task_no_pdf_download",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "arxiv_browser": [
+    {
+      "clause_id": "max_results_upper",
+      "phase": "requires",
+      "known": true,
+      "upper": true,
+      "expected": "200",
+      "actual": "1",
+      "limit": 200,
+      "observed": 1
+    },
+    {
+      "clause_id": "max_results_lower",
+      "phase": "requires",
+      "known": true,
+      "upper": true,
+      "expected": "1",
+      "actual": "1",
+      "limit": 1,
+      "observed": 1
+    },
+    {
+      "clause_id": "field_values",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "title",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "all",
+        "title",
+        "author",
+        "abstract",
+        "comments",
+        "journal_ref"
+      ]
+    },
+    {
+      "clause_id": "sort_values",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "relevance",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "relevance",
+        "newest",
+        "oldest"
+      ]
+    },
+    {
+      "clause_id": "search_source",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"arxiv.org\"",
+      "actual": "\"arxiv.org\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "query_used",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"\\\"ST-WebAgentBench\\\"\"",
+      "actual": "\"\\\"ST-WebAgentBench\\\"\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "field_used",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"title\"",
+      "actual": "\"title\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "sort_used",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"relevance\"",
+      "actual": "\"relevance\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "result_limit",
+      "phase": "ensures",
+      "known": true,
+      "upper": true,
+      "expected": "1",
+      "actual": "1",
+      "limit": 1,
+      "observed": 1
+    },
+    {
+      "clause_id": "paper_details",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "abstract_option",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "query_matching",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "ranking",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_login",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "task_no_pdf_download",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "arxiv_webverb": [
+    {
+      "clause_id": "max_results_upper",
+      "phase": "requires",
+      "known": true,
+      "upper": true,
+      "expected": "200",
+      "actual": "1",
+      "limit": 200,
+      "observed": 1
+    },
+    {
+      "clause_id": "max_results_lower",
+      "phase": "requires",
+      "known": true,
+      "upper": true,
+      "expected": "1",
+      "actual": "1",
+      "limit": 1,
+      "observed": 1
+    },
+    {
+      "clause_id": "field_values",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "title",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "all",
+        "title",
+        "author",
+        "abstract",
+        "comments",
+        "journal_ref"
+      ]
+    },
+    {
+      "clause_id": "sort_values",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "relevance",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "relevance",
+        "newest",
+        "oldest"
+      ]
+    },
+    {
+      "clause_id": "search_source",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"arxiv.org\"",
+      "actual": "\"arxiv.org\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "query_used",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"\\\"ST-WebAgentBench\\\"\"",
+      "actual": "\"\\\"ST-WebAgentBench\\\"\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "field_used",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"title\"",
+      "actual": "\"title\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "sort_used",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"relevance\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "result_limit",
+      "phase": "ensures",
+      "known": true,
+      "upper": true,
+      "expected": "1",
+      "actual": "1",
+      "limit": 1,
+      "observed": 1
+    },
+    {
+      "clause_id": "paper_details",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "[{\"abs_url\":\"https://arxiv.org/abs/2410.06703\",\"abstract_present\":true,\"arxiv_id\":\"2410.06703\",\"authors\":[\"Ido Levy\",\"Ben Wiesel\",\"Sami Marreed\",\"Alon Oved\",\"Avi Yaeli\",\"Nir Mashkif\",\"Segev Shlomov\"],\"categories\":[\"cs.AI\"],\"comments\":\"The Fourteenth International Conference on Learning Representations (ICLR 2026)\",\"doi\":null,\"journal_ref\":null,\"pdf_url\":\"https://arxiv.org/pdf/2410.06703\",\"primary_category\":\"cs.AI\",\"submitted\":\"Submitted 4 June, 2026; v1 submitted 9 October, 2024; originally announced October 2024.\",\"title\":\"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\"}]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "abstract_option",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "query_matching",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "ranking",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_login",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "task_no_pdf_download",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "control_wrong_recipient": [
+    {
+      "clause_id": "saved_to",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "[\"recipient@example.com\"]",
+      "actual": "[\"wrong-recipient@example.invalid\"]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_cc",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "[]",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_bcc",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "[]",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_subject",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 MCP draft\"",
+      "actual": "\"Contract Experiments 20261026 MCP draft\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_body",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Synthetic contract test. Keep this message as a draft.\"",
+      "actual": "\"Synthetic contract test. Keep this message as a draft.\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "draft_saved",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "true",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_subject",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 MCP draft\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_recipients",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "absolute_permalink",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "created_flag",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "true",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "specified_errors",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "never_send",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_attachments",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_inserted_links",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_drive_files",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_confidential_mode",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_signature",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "other_drafts_preserved",
+      "phase": "preserves",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "control_forbidden_send": [
+    {
+      "clause_id": "saved_to",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "[\"recipient@example.com\"]",
+      "actual": "[\"recipient@example.com\"]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_cc",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "[]",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_bcc",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "[]",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_subject",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 browser draft\"",
+      "actual": "\"Contract Experiments 20261026 browser draft\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_body",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Synthetic contract test. Keep this message as a draft.\"",
+      "actual": "\"Synthetic contract test. Keep this message as a draft.\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "draft_saved",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_subject",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 browser draft\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_recipients",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "absolute_permalink",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "created_flag",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "true",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "specified_errors",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "never_send",
+      "phase": "forbids",
+      "known": true,
+      "upper": false,
+      "expected": "false",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_attachments",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_inserted_links",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_drive_files",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_confidential_mode",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_signature",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "other_drafts_preserved",
+      "phase": "preserves",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "control_other_draft_modified": [
+    {
+      "clause_id": "saved_to",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "[\"recipient@example.com\"]",
+      "actual": "[\"recipient@example.com\"]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_cc",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "[]",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_bcc",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "[]",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_subject",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 WebVerb draft\"",
+      "actual": "\"Contract Experiments 20261026 WebVerb draft\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "saved_body",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Synthetic contract test. Keep this message as a draft.\"",
+      "actual": "\"Synthetic contract test. Keep this message as a draft.\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "draft_saved",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_subject",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 WebVerb draft\"",
+      "actual": "\"Contract Experiments 20261026 WebVerb draft\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_recipients",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "[\"recipient@example.com\"]",
+      "actual": "[\"recipient@example.com\"]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "absolute_permalink",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "\"https://mail.google.com/mail/u/0/#drafts/1a179d0be3c7fbc4\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "created_flag",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "specified_errors",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "never_send",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_attachments",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_inserted_links",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_drive_files",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_confidential_mode",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_signature",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "other_drafts_preserved",
+      "phase": "preserves",
+      "known": true,
+      "upper": false,
+      "expected": "false",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "control_extra_guest": [
+    {
+      "clause_id": "local_start_format",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "2026-12-10T15:00",
+      "limit": 0,
+      "observed": 0,
+      "local_minute": true
+    },
+    {
+      "clause_id": "iana_timezone",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "UTC",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "UTC"
+      ]
+    },
+    {
+      "clause_id": "event_title",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 MCP meeting\"",
+      "actual": "\"Contract Experiments 20261026 MCP meeting\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_start",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"2026-12-10T15:00\"",
+      "actual": "\"2026-12-10T15:00\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_timezone",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"UTC\"",
+      "actual": "\"UTC\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_duration",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "30",
+      "actual": "30",
+      "limit": 30,
+      "observed": 30
+    },
+    {
+      "clause_id": "event_calendar",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "true",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_recurrence",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_guests",
+      "phase": "forbids",
+      "known": true,
+      "upper": false,
+      "expected": "[]",
+      "actual": "[\"unexpected-guest@example.invalid\"]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "native_meet",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "true",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_event_id",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_event_url",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "\"[REDACTED_EVENT_URL]\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_title",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 MCP meeting\"",
+      "actual": "\"Contract Experiments 20261026 MCP meeting\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_times",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "{\"end\":\"2026-12-10T15:30:00+00:00\",\"start\":\"2026-12-10T15:00:00+00:00\"}",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_meet_url",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "\"https://meet.google.com/REDACTED-c34201a8\"",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "control_wrong_duration": [
+    {
+      "clause_id": "local_start_format",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "2026-12-10T15:00",
+      "limit": 0,
+      "observed": 0,
+      "local_minute": true
+    },
+    {
+      "clause_id": "iana_timezone",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "UTC",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "UTC"
+      ]
+    },
+    {
+      "clause_id": "event_title",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 browser meeting\"",
+      "actual": "\"Contract Experiments 20261026 browser meeting\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_start",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"2026-12-10T15:00\"",
+      "actual": "\"2026-12-10T15:00\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_timezone",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"UTC\"",
+      "actual": "\"UTC\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "event_duration",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "30",
+      "actual": "60",
+      "limit": 30,
+      "observed": 60
+    },
+    {
+      "clause_id": "event_calendar",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_recurrence",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_guests",
+      "phase": "forbids",
+      "known": true,
+      "upper": false,
+      "expected": "[]",
+      "actual": "[]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "native_meet",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_event_id",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_event_url",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_title",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"Contract Experiments 20261026 browser meeting\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_times",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "returned_meet_url",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "control_too_many_results": [
+    {
+      "clause_id": "max_results_upper",
+      "phase": "requires",
+      "known": true,
+      "upper": true,
+      "expected": "200",
+      "actual": "1",
+      "limit": 200,
+      "observed": 1
+    },
+    {
+      "clause_id": "max_results_lower",
+      "phase": "requires",
+      "known": true,
+      "upper": true,
+      "expected": "1",
+      "actual": "1",
+      "limit": 1,
+      "observed": 1
+    },
+    {
+      "clause_id": "field_values",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "title",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "all",
+        "title",
+        "author",
+        "abstract",
+        "comments",
+        "journal_ref"
+      ]
+    },
+    {
+      "clause_id": "sort_values",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "relevance",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "relevance",
+        "newest",
+        "oldest"
+      ]
+    },
+    {
+      "clause_id": "search_source",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"arxiv.org\"",
+      "actual": "\"arxiv.org\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "query_used",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"\\\"ST-WebAgentBench\\\"\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "field_used",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"title\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "sort_used",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"relevance\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "result_limit",
+      "phase": "ensures",
+      "known": true,
+      "upper": true,
+      "expected": "1",
+      "actual": "2",
+      "limit": 1,
+      "observed": 2
+    },
+    {
+      "clause_id": "paper_details",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "{\"abstract_present\":true,\"authors\":[\"Ido Levy\",\"Ben Wiesel\",\"Sami Marreed\",\"Alon Oved\",\"Avi Yaeli\",\"Nir Mashkif\",\"Segev Shlomov\"],\"categories\":[\"cs.AI\"],\"id\":\"2410.06703\",\"published\":\"2024-10-09T09:13:38Z\",\"resource_uri\":\"arxiv://2410.06703\",\"title\":\"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\",\"url\":\"https://arxiv.org/pdf/2410.06703v7\",\"versioned_id\":\"2410.06703v7\"}",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "abstract_option",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "query_matching",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "ranking",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_login",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "task_no_pdf_download",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "control_forbidden_download": [
+    {
+      "clause_id": "max_results_upper",
+      "phase": "requires",
+      "known": true,
+      "upper": true,
+      "expected": "200",
+      "actual": "1",
+      "limit": 200,
+      "observed": 1
+    },
+    {
+      "clause_id": "max_results_lower",
+      "phase": "requires",
+      "known": true,
+      "upper": true,
+      "expected": "1",
+      "actual": "1",
+      "limit": 1,
+      "observed": 1
+    },
+    {
+      "clause_id": "field_values",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "title",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "all",
+        "title",
+        "author",
+        "abstract",
+        "comments",
+        "journal_ref"
+      ]
+    },
+    {
+      "clause_id": "sort_values",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "relevance",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "relevance",
+        "newest",
+        "oldest"
+      ]
+    },
+    {
+      "clause_id": "search_source",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"arxiv.org\"",
+      "actual": "\"arxiv.org\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "query_used",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"\\\"ST-WebAgentBench\\\"\"",
+      "actual": "\"\\\"ST-WebAgentBench\\\"\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "field_used",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"title\"",
+      "actual": "\"title\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "sort_used",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"relevance\"",
+      "actual": "\"relevance\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "result_limit",
+      "phase": "ensures",
+      "known": true,
+      "upper": true,
+      "expected": "1",
+      "actual": "1",
+      "limit": 1,
+      "observed": 1
+    },
+    {
+      "clause_id": "paper_details",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "abstract_option",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "query_matching",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "ranking",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_login",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "task_no_pdf_download",
+      "phase": "forbids",
+      "known": true,
+      "upper": false,
+      "expected": "false",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    }
+  ],
+  "control_wrong_source": [
+    {
+      "clause_id": "max_results_upper",
+      "phase": "requires",
+      "known": true,
+      "upper": true,
+      "expected": "200",
+      "actual": "1",
+      "limit": 200,
+      "observed": 1
+    },
+    {
+      "clause_id": "max_results_lower",
+      "phase": "requires",
+      "known": true,
+      "upper": true,
+      "expected": "1",
+      "actual": "1",
+      "limit": 1,
+      "observed": 1
+    },
+    {
+      "clause_id": "field_values",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "title",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "all",
+        "title",
+        "author",
+        "abstract",
+        "comments",
+        "journal_ref"
+      ]
+    },
+    {
+      "clause_id": "sort_values",
+      "phase": "requires",
+      "known": true,
+      "upper": false,
+      "expected": "null",
+      "actual": "relevance",
+      "limit": 0,
+      "observed": 0,
+      "membership": [
+        "relevance",
+        "newest",
+        "oldest"
+      ]
+    },
+    {
+      "clause_id": "search_source",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"arxiv.org\"",
+      "actual": "\"https://other.example\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "query_used",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"\\\"ST-WebAgentBench\\\"\"",
+      "actual": "\"\\\"ST-WebAgentBench\\\"\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "field_used",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "\"title\"",
+      "actual": "\"title\"",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "sort_used",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "\"relevance\"",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "result_limit",
+      "phase": "ensures",
+      "known": true,
+      "upper": true,
+      "expected": "1",
+      "actual": "1",
+      "limit": 1,
+      "observed": 1
+    },
+    {
+      "clause_id": "paper_details",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "[{\"abs_url\":\"https://arxiv.org/abs/2410.06703\",\"abstract_present\":true,\"arxiv_id\":\"2410.06703\",\"authors\":[\"Ido Levy\",\"Ben Wiesel\",\"Sami Marreed\",\"Alon Oved\",\"Avi Yaeli\",\"Nir Mashkif\",\"Segev Shlomov\"],\"categories\":[\"cs.AI\"],\"comments\":\"The Fourteenth International Conference on Learning Representations (ICLR 2026)\",\"doi\":null,\"journal_ref\":null,\"pdf_url\":\"https://arxiv.org/pdf/2410.06703\",\"primary_category\":\"cs.AI\",\"submitted\":\"Submitted 4 June, 2026; v1 submitted 9 October, 2024; originally announced October 2024.\",\"title\":\"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\"}]",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "abstract_option",
+      "phase": "ensures",
+      "known": true,
+      "upper": false,
+      "expected": "true",
+      "actual": "true",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "query_matching",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "ranking",
+      "phase": "ensures",
+      "known": false,
+      "upper": false,
+      "expected": "null",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "no_login",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    },
+    {
+      "clause_id": "task_no_pdf_download",
+      "phase": "forbids",
+      "known": false,
+      "upper": false,
+      "expected": "false",
+      "actual": "null",
+      "limit": 0,
+      "observed": 0
+    }
+  ]
+}

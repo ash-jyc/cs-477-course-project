@@ -1,0 +1,182 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/arxiv_org/search_papers/search_papers.py",
+  "source_sha256": "ef47a1c24e94e24c4d13899288ac93c574d47ae5f5c9ee5e3b967dba4988f9e4",
+  "specification_sha256": {
+    "verbs/arxiv_org/search_papers/search_papers.py": "ef47a1c24e94e24c4d13899288ac93c574d47ae5f5c9ee5e3b967dba4988f9e4"
+  },
+  "entry": "search_papers",
+  "module": "Contract_search_papers_17309b35",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "fa8f372f6c51db0a563c01d99a2c94fcc38d55ffdf791e145bf6d2e7d87ba8ce",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 45 verified, 0 errors\n",
+  "contract_sha256": "6d1810758c6734cd4d49cfa7b9b0f59d036c9e8b7a623f8f814583245f7900c5",
+  "obligations": [
+    {
+      "description": "Query and selected metadata field identify the advanced search; exact arXiv text matching remains external.",
+      "source": "verbs/arxiv_org/search_papers/search_papers.py",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Key",
+      "reason": ""
+    },
+    {
+      "description": "Exact arXiv keyword and phrase matching semantics cannot be derived from rendered rows or source.",
+      "source": "verbs/arxiv_org/search_papers/search_papers.py",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "arXiv performs query interpretation and indexing externally; the source only submits the query and field."
+    },
+    {
+      "description": "Submission date bounds are inclusive and the selected announcement date order is respected in observed rows.",
+      "source": "verbs/arxiv_org/search_papers/search_papers.py",
+      "line_start": 5,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "WithinDate, Ordered",
+      "reason": ""
+    },
+    {
+      "description": "Relevance ranking is delegated to arXiv.",
+      "source": "verbs/arxiv_org/search_papers/search_papers.py",
+      "line_start": 52,
+      "line_end": 54,
+      "basis": "request_type",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source submits arXiv's relevance order but supplies no ranking algorithm or scores."
+    },
+    {
+      "description": "Returned hits preserve the rendered identity and metadata, derive the abstract URL from that identity, and use the rendered PDF link when present.",
+      "source": "verbs/arxiv_org/search_papers/search_papers.py",
+      "line_start": 63,
+      "line_end": 80,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Project",
+      "reason": ""
+    },
+    {
+      "description": "Primary category is first in the category list.",
+      "source": "verbs/arxiv_org/search_papers/search_papers.py",
+      "line_start": 69,
+      "line_end": 72,
+      "basis": "request_type",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The parser selects the primary badge independently of tag order and does not reorder categories."
+    },
+    {
+      "description": "An exact category tag is matched without regard to ASCII case across primary and cross-listed tags.",
+      "source": "verbs/arxiv_org/search_papers/search_papers.py",
+      "line_start": 8,
+      "line_end": 9,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SameCategory, CategoryMatches, Filtered",
+      "reason": ""
+    },
+    {
+      "description": "Zero results require arXiv's no-results heading.",
+      "source": "verbs/arxiv_org/search_papers/search_papers.py",
+      "line_start": 9,
+      "line_end": 10,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EmptyContract",
+      "reason": ""
+    },
+    {
+      "description": "The implementation also accepts a body-text no-results marker, which conflicts with the heading-only promise.",
+      "source": "verbs/arxiv_org/search_papers/search_papers.py",
+      "line_start": 127,
+      "line_end": 130,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "A body-only marker can set no_results and yield zero without the promised heading."
+    },
+    {
+      "description": "The result exposes the pre-category total, scanned count, filtered results, first-page URL, and a bounded 200-row scan.",
+      "source": "verbs/arxiv_org/search_papers/search_papers.py",
+      "line_start": 84,
+      "line_end": 96,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "ReadyContract",
+      "reason": ""
+    },
+    {
+      "description": "The truncated flag proves more category-matching papers exist beyond the returned results.",
+      "source": "verbs/arxiv_org/search_papers/search_papers.py",
+      "line_start": 92,
+      "line_end": 94,
+      "basis": "request_type",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "At the scan cap, source sets truncated from unscanned pre-filter hits without checking their categories."
+    },
+    {
+      "description": "Disabling abstracts removes abstract text from returned hits.",
+      "source": "verbs/arxiv_org/search_papers/search_papers.py",
+      "line_start": 58,
+      "line_end": 59,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Project",
+      "reason": ""
+    },
+    {
+      "description": "No login occurs and the search makes no modeled data changes; browser navigation remains visible.",
+      "source": "verbs/arxiv_org/search_papers/search_papers.py",
+      "line_start": 12,
+      "line_end": 14,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame",
+      "reason": "The no-write frame is an inference from this read-only search action."
+    },
+    {
+      "description": "Invalid request values are rejected before navigation; remote form, rate, timeout, and rendering failures are distinct errors.",
+      "source": "verbs/arxiv_org/search_papers/search_papers.py",
+      "line_start": 192,
+      "line_end": 228,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Requires, Result, Contract",
+      "reason": ""
+    }
+  ],
+  "assumptions": [
+    "State.archive is a snapshot for invocation-caused changes; external concurrent updates are outside this model.",
+    "Observation.inspected contains rendered rows with usable arXiv IDs and titles. submittedDate and announcedDate are abstract ISO date keys for arXiv metadata, separate from the displayed dateline.",
+    "Requires models ordinary ASCII nonblank queries and the source's date and category shapes. Python's full Unicode whitespace behavior is outside this compact model.",
+    "The no-write portion of Frame is an inference from the described search action; the source performs navigation and extraction only."
+  ],
+  "unresolved": [
+    "Exact arXiv query interpretation and relevance scores are external.",
+    "A body-only no-results marker can violate the heading-only description.",
+    "The primary category may not be first in the parsed tag list.",
+    "The truncated flag can be true without a known additional category-matching hit."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

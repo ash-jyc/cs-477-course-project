@@ -1,0 +1,169 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/reddit_com/post_comments/post_comments.py",
+  "source_sha256": "633073e76b53eb363bc634a181119da00dbd81c2c6655b58fa8b74e05a177b12",
+  "specification_sha256": {
+    "verbs/reddit_com/post_comments/post_comments.py": "633073e76b53eb363bc634a181119da00dbd81c2c6655b58fa8b74e05a177b12"
+  },
+  "entry": "get_reddit_post_comments",
+  "module": "Contract_post_comments_7b0d13bf",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "4015e9ae18a2d6590ff49acf1a94b909aa27ceda0244188d8528f41aea0cc812",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 35 verified, 0 errors\n",
+  "contract_sha256": "f990d21cbf92cf4fb765e789c835980edd9f39e559bd637cb8a7a4b392d94595",
+  "obligations": [
+    {
+      "description": "Accept only a Reddit post URL resolving to the requested post and a positive comment limit; invalid input fails before navigation.",
+      "source": "verbs/reddit_com/post_comments/post_comments.py",
+      "line_start": 90,
+      "line_end": 114,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Requires, Contract",
+      "reason": "The model resolves URL identity through the ghost target field."
+    },
+    {
+      "description": "Navigate to the requested post URL and retain that URL in a normal result.",
+      "source": "verbs/reddit_com/post_comments/post_comments.py",
+      "line_start": 257,
+      "line_end": 265,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, NormalReturn, EmptyReturn, LoginReturn",
+      "reason": ""
+    },
+    {
+      "description": "Return at most max_comments in a flat sequence, with each comment's depth and parent identity tied to the requested post.",
+      "source": "verbs/reddit_com/post_comments/post_comments.py",
+      "line_start": 10,
+      "line_end": 13,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Take, FilteredText, HarvestShape, NormalReturn",
+      "reason": "The output sequence has no nested reply structure."
+    },
+    {
+      "description": "Scroll with a finite bound and pacing, without expanding individual reply controls.",
+      "source": "verbs/reddit_com/post_comments/post_comments.py",
+      "line_start": 15,
+      "line_end": 32,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadOnly",
+      "reason": "The concrete bound of 20 comes from source lines 228-254; positive pace represents the described pacing."
+    },
+    {
+      "description": "Perform no votes, comments, joins, or follows; scrolling is the only action on the post page.",
+      "source": "verbs/reddit_com/post_comments/post_comments.py",
+      "line_start": 34,
+      "line_end": 35,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadOnly",
+      "reason": "Persistent state is framed on every success and failure branch; page actions are restricted to Scroll."
+    },
+    {
+      "description": "A detected login wall returns normally with login_required true and no comments.",
+      "source": "verbs/reddit_com/post_comments/post_comments.py",
+      "line_start": 267,
+      "line_end": 268,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "LoginReturn, Contract",
+      "reason": ""
+    },
+    {
+      "description": "A page-not-found state or removed/deleted post body reports a gone-post error naming the actual page URL.",
+      "source": "verbs/reddit_com/post_comments/post_comments.py",
+      "line_start": 268,
+      "line_end": 272,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "GoneBody, Contract",
+      "reason": "PostBody abstracts the source's placeholder classification."
+    },
+    {
+      "description": "Failure to render the requested post for another reason reports a selector failure.",
+      "source": "verbs/reddit_com/post_comments/post_comments.py",
+      "line_start": 273,
+      "line_end": 274,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "A claimed zero count succeeds with an empty list only when no comment row rendered; disagreement fails.",
+      "source": "verbs/reddit_com/post_comments/post_comments.py",
+      "line_start": 274,
+      "line_end": 278,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EmptyReturn, Contract",
+      "reason": ""
+    },
+    {
+      "description": "A positive or unparsable claimed count with no extracted body text fails instead of returning an empty list.",
+      "source": "verbs/reddit_com/post_comments/post_comments.py",
+      "line_start": 278,
+      "line_end": 280,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "HasText, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Comments are deduplicated by thingid and limited before bodyless rows are filtered.",
+      "source": "verbs/reddit_com/post_comments/post_comments.py",
+      "line_start": 231,
+      "line_end": 254,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "HarvestShape, Take, FilteredText",
+      "reason": ""
+    },
+    {
+      "description": "The exact first-render order across repeated DOM snapshots is preserved.",
+      "source": "verbs/reddit_com/post_comments/post_comments.py",
+      "line_start": 261,
+      "line_end": 264,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Observation.discovered denotes the harvester's ordered sequence, but the compact model has no DOM snapshot trace from which to prove that order."
+    },
+    {
+      "description": "Collapsed comment bodies retain their text and line breaks during DOM extraction.",
+      "source": "verbs/reddit_com/post_comments/post_comments.py",
+      "line_start": 166,
+      "line_end": 185,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The model starts with normalized Comment.bodyText and does not model HTML textContent or br replacement."
+    }
+  ],
+  "assumptions": [
+    "Request.target and Request.accountId are ghost identities bound at the URL and browser-session boundary.",
+    "Observation.discovered contains normalized comments encountered by the source harvester; the actual DOM and parser are outside this action model.",
+    "The URL predicate is a compact structural abstraction of urlparse and the path regular expression, including an optional slug, query, or fragment."
+  ],
+  "unresolved": [
+    "First-render ordering cannot be checked without a modeled DOM snapshot trace.",
+    "Exact DOM text extraction, including collapsed details and br normalization, remains outside this compact action specification."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

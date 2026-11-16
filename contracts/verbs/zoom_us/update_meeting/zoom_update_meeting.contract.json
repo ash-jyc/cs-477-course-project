@@ -1,0 +1,163 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/zoom_us/update_meeting/zoom_update_meeting.py",
+  "source_sha256": "1767ab116e1e24f0d5a7431098d82ba5816bbaaa2f852383619090ce35850101",
+  "specification_sha256": {
+    "verbs/zoom_us/update_meeting/zoom_update_meeting.py": "1767ab116e1e24f0d5a7431098d82ba5816bbaaa2f852383619090ce35850101"
+  },
+  "entry": "zoom_update_meeting",
+  "module": "Contract_zoom_update_meeting_492dafab",
+  "dependencies": [
+    "src/webverb_mcp/verb_support/zoom.py"
+  ],
+  "dependency_sha256": {
+    "src/webverb_mcp/verb_support/zoom.py": "7399fb8b33ff5e1d2b289ad613eb36425823e505d4d5930f828792d7dcc9b395"
+  },
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "b82e72afcd7325e8a3d3d4ea6dd9d23e8fa59be219bd782bec8f885e13d3d4c6",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 73 verified, 0 errors\n",
+  "contract_sha256": "598f70c30fe20d287aa56e77cd79c3f4929e2a89a52fcff69b6b9ed4d3fefa24",
+  "obligations": [
+    {
+      "description": "Bind the six wrapper fields to the shared update helper in call order.",
+      "source": "verbs/zoom_us/update_meeting/zoom_update_meeting.py",
+      "line_start": 32,
+      "line_end": 32,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "HelperRequest",
+      "reason": ""
+    },
+    {
+      "description": "Require a numeric meeting ID and valid expected topic under the shared helper input contract.",
+      "source": "verbs/zoom_us/update_meeting/zoom_update_meeting.py",
+      "line_start": 25,
+      "line_end": 26,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": ""
+    },
+    {
+      "description": "Require a nonempty topic or all three schedule fields; reject partial schedules.",
+      "source": "verbs/zoom_us/update_meeting/zoom_update_meeting.py",
+      "line_start": 26,
+      "line_end": 29,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": ""
+    },
+    {
+      "description": "Apply the shared helper's 15-minute steps and duration range of 15\u20131440 minutes.",
+      "source": "verbs/zoom_us/update_meeting/zoom_update_meeting.py",
+      "line_start": 28,
+      "line_end": 29,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": ""
+    },
+    {
+      "description": "Reject an expected-topic mismatch or recurring meeting through the shared helper guard.",
+      "source": "verbs/zoom_us/update_meeting/zoom_update_meeting.py",
+      "line_start": 25,
+      "line_end": 31,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Preserve the stored topic when the requested topic is empty and preserve the schedule when schedule fields are omitted.",
+      "source": "verbs/zoom_us/update_meeting/zoom_update_meeting.py",
+      "line_start": 29,
+      "line_end": 30,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "On confirmed success, return the affected meeting and persist the requested topic and schedule through the shared helper contract.",
+      "source": "verbs/zoom_us/update_meeting/zoom_update_meeting.py",
+      "line_start": 23,
+      "line_end": 31,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Keep security settings and attendee membership unchanged on every outcome.",
+      "source": "verbs/zoom_us/update_meeting/zoom_update_meeting.py",
+      "line_start": 30,
+      "line_end": 31,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Any invitee notification targets an existing attendee of the affected meeting, including on failure paths.",
+      "source": "verbs/zoom_us/update_meeting/zoom_update_meeting.py",
+      "line_start": 25,
+      "line_end": 25,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ExistingInviteeNotifications",
+      "reason": ""
+    },
+    {
+      "description": "Confine save effects to the requested meeting and exclude deletion or loss of its record.",
+      "source": "verbs/zoom_us/update_meeting/zoom_update_meeting.py",
+      "line_start": 23,
+      "line_end": 25,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Resource frame inferred from the update scope; D0 constrains other meeting records."
+    },
+    {
+      "description": "The implementation rereads or otherwise verifies persisted fields after saving.",
+      "source": "verbs/zoom_us/update_meeting/zoom_update_meeting.py",
+      "line_start": 31,
+      "line_end": 31,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The shared abstract outcome relates success to stored state but exposes no observation trace proving a post-save reread."
+    },
+    {
+      "description": "The local start is a real calendar date and Zoom recognizes the supplied timezone label.",
+      "source": "verbs/zoom_us/update_meeting/zoom_update_meeting.py",
+      "line_start": 27,
+      "line_end": 29,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "D0.ValidSchedule checks timestamp shape, minute step, duration, and a nonempty timezone label; it defines neither calendar validity nor Zoom's timezone catalog."
+    }
+  ],
+  "assumptions": [
+    "The D0 contract is the semantic boundary for update_meeting; its ID length and topic limits are helper preconditions.",
+    "Expected-topic equality is a runtime guard that can reject, rather than a Requires assumption.",
+    "Empty strings with zero duration mean omitted schedule fields; a complete schedule supplies both strings and a nonzero duration."
+  ],
+  "unresolved": [
+    "The post-save observation mechanism is absent from supplied state and effect types.",
+    "Calendar-valid local timestamps and Zoom timezone catalog membership are not defined by D0.ValidSchedule."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

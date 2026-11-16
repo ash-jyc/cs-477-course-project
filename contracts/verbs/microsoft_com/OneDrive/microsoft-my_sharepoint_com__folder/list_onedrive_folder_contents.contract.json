@@ -1,0 +1,172 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/list_onedrive_folder_contents.py",
+  "source_sha256": "41e2a65f9eac5d6b7dfd95913d86c1cb50714ff194c3887374e4d669700d0b46",
+  "specification_sha256": {
+    "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/list_onedrive_folder_contents.py": "41e2a65f9eac5d6b7dfd95913d86c1cb50714ff194c3887374e4d669700d0b46",
+    "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/ParameterizedDescription.txt": "a29891bc38231d4906cf1b748372a23debca7d1f814d252955b29bd063a55618"
+  },
+  "entry": "list_onedrive_folder_contents",
+  "module": "Contract_list_onedrive_folder_contents_4a2dd4a1",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "42abff8b2bc34d1b190977abade84fd62676dcdb8837f22c1d18e7f96b9e396d",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 9 verified, 0 errors\n",
+  "contract_sha256": "16dfb27cdc8061e6fa99457d81070c3b1d49a0a4fbd82999ebc488952201603c",
+  "obligations": [
+    {
+      "description": "The request carries the exact folder URL and a maximum result count, with default 50 supplied by the caller.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/ParameterizedDescription.txt",
+      "line_start": 5,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Request, ResultMatches",
+      "reason": "The invocation model retains both parameters; default construction occurs outside the verb."
+    },
+    {
+      "description": "The result refers to the requested folder URL without changing its query parameters.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/ParameterizedDescription.txt",
+      "line_start": 50,
+      "line_end": 52,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ResultMatches, Contract",
+      "reason": "The result URL and GoTo argument equal the exact request string."
+    },
+    {
+      "description": "Return at most max_results default-rendered rows in display order, with total_returned equal to the number returned.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/ParameterizedDescription.txt",
+      "line_start": 11,
+      "line_end": 19,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ResultMatches",
+      "reason": "The result is exactly the bounded prefix of the modeled ordered rows."
+    },
+    {
+      "description": "Empty folders return an empty items sequence.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/ParameterizedDescription.txt",
+      "line_start": 48,
+      "line_end": 49,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ResultMatches",
+      "reason": "For ViewReady with zero rows, its length constraints force zero result items."
+    },
+    {
+      "description": "Each entry carries the shown name, modified time, editor, and file size; folder sizes are empty.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 41,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EntryOf, ResultMatches",
+      "reason": "EntryOf copies the modeled displayed fields and clears folder size."
+    },
+    {
+      "description": "Folder classification follows the DocIcon folder indication, while file type uses the normalized icon extension or name extension fallback and is empty for folders.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/ParameterizedDescription.txt",
+      "line_start": 22,
+      "line_end": 28,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EntryOf",
+      "reason": "The row abstraction provides the observed icon classification and normalized extension candidates."
+    },
+    {
+      "description": "Raw icon alt lowercasing and trailing name extension parsing are not specified at the character level in this compact model.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/list_onedrive_folder_contents.py",
+      "line_start": 143,
+      "line_end": 150,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "GridRow carries normalized candidates; the contract does not prove how DOM strings are normalized."
+    },
+    {
+      "description": "The implementation can classify an item as a folder from an item-count size cell even when no folder icon was detected.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/list_onedrive_folder_contents.py",
+      "line_start": 207,
+      "line_end": 212,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "This conflicts with the description's icon-based folder rule; EntryOf follows the description."
+    },
+    {
+      "description": "The verb issues no file open, preview, download, rename, delete, reorder, or share action and opens no profile card.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/ParameterizedDescription.txt",
+      "line_start": 43,
+      "line_end": 46,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoForbiddenEffects, Contract",
+      "reason": "The effect trace admits only the exact GoTo action, including on error branches."
+    },
+    {
+      "description": "The verb does not change sort or column layout and does not scroll beyond default rendering.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/ParameterizedDescription.txt",
+      "line_start": 45,
+      "line_end": 47,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoForbiddenEffects, Contract",
+      "reason": "No such action occurs and the modeled preferences remain equal across states."
+    },
+    {
+      "description": "Invalid nonpositive limits and blank URLs raise validation errors before navigation.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/list_onedrive_folder_contents.py",
+      "line_start": 318,
+      "line_end": 325,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Blank, Contract",
+      "reason": "BadLimit and BadUrl have empty effect traces."
+    },
+    {
+      "description": "Grid timeout and extraction failure are error outcomes after a navigation attempt.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/list_onedrive_folder_contents.py",
+      "line_start": 328,
+      "line_end": 342,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The modeled view outcome selects the matching error branch while preserving the read-only frame."
+    },
+    {
+      "description": "The modeled observation is keyed by exact URL, the account identity is preserved, and folder data is unchanged.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__folder/ParameterizedDescription.txt",
+      "line_start": 43,
+      "line_end": 52,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Requires, Contract",
+      "reason": "This is a snapshot abstraction of an authenticated page; the description does not specify concurrent remote changes."
+    }
+  ],
+  "assumptions": [
+    "observedViews maps each modeled valid URL to the rows rendered by default in display order or to an observed error; the account is already signed in.",
+    "GridRow text fields represent the displayed strings consumed by the verb. iconFileType and nameFileType represent normalized extension candidates.",
+    "State excludes the browser's current URL. GoTo records the exact argument issued to page.goto, not a guarantee against server redirects.",
+    "State equality is a snapshot frame for verb-caused changes; concurrent remote changes are outside the model."
+  ],
+  "unresolved": [
+    "Raw DOM normalization and extension parsing are abstracted into GridRow fields.",
+    "The source's size-based folder fallback can disagree with the description's icon-based rule.",
+    "The source trims displayed text and may use fallback text when title is empty, so strict preservation of raw DOM whitespace or the title attribute cannot be established."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

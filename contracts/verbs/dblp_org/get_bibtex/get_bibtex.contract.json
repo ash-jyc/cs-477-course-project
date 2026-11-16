@@ -1,0 +1,172 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/dblp_org/get_bibtex/get_bibtex.py",
+  "source_sha256": "23aaf4ba320c4d0551bae37db293da386c81747bfd40431e0d9238c589bfce13",
+  "specification_sha256": {
+    "verbs/dblp_org/get_bibtex/get_bibtex.py": "23aaf4ba320c4d0551bae37db293da386c81747bfd40431e0d9238c589bfce13"
+  },
+  "entry": "get_bibtex",
+  "module": "Contract_get_bibtex_161676b8",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "921c1a2a350f7fcfc8ccfa41f3250167209b21729ebb4b9b5a3f523c7874fd75",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 70 verified, 0 errors\n",
+  "contract_sha256": "cfbcd74f9ec97463acb5c10fe87bb176bd402d87febcb2542026db451745e4f6",
+  "obligations": [
+    {
+      "description": "Reject an empty normalized title or nonpositive candidate limit before search.",
+      "source": "verbs/dblp_org/get_bibtex/get_bibtex.py",
+      "line_start": 264,
+      "line_end": 268,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Requires, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Search by requested title with optional year and retain the query identity in the result.",
+      "source": "verbs/dblp_org/get_bibtex/get_bibtex.py",
+      "line_start": 250,
+      "line_end": 251,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SearchQuery, QueryOf, Result, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Render the exact query string and URL encoding, including trimming and integer formatting.",
+      "source": "verbs/dblp_org/get_bibtex/get_bibtex.py",
+      "line_start": 264,
+      "line_end": 277,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "SearchQuery is a typed abstraction; browser URL formatting and Python string conversion are outside this model."
+    },
+    {
+      "description": "Compare titles ignoring case and punctuation before selecting a result.",
+      "source": "verbs/dblp_org/get_bibtex/get_bibtex.py",
+      "line_start": 250,
+      "line_end": 255,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Norm, ExactTitle",
+      "reason": "ASCII letters and digits are modeled."
+    },
+    {
+      "description": "Match Python Unicode lowercasing exactly for non-ASCII titles.",
+      "source": "verbs/dblp_org/get_bibtex/get_bibtex.py",
+      "line_start": 158,
+      "line_end": 162,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "LowerAscii models ASCII case folding; Unicode lowercasing is not specified."
+    },
+    {
+      "description": "Prefer published or preprint exact matches, fall back to the other kind, and use source order for ties or any.",
+      "source": "verbs/dblp_org/get_bibtex/get_bibtex.py",
+      "line_start": 330,
+      "line_end": 336,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Better, Chosen",
+      "reason": ""
+    },
+    {
+      "description": "Read BibTeX from the selected record and return that entry's key and URL; report other exact matches.",
+      "source": "verbs/dblp_org/get_bibtex/get_bibtex.py",
+      "line_start": 257,
+      "line_end": 260,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EntryOf, OtherMatches, RecordOutcome",
+      "reason": ""
+    },
+    {
+      "description": "Return no_results only when dblp reports no matches, with no selected entry or candidates.",
+      "source": "verbs/dblp_org/get_bibtex/get_bibtex.py",
+      "line_start": 294,
+      "line_end": 300,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "SearchOutcome",
+      "reason": ""
+    },
+    {
+      "description": "For hits without an exact title, return candidates without guessing a match, capped by max_candidates.",
+      "source": "verbs/dblp_org/get_bibtex/get_bibtex.py",
+      "line_start": 258,
+      "line_end": 261,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CandidatesFrom, SearchOutcome",
+      "reason": ""
+    },
+    {
+      "description": "Order candidates by descending title-token Jaccard similarity and include the full available top slice.",
+      "source": "verbs/dblp_org/get_bibtex/get_bibtex.py",
+      "line_start": 318,
+      "line_end": 328,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Token extraction, score ordering, and top-slice completeness are not modeled by CandidatesFrom."
+    },
+    {
+      "description": "Distinguish missing rows, missing title selectors, missing record, 404, missing BibTeX section, and malformed record from successful results.",
+      "source": "verbs/dblp_org/get_bibtex/get_bibtex.py",
+      "line_start": 223,
+      "line_end": 244,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Failure, RecordOutcome, SearchOutcome",
+      "reason": ""
+    },
+    {
+      "description": "Load the year-descending result list until completion, early stop, or hard cap, deduplicating keys.",
+      "source": "verbs/dblp_org/get_bibtex/get_bibtex.py",
+      "line_start": 181,
+      "line_end": 220,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "SearchView.rows represents the harvested ordered rows; scroll timing, stopping, cap behavior, and deduplication are not specified."
+    },
+    {
+      "description": "Use a public site without login and leave the modeled bibliography state unchanged; effects only record search and record reads.",
+      "source": "verbs/dblp_org/get_bibtex/get_bibtex.py",
+      "line_start": 1,
+      "line_end": 7,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Effect, Contract",
+      "reason": "The State frame covers modeled bibliography data; browser page navigation is represented by read effects."
+    }
+  ],
+  "assumptions": [
+    "SearchView is an observation of rows after the browser harvest, in dblp order; Row.key identifies the dblp record.",
+    "BibRecord.text is the already trimmed text extracted from the selected BibTeX page.",
+    "Result.query uses a structured SearchQuery to preserve title and year identity; its concrete string rendering remains unresolved.",
+    "The State abstraction covers remote bibliography observations, while page navigation is represented by Effect."
+  ],
+  "unresolved": [
+    "Exact concrete query text and URL encoding.",
+    "Unicode title normalization beyond ASCII.",
+    "Candidate similarity ranking and top-slice completeness.",
+    "Scroll stopping, hard-cap behavior, and key deduplication."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

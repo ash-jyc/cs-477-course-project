@@ -1,0 +1,85 @@
+{
+  "task": "Create a draft to alice@example.test. Subject: Project update. Body: The prototype is ready for review.",
+  "provider": "native Codex CLI / ChatGPT auth",
+  "configured_model": "gpt-6-sol",
+  "reasoning_effort": "high",
+  "model_identity_scope": "Requested CLI model; JSONL stream does not independently attest backend model identity",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "fill",
+        "description": "Fill a textbox by exact accessible name.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "click",
+        "description": "Click a button by exact accessible name.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "observe",
+        "description": "Observe the page.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "finish",
+        "description": "Finish the task and report what you observed. Do not claim hidden effects were verified.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "max_steps": 10,
+  "codex_version": "codex-cli 0.164.0"
+}

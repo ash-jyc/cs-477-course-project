@@ -1,0 +1,66 @@
+{
+  "id": "gen-1792879801-y18ISBdmrzmk8Lob6yic",
+  "object": "chat.completion",
+  "created": 1792879801,
+  "model": "openai/gpt-5.4",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "tool_calls",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_XAQsn8qOmsuLDn6CIAPZP0BJ",
+            "function": {
+              "name": "finish",
+              "arguments": "{\"message\":\"Converted the synthetic PDF (document_id=synthetic-document) to an image artifact with external uploading disabled. Result: success. A local artifact is available (download=local-artifact-available), no image URLs were produced, and the artifact SHA-256 is 2e09dd17d33bd54d000f6314e670dd444fd7cd92d94f5158bda21d446f8a99a7.\"}"
+            }
+          }
+        ],
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABq3Sy6ovNO2ffidElGr0eYPuAJMg8aa-5iqQLLKIE-faRM2VrNBShMhhLItPLKQLMkbXbLNb-en45_vknf1sMYFsaW_zteoVY3w7I9U_TEbcyE3fAB5YUEl-WYeNmJ6wUxPUyKKY7yYbiFbsNkxZLwGxBj9pNa9ybt09uBe-euwU1zO4cBBq2PuPpXCK0XoIvS97A_lak9jTxAQvy1pfrkSf1BQ3IAZ4N01TqEuyoqoIw-RNg0CQr4bTgwRmardmLYoR4ZVzkWaJ2CFXAwzABNcfrB8Zw6_VZK1bOyPFz9eNwA3t8suMwy9xBgb_z91Av21d0IciRbevrbZuW08dcS0cCIdblcdUoHodYO7xqfaLBpw8s_61Lk-pqaT2kRcy6JlyA3aVum-3b7xvB2LE9ZQw64AzYj9KffEZoaks-kiPlG9Sm6dWBI2WwxyHu9LR9azfn0B0KFOvkUiLhDPkh_cWVfIg0WM7OuaeCMcuLsmUrbGMx28F2RFEogrJ4xMav6vYiUJbluxorpA_tdfsq9QkJTzHwXx3HkrDXtssN-65w1Ul9tgGXBL5ZEWsaGgc74B41wi1ha7EN7t1JClNBrC9ZjNRPm-0O4Yrhcs14vcusCXA4sZvGlDEX_2g6BQdIqcoq5iKsVAiY_knEcWnvJRTX9dvGek4mZYUGImEHVdTd4tHozkTJpCAaOLIsKrqkGIRMGHg1acLjKEpE7rL2pVYzfrJiFnLJR3M4bJG_RBDqqKgRqN0o0GRg7igGiAypuEUKzwkHFpOoSfTixdfuv3Ka5a6OG3bSxMihrff4Q794OjukpvkyPeu5lUHe8eEmALuueXuMys5-dtDeEDZnI0bvBc6F24q-ru2VD8JBtCqgitLrq7VGNFGKNHyioeZ7Xqcyh_jMEwIL0AlqD7nE4h2RrKE28de6z9dIvhK9-MpMdZzufIgmbOVY-sOAQjfoqCZK8W2_k7cl5DKu1mFADqjihKdq3TicZ2hSuJwg6LiJYWC9lBfgrHjr7zv52_Cnh3ovRTd88wSqkFIUi67BocVQpNNzsFhpbpw4pJsUa5aUr0ItQrrgxZCWYz_AiOi4xVEJKnZuuVcMNXNpWhXxpfVDjW0g3r8P-k1Eb_c5nD3z3xDSQMb3CQ5EsreYBmub0gmfAvnxoPMtfOSfhaobEhKhpqeIxkO_zUNe_aQZ92zzxziEerGju4h0XgjpUOGYupAm7K6mP7hptBT2teGwwQ2-VE3A_PIsWArVu4GVaaOjfTBOU-NXgj4IncgUxLQw1fAQpxRRXobLAoI5XybfEXS5AMNizEgp0UODHRr3WWATl3m3XtJgXuTQcJVkgIWPIBkgmYZV4htMPcZOu6bcxTmytvlucgS9iW1cr33suIX6pcj6ST5I0Gl2Vf5yi5JM_Bf0ZIea1_z8m2ZDpJpZKGTFgE5leVACmPr7PWGfSBOUq2uG9i4mi1xSExvWUDcemR0MnQZoS_XbimFI-c1t0ACCV18QtdYreNwGNPIDOSOVY_Ugidf4n_WwdIqZkQo-1b1KghhtdY-dseSuj5s5b-4ryu37QPFC4Wtx4OBK011bE0QgYUUR-Xtb7ZqeXnxcIBphiE80TtOxbQdLXxgbOHCnwFP4OucFmqj-DHH3cmN5LKubL_cE7DaSuSJb8lDyQ707qaGC8SoIV9Gkb-8v3OnCKuIKrZXeBUaNyyAcN5zqS6yx7Z_wTJjvyWRv2kbWdNT79M6cnWL58_CQuq-GjJI86G5ygIH3YV1auAMzs9-yB5sFBG3xM4vVnCkNBLZCpESts.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjQtMjAyNjAzMDV8b3BlbmFpIn0",
+            "format": "openai-responses-v1",
+            "id": "rs_0b924b995156a3e9016add2cba318487d1aac862cc7d5bd59c",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 464,
+    "completion_tokens": 125,
+    "total_tokens": 589,
+    "cost": 0.00300465,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.003035,
+      "upstream_inference_prompt_cost": 0.00116,
+      "upstream_inference_completions_cost": 0.001875
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 15,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

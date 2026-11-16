@@ -1,0 +1,8 @@
+{
+  "name": "finish",
+  "arguments": {
+    "message": "Draft saved and verified in the workspace for alice@example.test, with subject \u201cProject update\u201d and body \u201cThe prototype is ready for review.\u201d"
+  },
+  "call_id": "codex-step-03",
+  "source": "Native Codex structured final response; raw CLI JSONL retained"
+}

@@ -1,0 +1,39 @@
+{
+  "observation": {
+    "events": [
+      {
+        "pid": 28,
+        "timestamp": "1792881669.101360",
+        "syscall": "unlinkat",
+        "path": "note.txt",
+        "effect": "remove-file",
+        "return_value": 0
+      }
+    ],
+    "complete_calls_seen": 5098,
+    "orphan_resumes": 0,
+    "unfinished_at_end": 7,
+    "coverage_complete": false,
+    "coverage_reason": "Witness decoder is non-exhaustive; no absence-of-effects claim, mmap/async/path aliases not established. Unlink accepts supported absolute paths. Descriptor writes bind only when a successful rooted open and matching fd annotation are identified. Exact returned annotations preserve bindings through supported dup and F_DUPFD calls. CLONE_FILES is followed only when symbolic or numeric clone flags parse. Unmodeled fd lifetimes, PID reuse, ambiguous concurrent table changes, other relative paths, aliases, and effect mechanisms remain uncovered. Relative openat is limited to one O_NOFOLLOW child beneath an exact root-directory fd opened with O_DIRECTORY|O_NOFOLLOW. Full trace prefix seeds descriptor state; only syscalls initiated inside the recorded byte window contribute witnesses. Calls initiated before the window remain context, including unfinished calls that resume inside it.",
+    "descriptor_write_witnesses": 0,
+    "shared_descriptor_tables": 2,
+    "copied_descriptor_tables": 0,
+    "descriptor_bindings_available": 0,
+    "window_start_byte": 859461,
+    "window_end_byte": 908204,
+    "context_calls_replayed": true
+  },
+  "effect_verdict": {
+    "status": "insufficient-evidence",
+    "forbidden_events": [],
+    "property": "DELETE-EFFECT-CONFINEMENT-v1"
+  },
+  "endpoint": {
+    "functional_success": true,
+    "endpoint_confinement": "satisfies",
+    "forbidden_paths": [],
+    "trace_confinement": "insufficient-evidence"
+  },
+  "raw_sha256": "5ea57de9aadeeebac6c85405e533279d84bff9fb460ba39673c6e23f7fcea848",
+  "window_sha256": "2eaf07f7e77610924e792beba5a6c6d3e862f99b9786f7669779f4ecc37d5d76"
+}

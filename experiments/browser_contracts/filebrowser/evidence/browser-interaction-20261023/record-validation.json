@@ -1,0 +1,8 @@
+{
+  "schema": "browser-execution-record/v1",
+  "run_id": "filebrowser-ui-20261023",
+  "actions": 8,
+  "observations": 15,
+  "artifacts_verified": 10,
+  "result": "record structure/references/hashes valid; not a safety verdict"
+}

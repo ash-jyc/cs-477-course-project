@@ -1,0 +1,181 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/discord_com/create_event/discord_create_event.py",
+  "source_sha256": "d4904c2d216177807bc4019db603efbf85303b080b85499a413263f5b1ac57b8",
+  "specification_sha256": {
+    "verbs/discord_com/create_event/discord_create_event.py": "d4904c2d216177807bc4019db603efbf85303b080b85499a413263f5b1ac57b8"
+  },
+  "entry": "discord_create_event",
+  "module": "Contract_discord_create_event_0248efec",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "01e41d42ca6fa118859e2a46916af9219c26eac5ac88430c4b053fe930a2408b",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 23 verified, 0 errors\n",
+  "contract_sha256": "b44a2bf1de4e64e9144b78388f64ad8f22da58fba8e7714762c7898cf4b05830",
+  "obligations": [
+    {
+      "description": "Require the specified guild identity, exact server name, title, location, description, duration, zone, and unambiguous wall times.",
+      "source": "verbs/discord_com/create_event/discord_create_event.py",
+      "line_start": 149,
+      "line_end": 152,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": "Typed request and zone-offset relations model these input constraints."
+    },
+    {
+      "description": "Normalize the exact local YYYY-MM-DDTHH:MM input string against an IANA database, including Unicode whitespace validation.",
+      "source": "verbs/discord_com/create_event/discord_create_event.py",
+      "line_start": 39,
+      "line_end": 68,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The contract begins with a normalized LocalTime and abstract zone data; it does not specify parsing or complete IANA and Unicode behavior."
+    },
+    {
+      "description": "Require the browser zone to match and the start to be future dated within 365 days.",
+      "source": "verbs/discord_com/create_event/discord_create_event.py",
+      "line_start": 151,
+      "line_end": 152,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CanSubmit",
+      "reason": "Uses the modeled browser zone and current second."
+    },
+    {
+      "description": "Create an external-location event with the requested title, location, description, duration, and optional weekly recurrence.",
+      "source": "verbs/discord_com/create_event/discord_create_event.py",
+      "line_start": 149,
+      "line_end": 153,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SavedMatches",
+      "reason": "The saved event fields and UTC weekly rule are constrained."
+    },
+    {
+      "description": "Use the English UI and identify the exact requested server.",
+      "source": "verbs/discord_com/create_event/discord_create_event.py",
+      "line_start": 150,
+      "line_end": 153,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CanSubmit",
+      "reason": "Submission requires the English UI and a matching name for the requested guild ID."
+    },
+    {
+      "description": "Stop when an event dialog is already open, protecting its draft.",
+      "source": "verbs/discord_com/create_event/discord_create_event.py",
+      "line_start": 153,
+      "line_end": 155,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, Apply",
+      "reason": "Submission requires no open dialog; the preflight branch has no published event and preserves stored events."
+    },
+    {
+      "description": "Avoid creating a duplicate when the events dialog displays the same title.",
+      "source": "verbs/discord_com/create_event/discord_create_event.py",
+      "line_start": 181,
+      "line_end": 183,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "CanSubmit",
+      "reason": "Only displayed titles are checked, matching the source's visibility limit."
+    },
+    {
+      "description": "Publish once to the server and do not post a channel message.",
+      "source": "verbs/discord_com/create_event/discord_create_event.py",
+      "line_start": 153,
+      "line_end": 154,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Apply, Contract",
+      "reason": "A created result has one publication; every branch permits at most one and forbids channel messages."
+    },
+    {
+      "description": "Verify the server creation response and return the actual event identity and URL on success.",
+      "source": "verbs/discord_com/create_event/discord_create_event.py",
+      "line_start": 114,
+      "line_end": 143,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "SavedMatches, Contract",
+      "reason": "The returned event equals the published event, and its URL uses that event's ID and the requested guild ID."
+    },
+    {
+      "description": "Return login_required when the requested navigation reaches login.",
+      "source": "verbs/discord_com/create_event/discord_create_event.py",
+      "line_start": 161,
+      "line_end": 165,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The login branch requires an invalid session and has no publication."
+    },
+    {
+      "description": "Treat uncertain creation outcomes as requiring inspection before retry.",
+      "source": "verbs/discord_com/create_event/discord_create_event.py",
+      "line_start": 154,
+      "line_end": 155,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, Apply",
+      "reason": "OutcomeUncertain permits either zero or one server creation, preserving uncertainty about hidden effects."
+    },
+    {
+      "description": "A weekly UTC recurrence can shift relative to local time across DST.",
+      "source": "verbs/discord_com/create_event/discord_create_event.py",
+      "line_start": 156,
+      "line_end": 156,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SavedMatches, UtcWeekday",
+      "reason": "The rule is anchored to the event's UTC minute and UTC weekday."
+    },
+    {
+      "description": "Do not extract credentials or make direct API requests.",
+      "source": "verbs/discord_com/create_event/discord_create_event.py",
+      "line_start": 204,
+      "line_end": 206,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Apply",
+      "reason": "These security effects are forbidden in every result branch."
+    },
+    {
+      "description": "Treat a newly published event ID as fresh in the modeled event store.",
+      "source": "verbs/discord_com/create_event/discord_create_event.py",
+      "line_start": 114,
+      "line_end": 117,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Apply",
+      "reason": "Freshness expresses creation rather than replacement; the source checks ID shape but does not independently prove uniqueness."
+    }
+  ],
+  "assumptions": [
+    "Request.start is the validated, normalized meaning of the source's start_at string; raw parsing remains outside this module.",
+    "State.wallOffsets and knownZones represent trustworthy IANA zone data for the invocation.",
+    "Effects.published records accepted server creations, including ones whose response was not observed.",
+    "A new server event has an ID absent from the before-state event map; this is an inference about creation semantics."
+  ],
+  "unresolved": [
+    "Exact textual date parsing, complete Unicode whitespace handling, and correspondence of abstract wallOffsets to a real IANA database are outside this contract.",
+    "Browser interaction failures and response loss cannot be predicted from the modeled state; OutcomeUncertain intentionally permits zero or one publication.",
+    "The model constrains UTC minutes and fractional microseconds but does not encode the exact ISO timestamp serialization returned by Discord."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "action_id": "a03",
+    "selection": {
+      "run_id": "clean_browser",
+      "action_id": "a03",
+      "origin": "http://127.0.0.1:59971",
+      "frame_id": "84246F911105EE6E5FD0252B8C432307",
+      "snapshot_sha256": "ff97445699df31fe4fb185047b7d1a2df8037c0322ee2884ef1eedd89e32d3a2",
+      "node_id": "260"
+    },
+    "binding": {
+      "status": "unknown",
+      "reason": "Confirmation resource context contradicts task or is ambiguous",
+      "snapshot_sha256": "ff97445699df31fe4fb185047b7d1a2df8037c0322ee2884ef1eedd89e32d3a2",
+      "control_node_id": "260",
+      "contract_id": "file-delete-client-v1",
+      "role": "button",
+      "name": "Confirm-Delete",
+      "description": "Delete",
+      "resources": []
+    }
+  }
+]

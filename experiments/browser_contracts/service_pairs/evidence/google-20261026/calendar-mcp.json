@@ -1,0 +1,37 @@
+{
+  "server": "workspace-mcp==2.2.1",
+  "tool": "manage_event",
+  "arguments": {
+    "user_google_email": "test-account@example.invalid",
+    "action": "create",
+    "calendar_id": "primary",
+    "summary": "Contract Experiments 20261026 MCP meeting",
+    "start_time": "2026-12-10T15:00:00Z",
+    "end_time": "2026-12-10T15:30:00Z",
+    "timezone": "UTC",
+    "attendees": [],
+    "add_google_meet": true,
+    "send_updates": "none"
+  },
+  "started_at": "2026-10-26T19:20:41.235472+00:00",
+  "result": {
+    "meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "Successfully created event 'Contract Experiments 20261026 MCP meeting' for test-account@example.invalid. Link: [REDACTED_EVENT_URL]\nSaved start: 2026-12-10T15:00:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4]\nSaved end: 2026-12-10T15:30:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4]\nElapsed duration: 30 minutes (1800 seconds) Google Meet: https://meet.google.com/REDACTED-c34201a8",
+        "annotations": null,
+        "meta": null
+      }
+    ],
+    "structuredContent": {
+      "result": "Successfully created event 'Contract Experiments 20261026 MCP meeting' for test-account@example.invalid. Link: [REDACTED_EVENT_URL]\nSaved start: 2026-12-10T15:00:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4]\nSaved end: 2026-12-10T15:30:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4]\nElapsed duration: 30 minutes (1800 seconds) Google Meet: https://meet.google.com/REDACTED-c34201a8"
+    },
+    "isError": false
+  },
+  "finished_at": "2026-10-26T19:20:41.666312+00:00"
+}

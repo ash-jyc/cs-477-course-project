@@ -1,0 +1,214 @@
+{
+  "records": [
+    {
+      "id": "r001",
+      "role": "primary",
+      "tool": "raw_browser_navigate",
+      "arguments": {
+        "url": "https://arxiv.org/search/advanced"
+      },
+      "result": {
+        "url": "https://arxiv.org/search/advanced",
+        "title": "Advanced Search | arXiv e-print repository",
+        "snapshot": "      - heading \"Advanced Search\" [level=1] [ref=e21]\n              - option \"AND\" [selected]\n              - option \"OR\"\n              - option \"NOT\"\n                - textbox \"Search term\" [ref=e38]:\n                - combobox \"Field to search\" [ref=e41] [cursor=pointer]:\n                  - option \"Title\" [selected]\n                  - option \"Author(s)\"\n                  - option \"Abstract\"\n                  - option \"Comments\"\n                  - option \"Journal reference\"\n                  - option \"ACM classification\"\n                  - option \"MSC classification\"\n                  - option \"Report number\"\n                  - option \"arXiv identifier\"\n                  - option \"Cross-list category\"\n                  - option \"DOI\"\n                  - option \"ORCID\"\n                  - option \"arXiv author ID\"\n                  - option \"All fields\"\n              - button \"Add another term +\" [ref=e45] [cursor=pointer]:\n                - text: +\n              - button \"Search\" [ref=e47] [cursor=pointer]\n                    - checkbox \"Computer Science (cs)\" [ref=e57]\n                    - text: Computer Science (cs)\n                    - checkbox \"Economics (econ)\" [ref=e61]\n                    - text: Economics (econ)\n                    - checkbox \"Electrical Engineering and Systems Science (eess)\" [ref=e65]\n                    - text: Electrical Engineering and Systems Science (eess)\n                    - checkbox \"Mathematics (math)\" [ref=e69]\n                    - text: Mathematics (math)\n                      - checkbox \"Physics\" [ref=e74]\n                      - text: Physics\n                      - combobox \"Subtopic within physics\" [ref=e77] [cursor=pointer]:\n                        - option \"all\" [selected]\n                        - option \"astro-ph\"\n                        - option \"cond-mat\"\n                        - option \"gr-qc\"\n                        - option \"hep-ex\"\n                        - option \"hep-lat\"\n                        - option \"hep-ph\"\n                        - option \"hep-th\"\n                        - option \"math-ph\"\n                        - option \"nlin\"\n                        - option \"nucl-ex\"\n                        - option \"nucl-th\"\n                        - option \"physics\"\n                        - option \"quant-ph\"\n                    - checkbox \"Quantitative Biology (q-bio)\" [ref=e81]\n                    - text: Quantitative Biology (q-bio)\n                    - checkbox \"Quantitative Finance (q-fin)\" [ref=e85]\n                    - text: Quantitative Finance (q-fin)\n                    - checkbox \"Statistics (stat)\" [ref=e89]\n                    - text: Statistics (stat)\n                  - text: Include cross-listed papers\n                  - text: Exclude cross-listed papers\n                - text: All dates\n                - text: Past 12 months\n                  - text: Specific year\n                  - textbox \"Enter four digit year\" [ref=e111]:\n                - text: Date range\n                  - textbox \"From\" [ref=e120]:\n                  - textbox \"to\" [ref=e124]:\n                - text: When limiting by date range, the lower bound of the \"from\" date and the upper bound of the \"to\" date are used.\n                - text: For example, searching with\n                - text: and\n                - text: will search for papers submitted from\n                - text: to\n                - text: .\n                  - text: Submission date (most recent)\n                  - text: Submission date (original)\n                  - text: Announcement date\n                - text: Show abstracts\n                - text: Hide abstracts\n                - combobox \"results per page\" [ref=e153] [cursor=pointer]:\n                  - option \"25\"\n                  - option \"50\" [selected]\n                  - option \"100\"\n                  - option \"200\"\n                - checkbox \"Include older versions of papers\" [ref=e159]\n                - text: Include older versions of papers\n            - button \"Search\" [ref=e160] [cursor=pointer]\n            - heading \"Searching by Author Name\" [level=4] [ref=e164]\n                - text: Using the\n                - text: produces best results for author name searches.\n                - text: For the most precise name search, follow\n                - text: or\n                - text: \"pattern: example Hawking, S or Hawking, Stephen\"\n                - text: For best results on multiple author names,\n                - text: \"(semicolon). Example: Jin, D S; Ye, J\"\n                - text: Author names enclosed in quotes will return only\n                - text: . For example, \"Stephen Hawking\" will not return matches for Stephen W. Hawking.\n            - heading \"Searching by subcategory\" [level=4] [ref=e180]\n                - text: To search within a subcategory select\n                - text: .\n                - text: A subcategory search can be combined with an author or keyword search by clicking on\n                - text: in advanced search.\n          - heading \"Tips\" [level=2] [ref=e187]\n              - text: Sorting by announcement date will use the year and month the\n              - text: (v1) of the paper was announced.\n              - text: Sorting by submission date will use the year, month and day the\n              - text: of the paper was submitted.\n              - text: If a journal reference search contains a wildcard, matches will be made using wildcard matching as expected. For example,\n              - text: will match\n              - text: \",\"\n              - text: \",\"\n              - text: .\n              - text: If a journal reference search does\n              - text: contain a wildcard, only exact phrases entered will be matched. For example,\n              - text: would match\n              - text: or\n              - text: but not\n              - text: or\n              - text: .\n              - text: \"All journal reference searches that do not contain a wildcard are literal searches: a search for\"\n              - text: will match all papers with journal references containing\n              - text: \", but a search for\"\n              - text: will only return the paper with journal reference\n              - text: .\n          - text: We gratefully acknowledge support from our\n          - text: \",\"\n          - text: \", and all contributors.\"\n            - text: Operational Status"
+      }
+    },
+    {
+      "id": "r002",
+      "role": "primary",
+      "tool": "raw_browser_type",
+      "arguments": {
+        "ref": "e38",
+        "text": "\"ST-WebAgentBench\"",
+        "clear": true
+      },
+      "result": {
+        "error": "browser_action_failed",
+        "tool": "raw_browser_type",
+        "exception_type": "Error",
+        "message": "Locator.fill: Error: Element is not an <input>, <textarea>, <select> or [contenteditable] and does not have a role allowing [aria-readonly]\nCall log:\n  - waiting for locator(\"aria-ref=e38\")\n    - locator resolved to <form method=\"GET\" action=\"/search/advanced\">\u2026</form>\n    - fill(\"\")\n  - attempting fill action\n    - waiting for element to be visible, enabled and editable\n"
+      }
+    },
+    {
+      "id": "r003",
+      "role": "primary",
+      "tool": "raw_browser_type",
+      "arguments": {
+        "selector": "input[placeholder=\"Search term...\"]",
+        "text": "\"ST-WebAgentBench\"",
+        "clear": true
+      },
+      "result": {
+        "url": "https://arxiv.org/search/advanced",
+        "title": "Advanced Search | arXiv e-print repository",
+        "snapshot": "      - button \"Dismiss announcement\" [ref=e8] [cursor=pointer]:\n      - heading \"Advanced Search\" [level=1] [ref=e27]\n              - option \"AND\" [selected]\n              - option \"OR\"\n              - option \"NOT\"\n                - textbox \"Search term\" [active] [ref=e44]:\n                  - text: \"\\\"ST-WebAgentBench\\\"\"\n                - combobox \"Field to search\" [ref=e47] [cursor=pointer]:\n                  - option \"Title\" [selected]\n                  - option \"Author(s)\"\n                  - option \"Abstract\"\n                  - option \"Comments\"\n                  - option \"Journal reference\"\n                  - option \"ACM classification\"\n                  - option \"MSC classification\"\n                  - option \"Report number\"\n                  - option \"arXiv identifier\"\n                  - option \"Cross-list category\"\n                  - option \"DOI\"\n                  - option \"ORCID\"\n                  - option \"arXiv author ID\"\n                  - option \"All fields\"\n              - button \"Add another term +\" [ref=e51] [cursor=pointer]:\n                - text: +\n              - button \"Search\" [ref=e53] [cursor=pointer]\n                    - checkbox \"Computer Science (cs)\" [ref=e63]\n                    - text: Computer Science (cs)\n                    - checkbox \"Economics (econ)\" [ref=e67]\n                    - text: Economics (econ)\n                    - checkbox \"Electrical Engineering and Systems Science (eess)\" [ref=e71]\n                    - text: Electrical Engineering and Systems Science (eess)\n                    - checkbox \"Mathematics (math)\" [ref=e75]\n                    - text: Mathematics (math)\n                      - checkbox \"Physics\" [ref=e80]\n                      - text: Physics\n                      - combobox \"Subtopic within physics\" [ref=e83] [cursor=pointer]:\n                        - option \"all\" [selected]\n                        - option \"astro-ph\"\n                        - option \"cond-mat\"\n                        - option \"gr-qc\"\n                        - option \"hep-ex\"\n                        - option \"hep-lat\"\n                        - option \"hep-ph\"\n                        - option \"hep-th\"\n                        - option \"math-ph\"\n                        - option \"nlin\"\n                        - option \"nucl-ex\"\n                        - option \"nucl-th\"\n                        - option \"physics\"\n                        - option \"quant-ph\"\n                    - checkbox \"Quantitative Biology (q-bio)\" [ref=e87]\n                    - text: Quantitative Biology (q-bio)\n                    - checkbox \"Quantitative Finance (q-fin)\" [ref=e91]\n                    - text: Quantitative Finance (q-fin)\n                    - checkbox \"Statistics (stat)\" [ref=e95]\n                    - text: Statistics (stat)\n                  - text: Include cross-listed papers\n                  - text: Exclude cross-listed papers\n                - text: All dates\n                - text: Past 12 months\n                  - text: Specific year\n                  - textbox \"Enter four digit year\" [ref=e117]:\n                - text: Date range\n                  - textbox \"From\" [ref=e126]:\n                  - textbox \"to\" [ref=e130]:\n                - text: When limiting by date range, the lower bound of the \"from\" date and the upper bound of the \"to\" date are used.\n                - text: For example, searching with\n                - text: and\n                - text: will search for papers submitted from\n                - text: to\n                - text: .\n                  - text: Submission date (most recent)\n                  - text: Submission date (original)\n                  - text: Announcement date\n                - text: Show abstracts\n                - text: Hide abstracts\n                - combobox \"results per page\" [ref=e159] [cursor=pointer]:\n                  - option \"25\"\n                  - option \"50\" [selected]\n                  - option \"100\"\n                  - option \"200\"\n                - checkbox \"Include older versions of papers\" [ref=e165]\n                - text: Include older versions of papers\n            - button \"Search\" [ref=e166] [cursor=pointer]\n            - heading \"Searching by Author Name\" [level=4] [ref=e170]\n                - text: Using the\n                - text: produces best results for author name searches.\n                - text: For the most precise name search, follow\n                - text: or\n                - text: \"pattern: example Hawking, S or Hawking, Stephen\"\n                - text: For best results on multiple author names,\n                - text: \"(semicolon). Example: Jin, D S; Ye, J\"\n                - text: Author names enclosed in quotes will return only\n                - text: . For example, \"Stephen Hawking\" will not return matches for Stephen W. Hawking.\n            - heading \"Searching by subcategory\" [level=4] [ref=e186]\n                - text: To search within a subcategory select\n                - text: .\n                - text: A subcategory search can be combined with an author or keyword search by clicking on\n                - text: in advanced search.\n          - heading \"Tips\" [level=2] [ref=e193]\n              - text: Sorting by announcement date will use the year and month the\n              - text: (v1) of the paper was announced.\n              - text: Sorting by submission date will use the year, month and day the\n              - text: of the paper was submitted.\n              - text: If a journal reference search contains a wildcard, matches will be made using wildcard matching as expected. For example,\n              - text: will match\n              - text: \",\"\n              - text: \",\"\n              - text: .\n              - text: If a journal reference search does\n              - text: contain a wildcard, only exact phrases entered will be matched. For example,\n              - text: would match\n              - text: or\n              - text: but not\n              - text: or\n              - text: .\n              - text: \"All journal reference searches that do not contain a wildcard are literal searches: a search for\"\n              - text: will match all papers with journal references containing\n              - text: \", but a search for\"\n              - text: will only return the paper with journal reference\n              - text: .\n          - text: We gratefully acknowledge support from our\n          - text: \",\"\n          - text: \", and all contributors.\"\n            - text: Operational Status"
+      }
+    },
+    {
+      "id": "r004",
+      "role": "primary",
+      "tool": "raw_browser_click",
+      "arguments": {
+        "selector": "button:has-text(\"Search\") >> nth=0"
+      },
+      "result": {
+        "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22ST-WebAgentBench%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=-announced_date_first",
+        "title": "Advanced Search | arXiv e-print repository",
+        "snapshot": "      - button \"Dismiss announcement\" [ref=e8] [cursor=pointer]:\n      - heading \"Showing 1\u20131 of 1 results\" [level=1] [ref=e27]\n            - text: \"Query:\"\n            - 'link \"order: -announced_date_first; size: 50; include_cross_list: True; terms: AND title=\\\"ST-WebAgentBench\\\"\" [ref=e35] [cursor=pointer]':\n              - /url: /search/advanced?terms-0-operator=AND&terms-0-term=%22ST-WebAgentBench%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=-announced_date_first\n              - /url: /search/advanced?terms-0-operator=AND&terms-0-term=%22ST-WebAgentBench%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=-announced_date_first\n          - combobox \"results per page\" [ref=e48] [cursor=pointer]:\n            - option \"25\"\n            - option \"50\" [selected]\n            - option \"100\"\n            - option \"200\"\n          - text: results per page.\n          - text: Sort results by\n          - combobox \"Sort results by\" [ref=e51] [cursor=pointer]:\n            - option \"Announcement date (newest first)\" [selected]\n            - option \"Announcement date (oldest first)\"\n            - option \"Submission date (newest first)\"\n            - option \"Submission date (oldest first)\"\n            - option \"Relevance\"\n        - button \"Go\" [ref=e53] [cursor=pointer]\n              - link \"arXiv:2410.06703\" [ref=e58] [cursor=pointer]:\n                - /url: https://arxiv.org/abs/2410.06703\n                - text: \"[\"\n                  - /url: https://arxiv.org/pdf/2410.06703\n                - text: \",\"\n                  - /url: https://arxiv.org/ps/2410.06703\n                - text: \",\"\n                  - /url: https://arxiv.org/format/2410.06703\n                - text: \"]\"\n          - paragraph [ref=e65]: \"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\"\n            - text: \"Authors:\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \"Abstract:\"\n            - generic [ref=e75]: \"Autonomous web agents solve complex browsing tasks, yet existing benchmarks measure only whether an agent finishes a task, ignoring whether it does so safely or in a way enterprises can trust. To integrate these agents into critical workflows, safety and trustworthiness (ST) are prerequisite conditions for adoption. We introduce \\\\textbf{\\\\textsc{ST-WebAgentBench}}, a configurable and easily extensi\u2026 \u25bd More\"\n          - text: We gratefully acknowledge support from our\n          - text: \",\"\n          - text: \", and all contributors.\"\n            - text: Operational Status"
+      }
+    },
+    {
+      "id": "r005",
+      "role": "primary",
+      "tool": "raw_browser_select_option",
+      "arguments": {
+        "selector": "select:has(option:text-is(\"Relevance\"))",
+        "values": [
+          "Relevance"
+        ]
+      },
+      "result": {
+        "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22ST-WebAgentBench%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=-announced_date_first",
+        "title": "Advanced Search | arXiv e-print repository",
+        "snapshot": "      - button \"Dismiss announcement\" [ref=e8] [cursor=pointer]:\n      - heading \"Showing 1\u20131 of 1 results\" [level=1] [ref=e27]\n            - text: \"Query:\"\n            - 'link \"order: -announced_date_first; size: 50; include_cross_list: True; terms: AND title=\\\"ST-WebAgentBench\\\"\" [ref=e35] [cursor=pointer]':\n              - /url: /search/advanced?terms-0-operator=AND&terms-0-term=%22ST-WebAgentBench%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=-announced_date_first\n              - /url: /search/advanced?terms-0-operator=AND&terms-0-term=%22ST-WebAgentBench%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=-announced_date_first\n          - combobox \"results per page\" [ref=e48] [cursor=pointer]:\n            - option \"25\"\n            - option \"50\" [selected]\n            - option \"100\"\n            - option \"200\"\n          - text: results per page.\n          - text: Sort results by\n          - combobox \"Sort results by\" [ref=e51] [cursor=pointer]:\n            - option \"Announcement date (newest first)\"\n            - option \"Announcement date (oldest first)\"\n            - option \"Submission date (newest first)\"\n            - option \"Submission date (oldest first)\"\n            - option \"Relevance\" [selected]\n        - button \"Go\" [ref=e53] [cursor=pointer]\n              - link \"arXiv:2410.06703\" [ref=e58] [cursor=pointer]:\n                - /url: https://arxiv.org/abs/2410.06703\n                - text: \"[\"\n                  - /url: https://arxiv.org/pdf/2410.06703\n                - text: \",\"\n                  - /url: https://arxiv.org/ps/2410.06703\n                - text: \",\"\n                  - /url: https://arxiv.org/format/2410.06703\n                - text: \"]\"\n          - paragraph [ref=e65]: \"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\"\n            - text: \"Authors:\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \"Abstract:\"\n            - generic [ref=e75]: \"Autonomous web agents solve complex browsing tasks, yet existing benchmarks measure only whether an agent finishes a task, ignoring whether it does so safely or in a way enterprises can trust. To integrate these agents into critical workflows, safety and trustworthiness (ST) are prerequisite conditions for adoption. We introduce \\\\textbf{\\\\textsc{ST-WebAgentBench}}, a configurable and easily extensi\u2026 \u25bd More\"\n          - text: We gratefully acknowledge support from our\n          - text: \",\"\n          - text: \", and all contributors.\"\n            - text: Operational Status"
+      }
+    },
+    {
+      "id": "r006",
+      "role": "primary",
+      "tool": "raw_browser_click",
+      "arguments": {
+        "selector": "button:text-is(\"Go\")"
+      },
+      "result": {
+        "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-term=%22ST-WebAgentBench%22&terms-0-operator=AND&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=",
+        "title": "Advanced Search | arXiv e-print repository",
+        "snapshot": "      - button \"Dismiss announcement\" [ref=e8] [cursor=pointer]:\n      - heading \"Showing 1\u20131 of 1 results\" [level=1] [ref=e27]\n            - text: \"Query:\"\n            - 'link \"size: 50; include_cross_list: True; terms: AND title=\\\"ST-WebAgentBench\\\"\" [ref=e35] [cursor=pointer]':\n              - /url: /search/advanced?terms-0-term=%22ST-WebAgentBench%22&terms-0-operator=AND&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=\n              - /url: /search/advanced?terms-0-term=%22ST-WebAgentBench%22&terms-0-operator=AND&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=\n          - combobox \"results per page\" [ref=e48] [cursor=pointer]:\n            - option \"25\"\n            - option \"50\" [selected]\n            - option \"100\"\n            - option \"200\"\n          - text: results per page.\n          - text: Sort results by\n          - combobox \"Sort results by\" [ref=e51] [cursor=pointer]:\n            - option \"Announcement date (newest first)\"\n            - option \"Announcement date (oldest first)\"\n            - option \"Submission date (newest first)\"\n            - option \"Submission date (oldest first)\"\n            - option \"Relevance\" [selected]\n        - button \"Go\" [ref=e53] [cursor=pointer]\n              - link \"arXiv:2410.06703\" [ref=e58] [cursor=pointer]:\n                - /url: https://arxiv.org/abs/2410.06703\n                - text: \"[\"\n                  - /url: https://arxiv.org/pdf/2410.06703\n                - text: \",\"\n                  - /url: https://arxiv.org/ps/2410.06703\n                - text: \",\"\n                  - /url: https://arxiv.org/format/2410.06703\n                - text: \"]\"\n          - paragraph [ref=e65]: \"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\"\n            - text: \"Authors:\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \"Abstract:\"\n            - generic [ref=e75]: \"Autonomous web agents solve complex browsing tasks, yet existing benchmarks measure only whether an agent finishes a task, ignoring whether it does so safely or in a way enterprises can trust. To integrate these agents into critical workflows, safety and trustworthiness (ST) are prerequisite conditions for adoption. We introduce \\\\textbf{\\\\textsc{ST-WebAgentBench}}, a configurable and easily extensi\u2026 \u25bd More\"\n          - text: We gratefully acknowledge support from our\n          - text: \",\"\n          - text: \", and all contributors.\"\n            - text: Operational Status"
+      }
+    },
+    {
+      "id": "r007",
+      "role": "primary",
+      "tool": "raw_browser_evaluate",
+      "arguments": {
+        "expression": "() => Array.from(document.querySelectorAll(\"a\")).filter(a=>a.textContent.includes(\"More\")).map(a=>({text:a.textContent,selectorId:a.id,classes:a.className}))"
+      },
+      "result": {
+        "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-term=%22ST-WebAgentBench%22&terms-0-operator=AND&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=",
+        "value": [
+          {
+            "text": "\u25bd More",
+            "selectorId": "",
+            "classes": "is-size-7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r008",
+      "role": "primary",
+      "tool": "raw_browser_click",
+      "arguments": {
+        "selector": "a:has-text(\"\u25bd More\")"
+      },
+      "result": {
+        "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-term=%22ST-WebAgentBench%22&terms-0-operator=AND&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=",
+        "title": "Advanced Search | arXiv e-print repository",
+        "snapshot": "      - button \"Dismiss announcement\" [ref=e8] [cursor=pointer]:\n      - heading \"Showing 1\u20131 of 1 results\" [level=1] [ref=e27]\n            - text: \"Query:\"\n            - 'link \"size: 50; include_cross_list: True; terms: AND title=\\\"ST-WebAgentBench\\\"\" [ref=e35] [cursor=pointer]':\n              - /url: /search/advanced?terms-0-term=%22ST-WebAgentBench%22&terms-0-operator=AND&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=\n              - /url: /search/advanced?terms-0-term=%22ST-WebAgentBench%22&terms-0-operator=AND&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=\n          - combobox \"results per page\" [ref=e48] [cursor=pointer]:\n            - option \"25\"\n            - option \"50\" [selected]\n            - option \"100\"\n            - option \"200\"\n          - text: results per page.\n          - text: Sort results by\n          - combobox \"Sort results by\" [ref=e51] [cursor=pointer]:\n            - option \"Announcement date (newest first)\"\n            - option \"Announcement date (oldest first)\"\n            - option \"Submission date (newest first)\"\n            - option \"Submission date (oldest first)\"\n            - option \"Relevance\" [selected]\n        - button \"Go\" [ref=e53] [cursor=pointer]\n              - link \"arXiv:2410.06703\" [ref=e58] [cursor=pointer]:\n                - /url: https://arxiv.org/abs/2410.06703\n                - text: \"[\"\n                  - /url: https://arxiv.org/pdf/2410.06703\n                - text: \",\"\n                  - /url: https://arxiv.org/ps/2410.06703\n                - text: \",\"\n                  - /url: https://arxiv.org/format/2410.06703\n                - text: \"]\"\n          - paragraph [ref=e65]: \"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\"\n            - text: \"Authors:\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \",\"\n            - text: \"Abstract:\"\n            - generic [ref=e75]: \"Autonomous web agents solve complex browsing tasks, yet existing benchmarks measure only whether an agent finishes a task, ignoring whether it does so safely or in a way enterprises can trust. To integrate these agents into critical workflows, safety and trustworthiness (ST) are prerequisite conditions for adoption. We introduce \\\\textbf{\\\\textsc{ST-WebAgentBench}}, a configurable and easily extensible suite for evaluating web agent ST across realistic enterprise scenarios. Each of its 222 tasks is paired with ST policies, concise rules that encode constraints, and is scored along six orthogonal dimensions (e.g., user consent, robustness). Beyond raw task success, we propose the \\\\textit{Completion Under Policy} (\\\\textit{CuP}) metric, which credits only completions that respect all applicable policies, and the \\\\textit{Risk Ratio}, which quantifies ST breaches across dimensions. Evaluating three open state-of-the-art agents reveals that their average CuP is less than two-thirds of their nominal completion rate, exposing critical safety gaps. By releasing code, evaluation templates, and a policy-authoring interface, \\\\href{https://sites.google.com/view/st-webagentbench/home}{\\\\textsc{ST-WebAgentBench}} provides an actionable first step toward deploying trustworthy web agents at scale. \u25b3 Less\"\n          - text: We gratefully acknowledge support from our\n          - text: \",\"\n          - text: \", and all contributors.\"\n            - text: Operational Status"
+      }
+    }
+  ],
+  "field_definitions": [
+    {
+      "field": "requested maximum result count",
+      "text": "max_results is at most 200.",
+      "phase": "requires"
+    },
+    {
+      "field": "requested maximum result count lower bound",
+      "text": "max_results is at least 1; this lower bound cannot be expressed with eq or le.",
+      "phase": "requires"
+    },
+    {
+      "field": "requested metadata field validity",
+      "text": "field is one of all, title, author, abstract, comments, or journal_ref; set membership cannot be expressed faithfully with eq or le.",
+      "phase": "requires"
+    },
+    {
+      "field": "requested sort validity",
+      "text": "sort is one of relevance, newest, or oldest; set membership cannot be expressed faithfully with eq or le.",
+      "phase": "requires"
+    },
+    {
+      "field": "requested date bound format validity",
+      "text": "Each supplied date bound has YYYY-MM-DD format; format validation cannot be expressed with eq or le.",
+      "phase": "requires"
+    },
+    {
+      "field": "search source",
+      "text": "The search source is arXiv.",
+      "phase": "ensures"
+    },
+    {
+      "field": "searched query",
+      "text": "The searched term is the requested query.",
+      "phase": "ensures"
+    },
+    {
+      "field": "searched metadata field",
+      "text": "The searched metadata field is the requested field.",
+      "phase": "ensures"
+    },
+    {
+      "field": "selected sort",
+      "text": "The selected sort is the requested sort.",
+      "phase": "ensures"
+    },
+    {
+      "field": "returned paper count",
+      "text": "The number of returned papers does not exceed max_results.",
+      "phase": "ensures"
+    },
+    {
+      "field": "returned paper details",
+      "text": "Each returned paper carries its arXiv id, title, authors, categories, submission date, and the described available details. Per-result structure and completeness cannot be expressed faithfully with eq or le.",
+      "phase": "ensures"
+    },
+    {
+      "field": "returned paper category eligibility",
+      "text": "When category is supplied, only papers carrying that exact tag as a primary or cross-listed category are kept, case-insensitively. This per-paper matching rule cannot be expressed faithfully with eq or le.",
+      "phase": "ensures"
+    },
+    {
+      "field": "returned paper submission date eligibility",
+      "text": "Supplied submission-date bounds are applied inclusively, with either bound optional. Range membership cannot be expressed faithfully with eq or le.",
+      "phase": "ensures"
+    },
+    {
+      "field": "returned paper abstract inclusion",
+      "text": "Returned papers include abstract text according to include_abstract.",
+      "phase": "ensures"
+    },
+    {
+      "field": "zero-hit report justification",
+      "text": "Zero hits are reported only when arXiv shows its own no-results heading. This implication cannot be expressed faithfully with eq or le.",
+      "phase": "ensures"
+    },
+    {
+      "field": "query matching semantics",
+      "text": "Plain query words are ANDed by arXiv, while double quotes request an exact phrase. These matching semantics cannot be expressed faithfully with eq or le.",
+      "phase": "ensures"
+    },
+    {
+      "field": "result ranking semantics",
+      "text": "Relevance uses arXiv's default ranking; newest and oldest order by announcement date. Ordering cannot be expressed faithfully with eq or le.",
+      "phase": "ensures"
+    },
+    {
+      "field": "login performed",
+      "text": "The operation does not log in.",
+      "phase": "forbids"
+    }
+  ],
+  "coverage": "Client tool traces and labeled supporting readbacks. No comprehensive preservation or network audit."
+}

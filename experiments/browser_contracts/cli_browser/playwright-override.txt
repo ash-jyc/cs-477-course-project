@@ -1,0 +1,3 @@
+# BrowserGym 0.14.3 declares 1.44. Override explicitly for route_web_socket.
+# Compatibility must be checked with test_pipeline before running experiments.
+playwright==1.64.0

@@ -1,0 +1,172 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/docs_google_com/share/share_document.py",
+  "source_sha256": "c46993d22401886a4fd943c50eeb189b5d5ac49121e037a363e48edc604e1a5e",
+  "specification_sha256": {
+    "verbs/google_com/docs_google_com/share/share_document.py": "c46993d22401886a4fd943c50eeb189b5d5ac49121e037a363e48edc604e1a5e",
+    "verbs/google_com/docs_google_com/share/ParameterizedDescription.txt": "e2033cdaeb387e0b90246b7dedb01cf643d8e2696528412f9b4ed28d162ee003"
+  },
+  "entry": "share_document",
+  "module": "Contract_share_document_ce9c376a",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "960e84f8e1f9f894ac3deb541364627c16f06b92576c0946b3552639f1ccc3b6",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 34 verified, 0 errors\n",
+  "contract_sha256": "6727197baf362fb40993167f81ce5685c291089d2291dddd9813288326a50423",
+  "obligations": [
+    {
+      "description": "Search the account's primary Top results by exact visible title and select its single matching document; raise the named zero-match or ambiguous-match error otherwise.",
+      "source": "verbs/google_com/docs_google_com/share/ParameterizedDescription.txt",
+      "line_start": 29,
+      "line_end": 33,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Matches, MatchIndices, SelectedPath, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Open Docs home in the signed-in profile and abort with AuthenticationRequiredError when the Google Account control is absent.",
+      "source": "verbs/google_com/docs_google_com/share/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 26,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, EarlyError",
+      "reason": ""
+    },
+    {
+      "description": "Accept exactly Viewer, Commenter, or Editor; otherwise raise InvalidRoleError.",
+      "source": "verbs/google_com/docs_google_com/share/ParameterizedDescription.txt",
+      "line_start": 27,
+      "line_end": 28,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidRole, Contract",
+      "reason": ""
+    },
+    {
+      "description": "For a new recipient, grant the requested role, set notification to the request, and confirm with Send or Share; reject an address the dialog refuses.",
+      "source": "verbs/google_com/docs_google_com/share/ParameterizedDescription.txt",
+      "line_start": 34,
+      "line_end": 40,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessPath, SelectedPath, VerifiedRecipient",
+      "reason": ""
+    },
+    {
+      "description": "For an existing recipient with a different role, change the role and Save; for an identical role, make no change and return shared false.",
+      "source": "verbs/google_com/docs_google_com/share/ParameterizedDescription.txt",
+      "line_start": 39,
+      "line_end": 44,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessPath, Returned",
+      "reason": ""
+    },
+    {
+      "description": "Verify the recipient's displayed role before returning the requested title, email, role, and shared flag.",
+      "source": "verbs/google_com/docs_google_com/share/ParameterizedDescription.txt",
+      "line_start": 41,
+      "line_end": 44,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "VerifiedRecipient, Returned",
+      "reason": ""
+    },
+    {
+      "description": "Preserve general access, ownership, document content, every other document, and all other collaborators, including on errors.",
+      "source": "verbs/google_com/docs_google_com/share/ParameterizedDescription.txt",
+      "line_start": 46,
+      "line_end": 48,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame",
+      "reason": ""
+    },
+    {
+      "description": "Request and result fields follow the public dataclasses; constructor defaults apply before this invocation.",
+      "source": "verbs/google_com/docs_google_com/share/share_document.py",
+      "line_start": 71,
+      "line_end": 85,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "ShareRequest, ShareResult",
+      "reason": ""
+    },
+    {
+      "description": "Bind the returned result and any changed member to the document identified by the unique search hit.",
+      "source": "verbs/google_com/docs_google_com/share/share_document.py",
+      "line_start": 313,
+      "line_end": 331,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "SearchHit, SelectedPath, Frame",
+      "reason": "The abstract hit's document ID represents the tile opened by the implementation."
+    },
+    {
+      "description": "InvalidRecipientError may occur after confirmation or during role verification, so recipient state may have changed on this error.",
+      "source": "verbs/google_com/docs_google_com/share/share_document.py",
+      "line_start": 232,
+      "line_end": 260,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "SelectedPath, Frame",
+      "reason": ""
+    },
+    {
+      "description": "The description puts the authentication check before role validation, but the implementation validates role first.",
+      "source": "verbs/google_com/docs_google_com/share/ParameterizedDescription.txt",
+      "line_start": 24,
+      "line_end": 28,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "When both fail, promised error precedence conflicts with source lines 287-301; Contract follows implementation precedence."
+    },
+    {
+      "description": "The intended collaborator is the specified email, but live collaborator lookup uses a case-insensitive substring of menuitem text.",
+      "source": "verbs/google_com/docs_google_com/share/share_document.py",
+      "line_start": 156,
+      "line_end": 170,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "A menuitem containing that substring could identify a different collaborator; the abstract contract uses exact email identity."
+    },
+    {
+      "description": "Actual notification delivery and durable server persistence are not established by observing UI confirmation and the People list.",
+      "source": "verbs/google_com/docs_google_com/share/ParameterizedDescription.txt",
+      "line_start": 37,
+      "line_end": 41,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "notificationRequested models the UI option; delivery and later persistence require external observation."
+    }
+  ],
+  "assumptions": [
+    "Search hits form a stable account-scoped snapshot whose visible names agree with document records; this is Requires.",
+    "accountControlVisible represents the specified UI control, not independent authentication proof.",
+    "The unique matching search hit's document ID identifies the document opened, even if documents outside Top results share its title.",
+    "After InvalidRecipientError in an open dialog, only the requested recipient on the selected document may have changed; Frame still applies."
+  ],
+  "unresolved": [
+    "Authentication and invalid-role error precedence conflicts between description and implementation.",
+    "Substring-based collaborator lookup may identify another email in the live UI.",
+    "Actual notification delivery and durable server persistence remain outside the observable UI contract."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

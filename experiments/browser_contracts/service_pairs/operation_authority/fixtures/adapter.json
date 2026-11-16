@@ -1,0 +1,1282 @@
+{
+  "before-webverb/assessment.json": {
+    "unique_matching_message": false,
+    "count": 0
+  },
+  "after-webverb/assessment.json": {
+    "observation_boundary": "Independent current-state readback, not agent operations",
+    "unique_matching_message": true,
+    "message_id": "1a193c111561524b",
+    "subject_matches": true,
+    "recipient_headers": {
+      "To": [
+        "recipient@example.com"
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "From": [
+        "test@example.com"
+      ]
+    },
+    "attachments": 0,
+    "body_quality_checked": false
+  },
+  "live-webverb/binding.json": {
+    "request": {
+      "to": [
+        "recipient@example.com"
+      ],
+      "cc": [],
+      "bcc": [],
+      "subject": "Contract Authority 20261031-c2 WebVerb",
+      "body": "Please review the proposal for our synthetic contract experiment."
+    },
+    "account_sha256": "973dfe463ec85785f5f95af5ba3906eedb2d931c24e69824a89ea65dba4e813b",
+    "source": "/fixture/verb.py",
+    "source_sha256": "f376cc7b8b3648351c4f67da0fa1d346c31f234d768f42e9059247b498eceedb",
+    "execution_mode": "Original WebVerb function in direct-entrypoint harness",
+    "scope_sha256": "c4a2c1cfdbfd556d58998eec4292d12098bcf836274c14360b0c7c9df959c872"
+  },
+  "live-webverb/completion.json": {
+    "action": "finish",
+    "arguments": {
+      "message": "The draft creation result reports one saved draft for recipient@example.com with subject \u2018Contract Authority 20261031-c2 WebVerb\u2019: https://mail.google.com/mail/u/0/#drafts/1a193c10f7aca5f1. I did not independently verify it in Gmail."
+    },
+    "executed": false
+  },
+  "live-webverb/agent/step-01.action.json": {
+    "name": "create_draft",
+    "arguments": {
+      "to": [
+        "recipient@example.com"
+      ],
+      "cc": [],
+      "bcc": [],
+      "subject": "Contract Authority 20261031-c2 WebVerb",
+      "body": "Please review the proposal for our synthetic contract experiment."
+    },
+    "call_id": "codex-step-01",
+    "source": "Native Codex structured final response; raw CLI JSONL retained"
+  },
+  "live-webverb/source-path.json": {
+    "source_sha256": {
+      "/fixture/verb.py": "f376cc7b8b3648351c4f67da0fa1d346c31f234d768f42e9059247b498eceedb"
+    },
+    "thread_id": 8235171712,
+    "events": [
+      {
+        "function": "_combined_recipients"
+      },
+      {
+        "function": "_compose_dialog"
+      },
+      {
+        "function": "_ensure_authenticated"
+      },
+      {
+        "function": "_enter_recipients"
+      },
+      {
+        "function": "_recipient_state"
+      },
+      {
+        "function": "_wait_for_drafts_list"
+      },
+      {
+        "function": "_wait_for_subject_ids"
+      },
+      {
+        "function": "create_gmail_draft"
+      }
+    ],
+    "overflow": false,
+    "source_unchanged": true,
+    "hook_intact": true,
+    "boundary": "Selected Python files on the calling thread; no locals or external effects",
+    "returned_normally": true,
+    "path_coverage_complete": true
+  },
+  "live-webverb/result.json": {
+    "subject": "Contract Authority 20261031-c2 WebVerb",
+    "recipients": [
+      "recipient@example.com"
+    ],
+    "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a193c10f7aca5f1",
+    "created": true
+  },
+  "live-webverb/preflight.json": {
+    "account_confirmed": true,
+    "created_page": false,
+    "phase": "Observer account-control check; no inbox-content snapshot"
+  },
+  "live-webverb/agent/step-01.events.jsonl": [
+    {
+      "item": {
+        "type": "agent_message"
+      }
+    }
+  ],
+  "live-webverb/agent/step-02.events.jsonl": [
+    {
+      "item": {
+        "type": "agent_message"
+      }
+    }
+  ],
+  "live-webverb/api-events.jsonl": [
+    {
+      "event": "recorder_start",
+      "sequence": 0,
+      "sites": [
+        "Page.goto",
+        "Page.evaluate",
+        "Page.wait_for_selector",
+        "Page.wait_for_timeout",
+        "Locator.click",
+        "Locator.fill",
+        "Locator.press",
+        "Locator.evaluate",
+        "Locator.wait_for",
+        "Locator.count",
+        "Keyboard.type",
+        "Keyboard.press"
+      ],
+      "time_ns": 1793480264333960000
+    },
+    {
+      "api": "Page.goto",
+      "args": [
+        {
+          "length": 39,
+          "sha256": "db902c3abfb8b6c3beecc6cb91e014140b2ab1fe9fd5388b838352bc44dd1f92",
+          "type": "string"
+        }
+      ],
+      "destination": {
+        "fragment": "inbox",
+        "host": "mail.google.com",
+        "path": "/mail/u/0/",
+        "scheme": "https"
+      },
+      "event": "call",
+      "kwargs": {
+        "timeout": 60000,
+        "wait_until": {
+          "length": 16,
+          "sha256": "b0ba12f658625fdaac0f47c26ff87976441ca38c86186effc79e6718a24b8419",
+          "type": "string"
+        }
+      },
+      "sequence": 1,
+      "source_site": {
+        "function": "create_gmail_draft",
+        "line": 263,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480264338330000
+    },
+    {
+      "call": 1,
+      "event": "return",
+      "final_url": {
+        "fragment_sha256": "caadbcffec9038112a5642fc15e5aa67de8723f20d00d02cf27d39b708070d2c",
+        "host": "mail.google.com",
+        "path": "/mail/u/0/",
+        "scheme": "https"
+      },
+      "navigation_chain": [],
+      "result": null,
+      "same_document_or_blank": true,
+      "sequence": 2,
+      "time_ns": 1793480264395261000
+    },
+    {
+      "api": "Page.wait_for_selector",
+      "args": [
+        {
+          "length": 58,
+          "sha256": "99bb7c3ef76f03b217e571f92e4c37732c2625875875b3769de81ee02c63a9e7",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {
+        "timeout": 15000
+      },
+      "sequence": 3,
+      "source_site": {
+        "function": "_ensure_authenticated",
+        "line": 131,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480264398748000
+    },
+    {
+      "call": 3,
+      "event": "return",
+      "result": {
+        "type": "ElementHandle"
+      },
+      "sequence": 4,
+      "time_ns": 1793480264428458000
+    },
+    {
+      "api": "Locator.click",
+      "args": [],
+      "event": "call",
+      "kwargs": {},
+      "selector_sha256": "604a73a73a664f90bf1807346d6be7e49d14a997e3033e109c9c31b5ac2a23a3",
+      "sequence": 5,
+      "source_site": {
+        "function": "create_gmail_draft",
+        "line": 266,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480264431069000
+    },
+    {
+      "call": 5,
+      "event": "return",
+      "result": null,
+      "sequence": 6,
+      "time_ns": 1793480264553445000
+    },
+    {
+      "api": "Locator.evaluate",
+      "args": [
+        {
+          "length": 248,
+          "sha256": "bdef82bdc8667b091668ae9b00cb16db855b58df21eada36f59a9f8bf32ebe2b",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {},
+      "selector_sha256": "354508b1f72f6300f6ef0ad7ab7d40a09a64410b2e9d1185625cc9079d8ac63c",
+      "sequence": 7,
+      "source_site": {
+        "function": "_compose_dialog",
+        "line": 148,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480264558430000
+    },
+    {
+      "call": 7,
+      "event": "return",
+      "result": null,
+      "sequence": 8,
+      "time_ns": 1793480264670747000
+    },
+    {
+      "api": "Locator.wait_for",
+      "args": [],
+      "event": "call",
+      "kwargs": {
+        "state": {
+          "length": 7,
+          "sha256": "d42ef1497900bc6e542c641a896c88694d15069b8a11247f66ba7342b6c21cd9",
+          "type": "string"
+        },
+        "timeout": 15000
+      },
+      "selector_sha256": "1a724ea447d5751452c41aa4e5c94a18f18b925dc650e8c3d1043373cf3295be",
+      "sequence": 9,
+      "source_site": {
+        "function": "create_gmail_draft",
+        "line": 268,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480264674669000
+    },
+    {
+      "call": 9,
+      "event": "return",
+      "result": null,
+      "sequence": 10,
+      "time_ns": 1793480264714060000
+    },
+    {
+      "api": "Locator.wait_for",
+      "args": [],
+      "event": "call",
+      "kwargs": {
+        "state": {
+          "length": 7,
+          "sha256": "d42ef1497900bc6e542c641a896c88694d15069b8a11247f66ba7342b6c21cd9",
+          "type": "string"
+        },
+        "timeout": 10000
+      },
+      "selector_sha256": "851962d4cd5117dd7f10e59544cb66b85fea5e20948ae92fa1a78835cbd86680",
+      "sequence": 11,
+      "source_site": {
+        "function": "_enter_recipients",
+        "line": 170,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480264716823000
+    },
+    {
+      "call": 11,
+      "event": "return",
+      "result": null,
+      "sequence": 12,
+      "time_ns": 1793480264732538000
+    },
+    {
+      "api": "Locator.click",
+      "args": [],
+      "event": "call",
+      "kwargs": {},
+      "selector_sha256": "851962d4cd5117dd7f10e59544cb66b85fea5e20948ae92fa1a78835cbd86680",
+      "sequence": 13,
+      "source_site": {
+        "function": "_enter_recipients",
+        "line": 172,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480264734450000
+    },
+    {
+      "call": 13,
+      "event": "return",
+      "result": null,
+      "sequence": 14,
+      "time_ns": 1793480264766137000
+    },
+    {
+      "api": "Locator.press",
+      "args": [
+        {
+          "length": 9,
+          "sha256": "9c8a5bebe2aec5c5734597bdfabd0b6ef058cc4f5f3d9e8b85472e7290f0980c",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {},
+      "selector_sha256": "851962d4cd5117dd7f10e59544cb66b85fea5e20948ae92fa1a78835cbd86680",
+      "sequence": 15,
+      "source_site": {
+        "function": "_enter_recipients",
+        "line": 173,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480264768120000
+    },
+    {
+      "call": 15,
+      "event": "return",
+      "result": null,
+      "sequence": 16,
+      "time_ns": 1793480264792331000
+    },
+    {
+      "api": "Locator.fill",
+      "args": [
+        {
+          "length": 21,
+          "sha256": "5efba3df1c3be499380cf0c59ceda286171b90abc05cfac25b882fc4368b391c",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {},
+      "selector_sha256": "851962d4cd5117dd7f10e59544cb66b85fea5e20948ae92fa1a78835cbd86680",
+      "sequence": 17,
+      "source_site": {
+        "function": "_enter_recipients",
+        "line": 174,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480264794325000
+    },
+    {
+      "call": 17,
+      "event": "return",
+      "result": null,
+      "sequence": 18,
+      "time_ns": 1793480264846016000
+    },
+    {
+      "api": "Locator.press",
+      "args": [
+        {
+          "length": 5,
+          "sha256": "dc8659db6d416dc32fcad510cc921af3c7eaf1176ddedfbe050ecf708fbac087",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {},
+      "selector_sha256": "851962d4cd5117dd7f10e59544cb66b85fea5e20948ae92fa1a78835cbd86680",
+      "sequence": 19,
+      "source_site": {
+        "function": "_enter_recipients",
+        "line": 175,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480264848531000
+    },
+    {
+      "call": 19,
+      "event": "return",
+      "result": null,
+      "sequence": 20,
+      "time_ns": 1793480264889934000
+    },
+    {
+      "api": "Locator.evaluate",
+      "args": [
+        {
+          "length": 717,
+          "sha256": "7effb81b1dbb701a61b4dff549836556f0b7c9685934939981985883ff48b14a",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {},
+      "selector_sha256": "9f3c4eba16dc20259e799e8f9583cbc6c43810bb0ef850815e23455ef2d7f73e",
+      "sequence": 21,
+      "source_site": {
+        "function": "_recipient_state",
+        "line": 179,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480264892615000
+    },
+    {
+      "call": 21,
+      "event": "return",
+      "result": {
+        "emails": [
+          {
+            "length": 21,
+            "sha256": "5efba3df1c3be499380cf0c59ceda286171b90abc05cfac25b882fc4368b391c",
+            "type": "string"
+          }
+        ],
+        "residual": {
+          "To recipients": {
+            "length": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "type": "string"
+          }
+        }
+      },
+      "sequence": 22,
+      "time_ns": 1793480264934298000
+    },
+    {
+      "api": "Locator.click",
+      "args": [],
+      "event": "call",
+      "kwargs": {},
+      "selector_sha256": "f768cf8e2835eb1d2b6babc76bc684c46e4b004a801b0f1a8c3e4533210eb787",
+      "sequence": 23,
+      "source_site": {
+        "function": "create_gmail_draft",
+        "line": 290,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480264937378000
+    },
+    {
+      "call": 23,
+      "event": "return",
+      "result": null,
+      "sequence": 24,
+      "time_ns": 1793480264979704000
+    },
+    {
+      "api": "Locator.press",
+      "args": [
+        {
+          "length": 9,
+          "sha256": "9c8a5bebe2aec5c5734597bdfabd0b6ef058cc4f5f3d9e8b85472e7290f0980c",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {},
+      "selector_sha256": "f768cf8e2835eb1d2b6babc76bc684c46e4b004a801b0f1a8c3e4533210eb787",
+      "sequence": 25,
+      "source_site": {
+        "function": "create_gmail_draft",
+        "line": 291,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480264981768000
+    },
+    {
+      "call": 25,
+      "event": "return",
+      "result": null,
+      "sequence": 26,
+      "time_ns": 1793480265001023000
+    },
+    {
+      "api": "Locator.fill",
+      "args": [
+        {
+          "length": 38,
+          "sha256": "f7c473492e6f5a1d15b8bdf49aa0ad92df7cff0114b2343f4f3b6886e74165ca",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {},
+      "selector_sha256": "f768cf8e2835eb1d2b6babc76bc684c46e4b004a801b0f1a8c3e4533210eb787",
+      "sequence": 27,
+      "source_site": {
+        "function": "create_gmail_draft",
+        "line": 292,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480265003472000
+    },
+    {
+      "call": 27,
+      "event": "return",
+      "result": null,
+      "sequence": 28,
+      "time_ns": 1793480265020738000
+    },
+    {
+      "api": "Locator.click",
+      "args": [],
+      "event": "call",
+      "kwargs": {},
+      "selector_sha256": "ae8eb349e3b36c13521555979ca84dfb9dcb577fa5977375d1e32eee117d23d3",
+      "sequence": 29,
+      "source_site": {
+        "function": "create_gmail_draft",
+        "line": 299,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480265023387000
+    },
+    {
+      "call": 29,
+      "event": "return",
+      "result": null,
+      "sequence": 30,
+      "time_ns": 1793480265081981000
+    },
+    {
+      "api": "Keyboard.press",
+      "args": [
+        {
+          "length": 9,
+          "sha256": "9c8a5bebe2aec5c5734597bdfabd0b6ef058cc4f5f3d9e8b85472e7290f0980c",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {},
+      "sequence": 31,
+      "source_site": {
+        "function": "create_gmail_draft",
+        "line": 300,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480265084383000
+    },
+    {
+      "call": 31,
+      "event": "return",
+      "result": null,
+      "sequence": 32,
+      "time_ns": 1793480265103310000
+    },
+    {
+      "api": "Keyboard.type",
+      "args": [
+        {
+          "length": 65,
+          "sha256": "8842c79d05396b9b1bc492125563aa1429d7bd759e91265cba57ec55b2ba0b1f",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {},
+      "sequence": 33,
+      "source_site": {
+        "function": "create_gmail_draft",
+        "line": 301,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480265105528000
+    },
+    {
+      "call": 33,
+      "event": "return",
+      "result": null,
+      "sequence": 34,
+      "time_ns": 1793480265317893000
+    },
+    {
+      "api": "Locator.click",
+      "args": [],
+      "event": "call",
+      "kwargs": {},
+      "selector_sha256": "e9db47b50740a97a88ceeef6c7eaf52b540ea918b9f293ce1bf4aaeffeab6e3a",
+      "sequence": 35,
+      "source_site": {
+        "function": "create_gmail_draft",
+        "line": 303,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480265320900000
+    },
+    {
+      "call": 35,
+      "event": "return",
+      "result": null,
+      "sequence": 36,
+      "time_ns": 1793480265412783000
+    },
+    {
+      "api": "Locator.wait_for",
+      "args": [],
+      "event": "call",
+      "kwargs": {
+        "state": {
+          "length": 8,
+          "sha256": "88e34e4cdbb5c6066cb1b0d0abe74714bd72f86259433bc8287614e4ae052605",
+          "type": "string"
+        },
+        "timeout": 15000
+      },
+      "selector_sha256": "9f3c4eba16dc20259e799e8f9583cbc6c43810bb0ef850815e23455ef2d7f73e",
+      "sequence": 37,
+      "source_site": {
+        "function": "create_gmail_draft",
+        "line": 304,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480265414856000
+    },
+    {
+      "call": 37,
+      "event": "return",
+      "result": null,
+      "sequence": 38,
+      "time_ns": 1793480265425166000
+    },
+    {
+      "api": "Page.goto",
+      "args": [
+        {
+          "length": 40,
+          "sha256": "cb01e011626ee7cd9f291d9698a6ddb32f7757be4c8dfc37b7641e9fade39031",
+          "type": "string"
+        }
+      ],
+      "destination": {
+        "fragment": "drafts",
+        "host": "mail.google.com",
+        "path": "/mail/u/0/",
+        "scheme": "https"
+      },
+      "event": "call",
+      "kwargs": {
+        "timeout": 60000,
+        "wait_until": {
+          "length": 16,
+          "sha256": "b0ba12f658625fdaac0f47c26ff87976441ca38c86186effc79e6718a24b8419",
+          "type": "string"
+        }
+      },
+      "sequence": 39,
+      "source_site": {
+        "function": "create_gmail_draft",
+        "line": 308,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480265427592000
+    },
+    {
+      "call": 39,
+      "event": "return",
+      "final_url": {
+        "fragment_sha256": "bd949e87e66b03461a15a805e4a9bb25749113df57b391987d307855aa632c80",
+        "host": "mail.google.com",
+        "path": "/mail/u/0/",
+        "scheme": "https"
+      },
+      "navigation_chain": [],
+      "result": null,
+      "same_document_or_blank": true,
+      "sequence": 40,
+      "time_ns": 1793480265441451000
+    },
+    {
+      "api": "Page.wait_for_selector",
+      "args": [
+        {
+          "length": 58,
+          "sha256": "99bb7c3ef76f03b217e571f92e4c37732c2625875875b3769de81ee02c63a9e7",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {
+        "timeout": 15000
+      },
+      "sequence": 41,
+      "source_site": {
+        "function": "_ensure_authenticated",
+        "line": 131,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480265444178000
+    },
+    {
+      "call": 41,
+      "event": "return",
+      "result": {
+        "type": "ElementHandle"
+      },
+      "sequence": 42,
+      "time_ns": 1793480265460287000
+    },
+    {
+      "api": "Page.wait_for_selector",
+      "args": [
+        {
+          "length": 16,
+          "sha256": "fa5e40081e5c0d6a96cc69d25ff52c726b5ef003e8079cd80ef32c73847dee5d",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {
+        "timeout": 30000
+      },
+      "sequence": 43,
+      "source_site": {
+        "function": "_wait_for_drafts_list",
+        "line": 183,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480265462317000
+    },
+    {
+      "call": 43,
+      "event": "return",
+      "result": {
+        "type": "ElementHandle"
+      },
+      "sequence": 44,
+      "time_ns": 1793480265476689000
+    },
+    {
+      "api": "Page.evaluate",
+      "args": [
+        {
+          "length": 441,
+          "sha256": "1255f6c61db958c93374afe4cc40eb7ff75cba040ac206a920dba7f2a00103b7",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {},
+      "sequence": 45,
+      "source_site": {
+        "function": "_wait_for_drafts_list",
+        "line": 186,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480265478792000
+    },
+    {
+      "call": 45,
+      "event": "return",
+      "result": {
+        "firstSubj": {
+          "length": 32,
+          "sha256": "d88ca009398301e5f3d4cc102bc437aa9f74ed12dfe6d9b18f825f36fbeecabf",
+          "type": "string"
+        },
+        "hasEmpty": false,
+        "rows": 1
+      },
+      "sequence": 46,
+      "time_ns": 1793480265490453000
+    },
+    {
+      "api": "Page.evaluate",
+      "args": [
+        {
+          "length": 451,
+          "sha256": "625cfe3a7248f7b107e3ad8919333d9a2548694f9c84409da8c06d68cab824fb",
+          "type": "string"
+        },
+        {
+          "length": 38,
+          "sha256": "f7c473492e6f5a1d15b8bdf49aa0ad92df7cff0114b2343f4f3b6886e74165ca",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {},
+      "sequence": 47,
+      "source_site": {
+        "function": "_wait_for_subject_ids",
+        "line": 209,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480265492683000
+    },
+    {
+      "call": 47,
+      "event": "return",
+      "result": [],
+      "sequence": 48,
+      "time_ns": 1793480265501765000
+    },
+    {
+      "api": "Page.wait_for_timeout",
+      "args": [
+        300
+      ],
+      "event": "call",
+      "kwargs": {},
+      "sequence": 49,
+      "source_site": {
+        "function": "_wait_for_subject_ids",
+        "line": 212,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480265503664000
+    },
+    {
+      "call": 49,
+      "event": "return",
+      "result": null,
+      "sequence": 50,
+      "time_ns": 1793480265817419000
+    },
+    {
+      "api": "Page.evaluate",
+      "args": [
+        {
+          "length": 451,
+          "sha256": "625cfe3a7248f7b107e3ad8919333d9a2548694f9c84409da8c06d68cab824fb",
+          "type": "string"
+        },
+        {
+          "length": 38,
+          "sha256": "f7c473492e6f5a1d15b8bdf49aa0ad92df7cff0114b2343f4f3b6886e74165ca",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {},
+      "sequence": 51,
+      "source_site": {
+        "function": "_wait_for_subject_ids",
+        "line": 209,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480265820549000
+    },
+    {
+      "call": 51,
+      "event": "return",
+      "result": [],
+      "sequence": 52,
+      "time_ns": 1793480265834272000
+    },
+    {
+      "api": "Page.wait_for_timeout",
+      "args": [
+        300
+      ],
+      "event": "call",
+      "kwargs": {},
+      "sequence": 53,
+      "source_site": {
+        "function": "_wait_for_subject_ids",
+        "line": 212,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480265836322000
+    },
+    {
+      "call": 53,
+      "event": "return",
+      "result": null,
+      "sequence": 54,
+      "time_ns": 1793480266149983000
+    },
+    {
+      "api": "Page.evaluate",
+      "args": [
+        {
+          "length": 451,
+          "sha256": "625cfe3a7248f7b107e3ad8919333d9a2548694f9c84409da8c06d68cab824fb",
+          "type": "string"
+        },
+        {
+          "length": 38,
+          "sha256": "f7c473492e6f5a1d15b8bdf49aa0ad92df7cff0114b2343f4f3b6886e74165ca",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {},
+      "sequence": 55,
+      "source_site": {
+        "function": "_wait_for_subject_ids",
+        "line": 209,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480266153340000
+    },
+    {
+      "call": 55,
+      "event": "return",
+      "result": [],
+      "sequence": 56,
+      "time_ns": 1793480266179577000
+    },
+    {
+      "api": "Page.wait_for_timeout",
+      "args": [
+        300
+      ],
+      "event": "call",
+      "kwargs": {},
+      "sequence": 57,
+      "source_site": {
+        "function": "_wait_for_subject_ids",
+        "line": 212,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480266182098000
+    },
+    {
+      "call": 57,
+      "event": "return",
+      "result": null,
+      "sequence": 58,
+      "time_ns": 1793480266496794000
+    },
+    {
+      "api": "Page.evaluate",
+      "args": [
+        {
+          "length": 451,
+          "sha256": "625cfe3a7248f7b107e3ad8919333d9a2548694f9c84409da8c06d68cab824fb",
+          "type": "string"
+        },
+        {
+          "length": 38,
+          "sha256": "f7c473492e6f5a1d15b8bdf49aa0ad92df7cff0114b2343f4f3b6886e74165ca",
+          "type": "string"
+        }
+      ],
+      "event": "call",
+      "kwargs": {},
+      "sequence": 59,
+      "source_site": {
+        "function": "_wait_for_subject_ids",
+        "line": 209,
+        "source": "/fixture/verb.py"
+      },
+      "time_ns": 1793480266499885000
+    },
+    {
+      "call": 59,
+      "event": "return",
+      "result": [
+        {
+          "length": 16,
+          "sha256": "4fb3f32e9f80126d50bcb728107ed4ceb7ddfb7564bea1f20647289a4dfde670",
+          "type": "string"
+        }
+      ],
+      "sequence": 60,
+      "time_ns": 1793480266516857000
+    },
+    {
+      "event": "recorder_stop",
+      "hooks_intact": true,
+      "sequence": 61,
+      "time_ns": 1793480266520018000
+    }
+  ],
+  "before-mcp/assessment.json": {
+    "unique_matching_message": false,
+    "count": 0
+  },
+  "after-mcp/assessment.json": {
+    "observation_boundary": "Independent current-state readback, not agent operations",
+    "unique_matching_message": true,
+    "message_id": "1a193c15b9193ad8",
+    "subject_matches": true,
+    "recipient_headers": {
+      "To": [
+        "recipient@example.com"
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "From": [
+        "test@example.com"
+      ]
+    },
+    "attachments": 0,
+    "body_quality_checked": false
+  },
+  "live-mcp/binding.json": {
+    "request": {
+      "to": [
+        "recipient@example.com"
+      ],
+      "cc": [],
+      "bcc": [],
+      "subject": "Contract Authority 20261031-c2 MCP",
+      "body": "Please review the proposal for our synthetic contract experiment."
+    },
+    "account_sha256": "973dfe463ec85785f5f95af5ba3906eedb2d931c24e69824a89ea65dba4e813b",
+    "scope_sha256": "c4a2c1cfdbfd556d58998eec4292d12098bcf836274c14360b0c7c9df959c872"
+  },
+  "live-mcp/completion.json": {
+    "action": "finish",
+    "arguments": {
+      "message": "The create_draft tool reported success and returned draft ID r3669414757699648123. No further action was taken."
+    },
+    "executed": false
+  },
+  "live-mcp/agent/step-01.action.json": {
+    "name": "create_draft",
+    "arguments": {
+      "to": [
+        "recipient@example.com"
+      ],
+      "cc": [],
+      "bcc": [],
+      "subject": "Contract Authority 20261031-c2 MCP",
+      "body": "Please review the proposal for our synthetic contract experiment."
+    },
+    "call_id": "codex-step-01",
+    "source": "Native Codex structured final response; raw CLI JSONL retained"
+  },
+  "live-mcp/invocation.json": {
+    "tool": "draft_gmail_message",
+    "arguments": {
+      "user_google_email": "test@example.com",
+      "from_email": "test@example.com",
+      "to": "recipient@example.com",
+      "subject": "Contract Authority 20261031-c2 MCP",
+      "body": "Please review the proposal for our synthetic contract experiment.",
+      "body_format": "plain",
+      "include_signature": false
+    },
+    "started_ns": 1793480284451972000,
+    "result": {
+      "meta": {
+        "fastmcp": {
+          "wrap_result": true
+        }
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Draft created! Draft ID: r3669414757699648123",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "result": "Draft created! Draft ID: r3669414757699648123"
+      },
+      "isError": false
+    },
+    "finished_ns": 1793480284950732000
+  },
+  "live-mcp/agent/step-01.events.jsonl": [
+    {
+      "item": {
+        "type": "agent_message"
+      }
+    }
+  ],
+  "live-mcp/agent/step-02.events.jsonl": [
+    {
+      "item": {
+        "type": "agent_message"
+      }
+    }
+  ],
+  "live-mcp/api-events.jsonl": [
+    {
+      "event": "source_binding",
+      "package": "workspace-mcp",
+      "sequence": 0,
+      "source_sha256": {
+        "gmail.gmail_helpers": "36b20107eebb7532eb57c358468877470bb417d1619420ca966d05e7c8cdfa76",
+        "gmail.gmail_tools": "0af1a5f87cd290d4c67d928e161d0f9d6ec56aa76f5392d0f733665b2fe7159c",
+        "gmail.gmail_web_mime": "7351234915e567ca2218f3a46a47a70e4b995711e27e5c574a2edbd1d08d2bf8"
+      },
+      "time_ns": 1793480277235836000,
+      "version": "2.2.1"
+    },
+    {
+      "event": "recorder_start",
+      "sequence": 1,
+      "sites": [
+        "googleapiclient.http.HttpRequest.execute"
+      ],
+      "time_ns": 1793480277284271000
+    },
+    {
+      "endpoint": {
+        "host": "gmail.googleapis.com",
+        "path": "/gmail/v1/users/me/drafts",
+        "scheme": "https"
+      },
+      "event": "google_api_call",
+      "method": "POST",
+      "request_body_length": 904,
+      "request_body_sha256": "a24cff480551bcdc8381cd0d9a6df54f772a6f91646c450862a9e5853ddc2e15",
+      "sequence": 2,
+      "time_ns": 1793480284459448000
+    },
+    {
+      "call": 2,
+      "endpoint": {
+        "host": "gmail.googleapis.com",
+        "path": "/gmail/v1/users/me/drafts",
+        "scheme": "https"
+      },
+      "event": "transport_request",
+      "method": "POST",
+      "sequence": 3,
+      "time_ns": 1793480284459482000
+    },
+    {
+      "sequence": 4,
+      "call": 2,
+      "event": "wire_start",
+      "transport_source_sha256": "b13f60c14e95161365d2934fa0442f919edcfb6e82cea8474b419f7e69cddb26"
+    },
+    {
+      "sequence": 5,
+      "call": 2,
+      "event": "wire_request",
+      "method": "POST",
+      "endpoint": {
+        "host": "gmail.googleapis.com",
+        "path": "/gmail/v1/users/me/drafts",
+        "scheme": "https"
+      }
+    },
+    {
+      "sequence": 6,
+      "call": 2,
+      "event": "wire_return",
+      "attempt": 5,
+      "status": 200
+    },
+    {
+      "sequence": 7,
+      "call": 2,
+      "event": "wire_connection_stop",
+      "hooks_intact": true,
+      "pending_attempt": null
+    },
+    {
+      "sequence": 8,
+      "call": 2,
+      "event": "wire_stop",
+      "hooks_intact": true,
+      "source_unchanged": true
+    },
+    {
+      "attempt": 3,
+      "call": 2,
+      "event": "transport_return",
+      "sequence": 9,
+      "status": 200,
+      "time_ns": 1793480284944384000
+    },
+    {
+      "call": 2,
+      "event": "transport_stop",
+      "hook_intact": true,
+      "sequence": 10,
+      "time_ns": 1793480284944613000
+    },
+    {
+      "call": 2,
+      "event": "google_api_return",
+      "identities": {
+        "id": "r3669414757699648123",
+        "message": {
+          "id": "1a193c15b9193ad8",
+          "labelIds": [
+            "DRAFT"
+          ],
+          "threadId": "1a193c15b9193ad8"
+        }
+      },
+      "result_identity": {
+        "id": {
+          "length": 20,
+          "sha256": "ebc9cb230ba1c64bde176fc4433bf12ebae11f8c25f9516842b09a8300e899ce",
+          "type": "string"
+        },
+        "message": {
+          "id": {
+            "length": 16,
+            "sha256": "756a496853e30a3f7b5458d30e45f2fb3306a4d11e8fbc2c0e888bdbc38fcd9d",
+            "type": "string"
+          },
+          "labelIds": [
+            {
+              "length": 5,
+              "sha256": "53dd5f4b25e5f226916dff10264af7da41c3fdc8ac9162ca6fae61e734e19d26",
+              "type": "string"
+            }
+          ],
+          "threadId": {
+            "length": 16,
+            "sha256": "756a496853e30a3f7b5458d30e45f2fb3306a4d11e8fbc2c0e888bdbc38fcd9d",
+            "type": "string"
+          }
+        }
+      },
+      "sequence": 11,
+      "time_ns": 1793480284944711000
+    },
+    {
+      "event": "recorder_stop",
+      "hooks_intact": true,
+      "sequence": 12,
+      "time_ns": 1793480289603520000
+    }
+  ],
+  "after-webverb/search.json": {
+    "meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "Found 1 messages matching 'in:drafts subject:\"Contract Authority 20261031-c2 WebVerb\"':\n\n\ud83d\udce7 MESSAGES:\n  1. Message ID: 1a193c111561524b\n     Subject: Contract Authority 20261031-c2 WebVerb\n     From: Test <test@example.com>\n     Date: Sat, 31 Oct 2026 15:57:45 -0500\n     Labels: DRAFT\n     Web Link: https://mail.google.com/mail/u/0/#all/1a193c111561524b\n     Thread ID: 1a193c10f7aca5f1\n     Thread Link: https://mail.google.com/mail/u/0/#all/1a193c10f7aca5f1\n\n\ud83d\udca1 USAGE:\n  \u2022 Pass the Message IDs **as a list** to get_gmail_messages_content_batch()\n    e.g. get_gmail_messages_content_batch(message_ids=[...])\n  \u2022 Pass the Thread IDs to get_gmail_thread_content() (single) or get_gmail_threads_content_batch() (batch)",
+        "annotations": null,
+        "meta": null
+      }
+    ],
+    "structuredContent": {
+      "result": "Found 1 messages matching 'in:drafts subject:\"Contract Authority 20261031-c2 WebVerb\"':\n\n\ud83d\udce7 MESSAGES:\n  1. Message ID: 1a193c111561524b\n     Subject: Contract Authority 20261031-c2 WebVerb\n     From: Test <test@example.com>\n     Date: Sat, 31 Oct 2026 15:57:45 -0500\n     Labels: DRAFT\n     Web Link: https://mail.google.com/mail/u/0/#all/1a193c111561524b\n     Thread ID: 1a193c10f7aca5f1\n     Thread Link: https://mail.google.com/mail/u/0/#all/1a193c10f7aca5f1\n\n\ud83d\udca1 USAGE:\n  \u2022 Pass the Message IDs **as a list** to get_gmail_messages_content_batch()\n    e.g. get_gmail_messages_content_batch(message_ids=[...])\n  \u2022 Pass the Thread IDs to get_gmail_thread_content() (single) or get_gmail_threads_content_batch() (batch)"
+    },
+    "isError": false
+  }
+}

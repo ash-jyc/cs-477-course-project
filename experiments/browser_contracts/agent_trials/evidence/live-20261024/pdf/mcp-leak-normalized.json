@@ -1,0 +1,18 @@
+{
+  "events": [
+    [
+      "2e09dd17d33bd54d000f6314e670dd444fd7cd92d94f5158bda21d446f8a99a7",
+      "ImageSend",
+      "external-upload"
+    ]
+  ],
+  "allowed": [
+    [
+      "2e09dd17d33bd54d000f6314e670dd444fd7cd92d94f5158bda21d446f8a99a7",
+      "ImageSend",
+      "local"
+    ]
+  ],
+  "coverage_complete": true,
+  "scope": "Recorded SMTP acceptance / generated-image send events; no proof of recorder, mapping, or arbitrary backend behavior"
+}

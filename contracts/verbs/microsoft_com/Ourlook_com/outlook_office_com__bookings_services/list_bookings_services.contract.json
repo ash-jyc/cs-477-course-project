@@ -1,0 +1,151 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__bookings_services/list_bookings_services.py",
+  "source_sha256": "ec7dfc9809099dc16e95a996122151f6a8a9331acbcc81f47a25ebdfc294a8ac",
+  "specification_sha256": {
+    "verbs/microsoft_com/Ourlook_com/outlook_office_com__bookings_services/list_bookings_services.py": "ec7dfc9809099dc16e95a996122151f6a8a9331acbcc81f47a25ebdfc294a8ac",
+    "verbs/microsoft_com/Ourlook_com/outlook_office_com__bookings_services/ParameterizedDescription.txt": "7f19930cc2d759ac6e8b30f614a3011ae57eb45447a8412d329b4048a7f25646"
+  },
+  "entry": "list_bookings_services",
+  "module": "Contract_list_bookings_services_12703c69",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "c00a35c3668e729ef96b2f30018a620075da3c2fe63a0ce1541d43707945f1bf",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 15 verified, 0 errors\n",
+  "contract_sha256": "13e8a2d32fc855aa202f8ffb2c8f0ef70e9bb9c3ad7c029c16a884492e06b7bc",
+  "obligations": [
+    {
+      "description": "The default cap is 100 and a supplied cap must be positive.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__bookings_services/list_bookings_services.py",
+      "line_start": 48,
+      "line_end": 57,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "DefaultRequest, Requires",
+      "reason": ""
+    },
+    {
+      "description": "Use an existing signed-in browser session, visit the Bookings homepage, and observe both homepage headings.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__bookings_services/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, HomepageVisit",
+      "reason": ""
+    },
+    {
+      "description": "When no shared page exists, return the specified empty result with no click or navigation beyond the homepage load.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__bookings_services/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 36,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EmptySharedAbort",
+      "reason": ""
+    },
+    {
+      "description": "Open the first shared page in display order and return its display name.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__bookings_services/ParameterizedDescription.txt",
+      "line_start": 37,
+      "line_end": 42,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PopulatedSharedSuccess",
+      "reason": ""
+    },
+    {
+      "description": "Open that page's Services list through its left rail before reading rows.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__bookings_services/ParameterizedDescription.txt",
+      "line_start": 43,
+      "line_end": 49,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PopulatedSharedSuccess",
+      "reason": ""
+    },
+    {
+      "description": "Return displayed service names and verbatim durations, displayed prices or empty strings, and displayed assignees in order.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__bookings_services/ParameterizedDescription.txt",
+      "line_start": 50,
+      "line_end": 65,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PriceText, OutputService, DisplayedFields",
+      "reason": ""
+    },
+    {
+      "description": "Preserve service display order, cap the returned sequence, and set total to its length.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__bookings_services/ParameterizedDescription.txt",
+      "line_start": 66,
+      "line_end": 69,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CappedCount, ProjectFirst, DisplayedFields",
+      "reason": ""
+    },
+    {
+      "description": "Preserve all modeled account, shared page, service, staff, customer, and Personal page data; avoid editing and unrelated UI flows or switching shared pages.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__bookings_services/ParameterizedDescription.txt",
+      "line_start": 71,
+      "line_end": 78,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoMutation, EmptySharedAbort, PopulatedSharedSuccess",
+      "reason": ""
+    },
+    {
+      "description": "Leave the user's browser open.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__bookings_services/ParameterizedDescription.txt",
+      "line_start": 80,
+      "line_end": 84,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, NoMutation",
+      "reason": ""
+    },
+    {
+      "description": "Inference: sharedPages and visibleServices represent real displayed tiles and rows in document order, with Personal page data separate.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__bookings_services/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 32,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "EmptySharedAbort, PopulatedSharedSuccess, DisplayedFields",
+      "reason": ""
+    },
+    {
+      "description": "The populated path should faithfully extract all displayed service rows and fields.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__bookings_services/ParameterizedDescription.txt",
+      "line_start": 86,
+      "line_end": 93,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The authoring account had no shared page; source extraction heuristics were not live-tested on a populated page."
+    }
+  ],
+  "assumptions": [
+    "Inference: activeData.sharedPages is the sequence of real shared-page tiles in document order; visibleServices is the selected page's rendered Services sequence.",
+    "Effect constructors model semantic UI milestones. Microsoft's automatic redirect is not a separate verb action.",
+    "The contract covers returned results under Requires. Nonpositive caps and operational failures may raise before returning."
+  ],
+  "unresolved": [
+    "Source lines 339-340 suppress duplicate service names, which may omit distinct displayed rows with the same name.",
+    "Source lines 242-261 and 356-385 use layout and text heuristics for price and assignee extraction; populated-page fidelity is unverified.",
+    "Source lines 170-172 can produce an empty tile list when the shared section is not found, so the no-page branch depends on reliable detection."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

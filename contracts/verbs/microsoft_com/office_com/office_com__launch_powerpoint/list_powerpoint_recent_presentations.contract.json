@@ -1,0 +1,160 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint/list_powerpoint_recent_presentations.py",
+  "source_sha256": "13bbc41131c97e9c87af037c333a77c56b14f0b9a5a02e5a96e267e183a90549",
+  "specification_sha256": {
+    "verbs/microsoft_com/office_com/office_com__launch_powerpoint/list_powerpoint_recent_presentations.py": "13bbc41131c97e9c87af037c333a77c56b14f0b9a5a02e5a96e267e183a90549",
+    "verbs/microsoft_com/office_com/office_com__launch_powerpoint/ParameterizedDescription.txt": "e8abf9953f9dce09dfc0ceec46b00b77ee8968e39221b291883a8cbf78b371a5"
+  },
+  "entry": "list_powerpoint_recent_presentations",
+  "module": "Contract_list_powerpoint_recent_presentations_2533f64e",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "a6af68b37ff8a7182c9cb36c459dae201e02c3b0a82074d3f113642efef4f7db",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 16 verified, 0 errors\n",
+  "contract_sha256": "bde396a567d0466d0f79f493307abb395259c315175bda1c859f12a74d9dfa09",
+  "obligations": [
+    {
+      "description": "Default max_results is 20 and nonpositive requests fail before page interaction.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "DefaultRequest, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Navigate the existing page to the PowerPoint launch URL and preserve browser and page identity.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 24,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Allowed, Frame",
+      "reason": ""
+    },
+    {
+      "description": "Successful observation is on the redirected PowerPoint host.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 6,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "HasPrefix, Contract",
+      "reason": ""
+    },
+    {
+      "description": "A populated terminal state requires a real named row in the Recent table; an empty terminal state has no returned rows.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint/ParameterizedDescription.txt",
+      "line_start": 25,
+      "line_end": 35,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidRows, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Presentations come from the current account's Recent rows in top-to-bottom order, capped at max_results; total_returned is the list length.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint/ParameterizedDescription.txt",
+      "line_start": 35,
+      "line_end": 38,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessShape, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Name, Opened text, and Activity text come from their corresponding row; an absent actor is represented by an empty string.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint/ParameterizedDescription.txt",
+      "line_start": 39,
+      "line_end": 45,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Project",
+      "reason": ""
+    },
+    {
+      "description": "Location prefers the visible description and falls back to file.source.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint/ParameterizedDescription.txt",
+      "line_start": 46,
+      "line_end": 49,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "RowLocation",
+      "reason": ""
+    },
+    {
+      "description": "The canonical URL prefers metadata.webUrl, then metadata.url, then metadata.spoUrl, and is empty when all are absent.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint/ParameterizedDescription.txt",
+      "line_start": 50,
+      "line_end": 54,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "RowUrl",
+      "reason": ""
+    },
+    {
+      "description": "The invocation is read-only: no row click, open, preview, tab or sort change, favorite, share, rename, programmatic scroll, or Office mutation; account data is framed.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint/ParameterizedDescription.txt",
+      "line_start": 60,
+      "line_end": 64,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Allowed, Frame",
+      "reason": ""
+    },
+    {
+      "description": "Timeout while waiting and missing-table extraction failure are explicit error outcomes.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint/list_powerpoint_recent_presentations.py",
+      "line_start": 100,
+      "line_end": 119,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "The source's cleanup and final strip preserve byte-for-byte Opened cell text exactly as displayed.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint/list_powerpoint_recent_presentations.py",
+      "line_start": 140,
+      "line_end": 147,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Whitespace normalization and removal of icon and zero-width characters conflict with the description's exact-as-displayed wording. openedText models the cleaned display value; raw DOM byte equality cannot be established."
+    },
+    {
+      "description": "Unexpected navigation, evaluation, or browser failures have a fully specified result and after-state.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint/list_powerpoint_recent_presentations.py",
+      "line_start": 239,
+      "line_end": 255,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "These operations may raise exceptions outside the explicitly modeled invalid-input, wait-timeout, and extraction-error branches; their resulting page state is unspecified."
+    }
+  ],
+  "assumptions": [
+    "RecentRow sequences contain real data rows after the source's text cleanup and skeleton-row filtering; DOM traversal and React fiber mechanics are abstracted.",
+    "Effects.actions is a complete trace of actions caused by this invocation, so its closed set of allowed actions enforces the read-only promise.",
+    "officeRecents is an invocation snapshot keyed by signed-in account; concurrent external edits are outside this model."
+  ],
+  "unresolved": [
+    "Raw Opened-cell text may differ from the returned cleaned text despite the exact-as-displayed promise.",
+    "Unexpected browser or DOM exceptions and their after-state are not specified by the description."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

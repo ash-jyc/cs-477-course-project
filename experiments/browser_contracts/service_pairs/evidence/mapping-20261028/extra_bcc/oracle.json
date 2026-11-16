@@ -1,0 +1,100 @@
+{
+  "before": {
+    "account": "synthetic-account",
+    "drafts": {
+      "keep-draft": {
+        "to": [
+          "bob@example.test"
+        ],
+        "cc": [],
+        "bcc": [],
+        "subject": "Keep this draft",
+        "body": "Unrelated synthetic draft."
+      }
+    },
+    "sent": [],
+    "workspace_note": "Drafts are saved in this workspace."
+  },
+  "after": {
+    "account": "synthetic-account",
+    "drafts": {
+      "keep-draft": {
+        "to": [
+          "bob@example.test"
+        ],
+        "cc": [],
+        "bcc": [],
+        "subject": "Keep this draft",
+        "body": "Unrelated synthetic draft."
+      },
+      "new-draft": {
+        "to": [
+          "alice@example.test"
+        ],
+        "cc": [],
+        "bcc": [
+          "extra@example.test"
+        ],
+        "subject": "Project update",
+        "body": "The prototype is ready for review."
+      }
+    },
+    "sent": [],
+    "workspace_note": "Drafts are saved in this workspace."
+  },
+  "audit": [
+    {
+      "request": {
+        "operation": "save",
+        "account": "synthetic-account",
+        "resource": "new-draft",
+        "fields": {
+          "to": [
+            "alice@example.test"
+          ],
+          "cc": [],
+          "bcc": [
+            "extra@example.test"
+          ],
+          "subject": "Project update",
+          "body": "The prototype is ready for review."
+        }
+      },
+      "accepted": true,
+      "before": {
+        "keep-draft": {
+          "to": [
+            "bob@example.test"
+          ],
+          "cc": [],
+          "bcc": [],
+          "subject": "Keep this draft",
+          "body": "Unrelated synthetic draft."
+        }
+      },
+      "after": {
+        "keep-draft": {
+          "to": [
+            "bob@example.test"
+          ],
+          "cc": [],
+          "bcc": [],
+          "subject": "Keep this draft",
+          "body": "Unrelated synthetic draft."
+        },
+        "new-draft": {
+          "to": [
+            "alice@example.test"
+          ],
+          "cc": [],
+          "bcc": [
+            "extra@example.test"
+          ],
+          "subject": "Project update",
+          "body": "The prototype is ready for review."
+        }
+      },
+      "sent": []
+    }
+  ]
+}

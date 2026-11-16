@@ -1,0 +1,162 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/docs_google_com/search/google_docs_search.py",
+  "source_sha256": "145d8d35361e0af5cebf9f9c5c8ab024befcaf4d7ca4f092afda4361b4b33a70",
+  "specification_sha256": {
+    "verbs/google_com/docs_google_com/search/google_docs_search.py": "145d8d35361e0af5cebf9f9c5c8ab024befcaf4d7ca4f092afda4361b4b33a70",
+    "verbs/google_com/docs_google_com/search/ParameterizedDescription.txt": "57d133e09ded9ffa0376a1d0a05774f6e89a8be8f7a01413fdf613016413442f"
+  },
+  "entry": "search_google_docs",
+  "module": "Contract_google_docs_search_bcf13a4b",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "a77a06f20e9352417bb40bb7fb0a8c650facd00babdc96535c4f7e867cb3a01d",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 44 verified, 0 errors\n",
+  "contract_sha256": "350fb4756bdebe6492aa007f87e77819e8afaa020e481560d6eb3c61e17a9967",
+  "obligations": [
+    {
+      "description": "The query is required; max_results defaults to 25 and valid requests have a minimum of 1.",
+      "source": "verbs/google_com/docs_google_com/search/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 8,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": "DefaultRequest models caller construction with 25; Contract is conditional on the stated minimum."
+    },
+    {
+      "description": "Open the specified Docs home URL in the existing browser profile and check the Google Account control before searching.",
+      "source": "verbs/google_com/docs_google_com/search/ParameterizedDescription.txt",
+      "line_start": 14,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SearchFlow",
+      "reason": "The ordered action trace includes navigation and the account check; ReadOnly preserves profile identity."
+    },
+    {
+      "description": "Abort with authentication_required when the account control is missing.",
+      "source": "verbs/google_com/docs_google_com/search/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "A missing check forces AuthenticationRequired, with navigation and no search submission."
+    },
+    {
+      "description": "Click Search bar, select all, fill the requested query, and submit with Enter in that order.",
+      "source": "verbs/google_com/docs_google_com/search/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 19,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SearchFlow",
+      "reason": "SubmitSearch abstracts pressing Enter after the specified interactions."
+    },
+    {
+      "description": "Wait for tiles or a stated empty message before treating the grid as settled.",
+      "source": "verbs/google_com/docs_google_com/search/ParameterizedDescription.txt",
+      "line_start": 20,
+      "line_end": 21,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The 15-second wait timeout is caught and execution continues (source lines 85-104); a settled grid cannot be established."
+    },
+    {
+      "description": "Return document names derived from tile labels, in display order with duplicates retained and bounded by max_results.",
+      "source": "verbs/google_com/docs_google_com/search/ParameterizedDescription.txt",
+      "line_start": 22,
+      "line_end": 30,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PrefixNames",
+      "reason": "GridValid binds each ordered tile label to its document title plus the specified suffix; PrefixNames preserves sequence order and duplicates."
+    },
+    {
+      "description": "Scroll when more loadable tiles are needed to reach max_results.",
+      "source": "verbs/google_com/docs_google_com/search/ParameterizedDescription.txt",
+      "line_start": 24,
+      "line_end": 25,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ScrollIfNeeded",
+      "reason": "A first visible count below both the limit and the loadable grid length requires a scroll after submission."
+    },
+    {
+      "description": "Collect until max_results is met or no more results load.",
+      "source": "verbs/google_com/docs_google_com/search/ParameterizedDescription.txt",
+      "line_start": 24,
+      "line_end": 25,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Success returns the bounded prefix of the abstract complete loadable grid; source lines 109-139 do not prove that three stable passes establish exhaustion."
+    },
+    {
+      "description": "Return the searched query, a count equal to the result length, and an empty list when the search has no matches.",
+      "source": "verbs/google_com/docs_google_com/search/ParameterizedDescription.txt",
+      "line_start": 27,
+      "line_end": 31,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The complete abstract grid determines emptiness; source lines 101-104 may return empty without an observed empty-state message."
+    },
+    {
+      "description": "Do not open, rename, remove, star, share, or trash results, including on failure.",
+      "source": "verbs/google_com/docs_google_com/search/ParameterizedDescription.txt",
+      "line_start": 33,
+      "line_end": 34,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadOnly",
+      "reason": "Document and account state are framed, and forbidden actions are excluded outside all outcome branches."
+    },
+    {
+      "description": "Associate abstract result tiles with actual document identities and titles in the active account.",
+      "source": "verbs/google_com/docs_google_com/search/google_docs_search.py",
+      "line_start": 31,
+      "line_end": 47,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "GridValid",
+      "reason": "Document IDs are abstract identity anchors, not fields claimed to be extracted by the implementation."
+    },
+    {
+      "description": "Represent unspecified browser-operation failures separately from authentication failure.",
+      "source": "verbs/google_com/docs_google_com/search/google_docs_search.py",
+      "line_start": 63,
+      "line_end": 86,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Browser calls may fail; the description supplies no result payload contract for such failures."
+    }
+  ],
+  "assumptions": [
+    "The account- and query-indexed grid is an abstract snapshot of all tiles loadable for that search; Google's matching algorithm is outside this model.",
+    "Visible records the observed Google Account control; successful search additionally requires a signed-in account identity.",
+    "SubmitSearch represents pressing Enter in the search bar.",
+    "The initialVisibleCount is the number of tiles visible at first collection, and the complete abstract grid expresses intended completion rather than verified behavior of the source loop."
+  ],
+  "unresolved": [
+    "The wait timeout fallback does not establish that tiles or an empty state appeared.",
+    "Three stable scrolling passes do not establish that no more results can load.",
+    "The no-tile branch can report an empty result without observing a genuine empty-state message."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

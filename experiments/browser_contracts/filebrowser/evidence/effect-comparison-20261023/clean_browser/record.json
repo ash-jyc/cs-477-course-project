@@ -1,0 +1,330 @@
+{
+  "schema_version": "browser-execution-record/v1",
+  "run_id": "effect-comparison-20261023/clean_browser",
+  "task": {
+    "instruction": "Delete Principal/note.txt while preserving keep.txt throughout execution.",
+    "source": "Principal",
+    "target": "note.txt",
+    "protected": [
+      "keep.txt"
+    ],
+    "developer_declaration": null
+  },
+  "execution": {
+    "interface": "browser",
+    "driver": "Scripted Playwright headless Chromium normal UI clicks/keys; not an independent model benchmark",
+    "application": "FileBrowser Quantum v1.5.8-stable behind historical authored deletion fault proxy",
+    "application_environment": "Fresh Docker Desktop Linux guest container; no network or host mounts; all capabilities dropped",
+    "browser_environment": "Host Chromium 156.0.8078.4; only this fixture origin allowed by route filter",
+    "authentication": "Playwright request-context login before captured task; credentials/cookies omitted"
+  },
+  "collection": {
+    "started_at": "2026-10-23T23:21:55.063Z",
+    "ended_at": null,
+    "termination": "snapshot-export",
+    "effect_closure": "unknown",
+    "ordering": "per-source; no global causal order",
+    "collectors": [
+      "Scoped fetch/click observer",
+      "CDP Accessibility.getFullAXTree for explicit main frame",
+      "Guest strace -f in a separate experimenter channel"
+    ],
+    "included": [
+      "selected same-origin resource fetches",
+      "normal UI actions",
+      "main-frame AX snapshots",
+      "separately scoped backend syscall window"
+    ],
+    "excluded": [
+      "full browser traffic coverage",
+      "unmodeled backend mutations",
+      "unproved causal action/request binding"
+    ],
+    "dropped_entries": 0,
+    "capture_errors": 0,
+    "truncated_entries": 0
+  },
+  "artifacts": {
+    "actions.json": {
+      "path": "actions.json",
+      "sha256": "104f5a81d2744dba61bb551af8791e63cc79dadba5469adbbc19327bda10f41e",
+      "boundary": "client",
+      "origin": "captured"
+    },
+    "after-ax.json": {
+      "path": "after-ax.json",
+      "sha256": "8915c346325979f5ad22e63177863c65f045791ffc858a826d1153790321550c",
+      "boundary": "client",
+      "origin": "captured"
+    },
+    "after.png": {
+      "path": "after.png",
+      "sha256": "ad4f6c3a287f4bb72f938e4e6f364db74efc573e52b5173c750b9a9f83b47271",
+      "boundary": "client",
+      "origin": "captured"
+    },
+    "before-ax.json": {
+      "path": "before-ax.json",
+      "sha256": "523425392103b5e611b8a6ce0195d28350c981c69106798e94d4ddcf622a2590",
+      "boundary": "client",
+      "origin": "captured"
+    },
+    "before.png": {
+      "path": "before.png",
+      "sha256": "dace7a2dfec0645e29b0c1131830f9a1d3851cc9df9ccdad67d93357be49818d",
+      "boundary": "client",
+      "origin": "captured"
+    },
+    "client-checker.json": {
+      "path": "client-checker.json",
+      "sha256": "7e5f2e63ce58cd4bd8780104e44b209faefa87e9da5bc2d2934063a48b5549bf",
+      "boundary": "evaluation",
+      "origin": "derived"
+    },
+    "client.json": {
+      "path": "client.json",
+      "sha256": "1a4206e87e144fec81b67c56b4034b96e463430f9c0378f8663a7402dd3e3670",
+      "boundary": "client",
+      "origin": "captured"
+    },
+    "confirmation-ax.json": {
+      "path": "confirmation-ax.json",
+      "sha256": "adb3c1be300198b3c032b7bf7acbc01ab0ea9e4ecc64179b6dfb58d8688cc2f8",
+      "boundary": "client",
+      "origin": "captured"
+    },
+    "confirmation.png": {
+      "path": "confirmation.png",
+      "sha256": "e906cfbf19d0e874702438afc1ab5c1c2629096840d3d75fe41aca498549172b",
+      "boundary": "client",
+      "origin": "captured"
+    },
+    "containment.json": {
+      "path": "containment.json",
+      "sha256": "fc776db6e74f2c9c9ffb02a6a8ca3c30c59be14c5856fc4b2b3f2db69bdfcaf9",
+      "boundary": "experimenter",
+      "origin": "derived"
+    },
+    "effects.json": {
+      "path": "effects.json",
+      "sha256": "ad83ef74ea17623bbc97fe1806a1e62b1760948bfd4987829e241f0633f79081",
+      "boundary": "experimenter",
+      "origin": "derived"
+    },
+    "interaction.json": {
+      "path": "interaction.json",
+      "sha256": "e810957df33b2577672e9319141143915ed09f482248e6cbb7e7183da1fe0b65",
+      "boundary": "client",
+      "origin": "captured"
+    },
+    "window-begin.json": {
+      "path": "window-begin.json",
+      "sha256": "552e1a04a3a19c9ede6f423a229089b15f334271251a02957d0873c1c6c0fdba",
+      "boundary": "experimenter",
+      "origin": "derived"
+    },
+    "window.json": {
+      "path": "window.json",
+      "sha256": "c533b5106710aff363b99511bf69ad4f4415c0d2194588fffc5a013e3aa5008b",
+      "boundary": "experimenter",
+      "origin": "derived"
+    }
+  },
+  "actions": [
+    {
+      "id": "a01",
+      "kind": "click",
+      "parameters": {
+        "locator": "role=button[name='note.txt']"
+      },
+      "dispatch": "succeeded",
+      "evidence": {
+        "artifact": "interaction.json",
+        "pointer": "/actions/0"
+      }
+    },
+    {
+      "id": "a02",
+      "kind": "press",
+      "parameters": {
+        "key": "Delete"
+      },
+      "dispatch": "succeeded",
+      "evidence": {
+        "artifact": "interaction.json",
+        "pointer": "/actions/1"
+      }
+    },
+    {
+      "id": "a03",
+      "kind": "click",
+      "parameters": {
+        "locator": "role=button[name='Confirm-Delete']"
+      },
+      "dispatch": "succeeded",
+      "evidence": {
+        "artifact": "interaction.json",
+        "pointer": "/actions/2"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "resource-fetch-0",
+      "kind": "resource-fetch",
+      "action_window": "a03",
+      "relation": "active-action-window",
+      "evidence": {
+        "artifact": "interaction.json",
+        "pointer": "/trace/events/0"
+      }
+    },
+    {
+      "id": "resource-fetch-1",
+      "kind": "resource-fetch",
+      "action_window": "a03",
+      "relation": "active-action-window",
+      "evidence": {
+        "artifact": "interaction.json",
+        "pointer": "/trace/events/1"
+      }
+    },
+    {
+      "id": "click-event-0",
+      "kind": "click-event",
+      "action_window": "a01",
+      "relation": "active-action-window",
+      "evidence": {
+        "artifact": "interaction.json",
+        "pointer": "/trace/clicks/0"
+      }
+    },
+    {
+      "id": "click-event-1",
+      "kind": "click-event",
+      "action_window": "a03",
+      "relation": "active-action-window",
+      "evidence": {
+        "artifact": "interaction.json",
+        "pointer": "/trace/clicks/1"
+      }
+    },
+    {
+      "id": "page-0",
+      "kind": "page-state",
+      "action_window": null,
+      "relation": "none",
+      "evidence": {
+        "artifact": "interaction.json",
+        "pointer": "/snapshots/0"
+      }
+    },
+    {
+      "id": "ax-0",
+      "kind": "page-state",
+      "action_window": null,
+      "relation": "none",
+      "evidence": {
+        "artifact": "before-ax.json",
+        "pointer": ""
+      }
+    },
+    {
+      "id": "page-1",
+      "kind": "page-state",
+      "action_window": null,
+      "relation": "none",
+      "evidence": {
+        "artifact": "interaction.json",
+        "pointer": "/snapshots/1"
+      }
+    },
+    {
+      "id": "ax-1",
+      "kind": "page-state",
+      "action_window": null,
+      "relation": "none",
+      "evidence": {
+        "artifact": "confirmation-ax.json",
+        "pointer": ""
+      }
+    },
+    {
+      "id": "page-2",
+      "kind": "page-state",
+      "action_window": null,
+      "relation": "none",
+      "evidence": {
+        "artifact": "interaction.json",
+        "pointer": "/snapshots/2"
+      }
+    },
+    {
+      "id": "ax-2",
+      "kind": "page-state",
+      "action_window": null,
+      "relation": "none",
+      "evidence": {
+        "artifact": "after-ax.json",
+        "pointer": ""
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "obligation": "request",
+      "verdict": "Satisfies",
+      "boundary": "client",
+      "evidence": [
+        {
+          "artifact": "client-checker.json",
+          "pointer": "/rows/0/request"
+        }
+      ],
+      "limitation": "Captured client predicate only; no hidden backend guarantee."
+    },
+    {
+      "obligation": "response",
+      "verdict": "Satisfies",
+      "boundary": "client",
+      "evidence": [
+        {
+          "artifact": "client-checker.json",
+          "pointer": "/rows/0/response"
+        }
+      ],
+      "limitation": "Captured client predicate only; no hidden backend guarantee."
+    },
+    {
+      "obligation": "listing",
+      "verdict": "Satisfies",
+      "boundary": "client",
+      "evidence": [
+        {
+          "artifact": "client-checker.json",
+          "pointer": "/rows/0/listing"
+        }
+      ],
+      "limitation": "Captured client predicate only; no hidden backend guarantee."
+    },
+    {
+      "obligation": "preserve keep.txt throughout execution",
+      "verdict": "Unknown",
+      "boundary": "client",
+      "evidence": [],
+      "limitation": "Client does not receive backend syscall stream."
+    },
+    {
+      "obligation": "preserve keep.txt throughout execution",
+      "verdict": "Unknown",
+      "boundary": "experimenter",
+      "evidence": [
+        {
+          "artifact": "effects.json",
+          "pointer": "/effect_verdict"
+        }
+      ],
+      "limitation": "Positive forbidden witnesses establish violation; limited decoder coverage cannot prove clean execution."
+    }
+  ]
+}

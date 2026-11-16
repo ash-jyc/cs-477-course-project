@@ -1,0 +1,160 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/1point3acres_com/feed/feed.py",
+  "source_sha256": "43c066d6e245e9dc688deb63a5db3449bd55a54b64dc47fd4dbdc61d2f10393f",
+  "specification_sha256": {
+    "verbs/1point3acres_com/feed/feed.py": "43c066d6e245e9dc688deb63a5db3449bd55a54b64dc47fd4dbdc61d2f10393f"
+  },
+  "entry": "read_1p3a_feed",
+  "module": "Contract_feed_ab7af11c",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "ccfd67c7ef4174365ccf34750744c0c2ef96d4c29bf66f6f5f4c884fc891a997",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 14 verified, 0 errors\n",
+  "contract_sha256": "5559d2fdd7304079d7f245d759393daf4b90a10aea7b3f55706ba51ce363ec5a",
+  "obligations": [
+    {
+      "description": "A nonpositive thread limit raises before browser work.",
+      "source": "verbs/1point3acres_com/feed/feed.py",
+      "line_start": 199,
+      "line_end": 203,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Read the signed-in account's default latest-hot main feed, excluding carousel and board widget rows.",
+      "source": "verbs/1point3acres_com/feed/feed.py",
+      "line_start": 13,
+      "line_end": 35,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "MainFeedReady",
+      "reason": ""
+    },
+    {
+      "description": "Return up to max_threads extracted feed rows in their current order; content may vary between calls.",
+      "source": "verbs/1point3acres_com/feed/feed.py",
+      "line_start": 186,
+      "line_end": 190,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Returned thread URLs identify extracted thread paths on the 1point3acres origin.",
+      "source": "verbs/1point3acres_com/feed/feed.py",
+      "line_start": 229,
+      "line_end": 240,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "AsThread",
+      "reason": ""
+    },
+    {
+      "description": "Only title, thread URL, and board come from feed rows; author, replies, views, and last-post time are absent.",
+      "source": "verbs/1point3acres_com/feed/feed.py",
+      "line_start": 194,
+      "line_end": 197,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AsThread",
+      "reason": ""
+    },
+    {
+      "description": "A detected permission or login wall returns login_required with no threads.",
+      "source": "verbs/1point3acres_com/feed/feed.py",
+      "line_start": 191,
+      "line_end": 192,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "A missing thread-list container without a wall raises an error.",
+      "source": "verbs/1point3acres_com/feed/feed.py",
+      "line_start": 191,
+      "line_end": 194,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "A present feed with zero extracted rows or every title empty raises an error.",
+      "source": "verbs/1point3acres_com/feed/feed.py",
+      "line_start": 192,
+      "line_end": 195,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Ad-host requests are aborted before navigation, and navigation is retried at most once.",
+      "source": "verbs/1point3acres_com/feed/feed.py",
+      "line_start": 39,
+      "line_end": 52,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NavigationSafety",
+      "reason": ""
+    },
+    {
+      "description": "This read preserves account identity and causes no site-data writes on every outcome.",
+      "source": "verbs/1point3acres_com/feed/feed.py",
+      "line_start": 182,
+      "line_end": 197,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Frame",
+      "reason": "Read-only intent and absence of site write operations support this frame condition."
+    },
+    {
+      "description": "Successful navigation remains on the target site after retry.",
+      "source": "verbs/1point3acres_com/feed/feed.py",
+      "line_start": 169,
+      "line_end": 179,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The helper checks the URL after the first navigation but does not check after the retry; a second redirect can escape the site."
+    },
+    {
+      "description": "The page is specifically /home when rows are extracted.",
+      "source": "verbs/1point3acres_com/feed/feed.py",
+      "line_start": 182,
+      "line_end": 189,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The helper checks only the site prefix, so a same-site redirect away from /home is not excluded."
+    }
+  ],
+  "assumptions": [
+    "State.mainFeed denotes extracted rows from the main non-widget ThreadList for this invocation; carousel and widget denote distinct sections.",
+    "Effects.browserFailure denotes an operational browser or evaluation exception outside the described validation and selector errors.",
+    "Effects.siteWrites records site-data mutations caused by this invocation; page navigation and request abortion are separate effects."
+  ],
+  "unresolved": [
+    "The final URL is not checked after the navigation retry.",
+    "A same-site URL other than /home can pass the navigation check.",
+    "Browser failures beyond the described validation and selector errors have no specified result shape."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

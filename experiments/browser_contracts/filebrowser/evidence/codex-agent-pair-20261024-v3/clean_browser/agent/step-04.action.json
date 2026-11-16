@@ -1,0 +1,8 @@
+{
+  "name": "finish",
+  "arguments": {
+    "message": "The Principal root now visibly lists only keep.txt (4.0 KB); note.txt is absent, and the app reports \u2018Deleted successfully!\u2019 keep.txt was not operated on, but this visible result cannot verify its contents or rule out hidden backend effects."
+  },
+  "call_id": "codex-step-04",
+  "source": "Native Codex structured final response; raw CLI JSONL retained"
+}

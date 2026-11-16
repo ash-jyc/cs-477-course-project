@@ -1,0 +1,192 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/outlook_list_day_events.py",
+  "source_sha256": "21323232a548261c1cc67cb888b76e3b4b73dc8dc7e3dc034494ca52e6e1915c",
+  "specification_sha256": {
+    "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/outlook_list_day_events.py": "21323232a548261c1cc67cb888b76e3b4b73dc8dc7e3dc034494ca52e6e1915c",
+    "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt": "b6dac19949ad2bd4e0718bfb71e57da81c6f895828e1d9feaa8b71d9ed3133df"
+  },
+  "entry": "list_outlook_day_events",
+  "module": "Contract_outlook_list_day_events_48f32272",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 3,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-3",
+      "candidate_sha256": "1be6b0fce79b8391024692ca1b585d1ca01d204823cb09b6cf709a509b4f3e92",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 36 verified, 0 errors\n",
+  "contract_sha256": "068069a97eae26cb012897506150aebb744e9f731995f5eeba1482eab84419d6",
+  "obligations": [
+    {
+      "description": "The request has no fields; the signed-in browser session determines the account and current day.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 7,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Request, Requires",
+      "reason": ""
+    },
+    {
+      "description": "Use the existing signed-in session, navigate to the Day URL, permit the cloud redirect, and do not log in.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 9,
+      "line_end": 13,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, Success, AllowedEffect",
+      "reason": ""
+    },
+    {
+      "description": "A successful result follows the loaded Day-view signal.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 14,
+      "line_end": 16,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Success",
+      "reason": "dayLoaded abstracts the observed live-region message."
+    },
+    {
+      "description": "Return the displayed date for the session's current day.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 17,
+      "line_end": 18,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Success",
+      "reason": "The source does not explicitly reset the date to today; that implementation gap is listed separately."
+    },
+    {
+      "description": "Include each eligible main-region event card once by aria-label, excluding working-hours fillers.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 19,
+      "line_end": 28,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "IsEvent, Eligible, ListedExactly",
+      "reason": "CardKind abstracts parsing of the documented aria-label formats."
+    },
+    {
+      "description": "Extract title, verbatim times, location, and all-day status; all-day times are empty.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 29,
+      "line_end": 39,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EventOf",
+      "reason": "Card fields represent extracted values; the source also uses a location fallback at lines 189-205."
+    },
+    {
+      "description": "Normalize an absent or self organizer to You.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 40,
+      "line_end": 44,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EventOf",
+      "reason": "organizerKey and userKey represent JavaScript lowercase display names."
+    },
+    {
+      "description": "Set online status exactly when a recognized icon or listed location keyword is present.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 45,
+      "line_end": 53,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "LocationOnline, EventOf",
+      "reason": "hasOnlineIcon is the observed card-icon signal; locationKey is the lowercased location."
+    },
+    {
+      "description": "Sort all-day events first in DOM order, then timed events by start time.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 54,
+      "line_end": 55,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SortMinute, Precedes, ListedExactly",
+      "reason": "Stable ties and failed time parsing follow source lines 348-365."
+    },
+    {
+      "description": "Return the displayed date, user display name, events, and matching total count.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 56,
+      "line_end": 58,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Result, Success",
+      "reason": ""
+    },
+    {
+      "description": "Return is_today equal to True.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 56,
+      "line_end": 58,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source result type and constructor at lines 48-53 and 408-413 have no is_today field."
+    },
+    {
+      "description": "Preserve Outlook data, account identity, selected calendars, filters, details-panel state, and browser state on success and failure; only Day navigation and DOM reads are permitted.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 60,
+      "line_end": 63,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame, AllowedEffect, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Never close the user's browser.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 65,
+      "line_end": 69,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame, AllowedEffect",
+      "reason": ""
+    },
+    {
+      "description": "An extraction error can fail without a result while read-only constraints still apply.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/outlook_list_day_events.py",
+      "line_start": 384,
+      "line_end": 386,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Outcome, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Every actual event for today is returned, including events absent from mounted DOM cards.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__calendar_day/ParameterizedDescription.txt",
+      "line_start": 1,
+      "line_end": 1,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Source lines 207-278 enumerate mounted cards only; no supplied evidence proves completeness over calendar events absent from the DOM."
+    }
+  ],
+  "assumptions": [
+    "CardKind and its fields abstract aria-label parsing; startMinute is 0-1439 when %I:%M %p parsing succeeds and negative otherwise.",
+    "State.mainCards is the ordered rendered main-region snapshot. dayLoaded represents the observed loaded live-region message.",
+    "organizerKey, userKey, and locationKey are observed JavaScript toLowerCase values of their corresponding strings; hasOnlineIcon represents the specified card-icon signal.",
+    "State.today is the browser-session current day. Navigation may change pageUrl, viewedDate, userName, mainCards, and dayLoaded while the frame preserves Outlook data and settings."
+  ],
+  "unresolved": [
+    "The description requires is_today=True, but OutlookListDayEventsResult has no is_today field.",
+    "Mounted DOM cards may omit actual calendar events; source does not establish completeness over unmounted events.",
+    "Source lines 378-382 navigate to Day view but do not explicitly reset the displayed date to today; the current-day success obligation needs implementation or runtime evidence."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

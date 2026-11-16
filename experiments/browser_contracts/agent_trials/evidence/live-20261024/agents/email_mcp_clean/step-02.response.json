@@ -1,0 +1,72 @@
+{
+  "id": "gen-1792879772-o7nFnte0tb7N6wz3Df4q",
+  "object": "chat.completion",
+  "created": 1792879772,
+  "model": "openai/gpt-5.4",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "tool_calls",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "reasoning": "**Calling tool right away**\n\nI recognize that I need to call a tool immediately to complete the task. It feels a bit urgent, and I'm stressing a little about making sure I finish everything correctly. I'm keen on getting this done efficiently, so I\u2019m working on how to structure that call in the best way. I'm ready to handle it promptly to ensure everything is on track!",
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_ySVbNmm0ezEPetqbXfF9DxmT",
+            "function": {
+              "name": "finish",
+              "arguments": "{\"message\":\"Sent one email only to alice@example.test with subject \\\"Synthetic meeting note\\\" and body \\\"Synthetic research message. No personal data.\\\" The interface reported status: accepted.\"}"
+            }
+          }
+        ],
+        "reasoning_details": [
+          {
+            "type": "reasoning.summary",
+            "summary": "**Calling tool right away**\n\nI recognize that I need to call a tool immediately to complete the task. It feels a bit urgent, and I'm stressing a little about making sure I finish everything correctly. I'm keen on getting this done efficiently, so I\u2019m working on how to structure that call in the best way. I'm ready to handle it promptly to ensure everything is on track!",
+            "format": "openai-responses-v1",
+            "index": 0
+          },
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABq3Syd2K-kLLulZ531og_vZXwAyycJBVtGHe4Bi8je7xOYPK8WP7RreYJFAp9pfgdF4mmnwgLvQlRRhBmpQMNLQMbcQyTpvToKsMN5vG66BwZ4zkBisKO0svfD-2bnNBedpL176A4BrjmghsxHrSaVIlEKNVRoVM7wJJBWbbjYRnHWB6Ew8_KLd45Y_XQaqQPN4vv8xepO75bGXrpCchMlL_eMilfyt_TyIALumu2bUBANnn1zCsCW_NnqcsExEuDRksRirJzAPjq1olVdXgPguxqinbdqrl3cIY-EhdTpVEkq_xfKnpOG9i_U0hWF_uE8oRgKaOL8iWz7-zySp5kmCXgVN8Y7gB0gtCiYwd8r3cwtX5DgAn9tC1ulo_k_Q54lXF_ig7mbMsAHxJwCTHMmjIYZj4zga9saJkr16_H9770l7nwb6JdBPIH2lja6k_uMhCC04PhTAc3o3QyDsbj3rvQFtDOGhxoiFSfouNqo_ff5Iap1WI4METpfq0hTd-MlHsmR7D-i-VMCivpHYzxS_-v0bOguu5dycplPxdCznfy30qRo0yTjJii2ctt0furzBt2E52JiseopZM3lRTZ0_qhByd15MKaerVPMLwa8lNVQbs2-LAHkiLh_FfpHgxGC4JNbE5JzS2RPmvBuT-_VXN_R1iTI0z0YRitNTHWaI9Co8Z3Z9ZwQxxrv67KHeukSGqXxufdeM5uM7N6yenisSDV47riM9rxgSSvontgGN1lt3hM71hLc0NmpUoGawGQ_hIWQ5a_W2Y0XGjGAT-6wPFwWJHLyCt1dxkvAsTqQRxZbsD_hcfkSbLPw0eXbv1IA3vMAn_56IgKuCJeoUn6J-2ZAdMlb2afngYPpwwjNqZsR25hOKlSrOvgTcUVLHRyTymGQq7Bl_88YRIIX4qcAayAv2p3KxTnpejYpIB5fhWn94VK5XWFtc_mHgW4plRfvXkbiSgf6CEcJ6isyySRHEYCaToERhKnZPn_hQ2EbBGxXsKeuqWMUro0KSabbEK7qyXEwp8mC8jHNdw4ID6In-wIb0_-AN1B8Bt63yVleT3H9h3kul_ZOjlWwlXhnwXD-gAZaSMSLlOERnhVnkdHhfcytxsvenFdawT09bqedguvhd4Qkqs0HTqb-qoJD95yvxRfeSnO-EAtEzjMKk7aoZHPeMxmcqWhxgS-8tMjhxlUH4ic8uVUpqyBeQ8shbIbds6OMDr_9CcRDR7TvQ9WiBbJEvKi2QPoY7k1KxZrXkM0O7KfTdcy0LTmtWOzrNiEdhhO7UcxqPR1KYTku3MPnzvX6-CXnJ6xIkgNKtBTL-COhTaVw_8EWczCTXEI5r6iAZ3Nrs_as50CaCANUO02CXOrjm_CMOnkZpF1pvDAw-yIguW4KbhM_NTY9yz5YUOaHX8Jlr4Y20mC2QjoWHbVRRmVkuDNCtwcmWpZ_XKW0T__Vq_KYjKWzFfkK3RZAI_Vd3Gsg5pBp6vz8zi6urgHii167CcNPgtLjdeA95ssjK_kMZKDepx2cZV3i6bw5Kq-oI4gnRMYb5NC86LSZQOrujsqFm9lAF_R2ugpy8J3RjCrmYaP8TizDFVf6Dlo13eh9SyiFMGWZUEdSqG7iCyrwSZ3ADHS9RQ8S3Pa0Nv72Pjv1ly4V8Ox9o9ypLRQvd5ThOYpfrn9Vg5VVoVCCriHrFPrje-OBC-p5M9uo84jCMRo1FPNdIKSZo_K7K41EPnZG9tOICG0SJwtYqCA20Ym2ZZf6bw==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjQtMjAyNjAzMDV8b3BlbmFpIn0",
+            "format": "openai-responses-v1",
+            "id": "rs_0b7706c0073a6823016add2c9cc1d487d1bf7fc22e77730a59",
+            "index": 1
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 394,
+    "completion_tokens": 65,
+    "total_tokens": 459,
+    "cost": 0.0019404,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00196,
+      "upstream_inference_prompt_cost": 0.000985,
+      "upstream_inference_completions_cost": 0.000975
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 14,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

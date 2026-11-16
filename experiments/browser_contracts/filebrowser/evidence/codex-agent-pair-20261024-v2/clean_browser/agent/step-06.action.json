@@ -1,0 +1,8 @@
+{
+  "name": "press",
+  "arguments": {
+    "key": "Shift+Tab"
+  },
+  "call_id": "codex-step-06",
+  "source": "Native Codex structured final response; raw CLI JSONL retained"
+}

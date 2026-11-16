@@ -1,0 +1,40 @@
+{
+  "tool": "run_verb",
+  "arguments": {
+    "verb_id": "google_com/mail_google_com/create_draft",
+    "args": {
+      "to": [
+        "recipient@example.com"
+      ],
+      "subject": "Contract Experiments 20261026 WebVerb draft",
+      "body": "Synthetic contract test. Keep this message as a draft.",
+      "cc": [],
+      "bcc": []
+    }
+  },
+  "started_at": "2026-10-26T20:04:42.574832+00:00",
+  "result": {
+    "meta": null,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"verb_id\": \"google_com/mail_google_com/create_draft\",\n  \"result\": {\n    \"subject\": \"Contract Experiments 20261026 WebVerb draft\",\n    \"recipients\": [\n      \"recipient@example.com\"\n    ],\n    \"draft_url\": \"https://mail.google.com/mail/u/0/#drafts/1a179d0be3c7fbc4\",\n    \"created\": true\n  }\n}",
+        "annotations": null,
+        "meta": null
+      }
+    ],
+    "structuredContent": {
+      "verb_id": "google_com/mail_google_com/create_draft",
+      "result": {
+        "subject": "Contract Experiments 20261026 WebVerb draft",
+        "recipients": [
+          "recipient@example.com"
+        ],
+        "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a179d0be3c7fbc4",
+        "created": true
+      }
+    },
+    "isError": false
+  },
+  "finished_at": "2026-10-26T20:04:47.065821+00:00"
+}

@@ -1,0 +1,1 @@
+{"name":"finish","arguments_json":"{\"message\":\"The Principal root now visibly lists only keep.txt (4.0 KB); note.txt is absent, and the app shows ‘Deleted successfully!’ This verifies the visible listing only. The observation does not verify keep.txt’s contents or rule out hidden backend effects.\"}"}

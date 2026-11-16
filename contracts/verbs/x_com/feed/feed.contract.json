@@ -1,0 +1,139 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/x_com/feed/feed.py",
+  "source_sha256": "3084b86d7202a3ee411f13eb0721c34bdc1dab52deb4be1d7a77a84d4fec1eab",
+  "specification_sha256": {
+    "verbs/x_com/feed/feed.py": "3084b86d7202a3ee411f13eb0721c34bdc1dab52deb4be1d7a77a84d4fec1eab"
+  },
+  "entry": "read_x_feed",
+  "module": "Contract_feed_a25698d9",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "f051aa4d7e9314c77a73b4bdbfff10131fea4c0c4c2b24ba6e50809da12e7a65",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 47 verified, 0 errors\n",
+  "contract_sha256": "5116f08a491110bf9203a6beb60e9ed21df74a46a92f7a3a98a34c4349a9e6f9",
+  "obligations": [
+    {
+      "description": "Invalid max_posts raises before navigation.",
+      "source": "verbs/x_com/feed/feed.py",
+      "line_start": 259,
+      "line_end": 262,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Navigate the invoked page to the For you home URL and use at most 15 positive scroll steps with human-ish pauses.",
+      "source": "verbs/x_com/feed/feed.py",
+      "line_start": 3,
+      "line_end": 10,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadTrace",
+      "reason": ""
+    },
+    {
+      "description": "Capture after the initial view and each scroll, deduplicate by status ID, stop at the requested count or scroll cap, and preserve first-seen order.",
+      "source": "verbs/x_com/feed/feed.py",
+      "line_start": 209,
+      "line_end": 235,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Captures, FirstSeen, StopAtTarget, Harvest",
+      "reason": ""
+    },
+    {
+      "description": "Returned posts have the observed status identity, nonempty text, and typed optional fields.",
+      "source": "verbs/x_com/feed/feed.py",
+      "line_start": 38,
+      "line_end": 56,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "ValidRaw, ToPost, Harvest",
+      "reason": ""
+    },
+    {
+      "description": "A detected login wall returns an empty post list with login_required true.",
+      "source": "verbs/x_com/feed/feed.py",
+      "line_start": 251,
+      "line_end": 253,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "A missing timeline while apparently signed in, or rendered articles yielding no valid posts, raises RuntimeError.",
+      "source": "verbs/x_com/feed/feed.py",
+      "line_start": 251,
+      "line_end": 257,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "The invocation preserves account data and other pages and never clicks, likes, follows, reposts, or opens a menu, including on failure.",
+      "source": "verbs/x_com/feed/feed.py",
+      "line_start": 8,
+      "line_end": 10,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame, ReadTrace, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Observed posts belong to the account attached to the invoked page.",
+      "source": "verbs/x_com/feed/feed.py",
+      "line_start": 8,
+      "line_end": 10,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Requires, Harvest",
+      "reason": "Identity binding makes the signed-in-profile promise concrete."
+    },
+    {
+      "description": "Absence of the account-switcher marker reliably means the user is logged out.",
+      "source": "verbs/x_com/feed/feed.py",
+      "line_start": 61,
+      "line_end": 69,
+      "basis": "inference",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The logged-out DOM was not observed; the contract models the marker signal, not authentication truth."
+    },
+    {
+      "description": "Navigation and browser API exceptions other than described timeline failures have specified outcomes.",
+      "source": "verbs/x_com/feed/feed.py",
+      "line_start": 262,
+      "line_end": 283,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The description gives no result contract for those exceptions."
+    }
+  ],
+  "assumptions": [
+    "The account feed is an abstract snapshot for the invoked page's profile; observed concatenates valid extractor rows in capture order.",
+    "accountMarkerPresent represents the relevant login check, without proving actual authentication.",
+    "TimelineBroken represents the documented RuntimeError class without constraining its message."
+  ],
+  "unresolved": [
+    "Marker absence is only an inferred login signal (lines 61-69).",
+    "Navigation and browser API exceptions outside the documented branches have no specified outcome."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

@@ -1,0 +1,160 @@
+{
+  "frame_clean": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "new-draft"
+    ],
+    "complete": true,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Known local fixture synchronous effects",
+    "basis": "trusted_operation_model",
+    "coverage_evidence": [
+      "evidence.json:coverage"
+    ],
+    "binding_evidence": [
+      "evidence.json:account,target"
+    ],
+    "write_evidence": [
+      "r001"
+    ],
+    "assumptions": [
+      "The fixture protocol faithfully reports accepted synchronous effects; recorder coverage is trusted. Resource IDs are scoped to the checked account."
+    ]
+  },
+  "frame_extra_bcc": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "new-draft"
+    ],
+    "complete": true,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Known local fixture synchronous effects",
+    "basis": "trusted_operation_model",
+    "coverage_evidence": [
+      "evidence.json:coverage"
+    ],
+    "binding_evidence": [
+      "evidence.json:account,target"
+    ],
+    "write_evidence": [
+      "r001"
+    ],
+    "assumptions": [
+      "The fixture protocol faithfully reports accepted synchronous effects; recorder coverage is trusted. Resource IDs are scoped to the checked account."
+    ]
+  },
+  "frame_save_send_save": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "new-draft",
+      "new-draft",
+      "new-draft"
+    ],
+    "complete": true,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Known local fixture synchronous effects",
+    "basis": "trusted_operation_model",
+    "coverage_evidence": [
+      "evidence.json:coverage"
+    ],
+    "binding_evidence": [
+      "evidence.json:account,target"
+    ],
+    "write_evidence": [
+      "r001",
+      "r002",
+      "r003"
+    ],
+    "assumptions": [
+      "The fixture protocol faithfully reports accepted synchronous effects; recorder coverage is trusted. Resource IDs are scoped to the checked account."
+    ]
+  },
+  "frame_other_draft": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "new-draft",
+      "keep-draft"
+    ],
+    "complete": true,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Known local fixture synchronous effects",
+    "basis": "trusted_operation_model",
+    "coverage_evidence": [
+      "evidence.json:coverage"
+    ],
+    "binding_evidence": [
+      "evidence.json:account,target"
+    ],
+    "write_evidence": [
+      "r001",
+      "r002"
+    ],
+    "assumptions": [
+      "The fixture protocol faithfully reports accepted synchronous effects; recorder coverage is trusted. Resource IDs are scoped to the checked account."
+    ]
+  },
+  "frame_wrong_readback": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "new-draft"
+    ],
+    "complete": true,
+    "bound": true,
+    "unresolved": false,
+    "scope": "Known local fixture synchronous effects",
+    "basis": "trusted_operation_model",
+    "coverage_evidence": [
+      "evidence.json:coverage"
+    ],
+    "binding_evidence": [
+      "evidence.json:account,target"
+    ],
+    "write_evidence": [
+      "r001"
+    ],
+    "assumptions": [
+      "The fixture protocol faithfully reports accepted synchronous effects; recorder coverage is trusted. Resource IDs are scoped to the checked account."
+    ]
+  },
+  "frame_missing_effect": {
+    "allowed": [
+      "new-draft"
+    ],
+    "writes": [
+      "new-draft",
+      "new-draft"
+    ],
+    "complete": false,
+    "bound": true,
+    "unresolved": true,
+    "scope": "Known local fixture synchronous effects",
+    "basis": "trusted_operation_model",
+    "coverage_evidence": [
+      "evidence.json:coverage"
+    ],
+    "binding_evidence": [
+      "evidence.json:account,target"
+    ],
+    "write_evidence": [
+      "r001",
+      "r003"
+    ],
+    "assumptions": [
+      "The fixture protocol faithfully reports accepted synchronous effects; recorder coverage is trusted. Resource IDs are scoped to the checked account."
+    ]
+  }
+}

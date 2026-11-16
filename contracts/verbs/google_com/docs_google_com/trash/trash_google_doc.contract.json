@@ -1,0 +1,160 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/docs_google_com/trash/trash_google_doc.py",
+  "source_sha256": "64dcd5e482cc236371b0ab939dbb62267284eaef2db2eb1f27b06355244e25a8",
+  "specification_sha256": {
+    "verbs/google_com/docs_google_com/trash/trash_google_doc.py": "64dcd5e482cc236371b0ab939dbb62267284eaef2db2eb1f27b06355244e25a8",
+    "verbs/google_com/docs_google_com/trash/ParameterizedDescription.txt": "9a25a740c1ee0bcd417ab63e28f9a9d99b36577d2071f9f7cfaab486a95cd851"
+  },
+  "entry": "trash_google_doc",
+  "module": "Contract_trash_google_doc_b86942cd",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "3c36a1dc09aaa54f4beb10f3b23d6bb3e1da39a5dfa5ed27fae0874f9ee056de",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 44 verified, 0 errors\n",
+  "contract_sha256": "9624e13dfc6996f6a981febc3828be9b1e08ccc6b2f38313573905cd2dc6b39d",
+  "obligations": [
+    {
+      "description": "Use the requested title as an exact visible-title match among Top results tiles.",
+      "source": "verbs/google_com/docs_google_com/trash/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 13,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "MatchIndices, TileCoherent",
+      "reason": ""
+    },
+    {
+      "description": "Open Docs in the caller's browser profile and preserve profile/account identity.",
+      "source": "verbs/google_com/docs_google_com/trash/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 10,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "HomeSeen, SearchFlow, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Abort with authentication_required when the account control is absent.",
+      "source": "verbs/google_com/docs_google_com/trash/ParameterizedDescription.txt",
+      "line_start": 11,
+      "line_end": 11,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Return trashed=false without document changes when no tile matches.",
+      "source": "verbs/google_com/docs_google_com/trash/ParameterizedDescription.txt",
+      "line_start": 14,
+      "line_end": 14,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, NoOtherEffects",
+      "reason": ""
+    },
+    {
+      "description": "Abort with document_title_ambiguous without mutation when multiple tiles match.",
+      "source": "verbs/google_com/docs_google_com/trash/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, NoOtherEffects",
+      "reason": ""
+    },
+    {
+      "description": "Open the unique matched document, wait for its editor, then use File > Move to trash.",
+      "source": "verbs/google_com/docs_google_com/trash/ParameterizedDescription.txt",
+      "line_start": 16,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "MoveFlow",
+      "reason": ""
+    },
+    {
+      "description": "Require confirmation of trashing and bind the state transition to the matched document ID.",
+      "source": "verbs/google_com/docs_google_com/trash/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 19,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "MoveFlow, TargetMoved",
+      "reason": ""
+    },
+    {
+      "description": "Return only echoed document_title and the trashed boolean on successful return.",
+      "source": "verbs/google_com/docs_google_com/trash/ParameterizedDescription.txt",
+      "line_start": 20,
+      "line_end": 27,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Outcome, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Forbid permanent deletion, emptying Trash, and changes to other documents, including on failure.",
+      "source": "verbs/google_com/docs_google_com/trash/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoOtherEffects, TargetFrame, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Use the source request and result fields as the typed action boundary.",
+      "source": "verbs/google_com/docs_google_com/trash/trash_google_doc.py",
+      "line_start": 16,
+      "line_end": 25,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Request, Outcome",
+      "reason": ""
+    },
+    {
+      "description": "A search-list timeout is treated as no matches by the implementation, although the description says no document matches.",
+      "source": "verbs/google_com/docs_google_com/trash/trash_google_doc.py",
+      "line_start": 58,
+      "line_end": 63,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The supplied source does not establish whether list absence means an empty result set or a transient UI failure; the model treats observed tiles as the result snapshot."
+    },
+    {
+      "description": "The implementation uses an aria-label derived from the title as a proxy for the tile's visible name.",
+      "source": "verbs/google_com/docs_google_com/trash/trash_google_doc.py",
+      "line_start": 65,
+      "line_end": 71,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "No supplied DOM evidence proves the label always equals the exact visible title; the contract models the promised visible-title relation."
+    }
+  ],
+  "assumptions": [
+    "Structural inference: profile and document IDs are nonempty; no nonempty-title condition is added.",
+    "The modeled Top results tiles are observations from this invocation, and each tile identifies a visible, untrashed Google Doc in the active account's view.",
+    "InteractionFailed abstracts editor/menu/confirmation exceptions after a unique match; only that matched document may have a partial trash effect."
+  ],
+  "unresolved": [
+    "The supplied source cannot prove that absence of the Top results list denotes zero matches rather than a UI timeout.",
+    "The supplied source cannot prove that an exact aria-label match is always an exact visible-title match or that a UI confirmation reflects durable server state."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

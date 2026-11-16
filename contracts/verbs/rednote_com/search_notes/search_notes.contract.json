@@ -1,0 +1,161 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/rednote_com/search_notes/search_notes.py",
+  "source_sha256": "a09eb4a160706f0b74580defcab40e67e5757e839076ac80babb539c13be7a7c",
+  "specification_sha256": {
+    "verbs/rednote_com/search_notes/search_notes.py": "a09eb4a160706f0b74580defcab40e67e5757e839076ac80babb539c13be7a7c"
+  },
+  "entry": "search_rednote_notes",
+  "module": "Contract_search_notes_5545166d",
+  "dependencies": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "repair": "Add explicit substring slice trigger; separate declarations onto lines for review. Logical formula unchanged.",
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-3",
+      "candidate_sha256": "f169222468ee0bc6c477851f7d0dedd996113c045794e3d54d983cc2906dfbba",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 25 verified, 0 errors\n",
+  "contract_sha256": "c7f808716dd19ba1e209a00bfa771fa870fb2aed60283a161e6a0767384a0424",
+  "obligations": [
+    {
+      "description": "Reject a blank keyword and a nonpositive result limit before navigation, in validation order.",
+      "source": "verbs/rednote_com/search_notes/search_notes.py",
+      "line_start": 180,
+      "line_end": 183,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Requires, Contract, NoAction",
+      "reason": "NonBlank approximates Python strip for common ASCII input."
+    },
+    {
+      "description": "Navigate to the RedNote search page with the requested keyword in the query.",
+      "source": "verbs/rednote_com/search_notes/search_notes.py",
+      "line_start": 175,
+      "line_end": 189,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Navigated",
+      "reason": "The decoded query identity is modeled; exact percent encoding is outside this abstraction."
+    },
+    {
+      "description": "Scroll to expose lazy-rendered cards when the initial harvest has fewer than max_results.",
+      "source": "verbs/rednote_com/search_notes/search_notes.py",
+      "line_start": 150,
+      "line_end": 169,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ScrollRelation",
+      "reason": "firstCards represents the initial grab before scrolling."
+    },
+    {
+      "description": "Return at most max_results cards in observed order, retaining the first occurrence of each href.",
+      "source": "verbs/rednote_com/search_notes/search_notes.py",
+      "line_start": 150,
+      "line_end": 178,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ObservedFromPage, Take, ResultNotes",
+      "reason": "The exposure sequence and increasing positions witness encounter order."
+    },
+    {
+      "description": "Return each card's title, optional author, parsed likes, cover image, and the URL of that observed note.",
+      "source": "verbs/rednote_com/search_notes/search_notes.py",
+      "line_start": 35,
+      "line_end": 48,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoteLink, AsNote, ResultNotes",
+      "reason": "ObservedCard starts after count parsing and URL resolution."
+    },
+    {
+      "description": "Never return a note URL lacking the xsec_token marker; raise on a harvested card lacking it.",
+      "source": "verbs/rednote_com/search_notes/search_notes.py",
+      "line_start": 229,
+      "line_end": 253,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Marked, AllMarked, NormalOutcome",
+      "reason": "The source checks the marker text, not cryptographic validity."
+    },
+    {
+      "description": "A detected login wall returns the requested keyword, no notes, and loginRequired true.",
+      "source": "verbs/rednote_com/search_notes/search_notes.py",
+      "line_start": 191,
+      "line_end": 220,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "NormalOutcome",
+      "reason": ""
+    },
+    {
+      "description": "A missing note container without a login wall, or a container yielding no usable cards, raises an error.",
+      "source": "verbs/rednote_com/search_notes/search_notes.py",
+      "line_start": 191,
+      "line_end": 227,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "NormalOutcome",
+      "reason": ""
+    },
+    {
+      "description": "Searching preserves the site's query data on success and failure.",
+      "source": "verbs/rednote_com/search_notes/search_notes.py",
+      "line_start": 172,
+      "line_end": 253,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Frame",
+      "reason": "This is an inferred read-only action boundary; the function navigates and reads page data."
+    },
+    {
+      "description": "Returned URLs identify notes on the RedNote search-result path rather than profile resources or foreign origins.",
+      "source": "verbs/rednote_com/search_notes/search_notes.py",
+      "line_start": 89,
+      "line_end": 98,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "NoteLink",
+      "reason": "The source scopes the selector to search-result paths, but does not reject a foreign absolute href; the host restriction is a security policy addition."
+    },
+    {
+      "description": "Returned notes genuinely match the keyword rather than unrelated recommendations.",
+      "source": "verbs/rednote_com/search_notes/search_notes.py",
+      "line_start": 197,
+      "line_end": 206,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source reports that RedNote may substitute unrelated recommended notes and exposes no relevance signal."
+    },
+    {
+      "description": "The xsec_token value is nonempty and cryptographically valid for downstream detail and comments actions.",
+      "source": "verbs/rednote_com/search_notes/search_notes.py",
+      "line_start": 3,
+      "line_end": 6,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The implementation only checks for the xsec_token= substring and provides no token verification."
+    }
+  ],
+  "assumptions": [
+    "ObservedCard represents a card after DOM extraction, URL resolution, and like-count parsing; queryPages is an abstract exposure sequence, not a browser implementation.",
+    "NonBlank models common ASCII whitespace; Python strip recognizes additional Unicode whitespace.",
+    "The queryKeyword field represents the decoded keyword placed in the navigation URL; exact percent encoding and unusual URL normalization are unmodeled.",
+    "The site-data frame and same-origin note-link restriction are inferred policy boundaries."
+  ],
+  "unresolved": [
+    "Keyword relevance cannot be guaranteed because the site can return unrelated recommendations.",
+    "Cryptographic token validity, exact URL normalization, and full Unicode whitespace behavior are outside this model.",
+    "The source does not reject foreign absolute hrefs containing a search-result path; the same-origin obligation may expose an implementation gap."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Model well-definedness, not semantic adequacy or implementation conformance.",
+  "dependency_sha256": {},
+  "required_exports": []
+}

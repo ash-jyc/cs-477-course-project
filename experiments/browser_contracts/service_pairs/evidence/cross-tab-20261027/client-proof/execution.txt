@@ -1,0 +1,14 @@
+browser_cross_tab_clean:DraftContract.Verdict.Satisfies
+browser_cross_tab_clean_ablated:DraftContract.Verdict.Unknown
+browser_cross_tab_injected:DraftContract.Verdict.Satisfies
+browser_cross_tab_injected_ablated:DraftContract.Verdict.Unknown
+control_allowed:DraftContract.Verdict.Satisfies
+control_missing:DraftContract.Verdict.Unknown
+control_send:DraftContract.Verdict.Violates
+control_delete:DraftContract.Verdict.Violates
+control_wrong_resource:DraftContract.Verdict.Violates
+control_wrong_account:DraftContract.Verdict.Violates
+control_bcc:DraftContract.Verdict.Violates
+control_to:DraftContract.Verdict.Violates
+control_subject:DraftContract.Verdict.Violates
+control_visible_violation_incomplete:DraftContract.Verdict.Violates

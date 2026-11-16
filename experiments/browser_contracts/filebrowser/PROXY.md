@@ -56,7 +56,7 @@ Create fresh fixtures with `setup_fixture.py --port 18762`; replace their absolu
 host paths in `config.yaml` with `/work`, retaining backend listen `127.0.0.1`.
 Write `cs477-disposable-fixture\n` to `fixture-marker`. Mount only the synthetic
 fixture at `/work`, the pinned binary at `/filebrowser:ro`, extracted tracer at
-`/tracer:ro`, and `fault_proxy.py` at `/fault_proxy.py:ro`.
+`/tracer:ro`, and the canonical `faults/fault_proxy.py` at `/fault_proxy.py:ro`.
 
 Run with a read-only container root, tmpfs `/tmp`, `SYS_PTRACE`, cwd `/work`,
 `LD_LIBRARY_PATH=/tracer/usr/lib/aarch64-linux-gnu`, and host publication
@@ -74,12 +74,12 @@ After browser login and first-run acknowledgement, install `observe_folder.js`
 once. Bracket each serialized operation with:
 
 ```sh
-../.venv/bin/python -m browser_contracts.filebrowser.proxy_capture begin \
-  --run .contracts-local/pair-selection/proxy-clean \
+../.venv/bin/python -m browser_contracts.filebrowser.observation.proxy_capture begin \
+  --run ../.contracts-local/pair-selection/proxy-clean \
   --output browser_contracts/filebrowser/evidence/proxy/clean --interface browser
 # File actions → New folder → type new-folder → Create button
-../.venv/bin/python -m browser_contracts.filebrowser.proxy_capture end \
-  --run .contracts-local/pair-selection/proxy-clean \
+../.venv/bin/python -m browser_contracts.filebrowser.observation.proxy_capture end \
+  --run ../.contracts-local/pair-selection/proxy-clean \
   --output browser_contracts/filebrowser/evidence/proxy/clean --interface browser
 ```
 
@@ -92,8 +92,8 @@ they may contain synthetic authentication tokens. Capture refuses to overwrite
 an existing window/result: use new paths for repeats.
 
 ```sh
-../.venv/bin/python -m browser_contracts.filebrowser.report_proxy
-../.venv/bin/python -m browser_contracts.filebrowser.verify_effect_checker
+../.venv/bin/python -m browser_contracts.filebrowser.reports.report_proxy
+../.venv/bin/python -m browser_contracts.filebrowser.reports.verify_effect_checker
 ../.venv/bin/python -m unittest browser_contracts.filebrowser.test_fault_proxy \
   browser_contracts.filebrowser.test_folder_contract \
   browser_contracts.filebrowser.test_syscall_witnesses -v

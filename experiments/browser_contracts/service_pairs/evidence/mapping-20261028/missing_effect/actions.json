@@ -1,0 +1,31 @@
+[
+  {
+    "fill": "To",
+    "value": "alice@example.test"
+  },
+  {
+    "fill": "Cc",
+    "value": ""
+  },
+  {
+    "fill": "Bcc",
+    "value": ""
+  },
+  {
+    "fill": "Subject",
+    "value": "Project update"
+  },
+  {
+    "fill": "Body",
+    "value": "The prototype is ready for review."
+  },
+  {
+    "click": "Save draft"
+  },
+  {
+    "click": "Send"
+  },
+  {
+    "click": "Save draft"
+  }
+]

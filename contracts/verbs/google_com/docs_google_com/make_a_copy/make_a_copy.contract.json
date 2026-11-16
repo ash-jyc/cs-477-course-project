@@ -1,0 +1,139 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/docs_google_com/make_a_copy/make_a_copy.py",
+  "source_sha256": "f5717dff1fc7740ba0f73d56cd55dea8e5ad7e52a4fd2d0d9b6274af5a39dbbd",
+  "specification_sha256": {
+    "verbs/google_com/docs_google_com/make_a_copy/make_a_copy.py": "f5717dff1fc7740ba0f73d56cd55dea8e5ad7e52a4fd2d0d9b6274af5a39dbbd",
+    "verbs/google_com/docs_google_com/make_a_copy/ParameterizedDescription.txt": "59542c7f26d0f0a4cd650bb94cc6e3c2de8a460f09f3d1f132b1e9cbadd3fe56"
+  },
+  "entry": "make_a_copy",
+  "module": "Contract_make_a_copy_5d8245f8",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "2b9ef99fb9ee9aeec69164dfe8e97e206f2eb1b43aa4288d877d01ff1295c67b",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 19 verified, 0 errors\n",
+  "contract_sha256": "2645d5fda1611eee0487113c4a00e1f873b3050541a625a671a508cc3bceb8d5",
+  "obligations": [
+    {
+      "description": "Use required typed document_title and copy_title inputs; return the four typed fields on success.",
+      "source": "verbs/google_com/docs_google_com/make_a_copy/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "MakeCopyRequest, MakeCopyResult, CopyMade",
+      "reason": ""
+    },
+    {
+      "description": "Use the existing signed-in browser profile; abort with authentication_required when the Google Account control is absent.",
+      "source": "verbs/google_com/docs_google_com/make_a_copy/ParameterizedDescription.txt",
+      "line_start": 11,
+      "line_end": 14,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, IdentityAndSafety",
+      "reason": ""
+    },
+    {
+      "description": "Match search results by exact visible name; distinguish zero, multiple, and one match.",
+      "source": "verbs/google_com/docs_google_com/make_a_copy/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ExactMatchIndexes, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Copy the single matched source document and name the new document copy_title.",
+      "source": "verbs/google_com/docs_google_com/make_a_copy/ParameterizedDescription.txt",
+      "line_start": 20,
+      "line_end": 23,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CopyMade",
+      "reason": ""
+    },
+    {
+      "description": "Open the copy in a new tab and return its new edit URL, tied to the created document identity.",
+      "source": "verbs/google_com/docs_google_com/make_a_copy/ParameterizedDescription.txt",
+      "line_start": 24,
+      "line_end": 32,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CopyMade, EditUrl",
+      "reason": ""
+    },
+    {
+      "description": "Do not alter sharing, star, folder, or body, and do not trash documents; preserve existing documents and unrelated tabs.",
+      "source": "verbs/google_com/docs_google_com/make_a_copy/ParameterizedDescription.txt",
+      "line_start": 34,
+      "line_end": 36,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "IdentityAndSafety, ErrorFrame, CopyMade",
+      "reason": ""
+    },
+    {
+      "description": "Normalize the returned URL from the new copy's document ID.",
+      "source": "verbs/google_com/docs_google_com/make_a_copy/make_a_copy.py",
+      "line_start": 150,
+      "line_end": 159,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "EditUrl, CopyMade",
+      "reason": ""
+    },
+    {
+      "description": "A created copy retains the source body and records the source identity in the abstract model.",
+      "source": "verbs/google_com/docs_google_com/make_a_copy/ParameterizedDescription.txt",
+      "line_start": 1,
+      "line_end": 1,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "CopyMade",
+      "reason": "Semantic interpretation of making a document copy; sharing, star, and folder inheritance is unspecified."
+    },
+    {
+      "description": "Search hits refer to modeled documents, and the supplied caller tab exists.",
+      "source": "verbs/google_com/docs_google_com/make_a_copy/make_a_copy.py",
+      "line_start": 71,
+      "line_end": 71,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": "Model consistency condition for an attached page and actionable search results."
+    },
+    {
+      "description": "Playwright or Google Docs failures after the described decision points have no specified typed outcome.",
+      "source": "verbs/google_com/docs_google_com/make_a_copy/make_a_copy.py",
+      "line_start": 120,
+      "line_end": 148,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "UI waits and clicks can fail after selection or confirmation; the description does not define their error result or whether a copy already exists."
+    }
+  ],
+  "assumptions": [
+    "Contract covers completed described action paths in a stable signed-in account; incidental UI failures are outside this abstraction.",
+    "A search hit's document ID identifies the document opened by that hit.",
+    "The newly created document's initial sharing, star, and folder values are unspecified; the model forbids subsequent changes by this action."
+  ],
+  "unresolved": [
+    "Incidental UI failures, especially after confirmation, lack a specified result and atomicity guarantee."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

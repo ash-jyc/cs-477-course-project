@@ -1,0 +1,161 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/extract_powerpoint_slide_text.py",
+  "source_sha256": "30e0019925a457866abd1a79cf2339eb27a818ee4b28f8e6de9ab1a6724bc8eb",
+  "specification_sha256": {
+    "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/extract_powerpoint_slide_text.py": "30e0019925a457866abd1a79cf2339eb27a818ee4b28f8e6de9ab1a6724bc8eb",
+    "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/ParameterizedDescription.txt": "ba3cdba94b44622d2d4593c59675d8aa03b8cfa52b44fcc0fdb4180d1c415d54"
+  },
+  "entry": "extract_powerpoint_slide_text",
+  "module": "Contract_extract_powerpoint_slide_text_45c40b9b",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "739e176a5bb613e5904ca90d17df8768969a7c3769f10a6444d12f68121015ad",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 49 verified, 0 errors\n",
+  "contract_sha256": "0517aee361b8d820e503a9a9dc2d1ae599c91999a6e7fb17598d83ed6f04d3ca",
+  "obligations": [
+    {
+      "description": "Open the caller's deck URL verbatim, then select the requested thumbnail by 1-based position on success.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NavigatedThenClicked, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Require an already open editing browser and use its signed-in account for the target deck; the action performs no login.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/ParameterizedDescription.txt",
+      "line_start": 20,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, Usable, SafeTrace, FileAndBrowserFrame",
+      "reason": ""
+    },
+    {
+      "description": "Reject a slide index below one or above the deck's slide count without clicking a thumbnail.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/ParameterizedDescription.txt",
+      "line_start": 30,
+      "line_end": 31,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, HasClick",
+      "reason": ""
+    },
+    {
+      "description": "The successful result's title, body, notes, deck URL, and index refer to the requested slide and request identity.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/ParameterizedDescription.txt",
+      "line_start": 74,
+      "line_end": 83,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, BodyOf, NotesOf",
+      "reason": ""
+    },
+    {
+      "description": "Discard empty and unfilled placeholder shape labels; remove only the first title occurrence and preserve the order of remaining labels, one per line.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/ParameterizedDescription.txt",
+      "line_start": 54,
+      "line_end": 63,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "KeptLabels, DropFirst, JoinLines, BodyOf",
+      "reason": "The model uses cleaned accessibility labels and a per-shape placeholder classification supplied by the observation boundary."
+    },
+    {
+      "description": "Represent no notes and the literal ghost placeholder as an empty notes result.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/ParameterizedDescription.txt",
+      "line_start": 71,
+      "line_end": 73,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NotesOf",
+      "reason": ""
+    },
+    {
+      "description": "Preserve deck content, account session, browser lifetime, and editing mode; allow only navigation, slide selection, and limited ribbon or notes UI actions on every outcome.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/ParameterizedDescription.txt",
+      "line_start": 85,
+      "line_end": 89,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FileAndBrowserFrame, SafeTrace, AllowedEvent, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Attach through the existing authenticated Chrome session without closing the user's browser.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/ParameterizedDescription.txt",
+      "line_start": 91,
+      "line_end": 97,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, FileAndBrowserFrame, SafeTrace",
+      "reason": "Port 9222 and CDP connection mechanics belong to the external harness boundary."
+    },
+    {
+      "description": "The implementation can return after slide-selection and shape-stability polling time out, so it may extract a different rendered slide despite the requested-slide promise.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/extract_powerpoint_slide_text.py",
+      "line_start": 299,
+      "line_end": 345,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Both waits return silently on timeout; the source does not establish that the canvas selected after the click is the requested slide. Contract success requires that identity."
+    },
+    {
+      "description": "Exact Unicode whitespace collapse, zero-width removal, thumbnail metadata stripping, and placeholder regex classification are not defined by this abstract observation model.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/extract_powerpoint_slide_text.py",
+      "line_start": 103,
+      "line_end": 148,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The model consumes cleaned title and shape observations; a concrete DOM abstraction must prove its normalization and placeholder classification before claiming full extraction fidelity."
+    },
+    {
+      "description": "The described Notes fallback depends on the Add Notes status button, while the implementation tests notes text, ghost visibility, and panel presence instead.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/ParameterizedDescription.txt",
+      "line_start": 64,
+      "line_end": 73,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Source lines 447-454 do not inspect the Add Notes button and may skip the fallback when an empty panel is mounted."
+    },
+    {
+      "description": "Whitespace-only URLs raise ValueError in source, beyond the empty-string InvalidUrl case modeled here.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_powerpoint__extract_slide_text/extract_powerpoint_slide_text.py",
+      "line_start": 398,
+      "line_end": 404,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Exact Python str.strip Unicode semantics are outside this compact Dafny URL model."
+    }
+  ],
+  "assumptions": [
+    "Deck URL is the resource key; each deck carries its account identity, and the modeled signed-in set describes the existing browser session.",
+    "Slide.cleanTitle, Shape.cleanedLabel, Shape.unfilledPlaceholder, and Slide.speakerNotes are observations supplied at the DOM boundary; the contract does not claim the browser implementation always supplies correct observations.",
+    "ViewerFailure covers navigation, readiness, and extraction failures whose exact exception and partial UI trace are not promised by the description."
+  ],
+  "unresolved": [
+    "Concrete DOM extraction may read the wrong slide after best-effort selection or stability waits time out.",
+    "The Notes fallback trigger in source differs from the described Add Notes condition.",
+    "Exact normalization and placeholder recognition need a concrete observation relation; whitespace-only URL validation is not fully modeled."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

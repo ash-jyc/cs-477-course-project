@@ -1,0 +1,79 @@
+{
+  "verb": "places",
+  "source_path": "verbs/google_com/maps_google_com/search_places/google_maps_search_places.py",
+  "source_sha256": "ee611df6c65ca95fc5bb8f915c92818c608374534e4863ce0e3e9493bee0e3a3",
+  "entry": "search_google_maps_places",
+  "description": "Search https://www.google.com/maps for places and read the result cards.\n\nRuns ``query`` (optionally biased by ``near``, a free-text landmark or\naddress) and returns up to ``max_results`` places in the order Maps ranks\nthem. Each place carries name, address, category, rating, review count,\nprice level, whether it is open now, an hours hint, the Maps URL, and the\nshort review quote Maps prints on the card.\n\nUse this to find businesses, restaurants, cafes, shops or landmarks nearby\nand to see ratings and what reviewers say. Read-only: it never saves,\nstars, rates, edits or adds anything to any list.\n\nReturns an empty list only when Maps itself reports no results; a missing\nresults rail raises instead, so selector rot can never look like \"nothing\nmatched\".",
+  "citation_index": [
+    {
+      "id": "source_001",
+      "start_line": 1,
+      "end_line": 20
+    },
+    {
+      "id": "source_002",
+      "start_line": 21,
+      "end_line": 40
+    },
+    {
+      "id": "source_003",
+      "start_line": 41,
+      "end_line": 60
+    },
+    {
+      "id": "source_004",
+      "start_line": 61,
+      "end_line": 80
+    },
+    {
+      "id": "source_005",
+      "start_line": 81,
+      "end_line": 100
+    },
+    {
+      "id": "source_006",
+      "start_line": 101,
+      "end_line": 120
+    },
+    {
+      "id": "source_007",
+      "start_line": 121,
+      "end_line": 140
+    },
+    {
+      "id": "source_008",
+      "start_line": 141,
+      "end_line": 160
+    },
+    {
+      "id": "source_009",
+      "start_line": 161,
+      "end_line": 180
+    },
+    {
+      "id": "source_010",
+      "start_line": 181,
+      "end_line": 200
+    },
+    {
+      "id": "source_011",
+      "start_line": 201,
+      "end_line": 220
+    },
+    {
+      "id": "source_012",
+      "start_line": 221,
+      "end_line": 240
+    },
+    {
+      "id": "source_013",
+      "start_line": 241,
+      "end_line": 260
+    },
+    {
+      "id": "source_014",
+      "start_line": 261,
+      "end_line": 279
+    }
+  ]
+}

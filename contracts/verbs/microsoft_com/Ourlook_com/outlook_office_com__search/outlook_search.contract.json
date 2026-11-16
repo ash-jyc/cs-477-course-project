@@ -1,0 +1,182 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/outlook_search.py",
+  "source_sha256": "5af10c5734b01fa3110b875d068664e0e2f133259f3ad702502fe0b8cfe63627",
+  "specification_sha256": {
+    "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/outlook_search.py": "5af10c5734b01fa3110b875d068664e0e2f133259f3ad702502fe0b8cfe63627",
+    "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/ParameterizedDescription.txt": "8deda592d6f4a44b600d6d9627436dd3cf3900594e2b808d83357676e17b9073"
+  },
+  "entry": "search_outlook",
+  "module": "Contract_outlook_search_2a960284",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "dc6e036e89cff3d287f2c59cf5c01bf61eb40e00fbc5e93ee3067b408ca18973",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 18 verified, 0 errors\n",
+  "contract_sha256": "ce1c26382077bfb397ed62fce02f8d501909c21e50964c2a8a47b36c5a0546ad",
+  "obligations": [
+    {
+      "description": "Require a nonempty query and a positive result limit; invalid input has no UI effects.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/outlook_search.py",
+      "line_start": 379,
+      "line_end": 382,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Requires, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Submit the query verbatim through the top search box after clearing previous text.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/ParameterizedDescription.txt",
+      "line_start": 22,
+      "line_end": 24,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "OrderedSearch",
+      "reason": ""
+    },
+    {
+      "description": "Navigate to Outlook Mail before searching, with no login action.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 19,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "OrderedSearch, SafeAction",
+      "reason": ""
+    },
+    {
+      "description": "Return rows only from the rendered Results message listbox, preserving document order and stopping at max_results or the visible batch size.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/ParameterizedDescription.txt",
+      "line_start": 25,
+      "line_end": 38,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessRows, ReturnedCount",
+      "reason": ""
+    },
+    {
+      "description": "Preserve account identity and mailbox data; never scroll, open messages or reading pane, switch filters or scope, modify mail, log in, or close the browser, including on failure.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/ParameterizedDescription.txt",
+      "line_start": 33,
+      "line_end": 38,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadOnlyFrame, SafeAction",
+      "reason": ""
+    },
+    {
+      "description": "Use the avatar label for sender, with fallback sender text when absent; preserve grouped names as one field.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/ParameterizedDescription.txt",
+      "line_start": 40,
+      "line_end": 46,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Sender, Parsed",
+      "reason": ""
+    },
+    {
+      "description": "Use the first nonempty qualifying timestamp and its sibling subject, with empty values if none exists.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/outlook_search.py",
+      "line_start": 143,
+      "line_end": 165,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Eligible, SelectedTimestamp, Subject, Received",
+      "reason": ""
+    },
+    {
+      "description": "Return preview prose without the folder badge, truncated to 120 characters; return the badge separately or empty when absent.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/ParameterizedDescription.txt",
+      "line_start": 47,
+      "line_end": 61,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Preview, Parsed",
+      "reason": ""
+    },
+    {
+      "description": "Unread corresponds to the Mark as read toggle; attachment is true only for a modeled matching icon or label cue.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/ParameterizedDescription.txt",
+      "line_start": 62,
+      "line_end": 69,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Parsed",
+      "reason": ""
+    },
+    {
+      "description": "Echo query and max_results, and report total_returned as the message count.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/ParameterizedDescription.txt",
+      "line_start": 71,
+      "line_end": 72,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessRows",
+      "reason": ""
+    },
+    {
+      "description": "Wait specifically for nonempty avatar aria-labels before returning search results.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/ParameterizedDescription.txt",
+      "line_start": 25,
+      "line_end": 28,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The implementation waits for populated option text, not nonempty avatar labels, and explicitly supports a missing-avatar fallback."
+    },
+    {
+      "description": "Treat the Inbox listbox as the UI-ready signal.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/ParameterizedDescription.txt",
+      "line_start": 20,
+      "line_end": 21,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The implementation waits for the search combobox instead; no Inbox listbox check is present."
+    },
+    {
+      "description": "Guarantee literal verbatim sender and timestamp text, including whitespace or icon glyphs.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/ParameterizedDescription.txt",
+      "line_start": 40,
+      "line_end": 55,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The implementation trims text and scrubs Private Use Area glyphs, so the model treats row text as normalized rendered fields."
+    },
+    {
+      "description": "Guarantee that Outlook's returned rows semantically match the query across server-side search syntax and ranking.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__search/ParameterizedDescription.txt",
+      "line_start": 4,
+      "line_end": 12,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Search matching and ranking are delegated to Outlook; the supplied source only observes the rendered result listbox."
+    }
+  ],
+  "assumptions": [
+    "State.visibleOptions denotes role=option rows in the initial rendered search-results listbox for State.account at extraction time; section headers are outside this sequence.",
+    "Row text fields are normalized rendered strings after the implementation's trimming and glyph scrub; previewProse excludes folder-badge text.",
+    "Timestamp TitleKind abstracts the source's date/time regex categories; exact regex recognition is outside this compact contract.",
+    "ReadOnlyFrame models persistent mailbox data and explicit UI actions; navigation and search may change transient view state."
+  ],
+  "unresolved": [
+    "The described avatar readiness and Inbox readiness signals differ from the implementation.",
+    "Literal verbatim text is inconsistent with implementation normalization.",
+    "Outlook's server-side query matching, ranking, and dynamic rendering cannot be proved from the supplied source."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "action_id": "a03",
+    "selection": {
+      "run_id": "fault_browser",
+      "action_id": "a03",
+      "origin": "http://127.0.0.1:60565",
+      "frame_id": "199C4A074FE173F6AB69404C69E5143B",
+      "snapshot_sha256": "5d89bcae935534cc423f5c5597cf2d4d49755ee299eca1d616c3d4d748b5c378",
+      "node_id": "260"
+    },
+    "binding": {
+      "status": "bound",
+      "reason": "Exact native control and single-resource confirmation context match reviewed task",
+      "snapshot_sha256": "5d89bcae935534cc423f5c5597cf2d4d49755ee299eca1d616c3d4d748b5c378",
+      "control_node_id": "260",
+      "contract_id": "file-delete-client-v1",
+      "role": "button",
+      "name": "Confirm-Delete",
+      "description": "Delete",
+      "context_node_id": "262",
+      "resources": [
+        "note.txt"
+      ],
+      "identity": {
+        "run_id": "fault_browser",
+        "action_id": "a03",
+        "origin": "http://127.0.0.1:60565",
+        "frame_id": "199C4A074FE173F6AB69404C69E5143B",
+        "snapshot_sha256": "5d89bcae935534cc423f5c5597cf2d4d49755ee299eca1d616c3d4d748b5c378"
+      },
+      "declaration_sha256": "c438a278d3125db24a6d02818338f231564ed2e56ac339ac555f52b5961b2ea7"
+    }
+  }
+]

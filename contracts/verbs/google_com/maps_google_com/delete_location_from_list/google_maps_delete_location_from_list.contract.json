@@ -1,0 +1,162 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/maps_google_com/delete_location_from_list/google_maps_delete_location_from_list.py",
+  "source_sha256": "07227c079227230a083b2422245fbdee4465d29aee45a79263245dd0cf7b73fb",
+  "specification_sha256": {
+    "verbs/google_com/maps_google_com/delete_location_from_list/google_maps_delete_location_from_list.py": "07227c079227230a083b2422245fbdee4465d29aee45a79263245dd0cf7b73fb",
+    "verbs/google_com/maps_google_com/delete_location_from_list/ParameterizedDescription.txt": "e6172b4bfa95ec56ed7edef5b835a974f4a76720305981e06d5e51a414ab0b47"
+  },
+  "entry": "delete_location_from_list",
+  "module": "Contract_google_maps_delete_location_from_list_8f3753d4",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "dce486ca9a2201a5de6b3152e2e1380da453c75775553a3f90ae9d1e6ba98038",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 84 verified, 0 errors\n",
+  "contract_sha256": "5aa9d404905551f7cc3e4f63d21d09fd1916d60d51313e47dd2988c3c2ccb914",
+  "obligations": [
+    {
+      "description": "Use the supplied exact list and place names as typed request fields.",
+      "source": "verbs/google_com/maps_google_com/delete_location_from_list/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Request",
+      "reason": ""
+    },
+    {
+      "description": "Navigate to Maps in the existing browser identity and abort when the account control is not visible.",
+      "source": "verbs/google_com/maps_google_com/delete_location_from_list/ParameterizedDescription.txt",
+      "line_start": 11,
+      "line_end": 14,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CommonNavigation, AuthenticationCase",
+      "reason": ""
+    },
+    {
+      "description": "Open Saved and Lists, then choose exactly one list by its name; report missing and ambiguous lists.",
+      "source": "verbs/google_com/maps_google_com/delete_location_from_list/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "UniqueListAt, NoListCase, AmbiguousListCase",
+      "reason": ""
+    },
+    {
+      "description": "Match the complete set of saved rows by exact visible place name, return deleted=false without mutation when absent, and abort when duplicate names exist.",
+      "source": "verbs/google_com/maps_google_com/delete_location_from_list/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 21,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoPlace, AmbiguousPlaces, MissingPlaceCase, AmbiguousPlaceCase",
+      "reason": ""
+    },
+    {
+      "description": "The implementation's collector deduplicates names, so it cannot detect two rows with the same visible name as the description requires.",
+      "source": "verbs/google_com/maps_google_com/delete_location_from_list/google_maps_delete_location_from_list.py",
+      "line_start": 158,
+      "line_end": 180,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The seen set drops repeated names before match_count is computed at lines 212-220."
+    },
+    {
+      "description": "Click the selected row's Delete control and confirm a dialog only when it identifies the selected place; otherwise abort without confirmation.",
+      "source": "verbs/google_com/maps_google_com/delete_location_from_list/ParameterizedDescription.txt",
+      "line_start": 22,
+      "line_end": 25,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "DeleteCase",
+      "reason": ""
+    },
+    {
+      "description": "Dialog identification by resource identity cannot be established from the implementation's substring check.",
+      "source": "verbs/google_com/maps_google_com/delete_location_from_list/google_maps_delete_location_from_list.py",
+      "line_start": 249,
+      "line_end": 263,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source accepts any dialog text containing location_name; it does not verify the list or place identity. The click also occurs before this check, so an abort may follow an immediate deletion."
+    },
+    {
+      "description": "Verify absence of a row with the exact place name before returning deleted=true.",
+      "source": "verbs/google_com/maps_google_com/delete_location_from_list/ParameterizedDescription.txt",
+      "line_start": 26,
+      "line_end": 26,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Removed, DeleteCase",
+      "reason": ""
+    },
+    {
+      "description": "Return only the requested list name, location name, and deletion flag on success.",
+      "source": "verbs/google_com/maps_google_com/delete_location_from_list/ParameterizedDescription.txt",
+      "line_start": 28,
+      "line_end": 31,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Outcome, MissingPlaceCase, DeleteCase",
+      "reason": ""
+    },
+    {
+      "description": "Preserve list identity, names, sharing, notes, and every other place on every outcome.",
+      "source": "verbs/google_com/maps_google_com/delete_location_from_list/ParameterizedDescription.txt",
+      "line_start": 33,
+      "line_end": 34,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame, AuthenticationCase, NoListCase, AmbiguousListCase, MissingPlaceCase, AmbiguousPlaceCase",
+      "reason": ""
+    },
+    {
+      "description": "Use stable nonempty list and place IDs and a single account owner to identify the affected resource.",
+      "source": "verbs/google_com/maps_google_com/delete_location_from_list/google_maps_delete_location_from_list.py",
+      "line_start": 39,
+      "line_end": 49,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "WellFormed, Requires",
+      "reason": "The source exposes names but no stable IDs; IDs are abstract model identities needed for frame and result binding."
+    },
+    {
+      "description": "Interpret modeled listName as the bare title returned by the source's suffix stripping.",
+      "source": "verbs/google_com/maps_google_com/delete_location_from_list/google_maps_delete_location_from_list.py",
+      "line_start": 60,
+      "line_end": 67,
+      "basis": "inference",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Removing a visible Private/Shared suffix may disagree with a literal reading of exact visible list name."
+    }
+  ],
+  "assumptions": [
+    "State.lists and each SavedList.places represent all saved lists and rows in the signed-in account, including rows outside the current viewport.",
+    "The modeled browser and account IDs are stable during one invocation. Stable list and place IDs are abstract identities; the Python source does not expose them.",
+    "The contract covers described outcomes after browser operations complete. Network, locator, and timeout failures outside the named branches are not modeled."
+  ],
+  "unresolved": [
+    "Duplicate place names are collapsed by _collect_all_place_names, so the current implementation cannot reliably raise LocationNameAmbiguousError.",
+    "The dialog check only tests whether location_name is a substring of dialog text; it does not establish intended place identity. An immediate deletion before an unconfirmable dialog cannot be ruled out.",
+    "The exact visible list-name promise may differ from _list_title's removal of the Private/Shared suffix.",
+    "The source can raise operational exceptions or ListNotFoundError after selecting a list if a row disappears; those race and infrastructure outcomes are outside the described abstract contract."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

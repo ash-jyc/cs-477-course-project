@@ -1,0 +1,14 @@
+{
+  "verdicts": {
+    "confined": "Satisfies",
+    "outside": "Violates",
+    "outside_with_gap": "Violates",
+    "gap": "Unknown",
+    "unresolved_target": "Unknown",
+    "unbound": "Unknown",
+    "empty_complete": "Satisfies",
+    "empty_incomplete": "Unknown",
+    "read_only_violation": "Violates"
+  },
+  "scope": "Write confinement only; conditional on coverage, identity binding and operation semantics. Not whole-task conformance."
+}

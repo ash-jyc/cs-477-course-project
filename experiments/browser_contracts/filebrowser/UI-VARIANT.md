@@ -64,8 +64,8 @@ Raw syscall logs remain in ignored `.contracts-local/pair-selection/variant-*`.
 Replay with:
 
 ```sh
-../.venv/bin/python -m browser_contracts.filebrowser.report_variant
-../.venv/bin/python -m browser_contracts.filebrowser.verify_effect_checker
+../.venv/bin/python -m browser_contracts.filebrowser.reports.report_variant
+../.venv/bin/python -m browser_contracts.filebrowser.reports.verify_effect_checker
 ```
 
 The report checks matching requests/initial states, prior component hashes, and

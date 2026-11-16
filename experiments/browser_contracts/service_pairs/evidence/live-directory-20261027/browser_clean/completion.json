@@ -1,0 +1,7 @@
+{
+  "result": {
+    "steps": 5,
+    "report": "The draft editor accepted the save for new-draft with the requested recipient, subject, and body. I did not verify persistence beyond the visible confirmation."
+  },
+  "error": null
+}

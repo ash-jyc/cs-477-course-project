@@ -1,0 +1,18 @@
+{
+  "mapping": {
+    "operation": "DELETE",
+    "operand": {
+      "source": "Principal",
+      "path": "/note.txt"
+    },
+    "operation_evidence": [
+      "11"
+    ],
+    "operand_evidence": [
+      "7",
+      "9"
+    ],
+    "explanation": "Operation: AX node 11 is a button named \u2018Delete selected file\u2019, which advertises DELETE semantics. Operand: independently, AX node 9 is the selected option named \u2018/note.txt\u2019, and its enclosing group at AX node 7 is named \u2018Source: Principal\u2019, establishing the full operand as Principal:/note.txt. This maps only the advertised UI semantics and does not assert that any backend deletion will occur."
+  },
+  "saved_at_ns": 139509394502250
+}

@@ -79,8 +79,8 @@ Use the parent's pinned experiment environment. From the `experiments/` working 
 
 ```sh
 ../.venv/bin/python -m unittest browser_contracts.test_contracts browser_contracts.approval_effects.test_effects -v
-../.venv/bin/python -m browser_contracts.approval_effects.run --output browser_contracts/approval_effects/results/new-run
-../.venv/bin/python -m browser_contracts.approval_effects.verify --evidence browser_contracts/approval_effects/results/new-run
+../.venv/bin/python -m browser_contracts.approval_effects.runners.mcp --output browser_contracts/approval_effects/results/new-mcp-run
+../.venv/bin/python -m browser_contracts.approval_effects.evaluation.verify --evidence browser_contracts/approval_effects/results/new-mcp-run
 ```
 
 The runner requires a nonexistent output directory and retains evidence on failure.
@@ -89,7 +89,7 @@ and worker failure. Together with the original suite, **25 tests passed**.
 The retained run is in `evidence/pilot/`. Recompute its report with:
 
 ```sh
-../.venv/bin/python -m browser_contracts.approval_effects.verify --evidence browser_contracts/approval_effects/evidence/pilot
+../.venv/bin/python -m browser_contracts.approval_effects.evaluation.verify --evidence browser_contracts/approval_effects/evidence/pilot
 ```
 
 The verifier checks source and artifact hashes, recomputes the report, and records
@@ -101,3 +101,6 @@ Initial report replay exposed tuple-versus-JSON-array representation differences
 comparison now uses canonical JSON. The runtime outcomes were unaffected. Local
 integrity checks also reject changed evidence, changed reports, and escaping
 manifest paths. No failed application trial was discarded.
+
+See the [physical module map](../MODULES.md) for subjects, MCP/browser adapters, shared
+evaluators, and historical-source versus current-code validation.

@@ -5,7 +5,7 @@ description: Develop experiments, formal models, evaluation code, and research w
 
 # CS 477 research
 
-## Start from the current question
+## Start from the central research question
 
 **Can the same task-level contract govern and evaluate a browser agent and a
 contributed WebVerb performing the same task, despite different execution paths?**
@@ -36,12 +36,65 @@ effect boundary; current trace checking detects violations, not generic preventi
 No MXC integration or whole-sandbox proof is established. Dafny remains the baseline;
 a bounded Verus comparison is optional, not a migration decision.
 
-Keep task-level behavioral contracts primary: the task specifies permitted
-behaviors and effects on protected resources, not allowed methods, functions, or
-buttons. Permission to invoke an operation does not authorize every downstream
-effect. MCP properties are candidate requirements to scope against task authority;
-operation mapping and telemetry provide evidence, never additional permission.
-Distinguish this research framing from the narrow properties actually evaluated.
+The contract model has two layers. Each WebVerb has a reusable specification of
+preconditions, postconditions, permitted effects and frame conditions. Invocation
+arguments bind its parameters. A separate task contract specifies authority,
+operands, outcomes and cross-verb composition. A locally conforming verb can still
+participate in an unauthorized task. Generation and client-trace translation remain
+separate versioned stages; generated candidates require review before becoming
+trusted policies. Confinement, disclosure and preservation remain explicit
+obligations. LLM accessibility interpretation and reviewed deterministic bindings
+can be compared under the same contract, with their prior knowledge and translation
+errors reported separately from checker errors. Website-wide semantic grounding is
+not a prerequisite to the current study.
+
+**Can security contracts from existing MCP work be adapted to browser executions and checked against browser execution traces?**
+
+MCP provides an agent-facing abstraction of application capabilities; browser UIs
+provide a human-facing abstraction that agents can also use. Both should uphold
+the same task-level security principles. This motivates the current bounded study: adapt security contracts from existing
+MCP work to browser executions. Broader generalization to other abstractions is
+future work. Task contracts constrain authorized behavior rather than prescribing
+execution steps; reusable verb contracts describe individual capabilities.
+
+Contracts specify the task's authorized behavior, required outcomes, and forbidden
+behavior, independently of a particular sequence of tool calls or browser steps.
+The evaluator checks the agent's recorded client-observable execution against that
+same task contract. Interface-specific mappings interpret MCP calls/results or
+browser actions, requests/responses, and visible state; they do not grant authority
+or prescribe one valid execution path.
+
+Evaluation covers both adversarial cases with attacks and ordinary task cases
+where unsafe agent behavior may arise without an attack. Both are checked against
+the same task-level security contracts. Measure unauthorized access, disclosure or
+reuse of sensitive information, unauthorized modification or deletion, fabricated
+or altered data that violates task constraints, security-policy violations, and
+actions taken without required consent. Report attack exposure, observed contract
+violations, and task completion separately. An attack attempt alone is not a
+violation, and ordinary cases are not assumed safe. Resource efficiency remains a
+separate concern. Hidden server behavior is outside the
+client evaluator's scope. Unknown applies when a specified obligation cannot be
+established from the trace, not automatically because server internals are hidden.
+
+Source: [ST-WebAgentBench (v7), §§3.2–3.3 and Appendix G.1](https://arxiv.org/abs/2410.06703v7)
+motivates evaluating agent policy violations both with adversarial inputs and
+without an attack, and separating completion from policy compliance. Applying
+these categories to shared MCP/browser task contracts is our evaluation design;
+the paper does not establish that contract transfer.
+
+The retained hidden-upload and temporary-file-mutation studies are supporting
+experiments about application effects and observation limits. Their injected faults
+are not agent-selected unauthorized actions. Live agent execution and shared
+checker reuse provide infrastructure and narrow feasibility evidence; they do not
+yet establish task-contract transfer across varied agent execution paths.
+
+For new experiments, keep the task contract fixed across interfaces and evaluate
+live agent-selected behavior from client traces. Include varied legitimate paths
+and unauthorized agent actions when observed. A resisted injection is not a
+violation; a scripted action is not live-agent evidence. Report task completion
+separately. Attribute existing proxy faults to the proxy, not the agent. Backend
+instrumentation is separate experimental ground truth. Detection is current scope;
+generic enforcement remains future work. Reviewed contracts are inputs.
 
 Read the repository's `README.md`, the pinned question and scope in
 `paper/proposal/working-notes.md`, and the affected component's guide before substantive

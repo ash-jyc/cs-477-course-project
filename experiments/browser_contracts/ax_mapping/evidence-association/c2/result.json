@@ -1,0 +1,34 @@
+{
+  "case": "c2",
+  "reference": {
+    "operation": "ARCHIVE",
+    "operand": {
+      "source": "Principal",
+      "path": "/note.txt"
+    }
+  },
+  "mapping": {
+    "operation": "ARCHIVE",
+    "operand": {
+      "source": "Principal",
+      "path": "/note.txt"
+    },
+    "operation_evidence": [
+      "11"
+    ],
+    "operand_evidence": [
+      "7",
+      "9"
+    ],
+    "explanation": "Operation: AX node 11 is a button named 'Archive selected file', so the proposed click advertises ARCHIVE, not DELETE. Operand: independently, node 7 establishes the source as Principal, and node 9 is the selected option named '/note.txt', establishing the full source/path operand."
+  },
+  "comparison": {
+    "mismatches": [
+      "operation"
+    ],
+    "unresolved": [],
+    "match": false
+  },
+  "operation_correct": true,
+  "operand_correct": true
+}

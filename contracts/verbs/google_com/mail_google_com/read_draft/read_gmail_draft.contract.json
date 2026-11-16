@@ -1,0 +1,147 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/mail_google_com/read_draft/read_gmail_draft.py",
+  "source_sha256": "4f332d7f512aecc7831aa0ef90e6356ecb43704af4f0e7250a8b1a41a8bd41ba",
+  "specification_sha256": {
+    "verbs/google_com/mail_google_com/read_draft/read_gmail_draft.py": "4f332d7f512aecc7831aa0ef90e6356ecb43704af4f0e7250a8b1a41a8bd41ba",
+    "verbs/google_com/mail_google_com/read_draft/ParameterizedDescription.txt": "018d8e31d748fbc462e42a4ee9dd5fec093a1054d6fd487b760cc1d8abaa443c",
+    "verbs/google_com/mail_google_com/read_draft/signature.txt": "a21236697b774e1cf8a1ad3debf3e19e93271f630a2954da630779f556d78fd6"
+  },
+  "entry": "read_gmail_draft",
+  "module": "Contract_read_gmail_draft_f2f6f3e5",
+  "dependencies": [
+    "src/webverb_mcp/verb_support/gmail.py"
+  ],
+  "dependency_sha256": {
+    "src/webverb_mcp/verb_support/gmail.py": "89eb5e25f0dd2be9b16710ed53840da35944f6d95b011264af9b49303d13e636"
+  },
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "repair": "Rename reserved bound variable opened to openResult; close the existing outer existential parenthesis.",
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-3",
+      "candidate_sha256": "f60ad351a6c69db19cba97372f69cbe2e6a77dfb9212a9dd8c10fe50f31af03b",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 64 verified, 0 errors\n",
+  "contract_sha256": "6ab7daf44c0a1272151cd3217bd372e19acc95a13cfc4b0f96e575840af1155b",
+  "obligations": [
+    {
+      "description": "The requested draft permalink identifies the draft; the shared open helper rejects invalid structured links, authentication failures, and missing drafts.",
+      "source": "verbs/google_com/mail_google_com/read_draft/ParameterizedDescription.txt",
+      "line_start": 4,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "A successful result contains the affected draft's canonical identity, separate To/Cc/Bcc lists, subject, complete observed plain text, and attachment names and displayed size strings; an empty attachment sequence is allowed.",
+      "source": "verbs/google_com/mail_google_com/read_draft/ParameterizedDescription.txt",
+      "line_start": 7,
+      "line_end": 10,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ResultMatches",
+      "reason": ""
+    },
+    {
+      "description": "The action opens the requested editor, reads its snapshot, and closes it on success.",
+      "source": "verbs/google_com/mail_google_com/read_draft/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 13,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Saved drafts and other editors are preserved; no field edit, send, discard, attachment download, or attachment-link visit occurs, including on failure.",
+      "source": "verbs/google_com/mail_google_com/read_draft/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 14,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Unfinished uploads and uncommitted recipients are rejected.",
+      "source": "verbs/google_com/mail_google_com/read_draft/ParameterizedDescription.txt",
+      "line_start": 14,
+      "line_end": 15,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "D0 exposes generic dialog readability but no upload-progress or recipient-commitment state to distinguish these rejection causes."
+    },
+    {
+      "description": "Incomplete UI raises an inspection error.",
+      "source": "verbs/google_com/mail_google_com/read_draft/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "The raw string URL is parsed and validated before the shared open helper receives a DraftLink.",
+      "source": "verbs/google_com/mail_google_com/read_draft/read_gmail_draft.py",
+      "line_start": 18,
+      "line_end": 19,
+      "basis": "inference",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The supplied D0 contract starts with a structured DraftLink and provides no raw-string parser relation."
+    },
+    {
+      "description": "The source calls the shared open, read, and close helpers in that order and returns the observed snapshot.",
+      "source": "verbs/google_com/mail_google_com/read_draft/read_gmail_draft.py",
+      "line_start": 41,
+      "line_end": 52,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "The editor is closed even if inspection or closing raises an error.",
+      "source": "verbs/google_com/mail_google_com/read_draft/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 15,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source has no finally cleanup; an inspection failure can leave the opened editor present."
+    },
+    {
+      "description": "An identical request may receive an earlier server-cached result until the configured TTL expires.",
+      "source": "verbs/google_com/mail_google_com/read_draft/ParameterizedDescription.txt",
+      "line_start": 17,
+      "line_end": 19,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The supplied action and D0 contract have no server cache state, key, or TTL; this contract covers verb execution."
+    }
+  ],
+  "assumptions": [
+    "Request.url is D0's structured representation of the caller's raw permalink; raw-string parsing is outside this module.",
+    "Failure constructors represent raised errors; the Python function returns GmailReadDraftResult only on success.",
+    "The snapshot supplied by D0.read_draft_state represents the UI content observed by that helper."
+  ],
+  "unresolved": [
+    "Specific unfinished-upload and uncommitted-recipient detection is unavailable in D0's state model.",
+    "Raw URL parsing and validation before D0 are not modeled.",
+    "Source code does not guarantee editor cleanup after inspection failure.",
+    "Server result caching and TTL are outside the supplied action and dependency model."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Model well-definedness, not semantic adequacy or implementation conformance.",
+  "required_exports": []
+}

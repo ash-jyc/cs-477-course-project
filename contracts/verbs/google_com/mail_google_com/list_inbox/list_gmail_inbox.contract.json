@@ -1,0 +1,139 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/mail_google_com/list_inbox/list_gmail_inbox.py",
+  "source_sha256": "2b9236bb3e01f91db49fb5de4592469cd8a78acc0a7841b53d52a545489a86b1",
+  "specification_sha256": {
+    "verbs/google_com/mail_google_com/list_inbox/list_gmail_inbox.py": "2b9236bb3e01f91db49fb5de4592469cd8a78acc0a7841b53d52a545489a86b1",
+    "verbs/google_com/mail_google_com/list_inbox/ParameterizedDescription.txt": "da5e576c10ab5647d01eb1ef8d0807576d0b6c6c153387fa61f6524758696388"
+  },
+  "entry": "list_gmail_inbox",
+  "module": "Contract_list_gmail_inbox_03fb4ef2",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "7ec1008d2dfa0d78b17822029f40a7eb369a2b6926bd8f1cc9dc39fcd6845454",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 55 verified, 0 errors\n",
+  "contract_sha256": "443ca58a53bac350197fbae450421a15b15e3601d29653fc10306b0e5edc56bd",
+  "obligations": [
+    {
+      "description": "The request defaults to 50 and rejects values below one.",
+      "source": "verbs/google_com/mail_google_com/list_inbox/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 4,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Request, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Use the existing profile and Inbox URL; require authentication evidence and raise AuthenticationRequiredError for redirect or missing account control.",
+      "source": "verbs/google_com/mail_google_com/list_inbox/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "State, AuthEvidence, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Read eligible Inbox messages in display order, excluding nonmessage and hidden rows and duplicate thread identities.",
+      "source": "verbs/google_com/mail_google_com/list_inbox/ParameterizedDescription.txt",
+      "line_start": 13,
+      "line_end": 16,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Eligible, FirstThread, WellFormed, Successful",
+      "reason": ""
+    },
+    {
+      "description": "Use Older only until the result limit is reached or reachable pages are exhausted.",
+      "source": "verbs/google_com/mail_google_com/list_inbox/ParameterizedDescription.txt",
+      "line_start": 13,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "StopPage, Frame, Successful",
+      "reason": ""
+    },
+    {
+      "description": "Return the specified row fields, with flags from observed row controls, timestamp from visible text, and a thread permalink.",
+      "source": "verbs/google_com/mail_google_com/list_inbox/ParameterizedDescription.txt",
+      "line_start": 17,
+      "line_end": 21,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "GmailMessage, Represents",
+      "reason": ""
+    },
+    {
+      "description": "Return messages, total_returned and truncated; an empty Inbox returns no messages.",
+      "source": "verbs/google_com/mail_google_com/list_inbox/ParameterizedDescription.txt",
+      "line_start": 22,
+      "line_end": 23,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Result, Count, Successful",
+      "reason": ""
+    },
+    {
+      "description": "For this implementation, truncated reflects whether Older is enabled when the requested cap is reached.",
+      "source": "verbs/google_com/mail_google_com/list_inbox/list_gmail_inbox.py",
+      "line_start": 216,
+      "line_end": 220,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Successful",
+      "reason": ""
+    },
+    {
+      "description": "Whether truncated must indicate every additional unreturned row, including rows on the current page, is unspecified.",
+      "source": "verbs/google_com/mail_google_com/list_inbox/ParameterizedDescription.txt",
+      "line_start": 22,
+      "line_end": 23,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The description names the boolean without defining its truth condition; the source checks only the Older control."
+    },
+    {
+      "description": "Do not open messages, mutate mailbox content or controls, or navigate onward after enough rows have been collected; preserve the profile and account identity.",
+      "source": "verbs/google_com/mail_google_com/list_inbox/ParameterizedDescription.txt",
+      "line_start": 24,
+      "line_end": 25,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame, Successful",
+      "reason": ""
+    },
+    {
+      "description": "Model reachable pages and first occurrences of visible legacy thread IDs as the abstract Inbox snapshot.",
+      "source": "verbs/google_com/mail_google_com/list_inbox/list_gmail_inbox.py",
+      "line_start": 75,
+      "line_end": 90,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "InboxSnapshot, WellFormed",
+      "reason": "This is a domain abstraction of rendered pages and de-duplication, not a requirement on DOM structure."
+    }
+  ],
+  "assumptions": [
+    "A well-formed snapshot contains the pages reachable by successive enabled Older controls and ends at the first disabled Older control.",
+    "The authenticated profile is already bound to one modeled account; returned thread URLs derive from rows in that account's Inbox.",
+    "ReadFailure abstracts operational navigation, extraction and timeout failures; it does not certify partial output."
+  ],
+  "unresolved": [
+    "The description does not define truncated as a complete test for additional unreturned rows."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

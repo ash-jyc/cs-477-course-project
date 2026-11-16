@@ -1,0 +1,286 @@
+{
+  "verb": "directions",
+  "inputs": [
+    "page: playwright.sync_api.Page \u2014 an existing browser page used for navigation, waiting, and DOM evaluation.",
+    "request: GoogleMapsDirectionsRequest { origin: str, destination: str, max_routes: int } [source_002]"
+  ],
+  "outputs": [
+    "GoogleMapsDirectionsResult { requested_origin: str, requested_destination: str, resolved_origin: str, resolved_destination: str, travel_mode: str, routes: list[DrivingRoute] } [source_003]",
+    "DrivingRoute { rank: int, route_name: str, travel_time_text: str, travel_time_minutes: Optional[int], total_distance_text: str, total_distance_miles: Optional[float], note: Optional[str] } [source_003]"
+  ],
+  "requires": [
+    {
+      "text": "request.max_routes must be at least 1; otherwise the implementation raises ValueError before navigation.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_013"
+      ]
+    },
+    {
+      "text": "page must support synchronous Playwright goto, wait_for_timeout, wait_for_selector, and evaluate operations and must be able to reach and render Google Maps; these operational prerequisites are implied by the implementation but are not validated up front.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_013",
+        "source_014"
+      ]
+    },
+    {
+      "text": "origin and destination are strings and max_routes is an integer according to the request type; no additional validation or normalization is documented.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_002"
+      ]
+    },
+    {
+      "text": "Callers should supply meaningful, non-empty origin and destination strings and a practical upper bound for max_routes.",
+      "basis": "policy_proposal",
+      "citations": []
+    }
+  ],
+  "ensures": [
+    {
+      "text": "On successful return, the result repeats request.origin and request.destination in requested_origin and requested_destination, sets travel_mode to the literal 'driving', and contains the constructed list of extracted routes.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_015"
+      ]
+    },
+    {
+      "text": "The documented result is up to request.max_routes alternative driving routes between the requested origin and destination.",
+      "basis": "documented_promise",
+      "citations": [
+        "source_012",
+        "source_013"
+      ]
+    },
+    {
+      "text": "Each returned route contains a one-based extraction rank, route-name text, travel-time text and optional parsed minutes, distance text and optional parsed miles, and an optional note.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_003",
+        "source_010",
+        "source_014",
+        "source_015"
+      ]
+    },
+    {
+      "text": "Route cards are selected in DOM order and truncated to max_routes; rank is normally idx + 1 from that truncated order, subject to conversion of the evaluated data.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_008",
+        "source_010",
+        "source_014"
+      ]
+    },
+    {
+      "text": "travel_time_minutes is hours * 60 + minutes when at least one recognized hour/minute token is found; it is None for empty text, a day-level duration, or text without a recognized hour/minute token.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_004",
+        "source_005",
+        "source_006"
+      ]
+    },
+    {
+      "text": "total_distance_miles preserves numeric mile values and converts feet by 1/5280, kilometers by 0.621371, and meters by 0.000621371; it is None for empty, nonnumeric, or unrecognized-unit text.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_006",
+        "source_007"
+      ]
+    },
+    {
+      "text": "resolved_origin and resolved_destination are trimmed values read from inputs whose aria-labels begin with 'Starting point' and 'Destination'; missing elements or values produce empty strings.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_011",
+        "source_015"
+      ]
+    },
+    {
+      "text": "Failures from navigation, selector waiting, DOM evaluation, or result conversion propagate rather than being represented in a typed error result.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_013",
+        "source_014",
+        "source_015"
+      ]
+    }
+  ],
+  "permitted_effects": [
+    {
+      "text": "Navigate the supplied page to https://www.google.com/maps/dir/ with api=1, the URL-encoded origin and destination, and travelmode=driving.",
+      "basis": "documented_promise",
+      "citations": [
+        "source_012",
+        "source_013"
+      ]
+    },
+    {
+      "text": "Wait on the supplied page, including a 1.5-second initial delay, up to 30 seconds for a route-card selector, and a further 1.2-second settling delay.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_013",
+        "source_014"
+      ]
+    },
+    {
+      "text": "Evaluate read-oriented JavaScript in the rendered page to inspect route cards and resolved endpoint input values.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_008",
+        "source_009",
+        "source_010",
+        "source_011",
+        "source_014"
+      ]
+    },
+    {
+      "text": "Make network requests and accept redirects initiated by loading the Google Maps directions URL in the existing browser page.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_013",
+        "source_014"
+      ]
+    }
+  ],
+  "forbidden_effects": [
+    {
+      "text": "The reusable verb should not launch or terminate a browser process, create or delete browser profiles, or use the standalone CDP test harness; those behaviors belong only to the module's direct-execution harness, not the verb entry point.",
+      "basis": "policy_proposal",
+      "citations": [
+        "source_016",
+        "source_017",
+        "source_018",
+        "source_021"
+      ]
+    },
+    {
+      "text": "The verb should not click route controls, submit forms, change travel mode, start navigation, or intentionally mutate Google account or Maps data; its allowed interaction is navigation plus DOM reading.",
+      "basis": "policy_proposal",
+      "citations": [
+        "source_012",
+        "source_013",
+        "source_014"
+      ]
+    },
+    {
+      "text": "The verb should not claim that parsed travel time is traffic-aware, that resolved endpoint strings are canonical, or that extracted notes are semantically route notes unless those properties are verified from stronger page semantics.",
+      "basis": "policy_proposal",
+      "citations": [
+        "source_009",
+        "source_010",
+        "source_011"
+      ]
+    }
+  ],
+  "preserves": [
+    {
+      "text": "The original request object is not mutated; it is a frozen dataclass, and its origin and destination values are copied into the result.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_002",
+        "source_015"
+      ]
+    },
+    {
+      "text": "The textual travel-time and distance values are retained alongside optional parsed numeric values, allowing callers to fall back to the original text when parsing is unavailable.",
+      "basis": "implementation_observation",
+      "citations": [
+        "source_003",
+        "source_006",
+        "source_014",
+        "source_015"
+      ]
+    },
+    {
+      "text": "The verb should preserve unrelated browser contexts, pages, cookies, account data, local files, and external state except for ordinary effects inherently caused by loading the requested Maps page.",
+      "basis": "policy_proposal",
+      "citations": []
+    }
+  ],
+  "ambiguities": [
+    {
+      "text": "The description calls travel time an estimate 'with current traffic', but extraction merely chooses the first leaf text matching a duration pattern and does not verify that traffic is represented.",
+      "citations": [
+        "source_009",
+        "source_013"
+      ]
+    },
+    {
+      "text": "The description says resolved endpoints reflect canonical names chosen by Google Maps, but the implementation only reads two input values and returns empty strings when selectors or values are absent; it does not establish canonicalization.",
+      "citations": [
+        "source_011",
+        "source_013",
+        "source_015"
+      ]
+    },
+    {
+      "text": "The description promises each route's name, distance, time, and one-line note, while the implementation permits empty route_name, travel_time_text, and total_distance_text and permits note and parsed values to be None.",
+      "citations": [
+        "source_003",
+        "source_008",
+        "source_009",
+        "source_010",
+        "source_014",
+        "source_015"
+      ]
+    },
+    {
+      "text": "The implementation waits for at least one div[data-trip-index], yet extraction can still return an empty list if the DOM changes between the wait and evaluation; no non-empty-routes postcondition is enforced.",
+      "citations": [
+        "source_014"
+      ]
+    },
+    {
+      "text": "Selectors and text heuristics are tied to current English labels and unit tokens; locale behavior, accessibility-label changes, DOM changes, consent pages, bot challenges, and signed-out versus signed-in states are unspecified.",
+      "citations": [
+        "source_004",
+        "source_006",
+        "source_008",
+        "source_009",
+        "source_011",
+        "source_014"
+      ]
+    },
+    {
+      "text": "No behavior is specified for empty or whitespace-only endpoints, extremely large max_routes, malformed evaluated objects, navigation failures, timeouts, or Google returning no route.",
+      "citations": [
+        "source_002",
+        "source_013",
+        "source_014",
+        "source_015"
+      ]
+    },
+    {
+      "text": "The note heuristic selects the first qualifying SPAN containing at least three words after exclusions; it can misclassify unrelated sentence text, so 'the one-line note Google surfaces for the route' is not guaranteed.",
+      "citations": [
+        "source_009",
+        "source_010",
+        "source_013"
+      ]
+    },
+    {
+      "text": "Distance parsing finds the first numeric substring and recognizes units by broad substring or regular-expression checks; unsupported formatting, localization, or unexpected surrounding text may yield None or a misleading conversion.",
+      "citations": [
+        "source_006",
+        "source_007"
+      ]
+    },
+    {
+      "text": "The source documents 'top N alternative routes', but neither the meaning of 'top' nor whether the primary route counts as an alternative is defined; implementation simply uses DOM order.",
+      "citations": [
+        "source_001",
+        "source_008"
+      ]
+    },
+    {
+      "text": "No security, privacy, authentication, consent, rate-limit, retry, freshness, determinism, or accuracy guarantee is documented; none should be inferred from omission.",
+      "citations": [
+        "source_012",
+        "source_013",
+        "source_014"
+      ]
+    }
+  ]
+}

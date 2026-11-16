@@ -1,0 +1,31 @@
+[
+  {
+    "path": "google_com/mail_google_com/create_draft/create_gmail_draft.py",
+    "sha256": "f376cc7b8b3648351c4f67da0fa1d346c31f234d768f42e9059247b498eceedb",
+    "module_description": "Typed verb: create a Gmail email draft (classic web UI) and return its URL.\n\nAuthenticated verb \u2014 attaches over CDP to a Chrome the user has already launched\nthemselves on port 9222 and signed into Gmail.\n\nIt opens Compose, fills the recipient/subject/body fields exactly from the inputs,\nclicks ``Save & close`` (never ``Send``), then locates the saved draft in Drafts\nby its exact subject (and, when several drafts share the subject, by its exact\nrecipient set) and returns the draft's absolute permalink. It never sends,\nattaches files, inserts links or Drive files, enables confidential mode, adds a\nsignature, or modifies any other draft.",
+    "function_descriptions": {
+      "_ensure_authenticated": "Fail fast if Gmail is not signed in.",
+      "_compose_dialog": "Pin the newly opened blank compose dialog for its full lifetime.",
+      "_enter_recipients": "Reveal the Cc/Bcc row if needed and commit each address as a chip.",
+      "_open_draft_by_id": "Open the draft row with ``legacy_id`` into its compose editor.",
+      "_combined_recipients": "to + cc + bcc, order-preserving and case-insensitively deduplicated.",
+      "create_gmail_draft": "Create a Gmail draft with the given recipients, subject and body, save it\nwith ``Save & close`` (never ``Send``), and return the saved draft's subject,\nrecipient set, absolute permalink, and ``created=True``.\n\nRaises AuthenticationRequiredError if Gmail is not signed in,\nInvalidRecipientError if Gmail rejects a supplied address, and\nDraftAmbiguousError if more than one saved draft matches the subject and\nrecipient set."
+    }
+  },
+  {
+    "path": "google_com/calendar_google_com/schedule_meeting/google_meet_schedule_meeting.py",
+    "sha256": "114ff306058e26098986ebf46411bd166a5bb566c0db1de33140c95e7d96132c",
+    "module_description": "Google Meet Calendar verb: schedule_meeting.",
+    "function_descriptions": {
+      "google_meet_schedule_meeting": "Schedule create a Google Meet meeting using https://calendar.google.com/.\n\nCreates a timed, nonrecurring event on Calendar's default selected calendar,\nwith native Meet conferencing and no guests. start_at is local YYYY-MM-DDTHH:MM;\ntimezone_name is an IANA zone such as America/Chicago. Rejects DST transitions.\nReturns the saved event_id, event_url, title, times and meet_url.\nEnglish 12-hour Calendar UI required. An open editor blocks execution."
+    }
+  },
+  {
+    "path": "arxiv_org/search_papers/search_papers.py",
+    "sha256": "ef47a1c24e94e24c4d13899288ac93c574d47ae5f5c9ee5e3b967dba4988f9e4",
+    "module_description": "Typed verb: keyword search on https://arxiv.org and return a list of papers.\n\nDrives the advanced search form at https://arxiv.org/search/advanced with one\nterm (`query`) scoped to a field (all / title / author / abstract / comments /\njournal_ref), an optional submission-date window, and a sort order. Each hit\nis read from the rendered result list: arXiv id, title, authors, full\nabstract, primary and cross-listed categories, submission dateline, comments,\njournal reference, DOI. An optional `category` filter (e.g. \"cs.CR\") is applied\nclient-side to the category tags of each hit. Zero hits is a valid outcome and\nis only reported when the page shows arXiv's own \"no results\" heading.\n\nFor looking up ONE paper by exact title use the sibling get_paper_details verb;\nfor what was announced in a category today or this week use list_recent.\nNo login is involved.",
+    "function_descriptions": {
+      "search_papers": "Search https://arxiv.org via https://arxiv.org/search/advanced and return\nmatching papers with id, title, authors, abstract, categories and dates."
+    }
+  }
+]

@@ -1,0 +1,144 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/zoom_us/list_meetings/zoom_list_meetings.py",
+  "source_sha256": "92b35f3c32b23ab9a7e6ac69da4e4cc00996a1184da55d01e2d5fb4377f9384f",
+  "specification_sha256": {
+    "verbs/zoom_us/list_meetings/zoom_list_meetings.py": "92b35f3c32b23ab9a7e6ac69da4e4cc00996a1184da55d01e2d5fb4377f9384f"
+  },
+  "entry": "zoom_list_meetings",
+  "module": "Contract_zoom_list_meetings_0f525741",
+  "dependencies": [
+    "src/webverb_mcp/verb_support/zoom.py"
+  ],
+  "dependency_sha256": {
+    "src/webverb_mcp/verb_support/zoom.py": "7399fb8b33ff5e1d2b289ad613eb36425823e505d4d5930f828792d7dcc9b395"
+  },
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "759a6e846e6534b44d6ba76d849f993968d3f1f17a06381517f7458e1a20e935",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 57 verified, 0 errors\n",
+  "contract_sha256": "bf1ec8bb867f86935d3ed5344b0a69e6077ea1d835a76d72670e2ed1427ce360",
+  "obligations": [
+    {
+      "description": "Accept only page numbers 1 through 100.",
+      "source": "verbs/zoom_us/list_meetings/zoom_list_meetings.py",
+      "line_start": 22,
+      "line_end": 23,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": ""
+    },
+    {
+      "description": "Pass the requested page number to the shared Zoom listing helper.",
+      "source": "verbs/zoom_us/list_meetings/zoom_list_meetings.py",
+      "line_start": 24,
+      "line_end": 24,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Listing preserves account state and causes no modeled writes, including on failure.",
+      "source": "verbs/zoom_us/list_meetings/zoom_list_meetings.py",
+      "line_start": 20,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Composed D0.list_meetings requires after == before and NoWrites for every outcome."
+    },
+    {
+      "description": "Return one page with topic, meeting ID, URL, displayed date and time, page number, and total count on successful listing.",
+      "source": "verbs/zoom_us/list_meetings/zoom_list_meetings.py",
+      "line_start": 20,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "D0.list_meetings binds ListData to the requested page's ListRow sequence and count."
+    },
+    {
+      "description": "Preserve repeated meeting IDs as separate recurring occurrence rows.",
+      "source": "verbs/zoom_us/list_meetings/zoom_list_meetings.py",
+      "line_start": 22,
+      "line_end": 23,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "D0 returns the page sequence without deduplication; row positions preserve distinct occurrences."
+    },
+    {
+      "description": "An unavailable page raises instead of returning an empty successful page.",
+      "source": "verbs/zoom_us/list_meetings/zoom_list_meetings.py",
+      "line_start": 22,
+      "line_end": 23,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "UnavailablePageRaises",
+      "reason": "Page availability is represented by membership in D0.ZoomState.listPages for an authenticated account."
+    },
+    {
+      "description": "The listing uses the portal's default upcoming date range.",
+      "source": "verbs/zoom_us/list_meetings/zoom_list_meetings.py",
+      "line_start": 18,
+      "line_end": 21,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "D0 preserves dateRange and listPages but has no portal default-range or upcoming-time relation to establish their origin."
+    },
+    {
+      "description": "Each recurring occurrence has its own occurrence-specific URL.",
+      "source": "verbs/zoom_us/list_meetings/zoom_list_meetings.py",
+      "line_start": 21,
+      "line_end": 23,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "D0.MeetingUrl contains only meetingId and RowsWellFormed fixes each row URL to MeetingUrl(meetingId), so distinct URLs for repeated IDs cannot be expressed."
+    },
+    {
+      "description": "Displayed dates and times retain the portal's display timezone.",
+      "source": "verbs/zoom_us/list_meetings/zoom_list_meetings.py",
+      "line_start": 21,
+      "line_end": 23,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "D0 preserves dateText and timeText verbatim but carries no display timezone or relation between those strings and a timezone."
+    },
+    {
+      "description": "No modeled disclosure effect occurs while listing.",
+      "source": "verbs/zoom_us/list_meetings/zoom_list_meetings.py",
+      "line_start": 24,
+      "line_end": 24,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Inherited from D0.list_meetings via NoDisclosure; this is a helper security constraint, not an additional description promise."
+    }
+  ],
+  "assumptions": [
+    "D0.ZoomState.listPages is the authenticated portal's available-page snapshot for the default date range.",
+    "D0.ListReturned(ListData(...)) denotes successful listing; ListLogin and ListRejected are non-success outcomes.",
+    "D0.ZoomState.account identifies the account whose listing is returned; equality of before and after preserves that identity."
+  ],
+  "unresolved": [
+    "Default-upcoming range semantics are not represented beyond D0.dateRange and listPages.",
+    "Occurrence-specific URL identity conflicts with D0.MeetingUrl's meeting-ID-only model.",
+    "Portal display timezone is not modeled, although display strings are preserved."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

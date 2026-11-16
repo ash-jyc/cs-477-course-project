@@ -1,0 +1,171 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/maps_google_com/directions/google_maps_directions.py",
+  "source_sha256": "99fbcf4212493e1ed5c9e5cccd405f97c8bb49db17ce4d9f2c2399a1dbe76aae",
+  "specification_sha256": {
+    "verbs/google_com/maps_google_com/directions/google_maps_directions.py": "99fbcf4212493e1ed5c9e5cccd405f97c8bb49db17ce4d9f2c2399a1dbe76aae",
+    "verbs/google_com/maps_google_com/directions/ParameterizedDescription.txt": "29b57029623ad26176b9d7c44950ad7a3ec66a1bcf84a24dcc32089d69b16ebb"
+  },
+  "entry": "get_google_maps_driving_directions",
+  "module": "Contract_google_maps_directions_082fbc13",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "5df84e79066a9e30e643bee0e60ae92c1b07048ff2651912b510c9a08e98e03f",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 14 verified, 0 errors\n",
+  "contract_sha256": "20aa5345ae8c79b94dd3f530e21d7698cba206825bea1013405b3cbb1e83aa57",
+  "obligations": [
+    {
+      "description": "Inputs are location strings and a requested route count.",
+      "source": "verbs/google_com/maps_google_com/directions/google_maps_directions.py",
+      "line_start": 35,
+      "line_end": 40,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Request",
+      "reason": ""
+    },
+    {
+      "description": "The supplied page is the navigation target; other modeled page views retain their identities and contents, including on failure.",
+      "source": "verbs/google_com/maps_google_com/directions/google_maps_directions.py",
+      "line_start": 234,
+      "line_end": 256,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Requires, PageFrame, Contract",
+      "reason": "The frame covers modeled page views only, not browser storage or Google's service state."
+    },
+    {
+      "description": "Nonpositive max_routes raises a value error before navigation.",
+      "source": "verbs/google_com/maps_google_com/directions/google_maps_directions.py",
+      "line_start": 252,
+      "line_end": 256,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "InvalidMaxRoutes abstracts the raised exception."
+    },
+    {
+      "description": "A successful lookup requests the supplied endpoints through the Maps directions deep link with api=1 and driving mode.",
+      "source": "verbs/google_com/maps_google_com/directions/ParameterizedDescription.txt",
+      "line_start": 46,
+      "line_end": 49,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Effect, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Return at most max_routes options, in displayed panel order, starting at the top.",
+      "source": "verbs/google_com/maps_google_com/directions/ParameterizedDescription.txt",
+      "line_start": 11,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Successful, RouteMatches",
+      "reason": ""
+    },
+    {
+      "description": "Each returned route carries the corresponding name, total distance text, and estimated travel time text.",
+      "source": "verbs/google_com/maps_google_com/directions/ParameterizedDescription.txt",
+      "line_start": 1,
+      "line_end": 3,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "DrivingRoute, RouteMatches",
+      "reason": ""
+    },
+    {
+      "description": "Optional route notes are copied verbatim from the corresponding displayed card.",
+      "source": "verbs/google_com/maps_google_com/directions/ParameterizedDescription.txt",
+      "line_start": 28,
+      "line_end": 31,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "RouteMatches",
+      "reason": ""
+    },
+    {
+      "description": "Miles distances expose a numeric miles value; other units retain text without numeric conversion.",
+      "source": "verbs/google_com/maps_google_com/directions/ParameterizedDescription.txt",
+      "line_start": 32,
+      "line_end": 37,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Distance, DistanceText, ParsedMiles, RouteMatches",
+      "reason": "Distance variants classify observed text; lexical parsing is outside this abstract model."
+    },
+    {
+      "description": "The source converts ft, km, and m to miles, contrary to the described None result for non-mile units.",
+      "source": "verbs/google_com/maps_google_com/directions/google_maps_directions.py",
+      "line_start": 121,
+      "line_end": 130,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The contract follows the description; source and description disagree for non-mile units."
+    },
+    {
+      "description": "Hours and minutes yield total minutes; day-level durations retain text and have no numeric minutes.",
+      "source": "verbs/google_com/maps_google_com/directions/ParameterizedDescription.txt",
+      "line_start": 38,
+      "line_end": 42,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "TravelTime, TimeText, ParsedMinutes, RouteMatches",
+      "reason": ""
+    },
+    {
+      "description": "Return requested endpoint strings and the endpoint names observed after Google Maps resolves them.",
+      "source": "verbs/google_com/maps_google_com/directions/ParameterizedDescription.txt",
+      "line_start": 43,
+      "line_end": 45,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Successful",
+      "reason": ""
+    },
+    {
+      "description": "The result mode is driving; other travel modes are outside this verb.",
+      "source": "verbs/google_com/maps_google_com/directions/ParameterizedDescription.txt",
+      "line_start": 24,
+      "line_end": 27,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Effect, Successful, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Travel estimates reflect current traffic and Google orders routes fastest first.",
+      "source": "verbs/google_com/maps_google_com/directions/ParameterizedDescription.txt",
+      "line_start": 11,
+      "line_end": 13,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source reads displayed cards but provides no traffic timestamp or independent evidence of Google's ordering; the contract preserves observed panel order."
+    }
+  ],
+  "assumptions": [
+    "PageView represents the directions panel observed after navigation, with cards in displayed order.",
+    "TravelTime and Distance variants classify observed text semantically; the contract does not reproduce DOM extraction or lexical parsing.",
+    "LookupError represents an exception during lookup, not a returned Python result; navigation may or may not have occurred."
+  ],
+  "unresolved": [
+    "Non-mile unit behavior conflicts: the description requires None, while source converts ft, km, and m.",
+    "Current-traffic provenance and fastest-first ordering cannot be established from the supplied source.",
+    "Browser storage, network effects, and cross-tab behavior are outside the modeled page frame."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

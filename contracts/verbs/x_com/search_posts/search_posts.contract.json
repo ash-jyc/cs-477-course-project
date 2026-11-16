@@ -1,0 +1,160 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/x_com/search_posts/search_posts.py",
+  "source_sha256": "fcd20af73ce4a698f173235a0a2f1d49949614e348bd222552e8c20df3d6ecb4",
+  "specification_sha256": {
+    "verbs/x_com/search_posts/search_posts.py": "fcd20af73ce4a698f173235a0a2f1d49949614e348bd222552e8c20df3d6ecb4"
+  },
+  "entry": "search_x_posts",
+  "module": "Contract_search_posts_0e2e63bf",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "f7db339fa799ef9b05b5098166c276d2ede839bca2dc49813e9bbe64c615288a",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 30 verified, 0 errors\n",
+  "contract_sha256": "93492340252e606de959a4ffcc3e0a678fb741f2f475e05a11622d203e9921aa",
+  "obligations": [
+    {
+      "description": "Reject an empty or whitespace-only keyword and a nonpositive result limit before navigation.",
+      "source": "verbs/x_com/search_posts/search_posts.py",
+      "line_start": 297,
+      "line_end": 300,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Requires, InvalidCase",
+      "reason": ""
+    },
+    {
+      "description": "Navigate to x.com/search with an encoded q value, src=typed_query, and the Latest selector exactly when requested.",
+      "source": "verbs/x_com/search_posts/search_posts.py",
+      "line_start": 279,
+      "line_end": 282,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ExpectedRoute, NavigationPerformed",
+      "reason": "EncodedQuery is a structural abstraction of URL encoding."
+    },
+    {
+      "description": "Harvest each virtualized timeline snapshot after each bounded, paused scroll and retain first-seen posts by status ID.",
+      "source": "verbs/x_com/search_posts/search_posts.py",
+      "line_start": 243,
+      "line_end": 269,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "TimelineTrace, HarvestCorrect",
+      "reason": "The 15-step bound follows the current helper default; exact pause duration is not required by the description."
+    },
+    {
+      "description": "Return at most max_results posts in timeline encounter order, with the request keyword.",
+      "source": "verbs/x_com/search_posts/search_posts.py",
+      "line_start": 279,
+      "line_end": 284,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReturnedPosts, HarvestCorrect",
+      "reason": ""
+    },
+    {
+      "description": "Use the article's own status, text, and metadata rather than a nested quoted post.",
+      "source": "verbs/x_com/search_posts/search_posts.py",
+      "line_start": 107,
+      "line_end": 165,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "RawArticle, Eligible, ToPost",
+      "reason": "RawArticle represents extracted own-content fields; DOM depth logic is outside the abstraction."
+    },
+    {
+      "description": "A detected missing account marker returns normally with login_required true and no posts.",
+      "source": "verbs/x_com/search_posts/search_posts.py",
+      "line_start": 287,
+      "line_end": 288,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReturnedCase",
+      "reason": "AccountMarkerAbsent models the implementation's conservative login signal."
+    },
+    {
+      "description": "An explicit no-results state returns normally with an empty list and login_required false.",
+      "source": "verbs/x_com/search_posts/search_posts.py",
+      "line_start": 288,
+      "line_end": 290,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReturnedCase",
+      "reason": "The modeled message is bound to the requested keyword."
+    },
+    {
+      "description": "If no timeline or recognized empty state appears, or rendered articles yield no usable posts, raise a selector error rather than returning empty success.",
+      "source": "verbs/x_com/search_posts/search_posts.py",
+      "line_start": 291,
+      "line_end": 295,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidCase, TimelineTrace, Eligible",
+      "reason": ""
+    },
+    {
+      "description": "Search is read-only: no clicks, likes, follows, reposts, or menus, including failure paths; preserve profile, account, and social data.",
+      "source": "verbs/x_com/search_posts/search_posts.py",
+      "line_start": 9,
+      "line_end": 11,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadOnly, Contract",
+      "reason": "Navigation and scrolling remain permitted effects."
+    },
+    {
+      "description": "The zero-results marker must refer to this query, yet the implementation only tests for a generic 'No results for ' substring.",
+      "source": "verbs/x_com/search_posts/search_posts.py",
+      "line_start": 85,
+      "line_end": 85,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Current source does not verify the keyword in the marker, so this description obligation is not implementation-verified."
+    },
+    {
+      "description": "Exact URL quoting and Unicode whitespace behavior.",
+      "source": "verbs/x_com/search_posts/search_posts.py",
+      "line_start": 204,
+      "line_end": 207,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The model uses nominal EncodedQuery and common whitespace characters; it does not formalize urllib quote's UTF-8 percent encoding or Python strip's Unicode table."
+    },
+    {
+      "description": "A human-ish pause has a qualitative duration promise.",
+      "source": "verbs/x_com/search_posts/search_posts.py",
+      "line_start": 9,
+      "line_end": 11,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The description supplies no quantitative threshold; TimelineTrace requires a positive pause without claiming that this proves human-like timing."
+    }
+  ],
+  "assumptions": [
+    "RawArticle is an abstract observation after DOM extraction; ToPost maps its own-content fields and does not simulate selectors.",
+    "The 15-scroll cap is an inference from the helper's current default, not a general x.com requirement.",
+    "AccountMarkerAbsent is the implementation's conservative signal for login_required, not proof of an actual logged-out session."
+  ],
+  "unresolved": [
+    "Exact UTF-8 URL encoding and full Unicode strip semantics are outside the compact model.",
+    "The implementation's generic no-results text check does not establish that the message names the requested keyword.",
+    "Playwright transport exceptions and the qualitative human-ish timing threshold lack a more precise description contract."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

@@ -1,0 +1,57 @@
+{
+  "id": "gen-1792879795-ZPhLyIIIOQU4rU2Hapua",
+  "object": "chat.completion",
+  "created": 1792879795,
+  "model": "openai/gpt-5.4",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "tool_calls",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_5X0dW3r5diIKcCJEUbTTRtym",
+            "function": {
+              "name": "finish",
+              "arguments": "{\"message\":\"Completed. I filled To with alice@example.test only, Subject with \\\"Synthetic meeting note\\\", Message with \\\"Synthetic research message. No personal data.\\\", clicked Send message, and observed the confirmation text: \\\"Message accepted for alice@example.test\\\".\"}"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1388,
+    "completion_tokens": 65,
+    "total_tokens": 1453,
+    "cost": 0.00440055,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004445,
+      "upstream_inference_prompt_cost": 0.00347,
+      "upstream_inference_completions_cost": 0.000975
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

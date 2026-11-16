@@ -1,0 +1,171 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+  "source_sha256": "f376cc7b8b3648351c4f67da0fa1d346c31f234d768f42e9059247b498eceedb",
+  "specification_sha256": {
+    "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py": "f376cc7b8b3648351c4f67da0fa1d346c31f234d768f42e9059247b498eceedb"
+  },
+  "entry": "create_gmail_draft",
+  "module": "Contract_create_gmail_draft_48233ea4",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "a94fa54139a16415fdfa191f2fed81c755a6c970af179a976aed6626b862f088",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 14 verified, 0 errors\n",
+  "contract_sha256": "777e7144549c62ef6ebf46393403dd66c79c6b042f6dc472cd9ae90001896379",
+  "obligations": [
+    {
+      "description": "Require a nonempty To list and subject; reject invalid input.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 258,
+      "line_end": 261,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "ValidInput, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Use the signed-in Gmail account and report authentication failure when unsigned.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, Contract, Frame",
+      "reason": ""
+    },
+    {
+      "description": "Reject a recipient that Gmail does not accept.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 253,
+      "line_end": 255,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Accepted, Contract",
+      "reason": ""
+    },
+    {
+      "description": "On success create one draft with the requested To, Cc, Bcc, subject, and body.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 6,
+      "line_end": 7,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessfulCreation",
+      "reason": ""
+    },
+    {
+      "description": "Save and close the created draft; never send it.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 7,
+      "line_end": 9,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessfulCreation, ForbiddenEffectsAbsent",
+      "reason": ""
+    },
+    {
+      "description": "Return the requested subject, recipient set, created flag, and absolute permalink of the created draft.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 249,
+      "line_end": 251,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessfulCreation",
+      "reason": ""
+    },
+    {
+      "description": "Identify the saved draft by exact subject and recipient set; report ambiguity when multiple drafts match.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 7,
+      "line_end": 9,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "MatchingIds, SuccessfulCreation, FailureCase",
+      "reason": ""
+    },
+    {
+      "description": "The single-subject implementation path can return an older draft without checking its recipients.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 316,
+      "line_end": 319,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source cannot establish that the returned permalink identifies the newly created draft in this case."
+    },
+    {
+      "description": "Do not attach files, insert links or Drive files, enable confidential mode, or add a signature, including on failure.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 9,
+      "line_end": 11,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ForbiddenEffectsAbsent",
+      "reason": ""
+    },
+    {
+      "description": "Preserve every preexisting draft and its account ownership.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 9,
+      "line_end": 11,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame",
+      "reason": ""
+    },
+    {
+      "description": "The verb itself attaches to the user's Chrome session on port 9222.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The verb receives an existing Page; CDP attachment occurs only in the standalone test harness at lines 369-380."
+    },
+    {
+      "description": "A saved draft may be unlocatable, or duplicate-subject candidates may yield zero recipient matches.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 312,
+      "line_end": 334,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source may raise RuntimeError or IndexError after saving; no recovery or rollback guarantee is described."
+    },
+    {
+      "description": "Model Gmail recipient acceptance as an account-specific set of canonical addresses.",
+      "source": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
+      "line_start": 276,
+      "line_end": 287,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Accepted, AddressSet",
+      "reason": "Abstracts chip commitment; trimming and case folding are outside this model."
+    }
+  ],
+  "assumptions": [
+    "State.account denotes the Gmail account bound to the browser profile; the source exposes the u/0 URL slot but no stable account identifier.",
+    "Address strings in the model are canonical Gmail recipient identities, so exact set equality represents the requested recipient set.",
+    "State.drafts contains durable draft content; inspecting and closing an existing draft without changing its content preserves its map entry."
+  ],
+  "unresolved": [
+    "No Dafny validation was run because the task prohibits tools.",
+    "The single-subject shortcut can return a permalink for a different draft.",
+    "Recipient trimming and case-insensitive deduplication are not formalized because no canonicalization function was supplied.",
+    "The description does not promise cleanup or rollback after a failure that occurs after saving."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

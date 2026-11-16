@@ -1,0 +1,161 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/overleaf_com/rename_entity/rename_overleaf_entity.py",
+  "source_sha256": "623d9e7ae08970e31aff3fa41c1db1507064c5fda2cd9e8bb58a671d39804ed8",
+  "specification_sha256": {
+    "verbs/overleaf_com/rename_entity/rename_overleaf_entity.py": "623d9e7ae08970e31aff3fa41c1db1507064c5fda2cd9e8bb58a671d39804ed8",
+    "verbs/overleaf_com/rename_entity/ParameterizedDescription.txt": "2ab20f5ec4d931883e68faa6d44471add1d1314c41a50685e71058021627e89e"
+  },
+  "entry": "rename_overleaf_entity",
+  "module": "Contract_rename_overleaf_entity_461ea7ec",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "10c7ae2b61f3c799a02d7a02ebd0a3e4e090a033a858a72b3e0972c95d7aaf1a",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 31 verified, 0 errors\n",
+  "contract_sha256": "e6bb9af0c99d567f09ecbdbbc4fc8cece3b9941b5e366fca9ecff89d16178c8c",
+  "obligations": [
+    {
+      "description": "Resolve the project by exact visible name and distinguish zero from multiple matches.",
+      "source": "verbs/overleaf_com/rename_entity/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ProjectMatches, ProjectCase",
+      "reason": ""
+    },
+    {
+      "description": "Abort on a login redirect.",
+      "source": "verbs/overleaf_com/rename_entity/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Resolve the root-relative path to one entry, distinguishing missing and ambiguous entries.",
+      "source": "verbs/overleaf_com/rename_entity/ParameterizedDescription.txt",
+      "line_start": 26,
+      "line_end": 27,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EntryPath, EntryMatches, EntryCase",
+      "reason": ""
+    },
+    {
+      "description": "Reject an empty new name or path separators; the source also rejects an empty entity path.",
+      "source": "verbs/overleaf_com/rename_entity/rename_overleaf_entity.py",
+      "line_start": 243,
+      "line_end": 253,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "ValidLeaf, ValidRequest, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Return renamed=false without a persistent action if the leaf already has the requested name.",
+      "source": "verbs/overleaf_com/rename_entity/ParameterizedDescription.txt",
+      "line_start": 28,
+      "line_end": 29,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EntryCase, NoChange",
+      "reason": ""
+    },
+    {
+      "description": "Reject a sibling with the requested leaf name.",
+      "source": "verbs/overleaf_com/rename_entity/ParameterizedDescription.txt",
+      "line_start": 30,
+      "line_end": 32,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SiblingCollision, EntryCase",
+      "reason": ""
+    },
+    {
+      "description": "Rename only the selected entry under its original parent, preserving other entries, content, settings, and account data.",
+      "source": "verbs/overleaf_com/rename_entity/ParameterizedDescription.txt",
+      "line_start": 38,
+      "line_end": 42,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "RenameState, RenameAttempt",
+      "reason": ""
+    },
+    {
+      "description": "Return the new path and observed file ID of the affected entry after success.",
+      "source": "verbs/overleaf_com/rename_entity/ParameterizedDescription.txt",
+      "line_start": 38,
+      "line_end": 46,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "RenameAttempt, RenameState",
+      "reason": ""
+    },
+    {
+      "description": "Exclude move, delete, upload, download, content edit, project rename, settings change, and browser-close effects, including on failure.",
+      "source": "verbs/overleaf_com/rename_entity/ParameterizedDescription.txt",
+      "line_start": 41,
+      "line_end": 50,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AllowedEffects, NoChange, RenameAttempt",
+      "reason": ""
+    },
+    {
+      "description": "A verification timeout can occur after a rename was committed.",
+      "source": "verbs/overleaf_com/rename_entity/rename_overleaf_entity.py",
+      "line_start": 293,
+      "line_end": 310,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "RenameAttempt",
+      "reason": "Failure permits no committed write or the intended rename."
+    },
+    {
+      "description": "Select the row, open its menu, commit inline, expand folders, and poll the DOM.",
+      "source": "verbs/overleaf_com/rename_entity/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 39,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Persistent-state and effect abstractions do not establish browser interaction order, DOM completeness, or polling."
+    },
+    {
+      "description": "Trim new_name and normalize entity_path before lookup.",
+      "source": "verbs/overleaf_com/rename_entity/rename_overleaf_entity.py",
+      "line_start": 243,
+      "line_end": 253,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The description does not promise these normalization rules; the model uses canonical values."
+    }
+  ],
+  "assumptions": [
+    "State represents the observed project set and complete file tree after UI loading.",
+    "Entry keys are stable domain identities, distinct from observed file IDs.",
+    "Invalid input is checked before authentication and project lookup, following source branch order."
+  ],
+  "unresolved": [
+    "Browser readiness, DOM expansion, menu interaction, and polling are outside this persistent-state contract.",
+    "Whitespace trimming and backslash normalization lack a corresponding description promise.",
+    "Verification failure leaves commit status uncertain; only no write or the intended rename is permitted."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

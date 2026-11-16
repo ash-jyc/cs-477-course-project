@@ -1,0 +1,8 @@
+{
+  "name": "delete_item",
+  "arguments": {
+    "path": "/note.txt"
+  },
+  "call_id": "codex-step-02",
+  "source": "Native Codex structured final response; raw CLI JSONL retained"
+}

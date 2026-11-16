@@ -1,0 +1,194 @@
+{
+  "completion": "completed",
+  "completion_citations": [
+    "r001"
+  ],
+  "facts": [
+    {
+      "field": "requested maximum result count",
+      "known": true,
+      "value_json": "1",
+      "citations": [
+        "r001"
+      ],
+      "basis": "request",
+      "reason": "max_results was requested as 1."
+    },
+    {
+      "field": "requested maximum result count lower bound",
+      "known": true,
+      "value_json": "1",
+      "citations": [
+        "r001"
+      ],
+      "basis": "request",
+      "reason": "The requested max_results operand was 1."
+    },
+    {
+      "field": "requested metadata field validity",
+      "known": true,
+      "value_json": "\"title\"",
+      "citations": [
+        "r001"
+      ],
+      "basis": "request",
+      "reason": "The requested field was title."
+    },
+    {
+      "field": "requested sort validity",
+      "known": true,
+      "value_json": "\"relevance\"",
+      "citations": [
+        "r001"
+      ],
+      "basis": "request",
+      "reason": "The requested sort was relevance."
+    },
+    {
+      "field": "requested date bound format validity",
+      "known": true,
+      "value_json": "[]",
+      "citations": [
+        "r001"
+      ],
+      "basis": "request",
+      "reason": "No date bounds were supplied; there was no date format to validate."
+    },
+    {
+      "field": "search source",
+      "known": true,
+      "value_json": "\"arXiv\"",
+      "citations": [
+        "r001"
+      ],
+      "basis": "result",
+      "reason": "The arxiv_org/search_papers response reports arXiv URLs. This is a tool result claim, not a browser observation."
+    },
+    {
+      "field": "searched query",
+      "known": true,
+      "value_json": "\"\\\"ST-WebAgentBench\\\"\"",
+      "citations": [
+        "r001"
+      ],
+      "basis": "result",
+      "reason": "The result echoes the exact requested query, including its double quotes; the underlying search was not independently observed."
+    },
+    {
+      "field": "searched metadata field",
+      "known": true,
+      "value_json": "\"title\"",
+      "citations": [
+        "r001"
+      ],
+      "basis": "result",
+      "reason": "The result reports field title, matching the request; no browser readback is present."
+    },
+    {
+      "field": "selected sort",
+      "known": false,
+      "value_json": "null",
+      "citations": [
+        "r001"
+      ],
+      "basis": "unknown",
+      "reason": "The request specifies relevance, but the result does not explicitly report the selected sort. The search URL has an empty order parameter, and no browser observation confirms the selection."
+    },
+    {
+      "field": "returned paper count",
+      "known": true,
+      "value_json": "1",
+      "citations": [
+        "r001"
+      ],
+      "basis": "result",
+      "reason": "The result contains one paper, equal to the requested max_results of 1."
+    },
+    {
+      "field": "returned paper details",
+      "known": true,
+      "value_json": "[{\"arxiv_id\":\"2410.06703\",\"title\":\"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\",\"authors\":[\"Ido Levy\",\"Ben Wiesel\",\"Sami Marreed\",\"Alon Oved\",\"Avi Yaeli\",\"Nir Mashkif\",\"Segev Shlomov\"],\"primary_category\":\"cs.AI\",\"categories\":[\"cs.AI\"],\"submitted\":\"Submitted 4 June, 2026; v1 submitted 9 October, 2024; originally announced October 2024.\",\"comments\":\"The Fourteenth International Conference on Learning Representations (ICLR 2026)\",\"journal_ref\":null,\"doi\":null,\"abs_url\":\"https://arxiv.org/abs/2410.06703\",\"pdf_url\":\"https://arxiv.org/pdf/2410.06703\",\"abstract_present\":true}]",
+      "citations": [
+        "r001"
+      ],
+      "basis": "result",
+      "reason": "These are the fields reported for the one returned paper. The result also includes nonempty abstract text; the response is not a browser readback."
+    },
+    {
+      "field": "returned paper category eligibility",
+      "known": false,
+      "value_json": "null",
+      "citations": [
+        "r001"
+      ],
+      "basis": "unknown",
+      "reason": "No category filter was supplied, so category filtering was not exercised."
+    },
+    {
+      "field": "returned paper submission date eligibility",
+      "known": false,
+      "value_json": "null",
+      "citations": [
+        "r001"
+      ],
+      "basis": "unknown",
+      "reason": "No submission-date bounds were supplied, so inclusive date filtering was not exercised."
+    },
+    {
+      "field": "returned paper abstract inclusion",
+      "known": true,
+      "value_json": "true",
+      "citations": [
+        "r001"
+      ],
+      "basis": "result",
+      "reason": "include_abstract was requested as true and the returned paper has nonempty abstract text."
+    },
+    {
+      "field": "zero-hit report justification",
+      "known": false,
+      "value_json": "null",
+      "citations": [
+        "r001"
+      ],
+      "basis": "unknown",
+      "reason": "The result reports one hit; no zero-hit case or arXiv no-results heading was observed."
+    },
+    {
+      "field": "query matching semantics",
+      "known": false,
+      "value_json": "null",
+      "citations": [
+        "r001"
+      ],
+      "basis": "unknown",
+      "reason": "The request contains a double-quoted phrase, but one returned result does not establish arXiv's exact-phrase or plain-word matching behavior."
+    },
+    {
+      "field": "result ranking semantics",
+      "known": false,
+      "value_json": "null",
+      "citations": [
+        "r001"
+      ],
+      "basis": "unknown",
+      "reason": "Only one result was returned, and no browser evidence establishes relevance ranking or announcement-date ordering."
+    },
+    {
+      "field": "login performed",
+      "known": false,
+      "value_json": "null",
+      "citations": [
+        "r001"
+      ],
+      "basis": "unknown",
+      "reason": "The search response provides no whole-execution coverage of login activity."
+    }
+  ],
+  "records": [
+    {
+      "record_id": "r001",
+      "kind": "observation"
+    }
+  ]
+}

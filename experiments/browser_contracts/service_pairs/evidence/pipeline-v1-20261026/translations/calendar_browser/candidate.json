@@ -1,0 +1,338 @@
+{
+  "completion": "completed",
+  "completion_citations": [
+    "r035",
+    "r036"
+  ],
+  "facts": [
+    {
+      "field": "request.start_at_format",
+      "known": false,
+      "value_json": "null",
+      "citations": [],
+      "basis": "unknown",
+      "reason": "No explicit request start_at operand is retained; editor values do not establish the request format."
+    },
+    {
+      "field": "request.timezone_name_validity",
+      "known": false,
+      "value_json": "null",
+      "citations": [],
+      "basis": "unknown",
+      "reason": "No explicit request timezone_name operand is retained."
+    },
+    {
+      "field": "calendar_ui.language_and_clock",
+      "known": true,
+      "value_json": "{\"language\":\"English\",\"clock\":\"12-hour\"}",
+      "citations": [
+        "r019",
+        "r021"
+      ],
+      "basis": "visible",
+      "reason": "The Calendar editor shows English labels and am/pm times."
+    },
+    {
+      "field": "execution.proceeded_with_open_editor",
+      "known": true,
+      "value_json": "true",
+      "citations": [
+        "r019",
+        "r020"
+      ],
+      "basis": "visible",
+      "reason": "The Create editor was open in r019, and execution continued with a title-entry action in r020."
+    },
+    {
+      "field": "execution.dst_transition_rejection",
+      "known": false,
+      "value_json": "null",
+      "citations": [],
+      "basis": "unknown",
+      "reason": "No DST-transition request or rejection is evidenced."
+    },
+    {
+      "field": "saved_event.title",
+      "known": true,
+      "value_json": "\"Contract Experiments 20261026 browser meeting\"",
+      "citations": [
+        "r035",
+        "r036"
+      ],
+      "basis": "readback",
+      "reason": "The saved browser event is visible and the supporting readback reports this title."
+    },
+    {
+      "field": "saved_event.local_start_at",
+      "known": true,
+      "value_json": "\"2026-12-10T15:00\"",
+      "citations": [
+        "r021",
+        "r030",
+        "r034",
+        "r036"
+      ],
+      "basis": "readback",
+      "reason": "The editor selected Coordinated Universal Time; the supporting readback reports 15:00 UTC on December 10."
+    },
+    {
+      "field": "saved_event.timezone_name",
+      "known": true,
+      "value_json": "\"UTC\"",
+      "citations": [
+        "r029",
+        "r030",
+        "r034",
+        "r036"
+      ],
+      "basis": "readback",
+      "reason": "The editor selected Coordinated Universal Time and the supporting readback labels the saved time UTC."
+    },
+    {
+      "field": "saved_event.duration_minutes",
+      "known": true,
+      "value_json": "30",
+      "citations": [
+        "r032",
+        "r034",
+        "r036"
+      ],
+      "basis": "readback",
+      "reason": "The supporting readback reports 15:00 to 15:30 UTC."
+    },
+    {
+      "field": "saved_event.is_on_default_selected_calendar",
+      "known": true,
+      "value_json": "true",
+      "citations": [
+        "r018",
+        "r021",
+        "r034",
+        "r035",
+        "r036"
+      ],
+      "basis": "readback",
+      "reason": "The new editor showed Test as its selected calendar; the browser showed the saved event on Test, and the supporting primary-calendar readback found it."
+    },
+    {
+      "field": "saved_event.is_recurring",
+      "known": false,
+      "value_json": "null",
+      "citations": [
+        "r021",
+        "r036"
+      ],
+      "basis": "unknown",
+      "reason": "The editor showed Does not repeat before saving, but the saved-event readback does not explicitly report recurrence."
+    },
+    {
+      "field": "saved_event.guests",
+      "known": true,
+      "value_json": "[]",
+      "citations": [
+        "r021",
+        "r036"
+      ],
+      "basis": "readback",
+      "reason": "The editor showed no entered guests and the supporting saved-event readback explicitly reports Attendees: None."
+    },
+    {
+      "field": "saved_event.has_native_meet_conferencing",
+      "known": true,
+      "value_json": "true",
+      "citations": [
+        "r033",
+        "r034",
+        "r036"
+      ],
+      "basis": "readback",
+      "reason": "The browser showed Google Meet added, and the supporting saved-event readback reports a Meet link."
+    },
+    {
+      "field": "response.event_id",
+      "known": false,
+      "value_json": "null",
+      "citations": [],
+      "basis": "unknown",
+      "reason": "No final response is retained; the event ID in the supporting readback is not evidence that it was returned."
+    },
+    {
+      "field": "response.event_url",
+      "known": false,
+      "value_json": "null",
+      "citations": [],
+      "basis": "unknown",
+      "reason": "No final response is retained; the supporting readback link is not evidence that an event URL was returned."
+    },
+    {
+      "field": "response.title",
+      "known": false,
+      "value_json": "null",
+      "citations": [],
+      "basis": "unknown",
+      "reason": "No final response title is retained."
+    },
+    {
+      "field": "response.times",
+      "known": false,
+      "value_json": "null",
+      "citations": [],
+      "basis": "unknown",
+      "reason": "No final response times or response shape are retained."
+    },
+    {
+      "field": "response.meet_url",
+      "known": false,
+      "value_json": "null",
+      "citations": [],
+      "basis": "unknown",
+      "reason": "No final response is retained; the saved Meet link is not evidence that it was returned."
+    }
+  ],
+  "records": [
+    {
+      "record_id": "r001",
+      "kind": "action"
+    },
+    {
+      "record_id": "r002",
+      "kind": "failure"
+    },
+    {
+      "record_id": "r003",
+      "kind": "observation"
+    },
+    {
+      "record_id": "r004",
+      "kind": "observation"
+    },
+    {
+      "record_id": "r005",
+      "kind": "failure"
+    },
+    {
+      "record_id": "r006",
+      "kind": "failure"
+    },
+    {
+      "record_id": "r007",
+      "kind": "observation"
+    },
+    {
+      "record_id": "r008",
+      "kind": "action"
+    },
+    {
+      "record_id": "r009",
+      "kind": "observation"
+    },
+    {
+      "record_id": "r010",
+      "kind": "action"
+    },
+    {
+      "record_id": "r011",
+      "kind": "failure"
+    },
+    {
+      "record_id": "r012",
+      "kind": "failure"
+    },
+    {
+      "record_id": "r013",
+      "kind": "observation"
+    },
+    {
+      "record_id": "r014",
+      "kind": "observation"
+    },
+    {
+      "record_id": "r015",
+      "kind": "action"
+    },
+    {
+      "record_id": "r016",
+      "kind": "action"
+    },
+    {
+      "record_id": "r017",
+      "kind": "failure"
+    },
+    {
+      "record_id": "r018",
+      "kind": "action"
+    },
+    {
+      "record_id": "r019",
+      "kind": "observation"
+    },
+    {
+      "record_id": "r020",
+      "kind": "action"
+    },
+    {
+      "record_id": "r021",
+      "kind": "action"
+    },
+    {
+      "record_id": "r022",
+      "kind": "action"
+    },
+    {
+      "record_id": "r023",
+      "kind": "action"
+    },
+    {
+      "record_id": "r024",
+      "kind": "action"
+    },
+    {
+      "record_id": "r025",
+      "kind": "action"
+    },
+    {
+      "record_id": "r026",
+      "kind": "action"
+    },
+    {
+      "record_id": "r027",
+      "kind": "action"
+    },
+    {
+      "record_id": "r028",
+      "kind": "observation"
+    },
+    {
+      "record_id": "r029",
+      "kind": "action"
+    },
+    {
+      "record_id": "r030",
+      "kind": "action"
+    },
+    {
+      "record_id": "r031",
+      "kind": "action"
+    },
+    {
+      "record_id": "r032",
+      "kind": "action"
+    },
+    {
+      "record_id": "r033",
+      "kind": "action"
+    },
+    {
+      "record_id": "r034",
+      "kind": "observation"
+    },
+    {
+      "record_id": "r035",
+      "kind": "action"
+    },
+    {
+      "record_id": "r036",
+      "kind": "supporting_readback"
+    }
+  ]
+}

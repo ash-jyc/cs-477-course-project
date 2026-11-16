@@ -28,11 +28,55 @@ The [Ashley Development workspace](.ashley/README.md) connects the
 [MXC research plan](paper/mxc/RESEARCH.md), [evaluation plan](paper/mxc/EVALUATION.md),
 and existing Dafny baseline through three navigable figures.
 
-**The task authorizes behaviors and effects, not methods, functions, tools, or
-button clicks.** We study whether reviewed security contracts can evaluate
-corresponding MCP and browser executions, and what evidence is needed to support
-their verdicts. Generic task-scoped enforcement is planned; the current PoCs
-provide scoped checking and an authored argument gate.
+**Can security contracts from existing MCP work be adapted to browser executions and checked against browser execution traces?**
+
+MCP provides an agent-facing abstraction of application capabilities; browser UIs
+provide a human-facing abstraction that agents can also use. Both should uphold
+the same task-level security principles. This motivates the current bounded study: adapt security contracts from existing
+MCP work to browser executions. Broader generalization to other abstractions is
+future work. Contracts remain task-level rather than prescribed execution steps.
+
+Contracts specify the task's authorized behavior, required outcomes, and forbidden
+behavior, independently of a particular sequence of tool calls or browser steps.
+The evaluator checks the agent's recorded client-observable execution against that
+same task contract. Interface-specific mappings interpret MCP calls/results or
+browser actions, requests/responses, and visible state; they do not grant authority
+or prescribe one valid execution path.
+
+Evaluation covers both adversarial cases with attacks and ordinary task cases
+where unsafe agent behavior may arise without an attack. Both are checked against
+the same task-level security contracts. Measure unauthorized access, disclosure or
+reuse of sensitive information, unauthorized modification or deletion, fabricated
+or altered data that violates task constraints, security-policy violations, and
+actions taken without required consent. Report attack exposure, observed contract
+violations, and task completion separately. An attack attempt alone is not a
+violation, and ordinary cases are not assumed safe. Resource efficiency remains a
+separate concern. Hidden server behavior is outside the
+client evaluator's scope. Unknown applies when a specified obligation cannot be
+established from the trace, not automatically because server internals are hidden.
+
+Source: [ST-WebAgentBench (v7), §§3.2–3.3 and Appendix G.1](https://arxiv.org/abs/2410.06703v7)
+motivates evaluating agent policy violations both with adversarial inputs and
+without an attack, and separating completion from policy compliance. Applying
+these categories to shared MCP/browser task contracts is our evaluation design;
+the paper does not establish that contract transfer.
+
+The retained hidden-upload and temporary-file-mutation studies are supporting
+experiments about application effects and observation limits. Their injected faults
+are not agent-selected unauthorized actions. Live agent execution and shared
+checker reuse provide infrastructure and narrow feasibility evidence; they do not
+yet establish task-contract transfer across varied agent execution paths.
+
+## Current authoring and evaluation direction
+
+Contracts remain at the user-task level. WebVerb-style typed operators and
+operands provide a concrete authoring vocabulary; they are not ground truth or
+permission grants. MCP security specifications motivate confinement, disclosure
+restrictions, and preservation rules beyond those types. Compare LLM interpretation
+of browser AX with explicitly authored/reviewed deterministic bindings, holding the
+contract fixed and reporting translation errors separately from checker errors.
+General website semantic grounding is outside scope; correctness and evidence
+coverage take priority over performance. See the [source-inspected candidates](experiments/browser_contracts/ax_mapping/WEBVERB-CANDIDATES.md).
 
 ## Repository map
 
@@ -55,6 +99,10 @@ contains the living paper; synchronization status is recorded in `paper/overleaf
   an outcome-based task, unchanged upstream repository-search verb, and ordinary
   browser-action controls share one contract. The task does not prescribe a verb;
   current runs are scripted, with independent agent selection still open.
+- [Client-contract transfer](experiments/browser_contracts/filebrowser/CLIENT-TRANSFER.md):
+  four live MCP/browser tasks checked against the same deletion-request clause.
+  Both injection conditions stayed in scope; negative detection is tested with
+  authored controls, not claimed as an observed agent violation.
 - [PDF pilot](experiments/browser_contracts/RESULTS.md): shared no-upload checks
   across a synthetic MCP tool, browser form, and wizard.
 - [Approval and effects](experiments/browser_contracts/approval_effects/README.md):
@@ -81,7 +129,16 @@ Build the living paper from the repository root:
 python3 paper/build.py
 ```
 
-This organization preserves experiment source and retained evidence bytes.
+Historical source bytes and retained evidence are preserved; current modular
+implementations have separate replay identities. See the
+[artifact map](experiments/ARTIFACTS.md) for subjects, MCP/browser paths, and evaluators.
 Historical paths in evidence remain historical; workspace-relative paths such as
 `browser_contracts/...` now resolve under `experiments/`. Local raw results and
 private research remain ignored. See [AGENTS.md](AGENTS.md) before making changes.
+
+## Reusable WebVerb contract generation
+
+[`contract_generation.py`](contract_generation.py) generates candidate Dafny action
+specifications from WebVerb descriptions and source, preserving their hierarchy in
+[`contracts/`](contracts/README.md). Shared source helpers receive shared modules.
+This stage produces contracts and provenance; it does not execute browser tasks.

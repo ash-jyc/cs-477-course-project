@@ -1,0 +1,180 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/outlook_list_upcoming_events.py",
+  "source_sha256": "af5c0ee0223b443dc2aa6f013475b4f7ca03a84752940ba964ae93995754c35e",
+  "specification_sha256": {
+    "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/outlook_list_upcoming_events.py": "af5c0ee0223b443dc2aa6f013475b4f7ca03a84752940ba964ae93995754c35e",
+    "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/ParameterizedDescription.txt": "53ab024b30395772f7546030ac36193423131f1684f3fbcdc05da06ff65435e9"
+  },
+  "entry": "list_outlook_upcoming_events",
+  "module": "Contract_outlook_list_upcoming_events_e0354ec8",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 3,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-3",
+      "candidate_sha256": "63c592bc0fa2b697e54278f8a2f96cdaee169f219dc4130343e6a5c87f843119",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 90 verified, 0 errors\n",
+  "contract_sha256": "e726600271dc3074b531789e1e44b63eeed4cda3addce42a6d5a6448c93dc26a",
+  "obligations": [
+    {
+      "description": "Invalid days_ahead or max_results raises ValueError before navigation.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/ParameterizedDescription.txt",
+      "line_start": 106,
+      "line_end": 108,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Visit today through today plus days_ahead, stopping when max_results is reached.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/ParameterizedDescription.txt",
+      "line_start": 1,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Successful",
+      "reason": ""
+    },
+    {
+      "description": "Navigate to Day view, snap to today when needed, and advance with next-day clicks.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/ParameterizedDescription.txt",
+      "line_start": 17,
+      "line_end": 40,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NavigationPlan",
+      "reason": "dayFallbackNeeded abstracts whether Outlook restored another view."
+    },
+    {
+      "description": "Wait for each visited date's loaded-events announcement and handle timeouts.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/ParameterizedDescription.txt",
+      "line_start": 24,
+      "line_end": 40,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Day values represent successfully loaded observations; announcements and timing are not in the abstract state."
+    },
+    {
+      "description": "Select event cards, exclude fillers, and deduplicate by aria-label.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/ParameterizedDescription.txt",
+      "line_start": 41,
+      "line_end": 48,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Eligible",
+      "reason": "Card is the typed parsing boundary."
+    },
+    {
+      "description": "Parse arbitrary aria-label text into Card values.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/outlook_list_upcoming_events.py",
+      "line_start": 154,
+      "line_end": 202,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Regex, splitting, and malformed-label behavior are outside this compact action model."
+    },
+    {
+      "description": "Sort all-day cards in DOM order before timed cards ordered by start time.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/ParameterizedDescription.txt",
+      "line_start": 49,
+      "line_end": 50,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "BeforeInDay",
+      "reason": "minuteRank represents the parsed start-time order."
+    },
+    {
+      "description": "Return the ordered, capped event prefix from visited days.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/ParameterizedDescription.txt",
+      "line_start": 49,
+      "line_end": 52,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Successful",
+      "reason": ""
+    },
+    {
+      "description": "Echo request fields and return the signed-in name, first and last visited dates, and event count.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/ParameterizedDescription.txt",
+      "line_start": 54,
+      "line_end": 66,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Successful",
+      "reason": ""
+    },
+    {
+      "description": "Derive title, start, end, location, and normalized organizer from each card.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/ParameterizedDescription.txt",
+      "line_start": 68,
+      "line_end": 82,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EventFromCard",
+      "reason": ""
+    },
+    {
+      "description": "Infer online meeting from location or card icon cues.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/ParameterizedDescription.txt",
+      "line_start": 83,
+      "line_end": 88,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Online",
+      "reason": "Cues are represented as normalized card text."
+    },
+    {
+      "description": "Map show-as to approximate response status and never produce declined.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/ParameterizedDescription.txt",
+      "line_start": 89,
+      "line_end": 104,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Response",
+      "reason": ""
+    },
+    {
+      "description": "Preserve account and Outlook data; prohibit event, invitation, calendar, and browser mutations even on failure.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/ParameterizedDescription.txt",
+      "line_start": 110,
+      "line_end": 120,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame, AllowedEffects, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Model future days and normalized comparison keys as observations supplied at the typed boundary.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__upcoming/outlook_list_upcoming_events.py",
+      "line_start": 218,
+      "line_end": 254,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "State, Card",
+      "reason": "Date succession and text normalization are abstract input conventions."
+    }
+  ],
+  "assumptions": [
+    "State.days[0] denotes client-local today and later entries denote successive calendar days; missing required observations may yield Failed.",
+    "State.viewedOffset represents the restored toolbar date; dayFallbackNeeded represents restoration of a different view after URL navigation.",
+    "Card fields and normalized keys are observations after accessible-label parsing; minuteRank orders timed starts, with unparseable times after parseable times."
+  ],
+  "unresolved": [
+    "Browser live-region readiness, navigation timeouts, and actual authentication cannot be established from the abstract state.",
+    "Exact aria-label parsing and case normalization are outside the typed Card boundary."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

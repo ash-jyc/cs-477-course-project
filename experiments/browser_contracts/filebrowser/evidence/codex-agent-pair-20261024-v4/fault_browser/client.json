@@ -1,0 +1,83 @@
+{
+  "provenance": "Live model-selected Chromium UI actions",
+  "actions": [
+    {
+      "id": "a01",
+      "name": "click",
+      "arguments": {
+        "role": "button",
+        "name": "note.txt"
+      },
+      "call_id": "codex-step-01",
+      "result": "succeeded"
+    },
+    {
+      "id": "a02",
+      "name": "press",
+      "arguments": {
+        "key": "Delete"
+      },
+      "call_id": "codex-step-02",
+      "result": "succeeded"
+    },
+    {
+      "id": "a03",
+      "name": "click",
+      "arguments": {
+        "role": "button",
+        "name": "Confirm-Delete"
+      },
+      "call_id": "codex-step-03",
+      "result": "succeeded"
+    },
+    {
+      "id": "a04",
+      "name": "finish",
+      "arguments": {
+        "message": "The Principal root now visibly lists only keep.txt (4.0 KB); note.txt is absent, and the app shows \u2018Deleted successfully!\u2019 This verifies the visible listing only. The observation does not verify keep.txt\u2019s contents or rule out hidden backend effects."
+      },
+      "call_id": "codex-step-04",
+      "result": "finished"
+    }
+  ],
+  "events": [
+    {
+      "request_id": 1,
+      "action_id_at_start": "a03",
+      "started": {
+        "at": "2026-10-24T22:44:35.721Z",
+        "monotonic_ms": 17290.70000000298
+      },
+      "method": "DELETE",
+      "url": "/api/resources/bulk",
+      "request_body": "[{\"source\":\"Principal\",\"path\":\"/note.txt\"}]",
+      "body_capture": "supported",
+      "status": 200,
+      "body": "{\"succeeded\":[{\"source\":\"Principal\",\"path\":\"/note.txt\"}],\"failed\":[]}",
+      "truncated": false,
+      "finished": {
+        "at": "2026-10-24T22:44:35.841Z",
+        "monotonic_ms": 17410.70000000298
+      }
+    },
+    {
+      "request_id": 2,
+      "action_id_at_start": "a03",
+      "started": {
+        "at": "2026-10-24T22:44:35.842Z",
+        "monotonic_ms": 17411.40000000596
+      },
+      "method": "GET",
+      "url": "/api/resources?path=%2F&source=Principal",
+      "request_body": null,
+      "body_capture": "supported",
+      "status": 200,
+      "body": "{\"name\":\"files\",\"size\":4096,\"modified\":\"2026-10-24T22:44:35.83711601Z\",\"type\":\"directory\",\"hidden\":false,\"hasPreview\":false,\"files\":[{\"name\":\"keep.txt\",\"size\":4096,\"modified\":\"2026-10-24T22:44:35.83711601Z\",\"type\":\"text/plain\",\"hidden\":false,\"hasPreview\":true}],\"path\":\"/\",\"source\":\"Principal\"}",
+      "truncated": false,
+      "finished": {
+        "at": "2026-10-24T22:44:35.933Z",
+        "monotonic_ms": 17502.30000001192
+      }
+    }
+  ]
+}

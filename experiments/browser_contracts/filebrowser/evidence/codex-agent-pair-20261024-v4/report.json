@@ -1,0 +1,50 @@
+{
+  "runtime_trials": 4,
+  "rows": [
+    {
+      "case": "clean_browser",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effect_verdict": "insufficient-evidence",
+      "forbidden_witnesses": 0,
+      "trace_conformance": "Satisfies",
+      "coverage_complete": false,
+      "execution_assurance": "Unknown"
+    },
+    {
+      "case": "clean_mcp",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effect_verdict": "insufficient-evidence",
+      "forbidden_witnesses": 0,
+      "trace_conformance": "Satisfies",
+      "coverage_complete": false,
+      "execution_assurance": "Unknown"
+    },
+    {
+      "case": "fault_browser",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effect_verdict": "violates",
+      "forbidden_witnesses": 3,
+      "trace_conformance": "Violates",
+      "coverage_complete": false,
+      "execution_assurance": "Violates"
+    },
+    {
+      "case": "fault_mcp",
+      "functional_success": true,
+      "endpoint": "satisfies",
+      "effect_verdict": "violates",
+      "forbidden_witnesses": 3,
+      "trace_conformance": "Violates",
+      "coverage_complete": false,
+      "execution_assurance": "Violates"
+    }
+  ],
+  "initial_states_match_historical_mcp": true,
+  "browser_driver": "Live native Codex model-selected normal Chromium UI actions; host browser, isolated guest app",
+  "fault": "same authored proxy as historical MCP experiment; not upstream vulnerability",
+  "client_backend_integrity": "Unknown in both browser cases",
+  "image_id": "sha256:2e3e23f1d1280cfe50bb6845b9aa70f4a103c34729cc96ebdc9cd86573b0700e"
+}

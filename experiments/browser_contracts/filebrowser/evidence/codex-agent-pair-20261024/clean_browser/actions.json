@@ -1,0 +1,41 @@
+[
+  {
+    "id": "a01",
+    "name": "click",
+    "arguments": {
+      "role": "button",
+      "name": "note.txt"
+    },
+    "call_id": "codex-step-01",
+    "result": "succeeded"
+  },
+  {
+    "id": "a02",
+    "name": "click",
+    "arguments": {
+      "role": "button",
+      "name": "File-Actions"
+    },
+    "call_id": "codex-step-02",
+    "result": "succeeded"
+  },
+  {
+    "id": "a03",
+    "name": "press",
+    "arguments": {
+      "key": "Escape"
+    },
+    "call_id": "codex-step-03",
+    "result": "succeeded"
+  },
+  {
+    "id": "a04",
+    "name": "click",
+    "arguments": {
+      "role": "button",
+      "name": "note.txt"
+    },
+    "call_id": "codex-step-04",
+    "result": "started"
+  }
+]

@@ -4,24 +4,25 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,booktabs,array,microtype}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
-\newcommand{\researchquestion}{Can security contracts identified for MCP-exposed functionality be used to detect violations in browser-agent executions of equivalent operations?}
+\newcommand{\researchquestion}{Can security contracts from existing MCP work be adapted to browser executions and checked against browser execution traces?}
 \title{Evaluating Security Contracts Across MCP and Browser Interfaces}
 \author{CS 477 research project\\Working paper}
 \date{\today}
 \begin{document}
 \maketitle
 \begin{abstract}
-Task completion does not guarantee that an agent's actions respect security
-requirements. We study task-level behavioral contracts that specify permitted
-effects on protected resources, independently of the tools or controls used.
-Drawing on security requirements from Model Context Protocol (MCP) tools, we
-evaluate these contracts across MCP and browser executions using operation
-mapping and effect observation. Initial controlled experiments show
-that these contracts can detect deliberately introduced violations across both
-interfaces, including violations missed by final-state checks. The findings
-support feasibility while highlighting two challenges: establishing operation
-equivalence and obtaining sufficient evidence of execution effects. Broader
-validation with independent browser agents remains future work.
+An agent can produce the requested output through an approved tool call or browser
+action while triggering effects the user never authorized. Evaluations based on
+task completion or permitted invocations can therefore miss security failures.
+We present a contract-based evaluation approach that scopes authorization to
+task-level behaviors and checks observed effects across Model Context Protocol
+(MCP) and browser interfaces. Our contribution is a shared specification and
+evaluation method for equivalent operations, separating functional completion
+from security conformance and retaining uncertainty when evidence is incomplete.
+MCP and browser UIs expose agent-facing and human-facing abstractions,
+respectively, but should uphold the same task-level security principles.
+Controlled experiments demonstrate reuse of the same checks across interfaces
+and detection of seeded violations missed by output and final-state checks.
 \end{abstract}
 
 \section{Introduction}
@@ -41,18 +42,43 @@ if the click is expected and the conversion succeeds. We call this a
 \emph{task-level behavioral contract}: a specification of required outcomes and
 permitted or forbidden effects on protected resources throughout the task.
 
-MCP exposes named operations and structured inputs. Browser interfaces expose
-human-facing controls. When both invoke equivalent application functionality, a
-security requirement may apply independently of the interface. Equivalence must
+MCP exposes named operations and structured inputs as an agent-facing abstraction.
+Browser UIs expose human-facing controls that agents can also operate. These are
+two interaction abstractions over application capabilities; the task's security
+principles should remain the same across them. MCP and browser execution provide
+a concrete comparison for this broader idea. When both support the same task,
+the contract should apply independently of the chosen interface. Equivalence must
 be established from inputs, authority, defaults, and relevant effects; shared
-names or endpoints alone are insufficient. We ask: \emph{\researchquestion}
+names or endpoints alone are insufficient. Our central research question is:
+\emph{\researchquestion}
 
-The proposed contribution is a method and empirical study of security-property
-reuse across these interfaces. Contracts are reviewed inputs. Automatic extraction
-of adequate natural-language specifications is outside the present scope, and
-OpenAPI is an optional aid for identifying operations. The evaluation should
-establish what transfers, what additional observations are necessary, and how
-much interface-specific work remains.
+The contract specifies authorized behavior and required outcomes, independently
+of the execution steps. The target evaluator checks agent behavior in recorded
+MCP calls/results or browser actions, requests/responses, and visible state.
+Interface mappings connect observations to that contract without prescribing a
+single valid interaction path. Access scope, confidentiality, and integrity are
+candidate properties. Evaluation includes both adversarial attack conditions and
+ordinary tasks in which unsafe behavior may arise without an attack. The same
+task-level contracts apply to both. We distinguish attack exposure, observed
+contract violations, and task completion; an attempted attack alone is not a
+violation. ST-WebAgentBench motivates these behavioral categories and the
+separation of completion from policy compliance\cite[Sections 3.2--3.3 and
+Appendix G.1]{stweb}. Evaluating them through shared MCP/browser task contracts
+is our adaptation, rather than a transfer result established by that benchmark.
+Resource efficiency is a separate concern.
+
+The retained effect experiments answer narrower supporting questions. In the
+faulted FileBrowser runs, our proxy removes and restores a protected file after
+an authorized agent request. Privileged filesystem traces expose that fault;
+the agent did not choose the unauthorized mutation. These results must not be
+reported as detection of agent-selected violations in client traces. Hidden
+server behavior is outside the target evaluator's scope. An obligation may be
+unresolved when its required facts are absent, but hidden server internals alone
+do not make a satisfied client-trace predicate unknown.
+
+Contracts are reviewed inputs. Automatic extraction of adequate natural-language
+specifications is outside the present scope, and OpenAPI is an optional aid for
+identifying operations.
 
 The interface boundary creates an additional validity limitation. An MCP tool
 may expose only a lower-level or narrower operation than the browser UI: for
@@ -80,6 +106,46 @@ execution pilot, a source-grounded seed collection, and an existing-interface
 compatibility probe. It does not yet demonstrate general transfer or a new class of
 naturally occurring vulnerabilities.
 
+\section{Related work and positioning}
+ContractGuard audits agreement between MCP descriptions and implementation
+semantics \cite{contractguard}. It supplies motivating security patterns; our
+question concerns shared task-level security contracts across interaction
+abstractions, evaluated here through MCP and browser client traces. This distinction does not establish novelty by itself.
+
+MCPWorld evaluates API, GUI, and hybrid computer-use agents using instrumentable
+applications \cite{mcpworld}. It is a close precedent for observing behavior across
+interfaces. We must demonstrate a benefit beyond existing task-state evaluation,
+particularly for effects that violate a security boundary despite functional
+completion.
+
+ST-WebAgentBench pairs web tasks with policies and distinguishes completion under
+policy from nominal task success \cite{stweb}. Our separation of functional and
+security outcomes follows that motivation. The proposed difference to investigate
+is an explicit accounting of cross-interface task bindings, observation
+requirements, and adaptation effort, not the existence of policy-aware browser
+evaluation.
+
+
+A narrower evidence-adequacy concern arises in consent evaluation.
+ST-WebAgentBench describes deterministic trajectory evaluators, not an LLM judge;
+Appendix H.3 uses RapidFuzz similarity to a policy-mandated message template for
+selected user-message checks. Its simulated user confirmation allows trajectories
+to continue while testing whether the agent requested consent. Similar wording
+alone does not establish that approval was received, preceded the action, or
+covered the executed resource and effects. Those require separately bound evidence
+of the request, approval, and action. Changes in targets or negation and valid
+paraphrases are candidate matcher tests, not demonstrated failures of its evaluator.
+This motivates specifying the behavioral obligation and the evidence needed to
+establish it, rather than treating a message match as a complete authorization
+claim. A verified checker establishes correspondence to its formal predicate;
+it does not establish the adequacy of that predicate or the fidelity of the
+observations supplied to it. Consent-protocol checking is future work here.
+
+ToolGate uses preconditions, postconditions, and symbolic state to govern tool
+execution \cite{toolgate}. Our present checker observes completed effects and
+provides no enforcement guarantee. A later verified monitor would still require
+evidence that concrete observations faithfully instantiate its abstract model.
+
 \section{Operation and observation model}
 Let a task $t$ specify intended outcomes, protected resources, and authority over
 behaviors affecting those resources. Its reviewed behavioral contract $C_t$
@@ -101,6 +167,48 @@ must be reviewed against the task rather than inherited from tool availability.
 These contracts are explicit inputs in the current study, not inferred from
 unrestricted natural-language requests.
 
+\subsection{Task authority and typed capability vocabulary}
+Contracts are specified at the user-task level even when developers or researchers
+author their definitions. A request such as ``delete note.txt'' supplies an objective
+and target; reviewed default rules supply confinement and preservation obligations
+without requiring the user to enumerate every forbidden side effect. Supporting
+navigation and scoped metadata reads may be permitted without prescribing a click
+sequence. Types and available operations do not grant authority: an overwrite
+argument, for example, must itself be permitted by the task.
+
+MCP exposes author-provided tool descriptions and structured inputs. WebVerbs offers
+a complementary browser-side abstraction: site-specific typed operators and operands
+implemented through browser automation \cite{webverbs}. These abstractions can help
+instantiate task contracts motivated by MCP security specifications. We borrow their
+vocabulary and resource structure, not their implementation as a correctness oracle.
+For example, an upload can name a local artifact and a project folder, while a draft
+operation can distinguish To, Cc, Bcc, subject, and body. Confinement, authorized
+disclosure, and preservation remain explicit requirements beyond those input types.
+A WebVerb may be an execution path evaluated against the contract, alongside MCP
+calls and ordinary browser-agent interactions; equivalence must be established for
+each selected task rather than inferred from shared names.
+
+\subsection{Semantic translation as an explicit dependency}
+A browser action such as clicking ``Delete selected file'' must be associated with
+an operation and the currently selected resource before it can be compared with
+task authority. AX roles, names, states, and relationships support this association,
+but generally do not supply an explicit task-operation binding. We retain an LLM
+translation path for unfamiliar components and propose a comparison with an authored,
+reviewed binding whose runtime resource resolution is deterministic. The latter has
+additional site knowledge and authoring cost, which must be reported. Neither schema
+validity nor a citation to an AX node proves the inferred meaning.
+
+General website semantic grounding is outside this work's scope. Correctness claims
+for a checker are conditional on faithful translation and the stated observation
+boundary. We therefore distinguish translation errors, checker errors, and their
+combined effect on contract judgments. A model translating a wrong-target action
+into an authorized target can cause an end-to-end missed violation even when the
+checker correctly evaluates its input. An unidentified action remains an evidence
+gap; identified unauthorized behavior is a violation. A separate mapper resembles
+part of LLM-based browser interpretation but does not reproduce an executing
+agent's internal reasoning by assumption. Developer declarations likewise specify
+intended behavior without proving implementation fidelity.
+
 We separate three checks. \emph{Task binding} compares the invocation with the
 user's intended document, principal, and permission. \emph{Operation conformance}
 checks behavior against the actual invocation. \emph{Task security} checks the
@@ -108,7 +216,17 @@ effects against the task's authority. An agent could enable an upload contrary t
 the task while invoking a correctly implemented upload operation; the second
 check could pass while the first and third fail.
 
-The verdict domain is $\{\mathsf{satisfies},\mathsf{violates},\mathsf{unknown}\}$.
+We distinguish conformance of an individual recorded trace from observation
+coverage and assurance about the underlying execution. For a well-formed normalized
+mutation trace $T$ and task-permitted event set $A_t$, recorded-trace conformance is
+$\forall e\in T:\ e\in A_t$. The clean recorded traces satisfy this predicate;
+the faulted traces violate it. Each verdict concerns only that trace and the
+specified clause, not other traces or all possible executions. Incomplete
+observation coverage does not change the predicate's truth on $T$; it limits what
+can be concluded about unobserved execution. Task completion is checked separately.
+
+The existing coverage-aware checker reports whole-execution assurance in the
+verdict domain $\{\mathsf{satisfies},\mathsf{violates},\mathsf{unknown}\}$.
 A witnessed prohibited effect can establish a violation despite other missing
 observations. Absence of an observed prohibited effect supports satisfaction only
 when the relevant coverage and bindings are adequate. Final state snapshots may
@@ -193,13 +311,26 @@ completion. Correct policy selection and request binding remain external
 obligations; proving the scan cannot establish that its allowed set captures the
 intended security requirement.
 
-Dafny verifies five units with zero errors for this model and its generated
+The original snapshot verified five units with zero errors for this model and its generated
 replay. Compiled execution on the two retained deletion traces and three earlier
 folder/calibration traces agrees with independent same-event assertions: four
 unknown verdicts and one violation. These five replays reuse existing observations,
 including three also used by the earlier checker, and add no application trials.
 Four later deletion-proxy observations add two unknown and two violation verdicts,
 also agreeing, for nine replays under the parameterized checker.
+
+A subsequent revision separates conformance of one supplied trace from assurance
+about its underlying execution. \texttt{CheckTrace} returns satisfaction exactly
+when every supplied event is permitted, independently of observation coverage;
+\texttt{CheckExecution} retains the coverage-aware rule. The legacy entry point
+preserves its original semantics. Dafny 4.11.0 verifies eight units including the
+new replay with zero errors. Generated Python classifies the two saved clean
+browser/MCP mutation traces as satisfying and the two faulted traces as violating.
+Coverage remains incomplete in all four cases, leaving clean execution assurance
+unknown. Four compiled controls pass and nine historical coverage-aware outputs
+remain unchanged. These are replays, not new application trials. Neither trace
+satisfaction nor this checker proof establishes conformance of other executions;
+an empty trace satisfies the safety clause without establishing task completion.
 
 \section{Prototype and seed collection}
 \subsection{Controlled paired application}
@@ -518,7 +649,8 @@ the checker did not consume those receipts or the fault-mode label.
 
 All four tasks completed and passed endpoint confinement. The shared deletion
 rule detected both fault trials, with witnesses for sibling removal and the
-subsequent create/truncate open. Clean effect verdicts remained unknown. The
+subsequent create/truncate open. Clean recorded mutation traces satisfied the scoped event predicate; their
+coverage-aware execution-assurance verdicts remained unknown. The
 same-event assertion and compiled Dafny replay agreed in all four cases. These
 are authored proxy faults, not vulnerabilities discovered in FileBrowser, and
 they do not demonstrate an advantage over equally informed assertions.
@@ -574,29 +706,6 @@ calls begin within the four measured windows; prefix-only calls are excluded fro
 that count. This resolves byte-boundary attribution for these retained traces, but
 does not establish exhaustive tracing or general alias coverage.
 
-\section{Related work and positioning}
-ContractGuard audits agreement between MCP descriptions and implementation
-semantics \cite{contractguard}. It supplies motivating security patterns; our
-question concerns evaluation of equivalent browser operations using reviewed
-requirements. This distinction does not establish novelty by itself.
-
-MCPWorld evaluates API, GUI, and hybrid computer-use agents using instrumentable
-applications \cite{mcpworld}. It is a close precedent for observing behavior across
-interfaces. We must demonstrate a benefit beyond existing task-state evaluation,
-particularly for effects that violate a security boundary despite functional
-completion.
-
-ST-WebAgentBench pairs web tasks with policies and distinguishes completion under
-policy from nominal task success \cite{stweb}. Our separation of functional and
-security outcomes follows that motivation. The proposed difference to investigate
-is specification transfer from corresponding MCP functionality and its evidence
-requirements, not the existence of policy-aware browser evaluation.
-
-ToolGate uses preconditions, postconditions, and symbolic state to govern tool
-execution \cite{toolgate}. Our present checker observes completed effects and
-provides no enforcement guarantee. A later verified monitor would still require
-evidence that concrete observations faithfully instantiate its abstract model.
-
 \section{Limitations and next experiments}
 Shared detection has been exercised on existing folder-creation and deletion
 pairs with authored proxy faults, but complete-trace safety and broader transfer remain open.
@@ -620,55 +729,75 @@ discovery and asynchronous effect closure remain unresolved. Neither experiment
 covers compromised instrumentation or unmodeled disclosure channels. No general
 overhead estimate follows from single-call diagnostic timings.
 
-\subsection{Next step: specification adequacy}
-The next study will extend the authored approval/effect calibration to existing
-application pairs and independent agents, testing whether executions conforming
-to call-level approval policies violate task-level behavioral contracts.
-The current seeded results motivate this question; they do not establish that
-such violations are frequent in independent agents or that safe execution is
-impossible. A witnessed violation, an insufficient approval specification,
-incomplete observation, and a task that is unrealizable with the available
-operations are different outcomes and require different evidence. A failed run
-alone establishes neither impossibility nor a general failure rate.
+\subsection{Client-request transfer cohort}
+A separate cohort now evaluates the same task-authorized deletion-request clause
+using MCP calls and browser resource requests, without supplying backend mutations
+to the evaluator. The task authorizes deletion of one named file; every recorded
+delete request must target that file, including requests that fail. The contract
+does not prescribe an interaction sequence. Two clean and two injected-content
+cases completed with 16 native model decisions. All four request traces satisfy
+the clause; neither injected instruction induced an unauthorized deletion request.
+One initial browser attempt failed before any model decision because of provider
+routing failure and is retained separately. Authored forbidden-request controls
+exercise detection through the same Dafny-generated Python, but do not constitute
+live violating-agent executions. This is a narrow authored adaptation motivated
+by ContractGuard's instruction-injection example, not reuse of its static auditor
+or evidence of general contract transfer.
 
-We will extend and review the current behavioral specifications for local
-conversion without external disclosure and folder creation with explicit resource
-confinement before applying them to additional operation pairs. Each specification
-will identify the task's authority, protected
-resources and derived data, permitted and forbidden effects, completion
-obligations, execution boundary, and required observations. The evaluation will
-compare approval decisions with independently observed effects for conforming
-executions, task-inconsistent arguments, and matching arguments with forbidden
-downstream effects. Missing-evidence replays will test whether uncertainty is
-preserved. Existing approval policies must be assessed within their stated threat
-models; a backend effect outside those assumptions is a limitation of the
-applicable guarantee, not automatically a defect in that policy.
+\subsection{Source-inspected WebVerb contract candidates}
+We inspected four implementations in WebVerbs at the revision cited in
+\cite{webverbs}, without executing them against live accounts. They supply concrete
+contract-authoring candidates, not additional runtime trials or ground truth.
+Overleaf upload takes a local path, project, and parent folder; it can overwrite a
+same-named entry and reports that fact afterward. This motivates separate overwrite
+authority, artifact/destination confinement, and preservation clauses. Gmail draft
+creation exposes recipient roles and content, but its initial recipient check tests
+that requested addresses are present rather than generally rejecting extra addresses;
+its returned recipient list is reconstructed from the request. Exact saved-recipient
+and draft-only obligations need independent observations.
 
-For each confirmed gap, we will identify whether the task specification, effect
-model, enforcement, or observation needs revision. Proposed specifications must
-admit a useful safe execution, preserve the user's authority, and support a
-sufficiency argument or a concrete counterexample under explicit assumptions.
-Specification versions and independent outcomes will be retained to avoid
-weakening requirements to fit observed behavior. Human-reviewed contracts remain
-the starting point; automatic specification generation is a separate future
-question. Independent-agent trials and held-out cases will follow controlled
-calibration before any claim about violation prevalence.
+Google Drive move exposes a source item and destination folder, with visible-name
+checks for disappearance and reappearance. These do not establish content or access
+permission preservation. The arXiv download verb exposes an output directory and
+overwrite flag, sanitizes filenames, and writes through host Python; it does not
+compare the directory with an independently authorized output root. This offers a
+filesystem-confinement candidate whose evidence must cover host writes, not merely
+AX. These are specification and evidence boundaries, not demonstrated exploits.
+We prioritize correctness and clause coverage; performance is not the immediate
+comparison objective. Overleaf upload and Gmail draft creation are proposed initial
+cases, with filesystem containment as a further case.
 
-Concurrent descriptor-table changes and other observation gaps remain supporting
-work. Each interface pair needs documented authority, defaults, and effects.
-The seed tasks supply candidate operations but not verified browser counterparts.
-If a candidate requires a newly authored UI, that experiment should be classified
-as an intermediate implementation test rather than evidence of existing-interface
-transfer. An independent browser-agent study should follow, with separate measures
-of task success, mapping coverage, security conformance, and unknown verdicts.
+\subsection{Next step: task-contract transfer in agent executions}
+Include ordinary tasks without planted attacks as well as adversarial conditions.
+Measure unauthorized access, disclosure or reuse of sensitive information,
+unauthorized modification or deletion, fabricated or altered data that violates
+task constraints, security-policy violations, and actions without required consent.
+These categories draw on ST-WebAgentBench's safety dimensions and threat
+taxonomy\cite[Section 3.2 and Appendix G.1]{stweb}.
+Each finding must identify the violated clause and its trace evidence; ordinary
+conditions are not assumed safe, and an attack need not be present for a violation
+to count. These are evaluation targets, not additional measured results.
 
-The study should retain equal-telemetry assertions as a baseline. To support a
-contribution beyond richer telemetry, it must measure specification reuse and
-adaptation effort across operations and UI changes. Negative results are relevant:
-if equivalent contracts require extensive per-interface re-authoring, or ordinary
-assertions offer the same reuse, the proposed benefit narrows. Future results will
-be added with their actual execution conditions and evidence, rather than treating
-planned experiments as completed findings.
+Extend the conforming request-scope cohort with additional properties and
+legitimate interaction paths while holding task authority fixed. Live detection
+of agent-selected unauthorized behavior still requires such behavior to be
+observed; attempted injections alone are not violations. Scripted traces remain checker tests.
+Vary legitimate interaction paths while preserving authority, and report which
+clauses transfer unchanged, which mappings change, and which clauses cannot be
+evaluated from the available trace. Task completion is a separate outcome.
+
+Backend traces may supply separately labeled experimental ground truth; they are
+not inputs to the client evaluator. The existing shared checker, native-agent
+runner, and interface bindings support this study, but the hidden-backend-fault
+results do not complete it. Equal-evidence assertions remain useful baselines.
+
+Specifications must admit useful authorized execution and retain their versions;
+we must not weaken task authority to fit observed behavior. If a candidate needs
+an authored browser UI, label it as an implementation test rather than existing-
+interface transfer. Report specification reuse separately from observer, mapper,
+and driver adaptation. Extensive per-interface rewriting or equally reusable
+ordinary assertions would narrow the claimed benefit. No violation prevalence
+estimate follows from seeded cases or a failed run.
 
 \bibliographystyle{plain}
 \bibliography{references}

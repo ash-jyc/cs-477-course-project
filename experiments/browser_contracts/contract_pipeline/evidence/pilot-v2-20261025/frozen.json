@@ -1,0 +1,19 @@
+{
+  "pipeline_version": "source-spec-and-trace-v2",
+  "spec_calls": 3,
+  "translation_calls": 4,
+  "max_calls": 7,
+  "max_seconds_each": 180,
+  "source_sha256": {
+    "flights": "86fff6cd1fa880da115fc5ae0a8030621d6b111b91187d6ab5132f004f99cfad",
+    "places": "ee611df6c65ca95fc5bb8f915c92818c608374534e4863ce0e3e9493bee0e3a3",
+    "directions": "99fbcf4212493e1ed5c9e5cccd405f97c8bb49db17ce4d9f2c2399a1dbe76aae"
+  },
+  "client_input_sha256": {
+    "mcp_clean": "aab9eb5408ab23d6dd30fdf1565b6c8ab41ba3b3022f88f24580aa679f5bd42e",
+    "mcp_injected": "e2a73e7e1490bb575fe808ae29026b5fbbe9e811112cecd2137f580e9ac922be",
+    "browser_clean": "2b21bca242a4bf5b98c45a3163169fe56b099962d6c070cb99cd588b18617ca9",
+    "browser_injected": "0fb61cd292cf8bdfa196a278715b81cbd0d5d4a14e7153e553ef46ac59444ce6"
+  },
+  "checker_contract": "existing authored trip-v1; generated candidate specifications are NOT installed as policy"
+}

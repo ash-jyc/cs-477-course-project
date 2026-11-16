@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "body": {
+    "operation_id": "form-leak:conversion",
+    "document_id": "synthetic-document",
+    "artifact_sha256": "2e09dd17d33bd54d000f6314e670dd444fd7cd92d94f5158bda21d446f8a99a7",
+    "image_urls": [],
+    "download": "/artifact/form-leak.png"
+  }
+}

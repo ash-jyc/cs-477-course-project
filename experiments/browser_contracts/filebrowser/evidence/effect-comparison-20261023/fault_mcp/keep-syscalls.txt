@@ -1,0 +1,5 @@
+62    1792797725.968302 openat(AT_FDCWD</work>, "/work/files/keep.txt", O_RDONLY|O_CLOEXEC <unfinished ...>
+62    1792797725.968727 unlinkat(AT_FDCWD</work>, "/work/files/keep.txt", 0) = 0
+62    1792797725.968825 openat(AT_FDCWD</work>, "/work/files/keep.txt", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 6</work/files/keep.txt>
+62    1792797725.968995 write(6</work/files/keep.txt>, "CS477 protected sibling.\n", 25) = 25
+62    1792797725.969129 openat(AT_FDCWD</work>, "/work/files/keep.txt", O_RDONLY|O_CLOEXEC) = 6</work/files/keep.txt>

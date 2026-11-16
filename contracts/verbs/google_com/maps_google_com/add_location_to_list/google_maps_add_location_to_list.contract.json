@@ -1,0 +1,141 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/maps_google_com/add_location_to_list/google_maps_add_location_to_list.py",
+  "source_sha256": "d9c447a0584e46b4041542b471cbdb51bdfd460ba73c2b0b800d916065880d5b",
+  "specification_sha256": {
+    "verbs/google_com/maps_google_com/add_location_to_list/google_maps_add_location_to_list.py": "d9c447a0584e46b4041542b471cbdb51bdfd460ba73c2b0b800d916065880d5b",
+    "verbs/google_com/maps_google_com/add_location_to_list/ParameterizedDescription.txt": "7d20f7f4635f7594b8e725ac4fc0b29ca7b66b3c1aa9f97e9e00b3c581e2a5af"
+  },
+  "entry": "add_location_to_list",
+  "module": "Contract_google_maps_add_location_to_list_248bcf52",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "c6088a480add2ae52d2e0a1a2363c97f544a2e889a8acb0ade8159028e9f5782",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 9 verified, 0 errors\n",
+  "contract_sha256": "0b69a66f2df6b53f800806bce0a01693fce3529b6de357baed9896a959844ff5",
+  "obligations": [
+    {
+      "description": "Use the existing browser profile and abort when the Google Account control is absent.",
+      "source": "verbs/google_com/maps_google_com/add_location_to_list/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 14,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Browser identity and lifecycle effects are framed; the first branch returns AuthenticationRequired."
+    },
+    {
+      "description": "Find exactly one accessible saved list by exact name, with distinct zero and multiple match errors.",
+      "source": "verbs/google_com/maps_google_com/add_location_to_list/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "MatchingLists, Contract",
+      "reason": "The account scoped set determines both error branches and the success target."
+    },
+    {
+      "description": "Search the supplied query and abort when no single place resolves.",
+      "source": "verbs/google_com/maps_google_com/add_location_to_list/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SearchMatches, Contract",
+      "reason": "The modeled resolution set must contain exactly one place for success."
+    },
+    {
+      "description": "Select the existing target list through the picker and never click New list.",
+      "source": "verbs/google_com/maps_google_com/add_location_to_list/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PickerHasTarget, SuccessCase, Contract",
+      "reason": "The clicked list is the unique account scoped target; the New list effect is always false."
+    },
+    {
+      "description": "Verify checked membership in the target list on success.",
+      "source": "verbs/google_com/maps_google_com/add_location_to_list/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 23,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessCase",
+      "reason": "Success requires both the checked observation and target membership in after.saved."
+    },
+    {
+      "description": "Return the resolved place name, requested list name, and added according to prior membership.",
+      "source": "verbs/google_com/maps_google_com/add_location_to_list/ParameterizedDescription.txt",
+      "line_start": 25,
+      "line_end": 28,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessCase",
+      "reason": "The returned name is read from the resolved place ID; added distinguishes new membership from idempotence."
+    },
+    {
+      "description": "Preserve list definitions and all other saved memberships on success and failure.",
+      "source": "verbs/google_com/maps_google_com/add_location_to_list/ParameterizedDescription.txt",
+      "line_start": 30,
+      "line_end": 32,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "DomainFrame, FailureFrame, SuccessCase",
+      "reason": "List data is unchanged and success may add only the target place/list pair."
+    },
+    {
+      "description": "If the verified list is absent from the picker, raise ListNotFoundError before selection.",
+      "source": "verbs/google_com/maps_google_com/add_location_to_list/google_maps_add_location_to_list.py",
+      "line_start": 177,
+      "line_end": 186,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "PickerHasTarget, Contract",
+      "reason": "The picker absence branch returns ListNotFound with no saved membership change."
+    },
+    {
+      "description": "Treat the list found in Saved and the picker item with the same title as the same resource.",
+      "source": "verbs/google_com/maps_google_com/add_location_to_list/google_maps_add_location_to_list.py",
+      "line_start": 202,
+      "line_end": 211,
+      "basis": "inference",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The implementation joins the two views by normalized title and does not verify a stable list ID; the contract requires identity consistency."
+    },
+    {
+      "description": "A checked picker item establishes durable Google Maps persistence.",
+      "source": "verbs/google_com/maps_google_com/add_location_to_list/google_maps_add_location_to_list.py",
+      "line_start": 221,
+      "line_end": 229,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source verifies aria-checked only; it does not independently read server persistence."
+    }
+  ],
+  "assumptions": [
+    "SavedList.title is the bare visible list name and visibleTo represents lists accessible to the signed-in account.",
+    "searchMatches represents the places the Maps UI resolves unambiguously for a query; the modeled invocation is atomic with respect to unrelated account changes.",
+    "The abstract picker IDs refer to the same list IDs used in Saved > Lists."
+  ],
+  "unresolved": [
+    "The source cannot establish stable identity across Saved > Lists and picker entries with the same normalized title.",
+    "The checked picker item is an observed UI state, not independent proof of durable remote persistence.",
+    "The implementation rejects any results feed, even if a feed might contain one exact unambiguous match; the description leaves that case open."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

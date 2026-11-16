@@ -1,0 +1,170 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint/list_sharepoint_recent_sites.py",
+  "source_sha256": "6236036c97d3e96f7129bdc89609f852b757b82dcbf57877eadce1e73d83f723",
+  "specification_sha256": {
+    "verbs/microsoft_com/office_com/office_com__launch_sharepoint/list_sharepoint_recent_sites.py": "6236036c97d3e96f7129bdc89609f852b757b82dcbf57877eadce1e73d83f723",
+    "verbs/microsoft_com/office_com/office_com__launch_sharepoint/ParameterizedDescription.txt": "711d691e81c61862326209bebff5de21895059abb0a675855aab3d9cf8ea64f7"
+  },
+  "entry": "list_sharepoint_recent_sites",
+  "module": "Contract_list_sharepoint_recent_sites_dd85cb00",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "61458f2460635e070f7f6112493ef59a8e8d3c17af4a99be37dc0c6c6a9c2bd1",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 17 verified, 0 errors\n",
+  "contract_sha256": "fce7130f7f9b5599e93ede601b9785ab4cae5069fbb32763722588e17f9bb2d8",
+  "obligations": [
+    {
+      "description": "Use the signed-in user's existing browser session; the verb performs no login.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint/ParameterizedDescription.txt",
+      "line_start": 14,
+      "line_end": 18,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, Frame, SafeEffects",
+      "reason": "The session map binds the browser to the account, and Login is excluded from invocation effects."
+    },
+    {
+      "description": "Navigate to the SharePoint launch URL and accept its redirect to Discover/Start.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint/ParameterizedDescription.txt",
+      "line_start": 14,
+      "line_end": 18,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, SuccessRows",
+      "reason": "Successful invocations include Launch and Redirect and end at the Discover URL."
+    },
+    {
+      "description": "Wait for a populated or empty Recent/Frequent sites grid with a 45-second polling limit.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint/ParameterizedDescription.txt",
+      "line_start": 19,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, SuccessRows",
+      "reason": "The model records the configured limit and separates populated, empty, and timeout outcomes; precise wall-clock timing is outside the abstraction."
+    },
+    {
+      "description": "Return site cards in display order, limited by max_results, including all rendered cards when fewer exist.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint/ParameterizedDescription.txt",
+      "line_start": 6,
+      "line_end": 10,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessRows",
+      "reason": "Result indices correspond to the prefix of the account's rendered card sequence."
+    },
+    {
+      "description": "Site name and canonical URL correspond to the displayed card and its React-fiber identity.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 25,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CardIdentity, FromCard, SuccessRows",
+      "reason": "Selected cards must agree with their catalog record and the returned fields."
+    },
+    {
+      "description": "Classify recognized template roots using the stated mapping, with empty type for missing or unknown templates.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint/ParameterizedDescription.txt",
+      "line_start": 26,
+      "line_end": 40,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Friendly, FromCard",
+      "reason": "TemplateRoot represents the root after case folding and #N suffix removal; Friendly contains the complete stated mapping."
+    },
+    {
+      "description": "Return verbatim activity text from the time element, or empty text if absent.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint/ParameterizedDescription.txt",
+      "line_start": 41,
+      "line_end": 43,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FromCard",
+      "reason": "The model uses the card's time text unchanged when present."
+    },
+    {
+      "description": "Echo max_results and make total_returned and total_scanned equal the number of returned sites.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint/ParameterizedDescription.txt",
+      "line_start": 44,
+      "line_end": 46,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessRows",
+      "reason": "Both counts equal the result sequence length."
+    },
+    {
+      "description": "Never click a card, open an individual site or document, switch tabs, scroll beyond rendered content, or modify SharePoint state, including on failure.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint/ParameterizedDescription.txt",
+      "line_start": 48,
+      "line_end": 50,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeEffects, Frame, Contract",
+      "reason": "Only navigation, redirect, polling, and card reads are admitted; catalog and tab identity remain unchanged for every branch."
+    },
+    {
+      "description": "Do not close the user's browser.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint/ParameterizedDescription.txt",
+      "line_start": 52,
+      "line_end": 56,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeEffects, Frame",
+      "reason": "CloseBrowser is excluded and browser identity is preserved."
+    },
+    {
+      "description": "Reject nonpositive max_results before navigation.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint/list_sharepoint_recent_sites.py",
+      "line_start": 268,
+      "line_end": 271,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "InvalidMax preserves the entire state and has no invocation events."
+    },
+    {
+      "description": "Expose timeout and extraction failures as error outcomes.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint/list_sharepoint_recent_sites.py",
+      "line_start": 240,
+      "line_end": 245,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "TimedOut is explicit; extraction failure is also modeled from lines 284-288."
+    },
+    {
+      "description": "The implementation preserves the promised verbatim card text for all rendered content.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint/list_sharepoint_recent_sites.py",
+      "line_start": 119,
+      "line_end": 125,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "cleanText removes glyphs, zero-width characters, and repeated whitespace; Python also strips returned fields at lines 295-299. This can differ from the description's verbatim promise."
+    }
+  ],
+  "assumptions": [
+    "The rendered map is an abstract account-scoped snapshot of the Recent/Frequent grid in display order; no browser or DOM implementation is specified.",
+    "TemplateRoot is the normalized template identity after case folding and removal of a #N suffix. Parsing raw template strings is outside this compact domain model.",
+    "OtherFailure covers navigation or platform errors not given a specific result contract by the description; read-only and frame obligations still apply."
+  ],
+  "unresolved": [
+    "The description's verbatim site name and activity promise conflicts with cleanText and final stripping in the implementation for inputs containing removed glyphs or altered whitespace.",
+    "Exact wall-clock timeout behavior is not established by the abstract 45-second configured polling limit."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

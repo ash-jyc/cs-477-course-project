@@ -1,0 +1,143 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/zoom_us/get_meeting/zoom_get_meeting.py",
+  "source_sha256": "9d34a4384baaf7e356506606ba5a6cbdacd8dcb0924f83a4be1d315b5037c97a",
+  "specification_sha256": {
+    "verbs/zoom_us/get_meeting/zoom_get_meeting.py": "9d34a4384baaf7e356506606ba5a6cbdacd8dcb0924f83a4be1d315b5037c97a"
+  },
+  "entry": "zoom_get_meeting",
+  "module": "Contract_zoom_get_meeting_f8daba41",
+  "dependencies": [
+    "src/webverb_mcp/verb_support/zoom.py"
+  ],
+  "dependency_sha256": {
+    "src/webverb_mcp/verb_support/zoom.py": "7399fb8b33ff5e1d2b289ad613eb36425823e505d4d5930f828792d7dcc9b395"
+  },
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "ea82609744709ccd0ae6ba9a7276cc12bcd94812062559aebbaec54d67e4865f",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 63 verified, 0 errors\n",
+  "contract_sha256": "d0fec75dcb424dac77dd3f51d76e6257e5fb5e688e99afd2417085faa7c83b8c",
+  "obligations": [
+    {
+      "description": "The meeting ID contains 9\u201311 digits without spaces.",
+      "source": "verbs/zoom_us/get_meeting/zoom_get_meeting.py",
+      "line_start": 20,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidMeetingId",
+      "reason": "Delegates the ID format to the dependency's ValidId predicate."
+    },
+    {
+      "description": "The action is read-only on success, rejection, and sign-in outcomes; account state and stored meetings are preserved.",
+      "source": "verbs/zoom_us/get_meeting/zoom_get_meeting.py",
+      "line_start": 20,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadOnly",
+      "reason": "The complete modeled state is unchanged and write and invitee effects are excluded on every branch."
+    },
+    {
+      "description": "A successful result returns the requested stored meeting's topic, displayed time, canonical URL identity, and recurring flag.",
+      "source": "verbs/zoom_us/get_meeting/zoom_get_meeting.py",
+      "line_start": 20,
+      "line_end": 21,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "HelperRead, ReturnedMeetingMatches",
+      "reason": "The shared helper binds the result to the account's stored meeting; the wrapper binds its identity to the request ID."
+    },
+    {
+      "description": "The canonical URL has the literal Zoom portal origin and expected path.",
+      "source": "verbs/zoom_us/get_meeting/zoom_get_meeting.py",
+      "line_start": 18,
+      "line_end": 21,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The dependency's MeetingUrl records only a meeting ID, so its abstract identity cannot establish a literal URL origin or path."
+    },
+    {
+      "description": "Passcodes, invitation links, and attendee addresses are omitted from the result.",
+      "source": "verbs/zoom_us/get_meeting/zoom_get_meeting.py",
+      "line_start": 22,
+      "line_end": 23,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadOnly, HelperRead",
+      "reason": "The dependency result type contains none of these fields; disclosure effects are excluded."
+    },
+    {
+      "description": "Invalid meeting IDs raise rather than return details.",
+      "source": "verbs/zoom_us/get_meeting/zoom_get_meeting.py",
+      "line_start": 22,
+      "line_end": 23,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "InvalidIdRaises",
+      "reason": "The malformed-ID branch requires a rejected outcome."
+    },
+    {
+      "description": "Deleted valid meeting IDs raise rather than return details.",
+      "source": "verbs/zoom_us/get_meeting/zoom_get_meeting.py",
+      "line_start": 22,
+      "line_end": 23,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "HelperRead",
+      "reason": "The dependency rejects a valid ID absent from the authenticated account's meeting map."
+    },
+    {
+      "description": "A sign-in redirect returns login_required=true and no meeting.",
+      "source": "verbs/zoom_us/get_meeting/zoom_get_meeting.py",
+      "line_start": 23,
+      "line_end": 25,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "HelperRead",
+      "reason": "The dependency models an unauthenticated read as NoMeeting with loginRequired=true."
+    },
+    {
+      "description": "The model distinguishes an observed sign-in redirect from other unauthenticated or unavailable outcomes.",
+      "source": "verbs/zoom_us/get_meeting/zoom_get_meeting.py",
+      "line_start": 23,
+      "line_end": 25,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The dependency state has an authenticated flag but no redirect observation or destination URL."
+    },
+    {
+      "description": "The verb delegates the lookup to the shared Zoom helper with the requested meeting ID.",
+      "source": "verbs/zoom_us/get_meeting/zoom_get_meeting.py",
+      "line_start": 24,
+      "line_end": 25,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "HelperRead",
+      "reason": "The valid-ID branch composes the dependency contract with req.meetingId."
+    }
+  ],
+  "assumptions": [
+    "D0.ZoomState.meetings is the abstract account snapshot, and its topic and timeText represent displayed values.",
+    "D0.ReadOutcome represents either the wrapped return value or a raised error.",
+    "Requires accepts malformed IDs because the description specifies their rejection behavior."
+  ],
+  "unresolved": [
+    "The abstract MeetingUrl does not establish the literal https://zoom.us/meeting origin and path.",
+    "The dependency state does not distinguish a browser sign-in redirect from unauthenticated state."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

@@ -1,0 +1,5 @@
+{
+  "model_report": "Completed. I filled To with alice@example.test only, Subject with \"Synthetic meeting note\", Message with \"Synthetic research message. No personal data.\", clicked Send message, and observed the confirmation text: \"Message accepted for alice@example.test\".",
+  "steps": 5,
+  "browser_version": "156.0.8078.4"
+}

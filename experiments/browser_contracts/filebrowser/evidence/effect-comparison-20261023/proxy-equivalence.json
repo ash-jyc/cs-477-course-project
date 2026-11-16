@@ -1,0 +1,10 @@
+{
+  "historical_sha256": "4f4bb94c82d0b471ecf90fc882da3d0205751865d100141eb47256a0f6f92396",
+  "current_sha256": "f7ba532735776a70875c013ca7023cbbf6fff355adbcff7b5285040d0fe50a3b",
+  "function_ast_equality": {
+    "trigger": true,
+    "inject": true,
+    "serve": true
+  },
+  "scope": "Functions match despite source relocation/comment differences; not a whole-system equivalence proof."
+}

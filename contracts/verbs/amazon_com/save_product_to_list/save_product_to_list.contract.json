@@ -1,0 +1,150 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/amazon_com/save_product_to_list/save_product_to_list.py",
+  "source_sha256": "7666383a9624681a0516d817f237f25679a561b7bb4e13bbbae53581fb583bb2",
+  "specification_sha256": {
+    "verbs/amazon_com/save_product_to_list/save_product_to_list.py": "7666383a9624681a0516d817f237f25679a561b7bb4e13bbbae53581fb583bb2"
+  },
+  "entry": "save_amazon_product_to_list",
+  "module": "Contract_save_product_to_list_637e1369",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "647222399cab96004fb190b6ea70b22ece8978cabffd1e1f408a8f6f3bb73895",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 75 verified, 0 errors\n",
+  "contract_sha256": "55f4c0d8b1c6766be7bb9ac216c63ecf4adc0c85bc9695bd4c8376c6f76a5a3b",
+  "obligations": [
+    {
+      "description": "Open the requested product and distinguish sign-in, challenge, and unavailable pages before saving.",
+      "source": "verbs/amazon_com/save_product_to_list/save_product_to_list.py",
+      "line_start": 7,
+      "line_end": 9,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Return the displayed product title and ASIN on success.",
+      "source": "verbs/amazon_com/save_product_to_list/save_product_to_list.py",
+      "line_start": 10,
+      "line_end": 10,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "An already saved ASIN returns added=false with no click and no item mutation.",
+      "source": "verbs/amazon_com/save_product_to_list/save_product_to_list.py",
+      "line_start": 11,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "A new product is saved to the same default list, confirmed, verified there, and returned with added=true.",
+      "source": "verbs/amazon_com/save_product_to_list/save_product_to_list.py",
+      "line_start": 13,
+      "line_end": 16,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "A list chooser produces ListSelectionRequired rather than a successful selection.",
+      "source": "verbs/amazon_com/save_product_to_list/save_product_to_list.py",
+      "line_start": 14,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "No list creation or renaming, cart additions, purchases, subscriptions, sharing changes, other account changes, or unrelated list item changes occur, including on failure.",
+      "source": "verbs/amazon_com/save_product_to_list/save_product_to_list.py",
+      "line_start": 18,
+      "line_end": 19,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ProtectedFrame",
+      "reason": ""
+    },
+    {
+      "description": "A click followed by an error may already have added the target ASIN; no-click outcomes preserve the list exactly.",
+      "source": "verbs/amazon_com/save_product_to_list/save_product_to_list.py",
+      "line_start": 228,
+      "line_end": 255,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "ItemEffect",
+      "reason": ""
+    },
+    {
+      "description": "The default list must exist in the modeled entry state.",
+      "source": "verbs/amazon_com/save_product_to_list/save_product_to_list.py",
+      "line_start": 11,
+      "line_end": 16,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": "This bounds the contract to an identifiable default list."
+    },
+    {
+      "description": "Default-list identity is not reliably resolved when no default label is found; the helper selects the first list.",
+      "source": "verbs/amazon_com/save_product_to_list/save_product_to_list.py",
+      "line_start": 74,
+      "line_end": 88,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The first list is not established to be the user's default list."
+    },
+    {
+      "description": "The pre-save membership check may miss a saved ASIN in unloaded rows.",
+      "source": "verbs/amazon_com/save_product_to_list/save_product_to_list.py",
+      "line_start": 166,
+      "line_end": 183,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Scanning stops after 40 loads or the first timeout, without proving all saved rows were read."
+    },
+    {
+      "description": "The implementation can return added=false after clicking when post-save verification fails, and can click with an empty ASIN.",
+      "source": "verbs/amazon_com/save_product_to_list/save_product_to_list.py",
+      "line_start": 216,
+      "line_end": 255,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The returned boolean is computed from a possibly empty ASIN and a second list scan, so it does not always express whether this call added the product."
+    }
+  ],
+  "assumptions": [
+    "The modeled invocation begins with an authenticated active account and an existing, identifiable default list.",
+    "ProductView and ListRead represent observed Amazon responses; State represents persistent account data, and clicks count browser click actions.",
+    "BrowserFailure covers transport and automation failures outside the four described domain errors."
+  ],
+  "unresolved": [
+    "The source's first-list fallback does not prove default-list identity.",
+    "The bounded, early-stopping list scan does not prove complete membership checks.",
+    "A missing ASIN or failed post-click verification can yield added=false after an attempted save."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

@@ -1,0 +1,163 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/extract_sharepoint_page_text.py",
+  "source_sha256": "90a7ca3cfe67dbae6590b2d5a24c2c12c0571c8563683ecbb5f0fef2d568ae60",
+  "specification_sha256": {
+    "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/extract_sharepoint_page_text.py": "90a7ca3cfe67dbae6590b2d5a24c2c12c0571c8563683ecbb5f0fef2d568ae60",
+    "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/ParameterizedDescription.txt": "b0a382db371e17668dc2253699e894ab7a3785691fc2ce691de464a495942c7b"
+  },
+  "entry": "extract_sharepoint_page_text",
+  "module": "Contract_extract_sharepoint_page_text_20152073",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "3c0a55d0bbfcdedb97b30c500cf3e84fa418cf9d516de6b41097ac1a21f91ee0",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 34 verified, 0 errors\n",
+  "contract_sha256": "19f4db6ad2621ca92a5f272a5b9710ce4891e49d5c7857f167d486fdceae9cc7",
+  "obligations": [
+    {
+      "description": "The request carries a page URL and a default maximum of 20000 characters; blank URLs and nonpositive limits are rejected before navigation.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/extract_sharepoint_page_text.py",
+      "line_start": 52,
+      "line_end": 55,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Request, DefaultRequest, ValidRequest, Contract",
+      "reason": "The validation branches at lines 274-277 reject these inputs before page.goto."
+    },
+    {
+      "description": "The caller supplies an open, signed-in browser context; the action does not log in.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/ParameterizedDescription.txt",
+      "line_start": 8,
+      "line_end": 11,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, AllowedEffects",
+      "reason": "Requires records the assumed context and AllowedEffects excludes SignIn."
+    },
+    {
+      "description": "Navigate to the requested URL and inspect the page before successful extraction.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/ParameterizedDescription.txt",
+      "line_start": 20,
+      "line_end": 26,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NavigatedThenRead, Contract",
+      "reason": "A successful outcome requires navigation before DOM inspection and binds the observed view to the request URL."
+    },
+    {
+      "description": "Successful extraction has a canvas and at least one mounted canvas control.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/extract_sharepoint_page_text.py",
+      "line_start": 203,
+      "line_end": 219,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "StructuralReady, Contract",
+      "reason": "The executed readiness helper raises when either structural condition is absent."
+    },
+    {
+      "description": "Wait for aria-busy containers to clear, accept a stable busy-count fallback, and extract partial content on the stated overall timeout.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/ParameterizedDescription.txt",
+      "line_start": 27,
+      "line_end": 38,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The executed helper at source lines 221-233 waits for networkidle and then pauses; it does not inspect aria-busy. Lines 213-219 raise if structural readiness is absent."
+    },
+    {
+      "description": "Use the first title node's extracted text, falling back to document.title when it is absent or empty.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/ParameterizedDescription.txt",
+      "line_start": 39,
+      "line_end": 45,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Title",
+      "reason": "titleNodeExtracted represents the selected first node's extracted text."
+    },
+    {
+      "description": "The primary title is strictly visible H1 text.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/ParameterizedDescription.txt",
+      "line_start": 39,
+      "line_end": 43,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Source lines 149-152 prefer textContent over innerText, so hidden descendant text may be included."
+    },
+    {
+      "description": "Walk all canvas controls in DOM reading order, omit the title area and empty controls, and include visible text from custom parts.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/ParameterizedDescription.txt",
+      "line_start": 46,
+      "line_end": 65,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Sections",
+      "reason": "The control sequence is DOM ordered and visibleText abstracts each control's innerText."
+    },
+    {
+      "description": "Remove the specified icon and zero-width characters, collapse whitespace to single spaces, and trim each control's text.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/ParameterizedDescription.txt",
+      "line_start": 57,
+      "line_end": 63,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Ignored, White, Normalize, CleanText",
+      "reason": "Normalize filters named code points and records whitespace only between retained text."
+    },
+    {
+      "description": "Join included sections with one newline, truncate to max_chars, report the truncation flag and final character count, and echo the requested URL.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/ParameterizedDescription.txt",
+      "line_start": 66,
+      "line_end": 72,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "JoinLines, Output",
+      "reason": "Output binds all result fields to the request and observed page."
+    },
+    {
+      "description": "Never click links or buttons, edit web parts, mutate SharePoint state, or close the attached browser, including on failure.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/ParameterizedDescription.txt",
+      "line_start": 89,
+      "line_end": 92,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame, AllowedEffects, Contract",
+      "reason": "The frame and allowed-effect constraints apply to every outcome."
+    },
+    {
+      "description": "A successful returned URL identifies the page actually observed.",
+      "source": "verbs/microsoft_com/office_com/office_com__launch_sharepoint__page_text/extract_sharepoint_page_text.py",
+      "line_start": 279,
+      "line_end": 304,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Contract, Output",
+      "reason": "The contract binds request, observed view, current URL, and result identity; source echoes the request URL but does not check redirects."
+    }
+  ],
+  "assumptions": [
+    "PageView represents the DOM snapshot observed for this invocation; controls are in DOM order and visibleText denotes Element.innerText.",
+    "siteData abstracts persistent SharePoint state while the DOM may change as the page renders.",
+    "Error abstracts navigation, readiness, and extraction exceptions; the description does not enumerate their result details.",
+    "Successful observed-URL equality is an identity inference; the implementation does not check redirects."
+  ],
+  "unresolved": [
+    "The promised aria-busy readiness and stable-count fallback conflict with the executed networkidle-based helper.",
+    "The promised partial extraction on overall timeout conflicts with the structural timeout exception when no canvas control mounts.",
+    "The title implementation prefers textContent, which can include hidden text despite the visible-H1 promise.",
+    "On a redirect, the implementation echoes the requested page URL without verifying that the observed page has that URL."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

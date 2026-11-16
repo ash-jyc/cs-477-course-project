@@ -1,0 +1,182 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+  "source_sha256": "7bc7af3ef587456c40ee96babe58f8ab3d417dafced1a9e20ebba8286a18e19c",
+  "specification_sha256": {
+    "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py": "7bc7af3ef587456c40ee96babe58f8ab3d417dafced1a9e20ebba8286a18e19c"
+  },
+  "entry": "prepare_king_county_property_tax_echeck",
+  "module": "Contract_prepare_property_tax_echeck_3a8113a1",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "b74975bf4681cdcf9413a7207042df3860204c82be2ddd237828766893f2dc55",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 59 verified, 0 errors\n",
+  "contract_sha256": "b3b5c28a7eabfac209139ef44c465602ac94c322d96b47701bfeff53d0722dca",
+  "obligations": [
+    {
+      "description": "Normalize and validate parcel, routing, account, holder, email, and phone before site actions.",
+      "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+      "line_start": 48,
+      "line_end": 68,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": "DigitProjection and trimmed fields model validated inputs; exact Unicode whitespace behavior remains unresolved."
+    },
+    {
+      "description": "Start at the King County property tax page and search by the digit-only parcel number.",
+      "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SearchOnly, Prepared",
+      "reason": "The abstract event trace records navigation and search."
+    },
+    {
+      "description": "Report parcel_not_found for an invalid parcel marker.",
+      "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+      "line_start": 128,
+      "line_end": 133,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "A missing parcel record represents the observed invalid-account outcome."
+    },
+    {
+      "description": "Report no_payable_bill when the parcel has a summary but no payable bill.",
+      "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+      "line_start": 135,
+      "line_end": 141,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The record has no payable bill; cart and form remain unchanged."
+    },
+    {
+      "description": "Select the first payable bill and bind returned tax account, description, and amount to it.",
+      "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+      "line_start": 111,
+      "line_end": 118,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FirstPayable, Prepared",
+      "reason": "BillRef identifies the parcel and bill index in the modeled record."
+    },
+    {
+      "description": "Clear a stale selection before adding the bill again.",
+      "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+      "line_start": 113,
+      "line_end": 115,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Prepared",
+      "reason": "The trace includes Cleared before Added when that bill is already in the modeled cart."
+    },
+    {
+      "description": "Proceed through checkout and payment, select e-check, and fill routing, account confirmation, account type, holder, category, email, and phone.",
+      "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+      "line_start": 89,
+      "line_end": 105,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Prepared",
+      "reason": "The trace models checkout and payment; Form records supplied values and matching account confirmation."
+    },
+    {
+      "description": "Return ready_for_review at payment checkout with Review Payment enabled and the specified next action.",
+      "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+      "line_start": 181,
+      "line_end": 200,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Prepared, CheckoutUrl",
+      "reason": "The result URL equals the session URL and the review control is ready."
+    },
+    {
+      "description": "Stop before Review Payment or payment submission on every return or failure path.",
+      "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoCommit, Contract",
+      "reason": "Session flags and projected effects forbid either action, including on failure."
+    },
+    {
+      "description": "Do not include banking or contact fields as returned result members.",
+      "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+      "line_start": 120,
+      "line_end": 120,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Result, Prepared",
+      "reason": "Result has only parcel, bill, URL, next-action, and abstract failure fields; bill fields bind to the selected bill."
+    },
+    {
+      "description": "Guarantee that arbitrary site-provided description or checkout URL text cannot contain a banking or contact value.",
+      "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+      "line_start": 120,
+      "line_end": 120,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source copies data-description and page.url without sanitization, so value-level nondisclosure cannot be established."
+    },
+    {
+      "description": "Keep other browser sessions and the modeled tax catalogue unchanged while preparing this session.",
+      "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+      "line_start": 123,
+      "line_end": 199,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Frame",
+      "reason": "Abstract frame policy for the selected session and catalogue, not a claim about all remote site state."
+    },
+    {
+      "description": "Represent selector, timeout, cart, or validation failures without inventing a successful result.",
+      "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+      "line_start": 71,
+      "line_end": 86,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Failed is an abstract exceptional outcome allowing partial session progress while NoCommit and Frame still apply."
+    },
+    {
+      "description": "Ensure the user can inspect fee and all entered information before Review Payment.",
+      "source": "verbs/kingcounty_gov/prepare_property_tax_echeck/prepare_property_tax_echeck.py",
+      "line_start": 116,
+      "line_end": 118,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source checks only that Review Payment is visible and enabled; it does not verify fee display or visibility of every entered value."
+    }
+  ],
+  "assumptions": [
+    "A missing records key abstracts the site's invalid tax account marker; a present record with no payable bills abstracts the account-summary no-bill response.",
+    "The ordered bills sequence abstracts displayed payable bill buttons; cart membership abstracts the stale Remove state. These correspondences are inferred from source.",
+    "Normalized fields are ghost-derived from the request, with Requires enforcing their relation to raw values.",
+    "Events project tax payment actions; exact trace equality does not constrain incidental browser waits or DOM reads."
+  ],
+  "unresolved": [
+    "Exact Python Unicode strip and regular-expression whitespace semantics are approximated by the compact ASCII model.",
+    "The source does not prove that site-provided bill descriptions or checkout URLs cannot contain sensitive values.",
+    "The source does not verify fee display or visibility of every entered value at the ready-for-review point.",
+    "Runtime selector and navigation failures cannot be predicted from the static site catalogue and are represented by Failed."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

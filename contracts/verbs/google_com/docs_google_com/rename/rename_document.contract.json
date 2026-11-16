@@ -1,0 +1,162 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/docs_google_com/rename/rename_document.py",
+  "source_sha256": "b7a63614c314ee0a296816b661b035e79b86404490a4bbd91c4b7de189712201",
+  "specification_sha256": {
+    "verbs/google_com/docs_google_com/rename/rename_document.py": "b7a63614c314ee0a296816b661b035e79b86404490a4bbd91c4b7de189712201",
+    "verbs/google_com/docs_google_com/rename/ParameterizedDescription.txt": "e4e0bf294b3c1e115a0a3ecf718030a1e1904d2370ae51276e48b6a2025b762f"
+  },
+  "entry": "rename_google_doc",
+  "module": "Contract_rename_document_ab7fe386",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "c89eb841c63a1c5eb4115a31da574293ee1c630c7ab0b26cbe4bd5422d8e6c2b",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 20 verified, 0 errors\n",
+  "contract_sha256": "79867155d57f46a1709d198555deb35bc31ae4fbf91230539e0893091fb47023",
+  "obligations": [
+    {
+      "description": "Use the required current and new title strings as the invocation request.",
+      "source": "verbs/google_com/docs_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Open Docs home in the caller's profile and abort when its Google Account control is absent.",
+      "source": "verbs/google_com/docs_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 14,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Match the exact visible tile name in Top results and reject zero or multiple distinct matching tiles.",
+      "source": "verbs/google_com/docs_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Return renamed=false without changing documents when the selected visible name is already the requested new title.",
+      "source": "verbs/google_com/docs_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 24,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Open the uniquely selected document, attempt one title write, and report success only when the new title and verified editor value equal the requested title.",
+      "source": "verbs/google_com/docs_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 25,
+      "line_end": 30,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Abort without a title write when the selected title field is not editable.",
+      "source": "verbs/google_com/docs_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 28,
+      "line_end": 29,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Return only document_title, new_title, and renamed on success.",
+      "source": "verbs/google_com/docs_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 32,
+      "line_end": 35,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Preserve body, sharing, star, location, trash state, and every other document; create no copy.",
+      "source": "verbs/google_com/docs_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 37,
+      "line_end": 39,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FrameSelected",
+      "reason": ""
+    },
+    {
+      "description": "Use no AI calls or dynamic selectors.",
+      "source": "verbs/google_com/docs_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 40,
+      "line_end": 40,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoForbiddenEffects",
+      "reason": ""
+    },
+    {
+      "description": "A verification timeout can occur after the title write attempt, leaving the stored title uncertain.",
+      "source": "verbs/google_com/docs_google_com/rename/rename_document.py",
+      "line_start": 172,
+      "line_end": 191,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Durable server-side persistence of the new title is not independently verified by the source.",
+      "source": "verbs/google_com/docs_google_com/rename/rename_document.py",
+      "line_start": 177,
+      "line_end": 197,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source verifies an input value. Integration evidence is needed to establish persistence; the success branch expresses the description's promised stored-title change."
+    },
+    {
+      "description": "The documented round-trip test title differs from the source fixture.",
+      "source": "verbs/google_com/docs_google_com/rename/ParameterizedDescription.txt",
+      "line_start": 7,
+      "line_end": 12,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source fixture at lines 223-245 uses a different title. The fixture is outside this single-invocation contract."
+    }
+  ],
+  "assumptions": [
+    "Tile.visibleName is the aria-label after removing the trailing ' Google Docs' suffix; tileId identifies a distinct result tile and docId identifies the document it opens.",
+    "Requires imposes domain consistency on observed result tiles and their IDs; this is an inferred modeling precondition.",
+    "State.topResults is the search snapshot observed during this invocation. Effects abstract navigation, search, document opening, and mutation rather than individual browser operations.",
+    "The title change on success models the description's promised rename. VerificationFailed permits an uncertain stored title after a write attempt."
+  ],
+  "unresolved": [
+    "Browser navigation, search waits, and editor loading may raise additional Playwright errors without described named outcomes.",
+    "The source does not verify durable server-side persistence after checking the editor input.",
+    "The documented round-trip fixture title differs from the source fixture; neither affects the parameterized verb contract."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

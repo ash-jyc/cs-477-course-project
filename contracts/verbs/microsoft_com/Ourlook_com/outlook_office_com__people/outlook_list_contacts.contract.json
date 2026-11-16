@@ -1,0 +1,180 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/outlook_list_contacts.py",
+  "source_sha256": "8b4a4e18509510255a0140993a3cc8ef4768a0dae5fc0ac41090759d9fc783c8",
+  "specification_sha256": {
+    "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/outlook_list_contacts.py": "8b4a4e18509510255a0140993a3cc8ef4768a0dae5fc0ac41090759d9fc783c8",
+    "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/ParameterizedDescription.txt": "5a34d5c7a51ec452659425299f69b03e66202eac1268602bfd2c9e2bfa1c22f5"
+  },
+  "entry": "list_outlook_contacts",
+  "module": "Contract_outlook_list_contacts_ca32ea90",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "191aea846e185011e14c812a0b856b676067c6f3195d383a627aa88694cbaa5d",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 28 verified, 0 errors\n",
+  "contract_sha256": "954cb41681808e54b19e1d1fb52a3d7c1566f4f476bb22e36660eeb0b82422be",
+  "obligations": [
+    {
+      "description": "The request defaults to a limit of 30 rows.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 6,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "DefaultRequest",
+      "reason": ""
+    },
+    {
+      "description": "A positive max_results is required; an invalid limit fails before navigation.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/outlook_list_contacts.py",
+      "line_start": 308,
+      "line_end": 311,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "Navigate to the People page; the stated cloud redirect is acceptable.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/ParameterizedDescription.txt",
+      "line_start": 8,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PageLoaded, SafeEffects, Success",
+      "reason": ""
+    },
+    {
+      "description": "Successful observation resolves to a populated grid or the explicit empty panel.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/ParameterizedDescription.txt",
+      "line_start": 13,
+      "line_end": 18,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PageLoaded",
+      "reason": ""
+    },
+    {
+      "description": "Use the default Your contacts view and do not change filters, sort, or lists.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/ParameterizedDescription.txt",
+      "line_start": 19,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PageLoaded, SafeEffects",
+      "reason": ""
+    },
+    {
+      "description": "Return a prefix of displayed saved-contact rows in grid order, capped by max_results and bound to the active account.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 25,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "RowsAreSaved, Success",
+      "reason": ""
+    },
+    {
+      "description": "Use the persona label for the display name, falling back to the second visible name-cell line.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/ParameterizedDescription.txt",
+      "line_start": 26,
+      "line_end": 30,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ContactFromRow",
+      "reason": ""
+    },
+    {
+      "description": "Return only the address from the first email-bearing button, without its category prefix.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/ParameterizedDescription.txt",
+      "line_start": 31,
+      "line_end": 35,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EmailFromRow, Embedded",
+      "reason": "The modeled parsedAddress is the address substring observed in button text; exact regex recognition is separately unresolved."
+    },
+    {
+      "description": "Return title and company from their respective lines when shown, otherwise empty strings.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/ParameterizedDescription.txt",
+      "line_start": 36,
+      "line_end": 43,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ContactFromRow",
+      "reason": "The abstract row fields represent those lines after text cleanup, with empty strings when absent."
+    },
+    {
+      "description": "Echo the limit, return the count, and set is_empty_state exactly for the empty panel, with no contacts then.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/ParameterizedDescription.txt",
+      "line_start": 44,
+      "line_end": 48,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PageLoaded, Success",
+      "reason": ""
+    },
+    {
+      "description": "Never mutate contacts, lists, categories, messages, or calls; never open contacts, change views, import, export, sign in, or close the browser, including on failure.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/ParameterizedDescription.txt",
+      "line_start": 50,
+      "line_end": 59,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame, SafeEffects, Contract",
+      "reason": ""
+    },
+    {
+      "description": "The already authenticated session is a success precondition.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/ParameterizedDescription.txt",
+      "line_start": 8,
+      "line_end": 12,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": ""
+    },
+    {
+      "description": "The default sort is first-name ascending.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 24,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The verb does not sort or inspect a sort key; Outlook controls the displayed order. The contract preserves observed grid order but cannot establish the service's default sorting."
+    },
+    {
+      "description": "The description's first button containing @ can differ from the implementation's first regex-matching button on malformed text.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__people/outlook_list_contacts.py",
+      "line_start": 197,
+      "line_end": 204,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source selects the first button matching EMAIL_RE, which can skip earlier button text containing @ without a valid email. The description does not define this malformed-button case."
+    }
+  ],
+  "assumptions": [
+    "GridRow fields are an abstract snapshot of rendered, cleaned People grid content; rowContactId is a semantic identity linking a displayed row to the active account's saved contact, although returned Contact has no ID.",
+    "The authenticated browser and active account exist on a successful invocation; failure outcomes remain subject to the read-only frame.",
+    "parsedAddress represents the address substring recognized in a button, not its category aria-label."
+  ],
+  "unresolved": [
+    "Outlook's claimed default first-name ascending order is controlled externally and is not verified by the verb.",
+    "The source email regex can skip a button containing @ when that text lacks a regex-valid address; the description does not define this malformed-button case."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

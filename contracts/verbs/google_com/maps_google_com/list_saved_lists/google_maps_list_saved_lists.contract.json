@@ -1,0 +1,119 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/maps_google_com/list_saved_lists/google_maps_list_saved_lists.py",
+  "source_sha256": "9bfce7e870dd051c5a92b1490c02e167e7da8270a2aecd01e9400cf2dd08ec23",
+  "specification_sha256": {
+    "verbs/google_com/maps_google_com/list_saved_lists/google_maps_list_saved_lists.py": "9bfce7e870dd051c5a92b1490c02e167e7da8270a2aecd01e9400cf2dd08ec23"
+  },
+  "entry": "list_saved_lists",
+  "module": "Contract_google_maps_list_saved_lists_b66b6901",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "8515c8852ac9982f9f33551a3595dbd1e1bced864c973835b99796f71bbadd29",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 34 verified, 0 errors\n",
+  "contract_sha256": "5c0a7657f6f957989ad564def35099706269ad9a821437e12c5ca2da49ae5edd",
+  "obligations": [
+    {
+      "description": "The request carries no parameters.",
+      "source": "verbs/google_com/maps_google_com/list_saved_lists/google_maps_list_saved_lists.py",
+      "line_start": 14,
+      "line_end": 16,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "Request; Requires",
+      "reason": ""
+    },
+    {
+      "description": "A visible sign-in control yields login_required with zero lists and no names.",
+      "source": "verbs/google_com/maps_google_com/list_saved_lists/google_maps_list_saved_lists.py",
+      "line_start": 68,
+      "line_end": 70,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "LoginOutcome; Contract",
+      "reason": ""
+    },
+    {
+      "description": "A successful signed-in result gives visible list names in display order, preserving duplicate names and reporting their count.",
+      "source": "verbs/google_com/maps_google_com/list_saved_lists/google_maps_list_saved_lists.py",
+      "line_start": 68,
+      "line_end": 70,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NamesOfRows; SuccessOutcome",
+      "reason": "Rows are ordered by the rendered view; distinct list identities may have equal names."
+    },
+    {
+      "description": "The result is tied to the browser account whose saved rows are displayed.",
+      "source": "verbs/google_com/maps_google_com/list_saved_lists/google_maps_list_saved_lists.py",
+      "line_start": 80,
+      "line_end": 93,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "ValidRenderedView; Contract",
+      "reason": "The source establishes a signed-in account before opening Saved; account identity is modeled explicitly."
+    },
+    {
+      "description": "Successful list retrieval opens Maps and Saved, reaching the Lists view.",
+      "source": "verbs/google_com/maps_google_com/list_saved_lists/google_maps_list_saved_lists.py",
+      "line_start": 68,
+      "line_end": 68,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReachedLists; Contract",
+      "reason": "ListsRendered represents the selected Lists panel; an already selected tab need not be clicked."
+    },
+    {
+      "description": "The action never opens, creates, edits, shares, or deletes a list; saved data is preserved on success and failure.",
+      "source": "verbs/google_com/maps_google_com/list_saved_lists/google_maps_list_saved_lists.py",
+      "line_start": 71,
+      "line_end": 71,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoListOperations; Contract",
+      "reason": ""
+    },
+    {
+      "description": "An empty rendered Lists view should have a defined result under the promise to retrieve every name.",
+      "source": "verbs/google_com/maps_google_com/list_saved_lists/google_maps_list_saved_lists.py",
+      "line_start": 103,
+      "line_end": 109,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The implementation raises when no row appears, while an empty name sequence is a plausible result of the description. The contract leaves empty success and failure both possible."
+    },
+    {
+      "description": "Every actual visible saved list is represented in the extracted rows.",
+      "source": "verbs/google_com/maps_google_com/list_saved_lists/google_maps_list_saved_lists.py",
+      "line_start": 26,
+      "line_end": 37,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Extraction considers buttons with a .fontBodyLarge title in one visible tab panel; supplied source cannot establish completeness for other visible list presentations."
+    }
+  ],
+  "assumptions": [
+    "ListsRendered.rows is an ordered abstraction of visible list rows after navigation; catalog membership links rows to the active browser account.",
+    "List identities are unique within an account; duplicate display names remain allowed.",
+    "Raised represents an exception rather than a returned ListSavedListsResult."
+  ],
+  "unresolved": [
+    "Empty saved-list behavior conflicts between the description and the source's refusal to return empty success.",
+    "DOM selector coverage for every actual visible saved list is unverified."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

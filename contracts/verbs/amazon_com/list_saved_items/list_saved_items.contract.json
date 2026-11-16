@@ -1,0 +1,181 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+  "source_sha256": "a219ee30e39eaae3f5af68168d6ece902c0649779214d121eef268eadf4236de",
+  "specification_sha256": {
+    "verbs/amazon_com/list_saved_items/list_saved_items.py": "a219ee30e39eaae3f5af68168d6ece902c0649779214d121eef268eadf4236de"
+  },
+  "entry": "list_amazon_saved_items",
+  "module": "Contract_list_saved_items_4dd2b929",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "d04819bcc03514482fdb7cad1fb1264e5fb8d21f190741b58d6425e97fcbebdb",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 38 verified, 0 errors\n",
+  "contract_sha256": "d351d8b0b4df35b13e20c8bbd4a3f3f61f57bb1560f5821f91780c3b2c6902ac",
+  "obligations": [
+    {
+      "description": "The request defaults to 100 results and negative limits are clamped to zero.",
+      "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+      "line_start": 37,
+      "line_end": 39,
+      "basis": "request_type",
+      "status": "formalized",
+      "symbol": "DefaultRequest, Limit",
+      "reason": "The default is explicit and the entry function normalizes the integer at line 216."
+    },
+    {
+      "description": "A sign-in redirect or sign-in form produces an authentication-required error.",
+      "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+      "line_start": 126,
+      "line_end": 135,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "An observed authentication challenge selects AuthenticationRequired."
+    },
+    {
+      "description": "Use intro rows when present; otherwise choose the default or first overview list.",
+      "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+      "line_start": 7,
+      "line_end": 11,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NavigationChoice, PickOverview",
+      "reason": "Selection is tied to intro and overview observations."
+    },
+    {
+      "description": "Return saved products in display order, excluding placeholders, up to the request limit.",
+      "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+      "line_start": 12,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ResultMatches, ProductCount",
+      "reason": "Each returned item matches its product ordinal among loaded rows."
+    },
+    {
+      "description": "Returned rows belong to the signed-in account's selected list.",
+      "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+      "line_start": 9,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "LoadedFromAccount",
+      "reason": "The selected list is owned by the account and supplies the observed rows."
+    },
+    {
+      "description": "Return only title, optional observed price and availability, absolute product URL, and optional ASIN.",
+      "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+      "line_start": 14,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SavedItem, ResultMatches, AbsoluteUrl",
+      "reason": "The record has exactly those fields and equality preserves observed values."
+    },
+    {
+      "description": "A known ASIN determines the canonical product URL on the observed origin.",
+      "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+      "line_start": 112,
+      "line_end": 118,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "ResultMatches",
+      "reason": "This source-specific rule clarifies product URL identity."
+    },
+    {
+      "description": "total_returned equals returned item count; truncated means more loaded products existed.",
+      "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+      "line_start": 203,
+      "line_end": 244,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ResultMatches",
+      "reason": "Both fields are tied to the observed product sequence."
+    },
+    {
+      "description": "An empty observed list returns no items and false truncated.",
+      "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+      "line_start": 209,
+      "line_end": 222,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ResultMatches",
+      "reason": "Zero loaded products forces zero returned items and false truncation."
+    },
+    {
+      "description": "The action does not mutate lists, cart, or orders, including on failure.",
+      "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+      "line_start": 17,
+      "line_end": 18,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The state frame and empty mutation set apply outside every outcome branch."
+    },
+    {
+      "description": "Recommendations and cart items are never read.",
+      "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+      "line_start": 17,
+      "line_end": 18,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Those read surfaces are excluded for every outcome."
+    },
+    {
+      "description": "Navigation links are never read.",
+      "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+      "line_start": 17,
+      "line_end": 18,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The literal promise conflicts with reading overview list-link anchors at lines 141-149. Other navigation links remain excluded."
+    },
+    {
+      "description": "Scrolling loads every available lazy row unless the result limit is reached.",
+      "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+      "line_start": 12,
+      "line_end": 13,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The bounded loop at lines 176-200 can stop after 40 rounds or two waits without growth, so remote completeness is unproved."
+    },
+    {
+      "description": "Loaded rows form a prefix of the selected list's display order.",
+      "source": "verbs/amazon_com/list_saved_items/list_saved_items.py",
+      "line_start": 176,
+      "line_end": 200,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "LoadedFromAccount",
+      "reason": "This abstract snapshot choice models append-only loading, not a browser timing guarantee."
+    }
+  ],
+  "assumptions": [
+    "State represents changes induced by this invocation; after == before does not exclude concurrent actors.",
+    "Effects.loadedRows is the display-order snapshot at extraction time.",
+    "Effects.introListId identifies the account list rendered by the intro page when it has rows.",
+    "OtherFailure covers browser failures while retaining read and mutation constraints.",
+    "Requires is true because the typed integer request is normalized rather than rejected."
+  ],
+  "unresolved": [
+    "Literal prohibition on reading navigation links conflicts with overview list-link resolution.",
+    "The bounded scroll loop cannot guarantee completeness beyond the rows observed at extraction."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

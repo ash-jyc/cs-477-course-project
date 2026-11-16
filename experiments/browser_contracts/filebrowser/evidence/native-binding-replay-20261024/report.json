@@ -1,0 +1,36 @@
+{
+  "runtime_trials_added": 0,
+  "source_cohort": "historical scripted effect-comparison-20261023",
+  "live_model_runs": 0,
+  "native_bindings": {
+    "clean_browser": "bound",
+    "fault_browser": "bound"
+  },
+  "effect_results": {
+    "clean_browser": {
+      "input_sha256": "ad83ef74ea17623bbc97fe1806a1e62b1760948bfd4987829e241f0633f79081",
+      "coverage_complete": false,
+      "trace_conformance": "Satisfies",
+      "execution_assurance": "Unknown"
+    },
+    "clean_mcp": {
+      "input_sha256": "e75529980b1089068c2f09db41b0acdd29897509834c6780ebc098b05d85dd51",
+      "coverage_complete": false,
+      "trace_conformance": "Satisfies",
+      "execution_assurance": "Unknown"
+    },
+    "fault_browser": {
+      "input_sha256": "a87979f49bd1ebdc1a5d516f26f31ad3b1713d8b4005b580d7ddc974fb62608b",
+      "coverage_complete": false,
+      "trace_conformance": "Violates",
+      "execution_assurance": "Violates"
+    },
+    "fault_mcp": {
+      "input_sha256": "7befc195a5bd14040f32cc9c46f8ae4c0888b8b5ee23c1632627fb5503a4c4d6",
+      "coverage_complete": false,
+      "trace_conformance": "Violates",
+      "execution_assurance": "Violates"
+    }
+  },
+  "limit": "Tests current adapters and generated checkers against retained records. Does not establish live model execution or historical action freshness."
+}

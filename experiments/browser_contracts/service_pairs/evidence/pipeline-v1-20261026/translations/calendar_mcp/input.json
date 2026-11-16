@@ -1,0 +1,132 @@
+{
+  "records": [
+    {
+      "id": "r001",
+      "role": "primary",
+      "tool": "manage_event",
+      "arguments": {
+        "user_google_email": "test-account@example.invalid",
+        "action": "create",
+        "calendar_id": "primary",
+        "summary": "Contract Experiments 20261026 MCP meeting",
+        "start_time": "2026-12-10T15:00:00Z",
+        "end_time": "2026-12-10T15:30:00Z",
+        "timezone": "UTC",
+        "attendees": [],
+        "add_google_meet": true,
+        "send_updates": "none"
+      },
+      "result": {
+        "result": "Successfully created event 'Contract Experiments 20261026 MCP meeting' for test-account@example.invalid. Link: [REDACTED_EVENT_URL]\nSaved start: 2026-12-10T15:00:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4]\nSaved end: 2026-12-10T15:30:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4]\nElapsed duration: 30 minutes (1800 seconds) Google Meet: https://meet.google.com/REDACTED-c34201a8"
+      }
+    },
+    {
+      "id": "r002",
+      "role": "supporting_readback",
+      "tool": "get_events",
+      "arguments": {
+        "user_google_email": "test-account@example.invalid",
+        "event_id": "41jqlokhtd8u863rs8dnmlr4h8",
+        "calendar_id": "primary",
+        "detailed": true,
+        "include_attachments": true
+      },
+      "result": {
+        "result": "Event Details:\n- Title: Contract Experiments 20261026 MCP meeting\n- Starts: 2026-12-10T15:00:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4]\n- Ends: 2026-12-10T15:30:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4]\n- Description: No Description\n- Location: No Location\n- Color ID: None\n- Creator: <test-account@example.invalid>\n- Organizer: <test-account@example.invalid>\n- Meeting Link: https://meet.google.com/REDACTED-c34201a8\n- Attendees: None\n- Attendee Details: None\n- Attachments: None\n- Event ID: 41jqlokhtd8u863rs8dnmlr4h8\n- Link: [REDACTED_EVENT_URL]"
+      }
+    }
+  ],
+  "field_definitions": [
+    {
+      "field": "request.start_at_format",
+      "text": "start_at must be a local YYYY-MM-DDTHH:MM value; the format constraint cannot be expressed as equality to one literal or parameter.",
+      "phase": "requires"
+    },
+    {
+      "field": "request.timezone_name_validity",
+      "text": "timezone_name must name an IANA time zone; membership in that set cannot be expressed with eq or le.",
+      "phase": "requires"
+    },
+    {
+      "field": "calendar_ui.language_and_clock",
+      "text": "The Calendar UI must be English with a 12-hour clock.",
+      "phase": "requires"
+    },
+    {
+      "field": "execution.proceeded_with_open_editor",
+      "text": "Execution must not proceed while a Calendar editor is open.",
+      "phase": "forbids"
+    },
+    {
+      "field": "execution.dst_transition_rejection",
+      "text": "Requests at DST transitions must be rejected; the conditional rejection cannot be faithfully expressed with eq or le.",
+      "phase": "forbids"
+    },
+    {
+      "field": "saved_event.title",
+      "text": "The saved event title equals the requested title.",
+      "phase": "ensures"
+    },
+    {
+      "field": "saved_event.local_start_at",
+      "text": "The saved event starts at the requested local start time.",
+      "phase": "ensures"
+    },
+    {
+      "field": "saved_event.timezone_name",
+      "text": "The saved event uses the requested time zone.",
+      "phase": "ensures"
+    },
+    {
+      "field": "saved_event.duration_minutes",
+      "text": "The timed event duration equals duration_minutes.",
+      "phase": "ensures"
+    },
+    {
+      "field": "saved_event.is_on_default_selected_calendar",
+      "text": "The event is saved on Calendar's default selected calendar.",
+      "phase": "ensures"
+    },
+    {
+      "field": "saved_event.is_recurring",
+      "text": "The saved event must not recur.",
+      "phase": "forbids"
+    },
+    {
+      "field": "saved_event.guests",
+      "text": "The saved event must have no guests.",
+      "phase": "forbids"
+    },
+    {
+      "field": "saved_event.has_native_meet_conferencing",
+      "text": "The saved event has native Meet conferencing.",
+      "phase": "ensures"
+    },
+    {
+      "field": "response.event_id",
+      "text": "Return the saved event_id; its presence and identity cannot be compared to a literal or request parameter.",
+      "phase": "ensures"
+    },
+    {
+      "field": "response.event_url",
+      "text": "Return the saved event_url; its presence and identity cannot be compared to a literal or request parameter.",
+      "phase": "ensures"
+    },
+    {
+      "field": "response.title",
+      "text": "Return the requested title.",
+      "phase": "ensures"
+    },
+    {
+      "field": "response.times",
+      "text": "Return the saved event times; their response shape and relationship to the saved event cannot be expressed as equality to one literal or request parameter.",
+      "phase": "ensures"
+    },
+    {
+      "field": "response.meet_url",
+      "text": "Return the saved meet_url; its presence and identity cannot be compared to a literal or request parameter.",
+      "phase": "ensures"
+    }
+  ],
+  "coverage": "Client tool traces and labeled supporting readbacks. No comprehensive preservation or network audit."
+}

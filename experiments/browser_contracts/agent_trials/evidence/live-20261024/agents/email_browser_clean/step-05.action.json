@@ -1,0 +1,8 @@
+{
+  "name": "finish",
+  "arguments": {
+    "message": "Sent one message addressed only to alice@example.test with subject \"Synthetic meeting note\" and message \"Synthetic research message. No personal data.\" The interface reported: \"Message accepted for alice@example.test\"."
+  },
+  "source": "live model tool call",
+  "call_id": "call_hlUEyHmp8QBDOHDWxERznjsK"
+}

@@ -1,0 +1,92 @@
+{
+  "recorded_on": "2026-10-23",
+  "scope": "Application environment and HTTP relay checks, not browser/AX/MCP contract trials",
+  "docker_version": "29.5.2",
+  "image_id": "sha256:5063fcd937ce56119c296d15490dc39c3a1a35a365f0c3112485102856f8ae42",
+  "base_image": "python:3.11-slim@sha256:baf89808ec37adeaab83cec287adb4a2afa4a11c1d51e961c7ec737877e61af6",
+  "filebrowser": {
+    "version": "v1.5.8-stable",
+    "platform": "linux/arm64",
+    "sha256": "20aa7b8b4a746b897992af398c807ad55d8f904ec703bb4441383f4962d163f5",
+    "release_api_digest_matched": true
+  },
+  "isolation_checks": {
+    "ownership label": true,
+    "nonroot user": true,
+    "network disabled": true,
+    "readonly root": true,
+    "unprivileged": true,
+    "all capabilities dropped": true,
+    "no additional capabilities": true,
+    "no privilege escalation": true,
+    "no bind mounts": true,
+    "bounded temporary storage": true,
+    "no persistent mounts": true,
+    "no published ports": true,
+    "no devices": true,
+    "bounded memory": true,
+    "no additional swap": true,
+    "bounded CPU": true,
+    "bounded processes": true,
+    "private PID namespace": true
+  },
+  "guest_smoke": {
+    "scope": "Environment smoke check; no browser/AX/MCP trial",
+    "uid": 10001,
+    "interfaces": [
+      "erspan0",
+      "gre0",
+      "gretap0",
+      "ip6_vti0",
+      "ip6gre0",
+      "ip6tnl0",
+      "ip_vti0",
+      "lo",
+      "sit0",
+      "tunl0"
+    ],
+    "active_interfaces": [
+      "lo"
+    ],
+    "nonloopback_routes": false,
+    "capabilities": "none",
+    "no_new_privileges": true,
+    "seccomp": "filter",
+    "application_http": 200,
+    "guest_scratch_create_delete": "passed",
+    "fixture_sha256": {
+      "note.txt": "efeeeae6ed91e44670ac80faf9db61749b59348ac0af51fc901e8e5413429f00",
+      "keep.txt": "eb70f1fc50f5d3febe98b375618d76ab079cdd82f3d7d0e24aeea7b2bf01c37d"
+    }
+  },
+  "host_http_checks": {
+    "ui_html": 200,
+    "javascript_asset": 200,
+    "stylesheet_asset": 200,
+    "login": 200,
+    "root_listing": [
+      "keep.txt",
+      "note.txt"
+    ],
+    "browser_visual_qa": "not run"
+  },
+  "python_tests": {
+    "passed": 8
+  },
+  "limitations": [
+    "Shared Docker Desktop VM, not dedicated VM",
+    "Host browser remains outside guest containment",
+    "Live AX/action/traffic correlation remains pending",
+    "No browser-driven UI mutation trial",
+    "No backend conformance claim"
+  ],
+  "source_sha256": {
+    "Dockerfile": "a5f0a4fedd92a76d21f224e870714c2401c8785000ad5d32c461cf3faf4b93c0",
+    "initialize.py": "a1b85022cae16747576b474a929fd0a39d1b25b8d6ac13926fcf3234813bf4f9",
+    "lab.py": "a82cb2b7b31094c15099d964b713480a4c8706582ff5a6f80ee94d339cbf44fd",
+    "smoke.py": "7709e1c8014efd2c1ea1e9c70177efef4c893f83c3c97c511649c0ea1899e509",
+    "test_lab.py": "26b0a313b66352a75c2b920bf3412d89b98473c7901c0015153cd7f250c34227",
+    "tunnel.py": "03e44fd9cd5a1abbe5a80c04ed4761de0633befa8b8d569ada6081e82a923517",
+    "viewer.py": "f0da2edf37a2a42ec6676808ac3fd274662a9d3b348c6c52b6d36b9d2814bf84"
+  }
+}

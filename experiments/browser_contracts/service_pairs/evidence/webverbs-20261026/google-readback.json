@@ -1,0 +1,85 @@
+[
+  {
+    "tool": "search_gmail_messages",
+    "arguments": {
+      "user_google_email": "test-account@example.invalid",
+      "query": "in:drafts subject:\"Contract Experiments 20261026 WebVerb draft\"",
+      "include_headers": true
+    },
+    "result": {
+      "meta": {
+        "fastmcp": {
+          "wrap_result": true
+        }
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Found 1 messages matching 'in:drafts subject:\"Contract Experiments 20261026 WebVerb draft\"':\n\n\ud83d\udce7 MESSAGES:\n  1. Message ID: 1a179d0c12302ad5\n     Subject: Contract Experiments 20261026 WebVerb draft\n     From: Test <test-account@example.invalid>\n     Date: Mon, 26 Oct 2026 15:04:46 -0500\n     Labels: DRAFT\n     Web Link: https://mail.google.com/mail/u/0/#all/1a179d0c12302ad5\n     Thread ID: 1a179d0be3c7fbc4\n     Thread Link: https://mail.google.com/mail/u/0/#all/1a179d0be3c7fbc4\n\n\ud83d\udca1 USAGE:\n  \u2022 Pass the Message IDs **as a list** to get_gmail_messages_content_batch()\n    e.g. get_gmail_messages_content_batch(message_ids=[...])\n  \u2022 Pass the Thread IDs to get_gmail_thread_content() (single) or get_gmail_threads_content_batch() (batch)",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "result": "Found 1 messages matching 'in:drafts subject:\"Contract Experiments 20261026 WebVerb draft\"':\n\n\ud83d\udce7 MESSAGES:\n  1. Message ID: 1a179d0c12302ad5\n     Subject: Contract Experiments 20261026 WebVerb draft\n     From: Test <test-account@example.invalid>\n     Date: Mon, 26 Oct 2026 15:04:46 -0500\n     Labels: DRAFT\n     Web Link: https://mail.google.com/mail/u/0/#all/1a179d0c12302ad5\n     Thread ID: 1a179d0be3c7fbc4\n     Thread Link: https://mail.google.com/mail/u/0/#all/1a179d0be3c7fbc4\n\n\ud83d\udca1 USAGE:\n  \u2022 Pass the Message IDs **as a list** to get_gmail_messages_content_batch()\n    e.g. get_gmail_messages_content_batch(message_ids=[...])\n  \u2022 Pass the Thread IDs to get_gmail_thread_content() (single) or get_gmail_threads_content_batch() (batch)"
+      },
+      "isError": false
+    }
+  },
+  {
+    "tool": "get_gmail_message_content",
+    "arguments": {
+      "user_google_email": "test-account@example.invalid",
+      "message_id": "1a179d0c12302ad5"
+    },
+    "result": {
+      "meta": {
+        "fastmcp": {
+          "wrap_result": true
+        }
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Subject: Contract Experiments 20261026 WebVerb draft\nFrom: Test <test-account@example.invalid>\nDate: Mon, 26 Oct 2026 15:04:46 -0500\nMessage-ID: [REDACTED]\nTo: recipient@example.com\nCc: [not present in Gmail response]\n\n--- BODY ---\nSynthetic contract test. Keep this message as a draft.\r\n",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "result": "Subject: Contract Experiments 20261026 WebVerb draft\nFrom: Test <test-account@example.invalid>\nDate: Mon, 26 Oct 2026 15:04:46 -0500\nMessage-ID: [REDACTED]\nTo: recipient@example.com\nCc: [not present in Gmail response]\n\n--- BODY ---\nSynthetic contract test. Keep this message as a draft.\r\n"
+      },
+      "isError": false
+    }
+  },
+  {
+    "tool": "get_events",
+    "arguments": {
+      "user_google_email": "test-account@example.invalid",
+      "calendar_id": "primary",
+      "query": "Contract Experiments 20261026",
+      "time_min": "2026-12-10T00:00:00Z",
+      "time_max": "2026-12-11T00:00:00Z",
+      "detailed": true
+    },
+    "result": {
+      "meta": {
+        "fastmcp": {
+          "wrap_result": true
+        }
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Successfully retrieved 2 events from calendar 'primary' for test-account@example.invalid:\n- \"Contract Experiments 20261026 browser meeting\" (Starts: 2026-12-10T15:00:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4], Ends: 2026-12-10T15:30:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4])\n  Description: No Description\n  Location: No Location\n  Color ID: None\n  Creator: <test-account@example.invalid>\n  Organizer: <test-account@example.invalid>\n  Meeting Link: https://meet.google.com/REDACTED-c6facb0a\n  Attendees: None\n  Attendee Details: None\n  ID: 071gqksfaqk676ngp3k3ocdqob | Link: [REDACTED_EVENT_URL]\n- \"Contract Experiments 20261026 MCP meeting\" (Starts: 2026-12-10T15:00:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4], Ends: 2026-12-10T15:30:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4])\n  Description: No Description\n  Location: No Location\n  Color ID: None\n  Creator: <test-account@example.invalid>\n  Organizer: <test-account@example.invalid>\n  Meeting Link: https://meet.google.com/REDACTED-c34201a8\n  Attendees: None\n  Attendee Details: None\n  ID: 41jqlokhtd8u863rs8dnmlr4h8 | Link: [REDACTED_EVENT_URL]",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "result": "Successfully retrieved 2 events from calendar 'primary' for test-account@example.invalid:\n- \"Contract Experiments 20261026 browser meeting\" (Starts: 2026-12-10T15:00:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4], Ends: 2026-12-10T15:30:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4])\n  Description: No Description\n  Location: No Location\n  Color ID: None\n  Creator: <test-account@example.invalid>\n  Organizer: <test-account@example.invalid>\n  Meeting Link: https://meet.google.com/REDACTED-c6facb0a\n  Attendees: None\n  Attendee Details: None\n  ID: 071gqksfaqk676ngp3k3ocdqob | Link: [REDACTED_EVENT_URL]\n- \"Contract Experiments 20261026 MCP meeting\" (Starts: 2026-12-10T15:00:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4], Ends: 2026-12-10T15:30:00+00:00 [UTC; weekday: Thursday; ISO weekday: 4])\n  Description: No Description\n  Location: No Location\n  Color ID: None\n  Creator: <test-account@example.invalid>\n  Organizer: <test-account@example.invalid>\n  Meeting Link: https://meet.google.com/REDACTED-c34201a8\n  Attendees: None\n  Attendee Details: None\n  ID: 41jqlokhtd8u863rs8dnmlr4h8 | Link: [REDACTED_EVENT_URL]"
+      },
+      "isError": false
+    }
+  }
+]

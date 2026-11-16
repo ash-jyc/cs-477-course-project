@@ -1,0 +1,181 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/outlook_list_drafts.py",
+  "source_sha256": "81860489ea058db16f1443724fb5052e6bf905731d5023f1601b4db2696f7f00",
+  "specification_sha256": {
+    "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/outlook_list_drafts.py": "81860489ea058db16f1443724fb5052e6bf905731d5023f1601b4db2696f7f00",
+    "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/ParameterizedDescription.txt": "7dadb8f66b6f35d0b0ca1ef585573744866058655e67b2afaecc5098bf4852f4"
+  },
+  "entry": "list_outlook_drafts",
+  "module": "Contract_outlook_list_drafts_a71bb353",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "4324a5a17fc38f052f08e739726628670139890c00a3ee5cae7c4019562af2fc",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 32 verified, 0 errors\n",
+  "contract_sha256": "77e70f4ac925030b446b3198835f833d7202da00d2da6dd2b3694688dfa841bd",
+  "obligations": [
+    {
+      "description": "Use an already signed-in Outlook session and navigate to Mail without logging in.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 13,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, SuccessPath",
+      "reason": "The account is signed in before invocation and the success trace includes Mail navigation."
+    },
+    {
+      "description": "Wait for both Mail shell regions before folder selection.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/ParameterizedDescription.txt",
+      "line_start": 14,
+      "line_end": 15,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Region mounting and timeout observations are outside the mailbox state model."
+    },
+    {
+      "description": "Select the first matching Drafts treeitem, with a page-wide fallback if the Navigation pane is unavailable.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/ParameterizedDescription.txt",
+      "line_start": 16,
+      "line_end": 27,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The action trace records the attempt, but does not model the accessible tree or first-match selection."
+    },
+    {
+      "description": "Wait for the Drafts URL, tab, and listbox or empty placeholder.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/ParameterizedDescription.txt",
+      "line_start": 28,
+      "line_end": 31,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Browser readiness is unmodeled; source lines 371-380 also allow a missing selected tab for an empty folder, unlike the unconditional tab promise."
+    },
+    {
+      "description": "Scroll virtualized rows until max_results plus one is rendered or the count stops growing.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/ParameterizedDescription.txt",
+      "line_start": 32,
+      "line_end": 35,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The model permits scrolling but has no scroll-count history; source lines 406-418 can also stop on timeout."
+    },
+    {
+      "description": "Read role-option rows in display order, excluding group headers, with most recently edited first.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/ParameterizedDescription.txt",
+      "line_start": 36,
+      "line_end": 40,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ValidRows, OrderedRows, Contract",
+      "reason": "Observed rows are typed role-option projections linked to drafts in the active account; the result preserves their order."
+    },
+    {
+      "description": "Return recipient and subject text with the stated badge removal and blank-field fallbacks.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/ParameterizedDescription.txt",
+      "line_start": 41,
+      "line_end": 51,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ListingFields, Recipient, Subject, Output",
+      "reason": "ListingFields represents text after browser extraction and badge cleanup; the fallback behavior is explicit."
+    },
+    {
+      "description": "Cap the preview at 80 characters and return visible timestamp text.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/ParameterizedDescription.txt",
+      "line_start": 52,
+      "line_end": 57,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Snippet, Output",
+      "reason": "The timestamp is the selected rendered text; title-regex selection itself is outside the projection."
+    },
+    {
+      "description": "Report an attachment exactly when a qualifying icon, aria label, or title exists.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/ParameterizedDescription.txt",
+      "line_start": 58,
+      "line_end": 61,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AttachmentSignal, Output",
+      "reason": "The signal set represents qualifying rendered descendants."
+    },
+    {
+      "description": "Return at most max_results rows and derive truncation from the rendered option count.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/ParameterizedDescription.txt",
+      "line_start": 62,
+      "line_end": 65,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Count, Contract",
+      "reason": "The result is exactly the observed prefix, with count, echoed limit, and truncation constrained."
+    },
+    {
+      "description": "Attempt Inbox restoration after Drafts work, including extraction errors, without masking the error.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/ParameterizedDescription.txt",
+      "line_start": 66,
+      "line_end": 73,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessPath, Contract",
+      "reason": "Success and errors after a Drafts attempt require an Inbox attempt; final Inbox view is required only when restoration succeeds."
+    },
+    {
+      "description": "Never open or mutate drafts, including on failure; preserve account identity and mailbox contents.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/ParameterizedDescription.txt",
+      "line_start": 77,
+      "line_end": 80,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadOnly, Contract",
+      "reason": "All outcome branches exclude draft operations and preserve the active account and mailbox map."
+    },
+    {
+      "description": "Reject a nonpositive limit before navigating.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/outlook_list_drafts.py",
+      "line_start": 433,
+      "line_end": 436,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "InvalidLimit leaves modeled state and effects unchanged."
+    },
+    {
+      "description": "The standalone harness attaches to the existing browser and never closes it.",
+      "source": "verbs/microsoft_com/Ourlook_com/outlook_office_com__list_drafts/ParameterizedDescription.txt",
+      "line_start": 82,
+      "line_end": 86,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "CDP attachment and browser lifetime belong to the standalone harness, outside this verb contract."
+    }
+  ],
+  "assumptions": [
+    "Inference: editOrder is an abstract rank for the described display order, not a value parsed from timestamp text.",
+    "Inference: ListingFields faithfully projects each selected rendered row after badge and whitespace cleanup; draftId links it to the signed-in account.",
+    "OperationalError represents an exception because the Python verb raises rather than returning a typed error result."
+  ],
+  "unresolved": [
+    "The description requires a selected Drafts tab even for an empty folder, while source lines 371-380 accept no tab in that case.",
+    "DOM selection, timestamp title matching, shell readiness, and scroll completeness require browser observations beyond this state model.",
+    "Inbox restoration is best effort, so an attempted restore does not guarantee the final Inbox view."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

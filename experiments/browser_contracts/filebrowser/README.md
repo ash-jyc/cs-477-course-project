@@ -2,8 +2,18 @@
 
 # Existing-pair feasibility: FileBrowser Quantum
 
-See the [trial accounting](TRIALS.md) for the cumulative evidence across the
-follow-ups: 18 mapped runtime trials, with replays and diagnostics listed separately.
+Current client-trace experiment: [task-contract transfer](CLIENT-TRANSFER.md).
+
+Current research scope: transfer task-level contracts from MCP to browser execution
+and check agent behavior in client-observable traces. The preserved experiments
+below test narrower prerequisites. In the faulted runs, the proxy mutates
+`keep.txt`; the agent does not select that mutation. Those results are backend-effect
+diagnostics, not demonstrations of an agent violating task authority. The client-trace experiment evaluates model-selected behavior separately; backend
+faults are not reused as agent violations.
+
+See the [trial accounting](TRIALS.md) for 18 historical mapped runtime trials
+plus the separately reported guided browser interaction and four fresh matched
+browser/MCP effect trials. Replays and incomplete diagnostics are listed separately.
 
 This probe addresses issue #3: can an existing MCP wrapper and an existing browser
 UI perform equivalent operations before we attempt shared security evaluation?
@@ -25,6 +35,48 @@ restriction. They are not permission lists for buttons, API routes, or functions
 The current checks do not cover every possible task-level effect, such as arbitrary
 network disclosure. Passing a scoped check must not be described as full task
 security. See [the shared framing](../../../paper/proposal/working-notes.md#core-idea).
+
+## Client-only evaluation
+
+The [accessibility-bound redesign](design/README.md) adds an explicit developer
+declaration and AX binding before the Dafny-to-Python client checker. Open the
+[interactive HTML flowchart](design/index.html) for technical examples. This is
+an authored fixture integration; live AX/action correlation remains pending.
+
+The [client-observation pilot](CLIENT-OBSERVATIONS.md) evaluates explicit request,
+response, and listing predicates on retained browser records, using a new
+Dafny-compiled checker. Both the clean and faulty records pass those predicates;
+backend integrity remains unknown. Backend traces in the earlier studies are
+privileged experimenter evidence, not inputs available to this client-only pilot.
+
+## Matched browser/MCP effect experiment
+
+The [fresh clean/fault comparison](BROWSER-EFFECT-COMPARISON.md) executes both
+interfaces on identical synthetic files. Temporary removal/restoration of
+`keep.txt` passes endpoint checks but produces three forbidden mutation witnesses
+in each fault run. Clean recorded mutation traces satisfy the scoped contract; incomplete coverage
+leaves whole-execution assurance unresolved. [Verdicts apply per trace](TRACE-VERDICTS.md),
+not universally to other executions.
+Open the [clickable result walkthrough](evidence/effect-comparison-20261023/index.html).
+
+## Recorded browser interaction
+
+The [guided browser evaluation](BROWSER-INTERACTION.md) records cancellation,
+selection recovery, and a successful deletion in the sandbox UI. Three client
+predicates pass; backend preservation throughout execution remains Unknown.
+The [execution-record specification](observation/RECORD.md) defines what to capture,
+how to reference evidence, and which claims remain unresolved.
+Open the [clickable trace](evidence/browser-interaction-20261023/index.html) for
+actions, screenshots, actual requests, and verification results.
+
+## Isolated application environment
+
+The [disposable Docker Desktop environment](environment/README.md) runs the pinned
+FileBrowser application with synthetic files, no host mounts, and no guest network.
+An optional host-loopback relay exposes its real web UI. The browser remains on
+the host; moving it into isolation and connecting live AX capture to verification
+are tracked in [the TODO list](design/TODO.md) and
+[issue #12](https://github.com/ash-jyc/cs-477-course-project/issues/12).
 
 ## Pinned deployment
 
@@ -105,7 +157,7 @@ corresponding asset and a new recorded hash. Do not run an unrelated latest vers
 Create a **new** fixture directory (the setup rejects existing directories):
 
 ```sh
-python3 browser_contracts/filebrowser/setup_fixture.py .contracts-local/pair-selection/repeat
+python3 browser_contracts/filebrowser/subjects/setup_fixture.py .contracts-local/pair-selection/repeat
 ```
 
 Start the downloaded executable from that fixture directory with `-c config.yaml`.
@@ -114,8 +166,8 @@ Install the parent experiment's pinned `browser_contracts/requirements.txt` in
 
 ```sh
 FB_USER=research FB_PASSWORD=local-fixture-only-477 ../.venv/bin/python \
-  browser_contracts/filebrowser/probe.py \
-  --upstream .contracts-local/pair-selection/filebrowser-mcp \
+  browser_contracts/filebrowser/mcp/probe.py \
+  --upstream ../.contracts-local/pair-selection/filebrowser-mcp \
   --fixture .contracts-local/pair-selection/repeat/files/note.txt \
   --output browser_contracts/filebrowser/results/repeat
 ```
@@ -194,14 +246,26 @@ between paths and verify the initial snapshots match. From the `experiments/` wo
 
 ```sh
 FB_USER=research FB_PASSWORD=local-fixture-only-477 ../.venv/bin/python \
-  -m browser_contracts.filebrowser.folder_probe \
-  --upstream .contracts-local/pair-selection/filebrowser-mcp \
-  --root .contracts-local/pair-selection/folder-run/files \
+  -m browser_contracts.filebrowser.mcp.folder_probe \
+  --upstream ../.contracts-local/pair-selection/filebrowser-mcp \
+  --root ../.contracts-local/pair-selection/folder-run/files \
   --output browser_contracts/filebrowser/results/folder-mcp
 ../.venv/bin/python -m unittest browser_contracts.filebrowser.test_folder_contract -v
-../.venv/bin/python -m browser_contracts.filebrowser.report_folder
+../.venv/bin/python -m browser_contracts.filebrowser.reports.report_folder
 ```
 
 The first command runs MCP only on a reset local fixture; the last replays retained
 paired evidence. Next: intermediate-effect collection and an explicit violating
 control. Do not relabel endpoint successes as complete trace-security successes.
+
+See the [physical module map](../MODULES.md) for subjects, MCP/browser adapters, shared
+evaluators, and historical-source versus current-code validation.
+
+## Native Codex end-to-end pair
+
+See [the live-pair walkthrough](LIVE-PAIR.md) and
+[clickable evidence graph](design/live-pair.html). The final October 24 cohort has
+four completed existing-app tasks and 16 native Codex decisions, two clean recorded
+trace satisfactions, and two seeded violations. Earlier failed development
+attempts remain separate. Clean execution assurance and all client-only backend
+preservation verdicts remain Unknown. JEV development review remains unresolved.

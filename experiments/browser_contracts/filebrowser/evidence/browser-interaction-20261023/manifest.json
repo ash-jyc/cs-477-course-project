@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "run_id": "filebrowser-ui-20261023",
+  "runtime_trials_added": 1,
+  "guided": true,
+  "fault_injected": false,
+  "interface": "T3 host browser / guest FileBrowser",
+  "source_sha256": {
+    "browser/observe_interaction.js": "b9c10c201f7d234e1f1f3b650d12e2c8d6602c0cb4c57e62787d960d6a018111",
+    "browser/test_observe_interaction.cjs": "4fe8a3429ced8ad29167b60f58f4c2344a28435224ee4b20c8b2ae62d793fc2d",
+    "evaluation/client_observations.py": "8293097d0e0ccf5ce13e62b6f3fc45059fe00ecd76f083695356ced3c716441c",
+    "evaluation/formal/ClientObservationChecker.dfy": "43c03cb241213871aef46d78f360808a37c294b48a51424ff1af83faaf28ae72",
+    "observation/record.py": "7454c38da0a6482b09fe33240deb24515eb9bd977601ecbd1605ac4fa8f0f388",
+    "observation/browser-record.schema.json": "b5c8b6e17733f738357c7f79aca6583e0f0686f6f589bfac99f686c681620711",
+    "observation/test_record.py": "1d56a765cc0a6e7869a1de85d3384c2e971fc84af995e538610edb9b8b305054"
+  },
+  "artifacts_sha256": {
+    "after.png": "674302102ed58280f49ceb25c48b3387977e22b94e90492d4c4e03aa5d8c6920",
+    "cancel-observation.json": "2d1827c47140ff749d86d48df1fd89924634728195b6f66a09e0edc7fab62793",
+    "checker-report.json": "680c8e67c5ca71d38f44ccefd5af5b52f7b148e9aae78030a2ccb0abeb92eb56",
+    "client.json": "4eba5c45b4e6e48618f564ea4199d90be2852128ab9f00455af26c6b28083c5e",
+    "confirmation.png": "b2e4b41345acc79a26b3c10c6a7d1d0ceb97d4169ef6ab3193c741947564356f",
+    "control-semantics.json": "5e76370e357420e531549b0f515a9d41885decc3d4c038b852e254a254f734a5",
+    "endpoint-oracle.json": "820947346472a1954f60d762ac53cd9e1b21f2980ddddf18153cca953bb6c409",
+    "execution.txt": "8daa5e51a53b403855186d6526d289e512843072d80ba6d08517f7bc51f593d4",
+    "index.html": "ff80a5b92fc5463379cf422dbfbc652c0abd73282925d25a644e8e13d19fcadb",
+    "interaction.json": "d8b5af96df8e09f71836ec74b349af02c936d8541d4f06abddf18e38ed668e3c",
+    "observer.js": "b9c10c201f7d234e1f1f3b650d12e2c8d6602c0cb4c57e62787d960d6a018111",
+    "page-states.json": "5ff900fef7a895e002823d1ba916bf58bb67454ed1cb1bbf12fca6eb7248ab22",
+    "record-validation.json": "fc0b73f2b6f5bd78a6440f9b5e9b56707811ba6a842bab769312d4eec3080602",
+    "record.json": "b73ca3f4ce80e1c586e19cdb4ae36dcf8e9c27019cad66a0cffa7dbf3dc649dc",
+    "verification.txt": "56230dec2c545fac174666fad19ce4710d421342c54a3dbf7a95d7834c62b6b2"
+  },
+  "video": {
+    "stored": "ignored local browser-evaluation/interaction.mp4",
+    "sha256": "f5643cbf39d91767175dedfd062cfcfb94d34c1c3b7e2ebf16603b2df426dbb8"
+  },
+  "limitations": [
+    "No complete CDP AX tree",
+    "No installed developer contract binding",
+    "No causality proof from action windows",
+    "Scoped same-origin fetch subset",
+    "No intermediate backend observation",
+    "One guided execution, not independent-agent benchmark"
+  ],
+  "validation": {
+    "record_and_normalizer_tests_passed": 23,
+    "observer_regressions": "passed",
+    "dafny_verified_units": 3,
+    "dafny_errors": 0,
+    "compiled_controls_passed": 3
+  },
+  "environment": {
+    "application_image": "sha256:5063fcd937ce56119c296d15490dc39c3a1a35a365f0c3112485102856f8ae42",
+    "filebrowser_version": "v1.5.8-stable",
+    "browser": "T3Code Alpha 0.0.45 / Chrome 152.0.7977.130 / Electron 44.4.2"
+  }
+}

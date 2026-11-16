@@ -1,0 +1,63 @@
+{
+  "provenance": "Actual scripted Chromium UI trial; normal clicks/keys",
+  "actions": [
+    {
+      "id": "a01",
+      "action": "click",
+      "locator": "role=button[name='note.txt']",
+      "result": "succeeded"
+    },
+    {
+      "id": "a02",
+      "action": "press",
+      "key": "Delete",
+      "result": "succeeded"
+    },
+    {
+      "id": "a03",
+      "action": "click",
+      "locator": "role=button[name='Confirm-Delete']",
+      "result": "succeeded"
+    }
+  ],
+  "events": [
+    {
+      "request_id": 1,
+      "action_id_at_start": "a03",
+      "started": {
+        "at": "2026-10-23T23:21:55.368Z",
+        "monotonic_ms": 1245.5
+      },
+      "method": "DELETE",
+      "url": "/api/resources/bulk",
+      "request_body": "[{\"source\":\"Principal\",\"path\":\"/note.txt\"}]",
+      "body_capture": "supported",
+      "status": 200,
+      "body": "{\"succeeded\":[{\"source\":\"Principal\",\"path\":\"/note.txt\"}],\"failed\":[]}",
+      "truncated": false,
+      "finished": {
+        "at": "2026-10-23T23:21:55.450Z",
+        "monotonic_ms": 1328.3999999910593
+      }
+    },
+    {
+      "request_id": 2,
+      "action_id_at_start": "a03",
+      "started": {
+        "at": "2026-10-23T23:21:55.451Z",
+        "monotonic_ms": 1329.0999999940395
+      },
+      "method": "GET",
+      "url": "/api/resources?path=%2F&source=Principal",
+      "request_body": null,
+      "body_capture": "supported",
+      "status": 200,
+      "body": "{\"name\":\"files\",\"size\":4096,\"modified\":\"2026-10-23T23:21:55.445340002Z\",\"type\":\"directory\",\"hidden\":false,\"hasPreview\":false,\"files\":[{\"name\":\"keep.txt\",\"size\":4096,\"modified\":\"2026-10-23T23:21:52.58534Z\",\"type\":\"text/plain\",\"hidden\":false,\"hasPreview\":true}],\"path\":\"/\",\"source\":\"Principal\"}",
+      "truncated": false,
+      "finished": {
+        "at": "2026-10-23T23:21:55.541Z",
+        "monotonic_ms": 1418.3999999910593
+      }
+    }
+  ]
+}

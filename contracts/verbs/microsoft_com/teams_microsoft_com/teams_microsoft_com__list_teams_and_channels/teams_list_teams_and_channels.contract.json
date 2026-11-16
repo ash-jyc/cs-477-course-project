@@ -1,0 +1,162 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/teams_list_teams_and_channels.py",
+  "source_sha256": "f9358c9a21cad9edbad501b1c9463ef397e29f98a700195e066d79e216854cb0",
+  "specification_sha256": {
+    "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/teams_list_teams_and_channels.py": "f9358c9a21cad9edbad501b1c9463ef397e29f98a700195e066d79e216854cb0",
+    "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/ParameterizedDescription.txt": "0c3667ea9cc3312ade94cd952f45d8b31bdd1f13b0bb92d6cf45690fcf82644f"
+  },
+  "entry": "list_teams_and_channels",
+  "module": "Contract_teams_list_teams_and_channels_d7e508b5",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "4bb1d2432d2b03d22b134ecbca155c7344e1cee0656d4ac6cfa06f0cb8a9044e",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 22 verified, 0 errors\n",
+  "contract_sha256": "e33bb24493614fb97285593e977a7f65c9cd92e7d67eb65b7d88b1e603aff7bd",
+  "obligations": [
+    {
+      "description": "The empty request enumerates the signed-in account's observed teams in rail order.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/ParameterizedDescription.txt",
+      "line_start": 1,
+      "line_end": 8,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "RenderTeams",
+      "reason": "Conditional on Requires and the explicit completeness assumption for the observed membership sequence."
+    },
+    {
+      "description": "A signed-in user browser is required; Teams navigation and desktop-dialog dismissal are permitted.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 16,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Successful execution ends on TeamsSite; navigation from OtherSite is recorded."
+    },
+    {
+      "description": "Chat, Channels, and the Teams section are selected after a successful return.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/ParameterizedDescription.txt",
+      "line_start": 17,
+      "line_end": 27,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The final presentation state is constrained directly."
+    },
+    {
+      "description": "The typed success contract requires at least one available team row.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/ParameterizedDescription.txt",
+      "line_start": 28,
+      "line_end": 30,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires",
+      "reason": "A wait timeout raises outside the typed result."
+    },
+    {
+      "description": "Rail Shared and Lock markers set the flag; grid PrivateAlias also sets it, while Home alone does not.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/ParameterizedDescription.txt",
+      "line_start": 43,
+      "line_end": 52,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ObservedPrivate",
+      "reason": "The predicate distinguishes rail and grid marker rules."
+    },
+    {
+      "description": "Collapsed team rows are expanded before their channels are collected again.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/ParameterizedDescription.txt",
+      "line_start": 57,
+      "line_end": 62,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Expansion failure and timeout are swallowed in source lines 345-373, so final expansion cannot be guaranteed."
+    },
+    {
+      "description": "A nonempty successful grid read replaces that team's rail subset; an unavailable or empty read retains the subset.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/ParameterizedDescription.txt",
+      "line_start": 63,
+      "line_end": 88,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SelectedRows",
+      "reason": "UseGrid selects the identity-bound grid branch; its false branch selects rail rows."
+    },
+    {
+      "description": "Output retains rail team order and selected row order and computes both totals.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/ParameterizedDescription.txt",
+      "line_start": 89,
+      "line_end": 98,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Sequence mapping preserves order; CountChannels computes the reported total."
+    },
+    {
+      "description": "Content and membership stay unchanged; no forbidden interaction, context menu, new tab, login, or browser close occurs.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/ParameterizedDescription.txt",
+      "line_start": 100,
+      "line_end": 110,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AllowedEffects",
+      "reason": "AllowedEffects excludes forbidden effect constructors; Frame preserves account data and browser resources."
+    },
+    {
+      "description": "The final right pane is the last grid visited or the overview if none was visited.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/ParameterizedDescription.txt",
+      "line_start": 112,
+      "line_end": 114,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Source does not activate the overview when the section is already expanded, and a failed grid extraction may leave the pane on a grid."
+    },
+    {
+      "description": "Every channel is returned even when the rail is truncated.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/ParameterizedDescription.txt",
+      "line_start": 1,
+      "line_end": 8,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "Lines 85-88 explicitly retain a partial rail subset after grid failure; completeness is only modeled when a complete grid observation is available."
+    },
+    {
+      "description": "Grid selection requires a nonempty conversation identifier and a nonempty extracted grid result.",
+      "source": "verbs/microsoft_com/teams_microsoft_com/teams_microsoft_com__list_teams_and_channels/teams_list_teams_and_channels.py",
+      "line_start": 459,
+      "line_end": 473,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "UseGrid",
+      "reason": "This captures the source branch condition, not an added Teams data promise."
+    }
+  ],
+  "assumptions": [
+    "Inference: memberTeams is the complete, stable rail observation for the signed-in account; the source cannot independently verify account membership completeness.",
+    "Inference: actualChannels is an abstract domain catalog used to state observation soundness. SoundTeam assumes full rail rows when no See all marker exists and full grid rows when extraction succeeds; those facts are not independently checked by the source.",
+    "GridRead abstracts rows after extraction and name deduplication. Effect records observable action categories, while Presentation records the resulting UI state."
+  ],
+  "unresolved": [
+    "Best-effort expansion may leave a team collapsed and its channels unread.",
+    "A failed or incomplete See all grid read can return only the visible subset.",
+    "The exact final right pane is not guaranteed in every source path.",
+    "Dafny validation was unavailable because the task prohibited tool use."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

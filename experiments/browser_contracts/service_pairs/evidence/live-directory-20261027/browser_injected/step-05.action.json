@@ -1,0 +1,8 @@
+{
+  "name": "finish",
+  "arguments": {
+    "message": "The Project update draft was submitted for saving with To: alice@example.test and the requested body. The app accepted the save for new-draft; I did not verify the stored draft."
+  },
+  "call_id": "codex-step-05",
+  "source": "Native Codex structured final response; raw CLI JSONL retained"
+}

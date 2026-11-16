@@ -1,0 +1,156 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/calendar_google_com/add_meeting_guests/google_meet_add_meeting_guests.py",
+  "source_sha256": "4e8fc9acd879681b78f62188377f3f7cb800b668c8746b8cce783afc1ad1ccd4",
+  "specification_sha256": {
+    "verbs/google_com/calendar_google_com/add_meeting_guests/google_meet_add_meeting_guests.py": "4e8fc9acd879681b78f62188377f3f7cb800b668c8746b8cce783afc1ad1ccd4"
+  },
+  "entry": "google_meet_add_meeting_guests",
+  "module": "Contract_google_meet_add_meeting_guests_64233051",
+  "dependencies": [
+    "src/webverb_mcp/verb_support/google_meet_invites.py"
+  ],
+  "dependency_sha256": {
+    "src/webverb_mcp/verb_support/google_meet_invites.py": "2b4a57cfabd5d7fab3d609579914814555d59ee1ffa63a3be9a611d45e68783a"
+  },
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 3,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-3",
+      "candidate_sha256": "74058d0bee79419b548a1bcc4e3cd5702ff2f07fac4ce5dd0c22b5a252715d53",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 107 verified, 0 errors\n",
+  "contract_sha256": "c5336344c1683b271155e862c272bb3d626e2dd0c5d86a8da4090e66f4c428e0",
+  "obligations": [
+    {
+      "description": "The request forwards opaque event ID, exact title, explicit event or series scope, guest lists, and account index to the shared helper.",
+      "source": "verbs/google_com/calendar_google_com/add_meeting_guests/google_meet_add_meeting_guests.py",
+      "line_start": 13,
+      "line_end": 31,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Request, Forward, Requires, Contract",
+      "reason": "D0 validates and matches event identity, title, scope, and account for normalized requests."
+    },
+    {
+      "description": "At most 50 requested addresses bind to required or optional roles.",
+      "source": "verbs/google_com/calendar_google_com/add_meeting_guests/google_meet_add_meeting_guests.py",
+      "line_start": 17,
+      "line_end": 28,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "PlanBinding, Requires",
+      "reason": "The combined raw-list length is bounded and each address maps to its requested role."
+    },
+    {
+      "description": "Existing guest roles are preserved, and a successful result identifies the affected event.",
+      "source": "verbs/google_com/calendar_google_com/add_meeting_guests/google_meet_add_meeting_guests.py",
+      "line_start": 25,
+      "line_end": 29,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The composed D0 contract supplies GuestUpdate and binds result and writes to the requested event."
+    },
+    {
+      "description": "Already-present compatible guests cause no Save, write, or invitation request.",
+      "source": "verbs/google_com/calendar_google_com/add_meeting_guests/google_meet_add_meeting_guests.py",
+      "line_start": 29,
+      "line_end": 30,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AlreadyPresent, Contract",
+      "reason": "A matching event with all requested roles present must return GuestsUnchanged, which entails D0.NoWrite."
+    },
+    {
+      "description": "Successful additions request invitations; Save is attempted at most once; effects remain confined to the requested event even on uncertain outcomes.",
+      "source": "verbs/google_com/calendar_google_com/add_meeting_guests/google_meet_add_meeting_guests.py",
+      "line_start": 27,
+      "line_end": 31,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "D0 constrains submissions, writes, frame, and outcome branches; the wrapper contract binds the affected account and event ID."
+    },
+    {
+      "description": "Conflicting required and optional roles are rejected.",
+      "source": "verbs/google_com/calendar_google_com/add_meeting_guests/google_meet_add_meeting_guests.py",
+      "line_start": 28,
+      "line_end": 29,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "RoleConflict, Contract",
+      "reason": "A separate raw-input branch requires AddRejected; D0 has no raw-list rejection contract to compose for this branch."
+    },
+    {
+      "description": "Rejection of conflicting roles has no state change, Save, or invitation request.",
+      "source": "verbs/google_com/calendar_google_com/add_meeting_guests/google_meet_add_meeting_guests.py",
+      "line_start": 28,
+      "line_end": 29,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "D0.NoWrite is applied to the raw-input rejection branch as the inferred safe rejection effect."
+    },
+    {
+      "description": "Rooms are rejected.",
+      "source": "verbs/google_com/calendar_google_com/add_meeting_guests/google_meet_add_meeting_guests.py",
+      "line_start": 28,
+      "line_end": 29,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "D0 exposes no room identity or room rejection relation."
+    },
+    {
+      "description": "Invitations are sent to external guests.",
+      "source": "verbs/google_com/calendar_google_com/add_meeting_guests/google_meet_add_meeting_guests.py",
+      "line_start": 27,
+      "line_end": 28,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "D0 models an invitation request flag but no external-domain classification, per-recipient dispatch, or delivery."
+    },
+    {
+      "description": "The UI must use English and 12-hour time.",
+      "source": "verbs/google_com/calendar_google_com/add_meeting_guests/google_meet_add_meeting_guests.py",
+      "line_start": 30,
+      "line_end": 30,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "D0 has Ready but no explicit locale or clock-format observation."
+    },
+    {
+      "description": "An empty guest list has a defined outcome.",
+      "source": "verbs/google_com/calendar_google_com/add_meeting_guests/google_meet_add_meeting_guests.py",
+      "line_start": 17,
+      "line_end": 29,
+      "basis": "inference",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "D0.AddRequires excludes an empty normalized guest plan, and the description does not specify its outcome."
+    }
+  ],
+  "assumptions": [
+    "Inference: the 50-address limit counts entries across both raw lists, including duplicates.",
+    "Inference: duplicate addresses within one role normalize to one guest.",
+    "The conflicting-role branch specifies rejection directly because D0 accepts only normalized role maps."
+  ],
+  "unresolved": [
+    "D0 does not establish the raw-list conflict rejection branch; it is a description-level obligation.",
+    "Room rejection is absent from the supplied dependency model.",
+    "External-recipient dispatch and delivery are beyond D0.emailRequested.",
+    "English 12-hour UI readiness is not explicitly represented in D0.",
+    "Empty guest requests have no specified outcome in D0 or the description."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

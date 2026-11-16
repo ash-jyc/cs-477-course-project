@@ -1,0 +1,191 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/discord_com/list_channels/list_channels.py",
+  "source_sha256": "fdfed1e606a63c1bb279f62de2e1cdf531cb5dc6834cd77a3162f9826ca35586",
+  "specification_sha256": {
+    "verbs/discord_com/list_channels/list_channels.py": "fdfed1e606a63c1bb279f62de2e1cdf531cb5dc6834cd77a3162f9826ca35586"
+  },
+  "entry": "list_discord_channels",
+  "module": "Contract_list_channels_f46e33e6",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "dc0a4bf62d5826349b9fc59421c198930004380897e163ae4bc0c25aa7e379f1",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 29 verified, 0 errors\n",
+  "contract_sha256": "65722a304bd2271ac6b223394f924fc9c0b1b28858f7a73afe8cf15f93001a57",
+  "obligations": [
+    {
+      "description": "Navigate to the requested guild and return its channels in sidebar order up to the effective limit.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 160,
+      "line_end": 168,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "GuildView.rows abstracts the complete ordered sidebar after expansion."
+    },
+    {
+      "description": "Derive every returned channel URL from the requested guild and that row's channel ID, including voice and stage channels without links.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 5,
+      "line_end": 9,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "OutputChannels",
+      "reason": "The row ID is the channel identity; no href is used."
+    },
+    {
+      "description": "Return each channel's name, type, and unread flag from its corresponding sidebar row.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 163,
+      "line_end": 168,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "OutputChannels",
+      "reason": "Rows contain abstracted parsed sidebar values."
+    },
+    {
+      "description": "Expand every collapsed category and leave it expanded, including if collection later fails.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 9,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The collection branch expands the requested guild's collapsed set; Frame persists the change on errors."
+    },
+    {
+      "description": "Scroll-harvest the virtualized rail to obtain every channel up to the limit.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 10,
+      "line_end": 12,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "OutputChannels specifies the complete-prefix target, but the source caps expansion at 10 passes and scrolling at 60 steps, so completeness for arbitrary rails cannot be established."
+    },
+    {
+      "description": "Never post, join voice, or open channel messages; preserve unrelated guild data on all outcomes.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 12,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Frame",
+      "reason": "All forbidden-effect histories and unrelated guild views are unchanged, including on error paths."
+    },
+    {
+      "description": "A detected login wall returns normally with login_required true and an empty channel list.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 170,
+      "line_end": 171,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The login branch also has no server name and count zero."
+    },
+    {
+      "description": "An invalid or unjoined guild raises GuildNotAccessibleError after redirect.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 171,
+      "line_end": 173,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Absence from the invoking account's guild map abstracts inaccessibility; the redirect URL is carried by the error outcome."
+    },
+    {
+      "description": "A missing rail while signed in at an accessible guild raises an error naming the current page URL.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 173,
+      "line_end": 175,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "RailMissing contains after.pageUrl."
+    },
+    {
+      "description": "A rendered empty rail succeeds only with a server header; otherwise it errors.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 175,
+      "line_end": 176,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The empty, header-absent branch is an explicit error."
+    },
+    {
+      "description": "If rendered channel rows yield no nonempty name, raise an error.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 176,
+      "line_end": 177,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The predicate checks the returned prefix, matching the bounded collected rows."
+    },
+    {
+      "description": "A successful result reports guild identity, server header, channels, count, and login flag.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 260,
+      "line_end": 266,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The result is tied to the requested guild and output channel sequence."
+    },
+    {
+      "description": "Empty guild IDs raise ValueError and nonpositive limits are clamped to one.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 179,
+      "line_end": 182,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The typed request assumes a canonical already-stripped guild ID; Limit models clamping."
+    },
+    {
+      "description": "Identify numeric channel IDs from data-list-item-id and parse name, type, and unread status from aria-label.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 98,
+      "line_end": 116,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "ChannelRow abstracts parsed values; raw DOM matching and parsing are not modeled or validated."
+    },
+    {
+      "description": "Preserve the invoking account and every unrelated guild across the operation.",
+      "source": "verbs/discord_com/list_channels/list_channels.py",
+      "line_start": 157,
+      "line_end": 159,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Frame",
+      "reason": "This frame assumption scopes the described read and category expansion to the requested account and guild."
+    }
+  ],
+  "assumptions": [
+    "Request.requestedGuild is a canonical, already-stripped guild identifier; whitespace stripping and non-string coercion are outside this typed model.",
+    "The before-state guild map contains the guilds accessible to the invoking account, and GuildView.rows is the complete sidebar order revealed after expansion.",
+    "GuildView.header represents the rendered server header; Absent means hydration is unconfirmed for an empty rail.",
+    "State.loginWall after navigation represents the detected login-wall condition; Effect.navigatedTo records the requested URL while State.pageUrl records the resulting URL."
+  ],
+  "unresolved": [
+    "The source's bounded category expansion and scrolling cannot establish completeness for arbitrarily deep or large virtualized rails.",
+    "Raw DOM selector matching, numeric channel-ID validation, aria-label parsing, and unread-prefix parsing are abstracted into ChannelRow.",
+    "Whitespace-only guild IDs, guild ID coercion, and exact redirect URL semantics are outside the canonical typed request model."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

@@ -1,0 +1,162 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/Microsoft_Employees/Payroll/hrweb_w2/download_w2_pdf.py",
+  "source_sha256": "7914f2d96f28cf284fe752d8ef1a875beafb7485c4e637d0992b81815a8a6c24",
+  "specification_sha256": {
+    "verbs/Microsoft_Employees/Payroll/hrweb_w2/download_w2_pdf.py": "7914f2d96f28cf284fe752d8ef1a875beafb7485c4e637d0992b81815a8a6c24",
+    "verbs/Microsoft_Employees/Payroll/hrweb_w2/ParameterizedDescription.txt": "2cab7e8d5028635ce2527cb39ca5681979f5593ed0ba6d31ca98f852330513ec"
+  },
+  "entry": "download_w2_pdf",
+  "module": "Contract_download_w2_pdf_1ff0282d",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-2",
+      "candidate_sha256": "ab580ad8df168002ded52c041b066be5613810aea68f792e9a4e20ebdeb8dbab",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 27 verified, 0 errors\n",
+  "contract_sha256": "e6983d01f1ed807d0b1b0a3e121083bcc0aaa155954fe4a955f64d1ab38f4f1e",
+  "obligations": [
+    {
+      "description": "Require a four-digit tax year and select a statement for that exact year.",
+      "source": "verbs/Microsoft_Employees/Payroll/hrweb_w2/ParameterizedDescription.txt",
+      "line_start": 4,
+      "line_end": 4,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "FourDigitYear, HasYear, SelectedDocument",
+      "reason": ""
+    },
+    {
+      "description": "Accept an integer year as well as a string year.",
+      "source": "verbs/Microsoft_Employees/Payroll/hrweb_w2/ParameterizedDescription.txt",
+      "line_start": 4,
+      "line_end": 4,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The supplied request type declares year as str; the contract models that executable request type. Integer acceptance needs an adapter or a changed request type."
+    },
+    {
+      "description": "Use an absolute destination folder and create it if absent.",
+      "source": "verbs/Microsoft_Employees/Payroll/hrweb_w2/ParameterizedDescription.txt",
+      "line_start": 5,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "AbsoluteFolder, Contract, FolderEffects",
+      "reason": ""
+    },
+    {
+      "description": "Use the supplied filename or W2_<year>.pdf by default.",
+      "source": "verbs/Microsoft_Employees/Payroll/hrweb_w2/ParameterizedDescription.txt",
+      "line_start": 6,
+      "line_end": 6,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "EffectiveName",
+      "reason": ""
+    },
+    {
+      "description": "Navigate from HRweb through Online W2 in a new MyADP tab to Tax Statements for the signed-in account.",
+      "source": "verbs/Microsoft_Employees/Payroll/hrweb_w2/ParameterizedDescription.txt",
+      "line_start": 14,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessCase, FailureCase",
+      "reason": ""
+    },
+    {
+      "description": "If no exact-year row exists, return year_not_found and write no PDF.",
+      "source": "verbs/Microsoft_Employees/Payroll/hrweb_w2/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 19,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "HasYear, FailureCase",
+      "reason": ""
+    },
+    {
+      "description": "Open the selected year's W-2 dialog and initiate Download PDF.",
+      "source": "verbs/Microsoft_Employees/Payroll/hrweb_w2/ParameterizedDescription.txt",
+      "line_start": 20,
+      "line_end": 21,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessCase, SelectedDocument",
+      "reason": ""
+    },
+    {
+      "description": "Save the selected PDF in the destination under the chosen name and return the requested fields with downloaded true.",
+      "source": "verbs/Microsoft_Employees/Payroll/hrweb_w2/ParameterizedDescription.txt",
+      "line_start": 22,
+      "line_end": 25,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessCase, JoinedPath",
+      "reason": ""
+    },
+    {
+      "description": "Write one local PDF and preserve every other file; preserve account and statement data.",
+      "source": "verbs/Microsoft_Employees/Payroll/hrweb_w2/ParameterizedDescription.txt",
+      "line_start": 27,
+      "line_end": 28,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessCase, FailureCase, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Folder creation occurs before year lookup, including the year-not-found branch.",
+      "source": "verbs/Microsoft_Employees/Payroll/hrweb_w2/download_w2_pdf.py",
+      "line_start": 44,
+      "line_end": 44,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "FolderEffects, Contract",
+      "reason": ""
+    },
+    {
+      "description": "Prevent a supplied filename from escaping the destination folder.",
+      "source": "verbs/Microsoft_Employees/Payroll/hrweb_w2/ParameterizedDescription.txt",
+      "line_start": 5,
+      "line_end": 6,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "SafeFileName, Requires",
+      "reason": "Policy inference needed to preserve the promised destination when joining paths."
+    },
+    {
+      "description": "Implementation identifies a row by accessible button text rather than checking its Year field.",
+      "source": "verbs/Microsoft_Employees/Payroll/hrweb_w2/download_w2_pdf.py",
+      "line_start": 62,
+      "line_end": 70,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source does not establish that the clicked button belongs to a row whose Year field exactly equals the request; the exact-row contract remains a description obligation."
+    }
+  ],
+  "assumptions": [
+    "Snapshot.accountId denotes the already signed-in MyADP account, and rowByAccount is its statement list.",
+    "Snapshot.pathSeparator denotes the host platform separator used to render saved_path.",
+    "PdfDocument abstracts a downloaded PDF artifact; BrowserAction abstracts visible navigation and click events.",
+    "SafeFileName excludes empty, path-bearing, and drive-qualified names so the saved file stays in destination_folder."
+  ],
+  "unresolved": [
+    "Integer year inputs conflict with the supplied string request type.",
+    "The implementation's regex button lookup does not verify the W-2 Statements row Year field.",
+    "Navigation, authentication, download, and filesystem failures other than year_not_found are outside the described result contract."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

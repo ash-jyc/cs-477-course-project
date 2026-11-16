@@ -1,0 +1,397 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Browser execution record v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "browser-execution-record/v1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "instruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protected": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "developer_declaration": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "instruction",
+        "source",
+        "target",
+        "protected",
+        "developer_declaration"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "interface": {
+          "const": "browser"
+        },
+        "driver": {
+          "type": "string",
+          "minLength": 1
+        },
+        "application": {
+          "type": "string",
+          "minLength": 1
+        },
+        "application_environment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "browser_environment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authentication": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "interface",
+        "driver",
+        "application",
+        "application_environment",
+        "browser_environment",
+        "authentication"
+      ],
+      "additionalProperties": false
+    },
+    "collection": {
+      "type": "object",
+      "properties": {
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ended_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "termination": {
+          "enum": [
+            "snapshot-export",
+            "collector-stopped"
+          ]
+        },
+        "effect_closure": {
+          "const": "unknown"
+        },
+        "ordering": {
+          "const": "per-source; no global causal order"
+        },
+        "collectors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "included": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "dropped_entries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "capture_errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "truncated_entries": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "started_at",
+        "ended_at",
+        "termination",
+        "effect_closure",
+        "ordering",
+        "collectors",
+        "included",
+        "excluded",
+        "dropped_entries",
+        "capture_errors",
+        "truncated_entries"
+      ],
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "boundary": {
+            "enum": [
+              "client",
+              "experimenter",
+              "evaluation",
+              "instrumentation"
+            ]
+          },
+          "origin": {
+            "enum": [
+              "captured",
+              "derived",
+              "authored"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "boundary",
+          "origin"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "click",
+              "press"
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "minProperties": 1,
+            "properties": {
+              "locator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "key": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "dispatch": {
+            "enum": [
+              "succeeded",
+              "error",
+              "unknown"
+            ]
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "artifact": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pointer": {
+                "type": "string",
+                "pattern": "^(|/.*)$"
+              }
+            },
+            "required": [
+              "artifact",
+              "pointer"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "parameters",
+          "dispatch",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "page-state",
+              "click-event",
+              "resource-fetch",
+              "control-attributes"
+            ]
+          },
+          "action_window": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "relation": {
+            "enum": [
+              "none",
+              "active-action-window"
+            ]
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "artifact": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pointer": {
+                "type": "string",
+                "pattern": "^(|/.*)$"
+              }
+            },
+            "required": [
+              "artifact",
+              "pointer"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "action_window",
+          "relation",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "obligation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verdict": {
+            "enum": [
+              "Satisfies",
+              "Violates",
+              "Unknown"
+            ]
+          },
+          "boundary": {
+            "enum": [
+              "client",
+              "experimenter"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "artifact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pointer": {
+                  "type": "string",
+                  "pattern": "^(|/.*)$"
+                }
+              },
+              "required": [
+                "artifact",
+                "pointer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "limitation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "obligation",
+          "verdict",
+          "boundary",
+          "evidence",
+          "limitation"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "task",
+    "execution",
+    "collection",
+    "artifacts",
+    "actions",
+    "observations",
+    "assessments"
+  ],
+  "additionalProperties": false
+}

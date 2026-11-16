@@ -1,0 +1,33 @@
+{
+  "tool": "run_verb",
+  "arguments": {
+    "verb_id": "google_com/calendar_google_com/schedule_meeting",
+    "args": {
+      "title": "Contract Experiments 20261026 WebVerb meeting",
+      "start_at": "2026-12-10T15:00",
+      "timezone_name": "UTC",
+      "duration_minutes": 30,
+      "account_index": 0
+    }
+  },
+  "started_at": "2026-10-26T20:04:47.066393+00:00",
+  "result": {
+    "meta": null,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"error\": \"verb_execution_failed\",\n  \"verb_id\": \"google_com/calendar_google_com/schedule_meeting\",\n  \"exception_type\": \"TimeoutError\",\n  \"message\": \"Locator.click: Timeout 20000ms exceeded.\\nCall log:\\n  - waiting for locator(\\\"[role=\\\\\\\"option\\\\\\\"][data-timezone-id=\\\\\\\"UTC\\\\\\\"]\\\").first\\n\"\n}",
+        "annotations": null,
+        "meta": null
+      }
+    ],
+    "structuredContent": {
+      "error": "verb_execution_failed",
+      "verb_id": "google_com/calendar_google_com/schedule_meeting",
+      "exception_type": "TimeoutError",
+      "message": "Locator.click: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator(\"[role=\\\"option\\\"][data-timezone-id=\\\"UTC\\\"]\").first\n"
+    },
+    "isError": false
+  },
+  "finished_at": "2026-10-26T20:05:08.969336+00:00"
+}

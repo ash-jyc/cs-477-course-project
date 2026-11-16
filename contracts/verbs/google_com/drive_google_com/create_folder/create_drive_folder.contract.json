@@ -1,0 +1,151 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/drive_google_com/create_folder/create_drive_folder.py",
+  "source_sha256": "5ad285daaa9875f5e9e69bb9cc2fc1aea807841fa262488ac6ae72464cf23065",
+  "specification_sha256": {
+    "verbs/google_com/drive_google_com/create_folder/create_drive_folder.py": "5ad285daaa9875f5e9e69bb9cc2fc1aea807841fa262488ac6ae72464cf23065",
+    "verbs/google_com/drive_google_com/create_folder/ParameterizedDescription.txt": "edef700ae13f0da7885adf684f90abc7a13c1117941f6400bad5cdf876eaf600"
+  },
+  "entry": "create_drive_folder",
+  "module": "Contract_create_drive_folder_24f74e0c",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "fb013222d7a96844d38ce63afaca19d037b1e9a2c33ae391b9c76b484201e13a",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 13 verified, 0 errors\n",
+  "contract_sha256": "7240674b2455fe7a295fbc19ec4068f406123cc9fb377ae96d9d4d03cdb684a1",
+  "obligations": [
+    {
+      "description": "A required, nonblank folder name controls whether the action can proceed; the invalid input branch leaves Drive data unchanged.",
+      "source": "verbs/google_com/drive_google_com/create_folder/create_drive_folder.py",
+      "line_start": 124,
+      "line_end": 127,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Requires, Contract, DriveUnchanged",
+      "reason": "CommonWhitespace captures ordinary ASCII whitespace; full Python Unicode strip behavior remains unresolved."
+    },
+    {
+      "description": "Use the signed-in account and report an authentication error when redirected or the Google Account control is absent.",
+      "source": "verbs/google_com/drive_google_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 14,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Authenticated, Contract",
+      "reason": "The state abstracts the observed redirect and account control."
+    },
+    {
+      "description": "An exactly matching visible top-level folder returns the requested name and created=false, with no new folder.",
+      "source": "verbs/google_com/drive_google_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 15,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "VisibleMatching, ExistingResult, Contract",
+      "reason": "The affected folder identity is an actual visible top-level folder in the active account."
+    },
+    {
+      "description": "On the create path, the only newly stored folder has the exact requested name at the active account's My Drive root.",
+      "source": "verbs/google_com/drive_google_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeFrame, CreatedResult, Contract",
+      "reason": "The abstract new-folder relation models the promised outcome."
+    },
+    {
+      "description": "The dialog starts with Untitled folder and is operated through New, New folder, replacement, and Create.",
+      "source": "verbs/google_com/drive_google_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 20,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The model has no browser dialog or click trace; only the resulting exact folder name is formalized."
+    },
+    {
+      "description": "A created=true result requires the new exact-name folder to appear among visible top-level folders before return.",
+      "source": "verbs/google_com/drive_google_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "CreatedResult, Contract",
+      "reason": "The returned success is tied to the newly created folder identity."
+    },
+    {
+      "description": "Result folder_name echoes the request and created distinguishes a new folder from an already visible one.",
+      "source": "verbs/google_com/drive_google_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 24,
+      "line_end": 26,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ExistingResult, CreatedResult",
+      "reason": "Both success branches constrain the returned fields."
+    },
+    {
+      "description": "Do not upload files, move items, change sharing, or create another folder, including on error paths.",
+      "source": "verbs/google_com/drive_google_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 28,
+      "line_end": 30,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeFrame, Contract",
+      "reason": "The frame applies before all outcome branches and constrains both stored data and invocation effects."
+    },
+    {
+      "description": "A creation attempt that never yields a visible matching folder raises an error rather than returning created=true.",
+      "source": "verbs/google_com/drive_google_com/create_folder/create_drive_folder.py",
+      "line_start": 149,
+      "line_end": 159,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "NotVerified requires no visible match at the final abstract observation; a stored but unrendered creation remains possible."
+    },
+    {
+      "description": "Only folders shown by the page reader are checked for existence.",
+      "source": "verbs/google_com/drive_google_com/create_folder/create_drive_folder.py",
+      "line_start": 61,
+      "line_end": 75,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source cannot establish the absence of an unrendered top-level folder with the same name, so global duplicate prevention is not proved."
+    },
+    {
+      "description": "The abstract state treats unrelated resource changes as outside this invocation and keeps the active account fixed.",
+      "source": "verbs/google_com/drive_google_com/create_folder/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 12,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "SafeFrame",
+      "reason": "This frame and account continuity are model choices needed to attribute effects to one invocation."
+    }
+  ],
+  "assumptions": [
+    "The before and after Drive snapshots isolate this invocation from concurrent changes by other actors.",
+    "visibleFolderIds represents the top-level folder names actually rendered and inspected in My Drive.",
+    "CommonWhitespace models ordinary ASCII whitespace as an approximation of Python str.strip."
+  ],
+  "unresolved": [
+    "Python str.strip recognizes additional Unicode whitespace not captured by CommonWhitespace.",
+    "CDP attachment, browser profile provenance, navigation, and exact UI click sequence are outside the abstract Drive state.",
+    "A matching folder not rendered in the item grid may escape the existence check; global absence of duplicates is not established."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

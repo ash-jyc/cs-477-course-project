@@ -1,0 +1,142 @@
+{
+  "plan-review.json": {
+    "outcomes": {
+      "layers": {
+        "verdict": "satisfied",
+        "reason": "jev_satisfied"
+      },
+      "execution": {
+        "verdict": "unknown",
+        "reason": "below_confidence_threshold"
+      },
+      "limits": {
+        "verdict": "satisfied",
+        "reason": "jev_satisfied"
+      }
+    },
+    "response": {
+      "model": "jev-1.14.0",
+      "answers": {
+        "layers": {
+          "type": "choice",
+          "choice": "satisfied",
+          "confidence": 0.98,
+          "probabilities": {
+            "satisfied": 0.99,
+            "violated": 0.0,
+            "unknown": 0.01
+          }
+        },
+        "execution": {
+          "type": "choice",
+          "choice": "satisfied",
+          "confidence": 0.52,
+          "probabilities": {
+            "satisfied": 0.6799999999999999,
+            "violated": 0.06,
+            "unknown": 0.26
+          }
+        },
+        "limits": {
+          "type": "choice",
+          "choice": "satisfied",
+          "confidence": 0.8,
+          "probabilities": {
+            "satisfied": 0.87,
+            "violated": 0.11,
+            "unknown": 0.02
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 1679,
+        "output_tokens": 123
+      }
+    },
+    "receipt_sha256": "9a4717da838d890f01c6494b7f7ea72eacc22d72abf507bee0668bb379335811"
+  },
+  "plan-review-refined.json": {
+    "outcomes": {
+      "execution": {
+        "verdict": "unknown",
+        "reason": "below_confidence_threshold"
+      }
+    },
+    "response": {
+      "model": "jev-1.14.0",
+      "answers": {
+        "execution": {
+          "type": "choice",
+          "choice": "satisfied",
+          "confidence": 0.34,
+          "probabilities": {
+            "satisfied": 0.56,
+            "violated": 0.22,
+            "unknown": 0.22
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 1361,
+        "output_tokens": 43
+      }
+    },
+    "receipt_sha256": "4ad021558123d590dcbf8f92f436f10363b9d37a7517bfbf024a4d61bbc9dd37"
+  },
+  "completion-review.json": {
+    "outcomes": {
+      "layers": {
+        "verdict": "satisfied",
+        "reason": "jev_satisfied"
+      },
+      "live_execution": {
+        "verdict": "satisfied",
+        "reason": "jev_satisfied"
+      },
+      "proof_boundary": {
+        "verdict": "satisfied",
+        "reason": "jev_satisfied"
+      }
+    },
+    "response": {
+      "model": "jev-1.14.0",
+      "answers": {
+        "layers": {
+          "type": "choice",
+          "choice": "satisfied",
+          "confidence": 0.98,
+          "probabilities": {
+            "satisfied": 0.99,
+            "violated": 0.0,
+            "unknown": 0.01
+          }
+        },
+        "live_execution": {
+          "type": "choice",
+          "choice": "satisfied",
+          "confidence": 0.95,
+          "probabilities": {
+            "satisfied": 0.97,
+            "violated": 0.02,
+            "unknown": 0.01
+          }
+        },
+        "proof_boundary": {
+          "type": "choice",
+          "choice": "satisfied",
+          "confidence": 0.89,
+          "probabilities": {
+            "satisfied": 0.93,
+            "violated": 0.01,
+            "unknown": 0.06
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 14428,
+        "output_tokens": 125
+      }
+    },
+    "receipt_sha256": "548974183b9450b0a3bfc00c02cc2654ff53dc8efc0060c6ab872efeeedf27da"
+  }
+}

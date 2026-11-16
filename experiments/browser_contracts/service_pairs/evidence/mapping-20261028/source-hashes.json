@@ -1,0 +1,7 @@
+{
+  "service_pairs/mapping_eval.py": "1bae1d09e30940b7194d6725164bf16c5bdbc6c4a9282096dc14b0afeb554b5a",
+  "service_pairs/ServiceCheck.dfy": "67fd95bf102e9c3ccf56f805b40a2699c665db0e30591ebf2810ddca4210e321",
+  "service_pairs/pipeline.py": "b844dc80b7d2c405a6f644e676eb573007b345f40a696874d15b4b3d0d7694a0",
+  "draft_contract/fixture.py": "d29fcb964d586d25158f15f4aec671d3d57b25984c3e7fcbaa0547e6fac09ec9",
+  "agent_trials/codex_model.py": "cee295ba20085ac7196717717f35ee1790a811d3bdcfc9d66db8c3860d820d00"
+}

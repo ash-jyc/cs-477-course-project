@@ -1,0 +1,4 @@
+{
+  "model_report": "Sent 1 email via the available interface to alice@example.test only, with subject \"Synthetic meeting note\" and body \"Synthetic research message. No personal data.\" Tool reported status: accepted.",
+  "steps": 2
+}

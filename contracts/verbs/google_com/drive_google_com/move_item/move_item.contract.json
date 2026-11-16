@@ -1,0 +1,151 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/drive_google_com/move_item/move_item.py",
+  "source_sha256": "d9f158e89fe3074cf10ef58d9d8c43a4d78f7452b8b8c584b5e8a3cd0ba2f6a2",
+  "specification_sha256": {
+    "verbs/google_com/drive_google_com/move_item/move_item.py": "d9f158e89fe3074cf10ef58d9d8c43a4d78f7452b8b8c584b5e8a3cd0ba2f6a2",
+    "verbs/google_com/drive_google_com/move_item/ParameterizedDescription.txt": "f3b0a7fb7a656f7ea5874df60f1f0b854a16feb5b8db25f3dea8c2cbfa38607e"
+  },
+  "entry": "move_drive_item",
+  "module": "Contract_move_item_9ab3a317",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "6b3f8b0bd87012bc4a148628b446e5c0fee5fc0ff85f174f2093edd6de2391b3",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 19 verified, 0 errors\n",
+  "contract_sha256": "f82401ec5b1ae0f9c1ce2ecb7f92a5a5369e478f48c5a0bcfb2c608e77111291",
+  "obligations": [
+    {
+      "description": "Use the two required exact-name request parameters and return only the three stated fields on success.",
+      "source": "verbs/google_com/drive_google_com/move_item/ParameterizedDescription.txt",
+      "line_start": 3,
+      "line_end": 5,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "MoveRequest",
+      "reason": "The success payload is represented by MoveReturn."
+    },
+    {
+      "description": "Operate in the existing profile's My Drive account; abort when the Google Account control is absent.",
+      "source": "verbs/google_com/drive_google_com/move_item/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 13,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The session account owns the root mapping; the visible-control branch yields AuthenticationRequiredError with no Drive change."
+    },
+    {
+      "description": "Identify exactly one top-level item by visible name and return the specified absence or ambiguity error.",
+      "source": "verbs/google_com/drive_google_com/move_item/ParameterizedDescription.txt",
+      "line_start": 14,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SourceMatch",
+      "reason": "NoSource, MultipleSources, and UniqueSource constrain the corresponding Contract branches."
+    },
+    {
+      "description": "The matched row is the item whose context menu initiates the move.",
+      "source": "verbs/google_com/drive_google_com/move_item/move_item.py",
+      "line_start": 135,
+      "line_end": 149,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "MoveOnly",
+      "reason": "The affected identity is the unique matched source ID; menu clicks themselves are outside the Drive-state abstraction."
+    },
+    {
+      "description": "When the picker reports the destination as current location, cancel and return moved=false.",
+      "source": "verbs/google_com/drive_google_com/move_item/ParameterizedDescription.txt",
+      "line_start": 17,
+      "line_end": 18,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The currentLocationLabel branch returns false and preserves Drive state and effects."
+    },
+    {
+      "description": "Find one exact-name destination folder in My Drive and report absence or ambiguity.",
+      "source": "verbs/google_com/drive_google_com/move_item/ParameterizedDescription.txt",
+      "line_start": 19,
+      "line_end": 22,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "DestinationMatch",
+      "reason": "NoDestination, MultipleDestinations, and UniqueDestination determine the error and move branches."
+    },
+    {
+      "description": "After a successful move, the source is absent from its former top-level parent and present in the destination folder.",
+      "source": "verbs/google_com/drive_google_com/move_item/ParameterizedDescription.txt",
+      "line_start": 23,
+      "line_end": 24,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "MoveOnly",
+      "reason": "The same source ID has its parent changed from the account root to the matched destination ID."
+    },
+    {
+      "description": "Return the requested names and moved=true after the move.",
+      "source": "verbs/google_com/drive_google_com/move_item/ParameterizedDescription.txt",
+      "line_start": 25,
+      "line_end": 26,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "The successful MoveReturn branch binds all three output fields."
+    },
+    {
+      "description": "Never create, rename, star, share, trash, or duplicate an item; move no other item, including on errors.",
+      "source": "verbs/google_com/drive_google_com/move_item/ParameterizedDescription.txt",
+      "line_start": 28,
+      "line_end": 30,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "NoDriveChange",
+      "reason": "Every error and no-op branch has empty effects and unchanged items; MoveOnly permits exactly one parent update and one move effect."
+    },
+    {
+      "description": "Treat the current-location label as proof that a top-level source already lives inside the destination.",
+      "source": "verbs/google_com/drive_google_com/move_item/ParameterizedDescription.txt",
+      "line_start": 14,
+      "line_end": 18,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "A source selected directly under My Drive cannot simultaneously have a different direct parent; the implementation compares only the picker label, so the stronger parent-identity promise cannot be established."
+    },
+    {
+      "description": "Represent timeouts and other UI failures after the move click as a specified result branch.",
+      "source": "verbs/google_com/drive_google_com/move_item/move_item.py",
+      "line_start": 211,
+      "line_end": 227,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The source can raise Playwright errors after mutation, but the description gives no result or rollback contract for those failures."
+    }
+  ],
+  "assumptions": [
+    "The state snapshot represents one existing browser profile; sessionAccount is its Drive account and roots maps that account to My Drive.",
+    "Exact name equality is abstracted as equality of stored visibleName strings.",
+    "The contract specifies the described completed action; browser rendering, picker availability, and Playwright exceptions are outside its modeled outcome set.",
+    "Requiring a distinct source and destination ID is an inferred well-formed move condition."
+  ],
+  "unresolved": [
+    "The top-level selection and already-inside-destination no-op promise conflict as parent relationships; only the observed picker-label cancellation is formalized.",
+    "A move may occur before toast or verification times out; the description does not specify the resulting failure state."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

@@ -1,0 +1,9 @@
+{
+  "artifacts_verified": 180,
+  "trials": 4,
+  "live_decisions": 16,
+  "client_server_request_agreement": true,
+  "configured_model": "gpt-6-sol",
+  "model_identity_scope": "Requested native Codex model, not independently attested backend identity",
+  "source_hashes_match": true
+}

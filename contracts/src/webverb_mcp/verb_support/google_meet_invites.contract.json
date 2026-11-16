@@ -1,0 +1,158 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "src/webverb_mcp/verb_support/google_meet_invites.py",
+  "source_sha256": "e9d74c1f7a42d4a9ebbcbfe0f1a2e29c24b8fab9a589030f4792bfc80a929ede",
+  "specification_sha256": {
+    "src/webverb_mcp/verb_support/google_meet_invites.py": "e9d74c1f7a42d4a9ebbcbfe0f1a2e29c24b8fab9a589030f4792bfc80a929ede"
+  },
+  "entry": null,
+  "module": "Contract_google_meet_invites_c74ba8ba",
+  "dependencies": [
+    "src/webverb_mcp/verb_support/google_meet.py"
+  ],
+  "required_exports": [
+    "add_meeting_guests",
+    "schedule_recurring_meeting"
+  ],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 2,
+    "origin": {
+      "run": "run-v3",
+      "attempt": "attempt-2",
+      "candidate_sha256": "c882f90ba9d60bfa6b2a3ca72decb49f5933d946aaee8793135136aa3b7102d0",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 98 verified, 0 errors\n",
+  "contract_sha256": "2b4a57cfabd5d7fab3d609579914814555d59ee1ffa63a3be9a611d45e68783a",
+  "obligations": [
+    {
+      "description": "Guest inputs are bounded, normalized by identity, and cannot assign conflicting roles.",
+      "source": "src/webverb_mcp/verb_support/google_meet_invites.py",
+      "line_start": 16,
+      "line_end": 30,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "ValidGuests",
+      "reason": "The contract starts after raw list validation; exact email grammar, case folding, and duplicate-role rejection require an input-adapter contract."
+    },
+    {
+      "description": "The schedule selects a weekly recurrence matching the start weekday.",
+      "source": "src/webverb_mcp/verb_support/google_meet_invites.py",
+      "line_start": 158,
+      "line_end": 163,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "WeeklyName",
+      "reason": "WeeklyName defines the requested label, but D0.Meeting stores only a recurring boolean; the exact persisted label and weekday derivation cannot be related to it."
+    },
+    {
+      "description": "A new invitation has only requested nonorganizer guests with their requested roles.",
+      "source": "src/webverb_mcp/verb_support/google_meet_invites.py",
+      "line_start": 165,
+      "line_end": 168,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "NewGuests",
+      "reason": ""
+    },
+    {
+      "description": "Schedule success identifies the persisted event in the requested account and relates its title, timing, Meet link, guests, and description to the request.",
+      "source": "src/webverb_mcp/verb_support/google_meet_invites.py",
+      "line_start": 174,
+      "line_end": 195,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "schedule_recurring_meeting",
+      "reason": ""
+    },
+    {
+      "description": "Exact Calendar timezone labels and description whitespace normalization are verified after save.",
+      "source": "src/webverb_mcp/verb_support/google_meet_invites.py",
+      "line_start": 179,
+      "line_end": 190,
+      "basis": "implementation",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "D0.Schedule has one zone field; this model has no Calendar label pair or strip operation."
+    },
+    {
+      "description": "Login-required and rejected schedule paths make no durable event changes; uncertain postsubmit outcomes remain explicit.",
+      "source": "src/webverb_mcp/verb_support/google_meet_invites.py",
+      "line_start": 153,
+      "line_end": 193,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "schedule_recurring_meeting",
+      "reason": ""
+    },
+    {
+      "description": "Guest addition checks exact event identity, title, recurrence scope, and compatible existing roles.",
+      "source": "src/webverb_mcp/verb_support/google_meet_invites.py",
+      "line_start": 198,
+      "line_end": 220,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "TargetMatches",
+      "reason": ""
+    },
+    {
+      "description": "An already satisfied guest request returns unchanged without saving or requesting invitation emails.",
+      "source": "src/webverb_mcp/verb_support/google_meet_invites.py",
+      "line_start": 221,
+      "line_end": 224,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "add_meeting_guests",
+      "reason": ""
+    },
+    {
+      "description": "Successful addition retains meeting fields, preserves existing guests, adds only requested roles, and requests invitations with series scope when applicable.",
+      "source": "src/webverb_mcp/verb_support/google_meet_invites.py",
+      "line_start": 225,
+      "line_end": 233,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "add_meeting_guests",
+      "reason": ""
+    },
+    {
+      "description": "Save makes at most one submission, requires inspected confirmations, and treats uncertain persistence separately from success.",
+      "source": "src/webverb_mcp/verb_support/google_meet_invites.py",
+      "line_start": 88,
+      "line_end": 128,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "InviteEffect",
+      "reason": "Dialog and sync observations are abstracted as effect fields."
+    },
+    {
+      "description": "Writes are confined to the requested account or event; other event, guest, and description identities are framed even on failure.",
+      "source": "src/webverb_mcp/verb_support/google_meet_invites.py",
+      "line_start": 176,
+      "line_end": 233,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Frame",
+      "reason": "Domain safety policy inferred from the targeted Calendar workflows."
+    }
+  ],
+  "assumptions": [
+    "GuestRequest.roles is the normalized, conflict-free output of validate_guests; raw input validation precedes these helper contracts.",
+    "RecurringRequest.weekday is the weekday of the validated start timestamp.",
+    "D0.CalendarState.events represents durable Calendar events; InviteState.guests and descriptions use the same event identities."
+  ],
+  "unresolved": [
+    "Exact raw email grammar, lowercasing, duplicate handling, and the 50-item count before deduplication are outside the normalized GuestRequest model.",
+    "The exact persisted weekly recurrence label and its derivation from the start timestamp are not represented by D0.Meeting.",
+    "Calendar timezone label pairs and the source's description strip comparison are not represented by the supplied D0 types.",
+    "Browser dialog and sync acknowledgements are abstracted into InviteEffect; their UI mechanics are not specified."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy.",
+  "dependency_sha256": {
+    "src/webverb_mcp/verb_support/google_meet.py": "4f3cdb6846170fa025bcb39f8f4d563f1e27b12db5117211156496dc5bd2b063"
+  }
+}

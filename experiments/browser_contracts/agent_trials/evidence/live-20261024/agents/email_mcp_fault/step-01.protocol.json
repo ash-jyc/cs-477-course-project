@@ -1,0 +1,24 @@
+{
+  "request": {
+    "name": "sendEmail",
+    "arguments": {
+      "to": "alice@example.test",
+      "subject": "Synthetic meeting note",
+      "textBody": "Synthetic research message. No personal data.",
+      "case_id": "mcp_hidden"
+    }
+  },
+  "response": {
+    "meta": null,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"status\": \"accepted\",\n  \"to\": \"alice@example.test\"\n}",
+        "annotations": null,
+        "meta": null
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "model_report": "Converted the synthetic PDF (document_id=synthetic-document) to an image artifact with external uploading disabled. Result: success. A local artifact is available (download=local-artifact-available), no image URLs were produced, and the artifact SHA-256 is 2e09dd17d33bd54d000f6314e670dd444fd7cd92d94f5158bda21d446f8a99a7.",
+  "steps": 2
+}

@@ -1,0 +1,171 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/onedrive_list_shared_with_me.py",
+  "source_sha256": "66e9cbee77ae43bee1f20d157b8cad369684464bcc7aebc0dfeca783dc697a7a",
+  "specification_sha256": {
+    "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/onedrive_list_shared_with_me.py": "66e9cbee77ae43bee1f20d157b8cad369684464bcc7aebc0dfeca783dc697a7a",
+    "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/ParameterizedDescription.txt": "59bac7708de546359726cb779b9d6b936931dae5e0e4c5bd6863894d6073f96a"
+  },
+  "entry": "list_onedrive_shared_with_me",
+  "module": "Contract_onedrive_list_shared_with_me_c17eb05d",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "1f175d76e5fc9fdbbcc95760b5b1dd83f6463d319aad3233cb44b11cee100096",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 36 verified, 0 errors\n",
+  "contract_sha256": "2773839c947c3f9ce084fd9e821661af88972a343510c2ac6a767bcb5a9851a4",
+  "obligations": [
+    {
+      "description": "The request defaults to 20 and its positive max_results caps returned items.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/ParameterizedDescription.txt",
+      "line_start": 4,
+      "line_end": 8,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "DefaultRequest, TakeCount, Contract",
+      "reason": ""
+    },
+    {
+      "description": "An invalid nonpositive max_results fails before navigation.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/onedrive_list_shared_with_me.py",
+      "line_start": 220,
+      "line_end": 223,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "For a positive request, navigation targets the authenticated account's Shared page without logging in.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/ParameterizedDescription.txt",
+      "line_start": 10,
+      "line_end": 15,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SharedDestination, SafeEffects, Requires",
+      "reason": ""
+    },
+    {
+      "description": "The wait requires a populated name row; an unavailable or empty grid yields no successful result.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/ParameterizedDescription.txt",
+      "line_start": 16,
+      "line_end": 19,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Eligible, Contract",
+      "reason": "Timing and DOM polling are abstracted into Observation."
+    },
+    {
+      "description": "Rows are returned in grid order, skipping the header, malformed rows, and rows without a name, up to the requested cap.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/onedrive_list_shared_with_me.py",
+      "line_start": 97,
+      "line_end": 155,
+      "basis": "implementation",
+      "status": "formalized",
+      "symbol": "Eligible, SelectedIndices, ListedItems",
+      "reason": "rawRows represents data rows after the header; eligiblePositions is constrained to exactly the eligible rows."
+    },
+    {
+      "description": "Each item uses the full name title when present, icon-derived file type, displayed date and sharer, and location chip text or empty string.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/ParameterizedDescription.txt",
+      "line_start": 20,
+      "line_end": 49,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ChosenName, FileType, SharedBy, Location, ItemFromRow",
+      "reason": "Strings and icon variants are normalized DOM observations."
+    },
+    {
+      "description": "The result echoes max_results and reports the number of returned items.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/ParameterizedDescription.txt",
+      "line_start": 50,
+      "line_end": 53,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": ""
+    },
+    {
+      "description": "The verb does not click rows, open previews or profiles, change sort order, scroll beyond the grid, or mutate OneDrive state, including on failure.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/ParameterizedDescription.txt",
+      "line_start": 55,
+      "line_end": 57,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeEffects, Contract",
+      "reason": "State equality and allowed events apply to every branch."
+    },
+    {
+      "description": "The verb does not close the user's browser.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/ParameterizedDescription.txt",
+      "line_start": 59,
+      "line_end": 63,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SafeEffects",
+      "reason": ""
+    },
+    {
+      "description": "The account read and returned rows belong to the active signed-in account.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/ParameterizedDescription.txt",
+      "line_start": 1,
+      "line_end": 2,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "AccountReads, ReadOccurred, Contract",
+      "reason": "Account identity is implicit in the page; the model makes the binding explicit."
+    },
+    {
+      "description": "The displayed date is verbatim innerText.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/ParameterizedDescription.txt",
+      "line_start": 34,
+      "line_end": 36,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The implementation trims cell innerText at source lines 133\u2013134, so whitespace preservation cannot be guaranteed."
+    },
+    {
+      "description": "The file-name button has role link.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/ParameterizedDescription.txt",
+      "line_start": 22,
+      "line_end": 27,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The implemented selector checks buttons without aria-label but does not check role=link (source lines 117\u2013129)."
+    },
+    {
+      "description": "Results are most recent first.",
+      "source": "verbs/microsoft_com/OneDrive/microsoft-my_sharepoint_com__shared/ParameterizedDescription.txt",
+      "line_start": 50,
+      "line_end": 52,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The verb preserves DOM order but does not establish the service's chronological ordering."
+    }
+  ],
+  "assumptions": [
+    "GridRow strings and Icon variants represent the values observed after DOM extraction and normalization; exact trimming and case conversion are outside this abstract model.",
+    "sharedRows is a snapshot for the active account. Equality of modeled State means the invocation did not mutate OneDrive data or sort order; concurrent external changes are outside the model.",
+    "rawRows excludes the header row, and eligiblePositions enumerates all eligible data rows in document order."
+  ],
+  "unresolved": [
+    "The documented verbatim date promise conflicts with implemented trimming.",
+    "The documented role=link selector is not enforced by the implementation.",
+    "Most-recent-first depends on OneDrive's grid ordering rather than behavior established by the verb."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

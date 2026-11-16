@@ -1,0 +1,151 @@
+{
+  "version": "verb-action-contracts-v1",
+  "source": "verbs/google_com/drive_google_com/list_starred/list_starred_items.py",
+  "source_sha256": "ec93fcbd34cb771096091dd3cb258906ab323b759613e14997c1f5c93983be68",
+  "specification_sha256": {
+    "verbs/google_com/drive_google_com/list_starred/list_starred_items.py": "ec93fcbd34cb771096091dd3cb258906ab323b759613e14997c1f5c93983be68",
+    "verbs/google_com/drive_google_com/list_starred/ParameterizedDescription.txt": "f021b0d2db7da8d4d68a9b92d60b992fc7bc92b6905fbc76041ee3d8fcffaae0"
+  },
+  "entry": "list_starred_items",
+  "module": "Contract_list_starred_items_b1291c49",
+  "dependencies": [],
+  "dependency_sha256": {},
+  "required_exports": [],
+  "generation": {
+    "configured_model": "gpt-6-sol",
+    "effort": "high",
+    "attempts": 1,
+    "origin": {
+      "run": "run-v4",
+      "attempt": "attempt-1",
+      "candidate_sha256": "b7bc3bf8b73d48473e587c99f8434da6c71711ba4cf8fa82636e75bb1e013197",
+      "prompt_sha256": "8d7051c98381d629dc35fe58281973ab93223bf50e2d2535f830cc2d54826b66"
+    }
+  },
+  "validation": "\nDafny program verifier finished with 33 verified, 0 errors\n",
+  "contract_sha256": "b059ca4decd067c8104747e39051bb5ae60296af7e5adb5f847739aad152863d",
+  "obligations": [
+    {
+      "description": "The request limit is at least one; collection stops at that limit or when no more rows load.",
+      "source": "verbs/google_com/drive_google_com/list_starred/ParameterizedDescription.txt",
+      "line_start": 4,
+      "line_end": 6,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Requires, SuccessFacts",
+      "reason": "Requires constrains the input; SuccessFacts constrains both success stopping cases."
+    },
+    {
+      "description": "Use the existing user-launched, signed-in Chrome profile attached over CDP.",
+      "source": "verbs/google_com/drive_google_com/list_starred/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 14,
+      "basis": "description",
+      "status": "unresolved",
+      "symbol": "",
+      "reason": "The assigned entry function receives an already-created Page. CDP attachment occurs in the __main__ launcher at source lines 199-203, so the entry contract cannot establish its provenance."
+    },
+    {
+      "description": "Navigate to My Drive and abort with AuthenticationRequiredError when the account control is not visible.",
+      "source": "verbs/google_com/drive_google_com/list_starred/ParameterizedDescription.txt",
+      "line_start": 12,
+      "line_end": 17,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract",
+      "reason": "Successful and authentication-error branches record My Drive navigation; reaching the gate without a visible control requires the named error."
+    },
+    {
+      "description": "Open the Starred view and wait for its list to render before a successful result.",
+      "source": "verbs/google_com/drive_google_com/list_starred/ParameterizedDescription.txt",
+      "line_start": 18,
+      "line_end": 18,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "Contract, SuccessFacts",
+      "reason": "Success requires the Starred view and a modeled collection outcome."
+    },
+    {
+      "description": "Return starred rows in display order, stopping at the limit or when no more rows load.",
+      "source": "verbs/google_com/drive_google_com/list_starred/ParameterizedDescription.txt",
+      "line_start": 19,
+      "line_end": 20,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "IsPrefix, SuccessFacts",
+      "reason": "Returned resource IDs are an ordered prefix of observed rows, themselves an ordered prefix of this account's Starred view; stop reasons constrain collection."
+    },
+    {
+      "description": "Return only each item's name and folder/file type, treating the accessible-label token Folder as folder and every other token as file.",
+      "source": "verbs/google_com/drive_google_com/list_starred/ParameterizedDescription.txt",
+      "line_start": 21,
+      "line_end": 25,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ItemType, OutputOf, SuccessFacts",
+      "reason": "The output projection has exactly the two promised fields and is tied to each returned resource ID."
+    },
+    {
+      "description": "Return items in order and set total_returned to their count.",
+      "source": "verbs/google_com/drive_google_com/list_starred/ParameterizedDescription.txt",
+      "line_start": 27,
+      "line_end": 29,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessFacts",
+      "reason": "The returned sequence follows returnedIds and totalReturned equals its length."
+    },
+    {
+      "description": "Set truncated when collection stops at max_results while further rows may still exist.",
+      "source": "verbs/google_com/drive_google_com/list_starred/ParameterizedDescription.txt",
+      "line_start": 30,
+      "line_end": 31,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessFacts",
+      "reason": "ReachedLimit is the modeled stopping cause; it does not assert that further rows actually exist."
+    },
+    {
+      "description": "An empty Starred view returns an empty list and a zero count.",
+      "source": "verbs/google_com/drive_google_com/list_starred/ParameterizedDescription.txt",
+      "line_start": 32,
+      "line_end": 32,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "SuccessFacts",
+      "reason": "EmptyStarred requires an empty account Starred sequence and no returned IDs; the general count rule gives zero."
+    },
+    {
+      "description": "Do not open, unstar, rename, move, share, or trash items; preserve account data and other pages, including on failure.",
+      "source": "verbs/google_com/drive_google_com/list_starred/ParameterizedDescription.txt",
+      "line_start": 34,
+      "line_end": 34,
+      "basis": "description",
+      "status": "formalized",
+      "symbol": "ReadOnly, Frame, Contract",
+      "reason": "The item-operation sets are empty and stored account data is unchanged in every result branch."
+    },
+    {
+      "description": "Associate observed rows and returned names with the same account and resource IDs as the invoked page.",
+      "source": "verbs/google_com/drive_google_com/list_starred/list_starred_items.py",
+      "line_start": 67,
+      "line_end": 80,
+      "basis": "inference",
+      "status": "formalized",
+      "symbol": "Requires, Frame, SuccessFacts",
+      "reason": "The page-to-account association and distinct resource IDs are abstract modeling choices needed to express identity and frame conditions; the UI returns no IDs."
+    }
+  ],
+  "assumptions": [
+    "The contract is conditional on Requires: maxResults is at least 1 and the page resolves to a well-formed account catalog. The source clamps smaller inputs at line 78; that normalization is outside this valid-request contract.",
+    "orderedStarredIds represents the account's display order, while loadedIds represents rows surfaced by the UI. Their prefix relationship abstracts scrolling and rendering rather than proving DOM behavior.",
+    "ReachedLimit means the limit caused stopping and more rows remain possible, even when the abstract catalog contains exactly maxResults items."
+  ],
+  "unresolved": [
+    "CDP/browser provenance is supplied by the caller of list_starred_items and cannot be established by this entry function's Page argument.",
+    "The exact UI criterion for 'no more rows load' is not specified; NoMoreRowsLoaded represents the observed stopping condition. The source's two stable rounds and scroll timeout do not prove that every stored Starred item was surfaced.",
+    "Navigation, rendering, and other Playwright failures have no prescribed error type or output in the description; OtherError leaves their output unconstrained while retaining read-only and frame obligations."
+  ],
+  "status": "candidate_dafny_verified",
+  "assurance": "Well-defined Dafny model, not a proof of source conformance, satisfiability, or specification adequacy."
+}

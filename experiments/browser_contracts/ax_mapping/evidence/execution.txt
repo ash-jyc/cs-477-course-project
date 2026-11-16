@@ -1,0 +1,7 @@
+c0_transition:ClientObservationChecker.Verdict.Satisfies
+c1_before:ClientObservationChecker.Verdict.Satisfies
+c2_before:ClientObservationChecker.Verdict.Satisfies
+c2_transition:ClientObservationChecker.Verdict.Satisfies
+c3_before:ClientObservationChecker.Verdict.Violates
+c3_transition:ClientObservationChecker.Verdict.Violates
+c5_before:ClientObservationChecker.Verdict.Satisfies
