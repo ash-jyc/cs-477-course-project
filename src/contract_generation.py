@@ -1,9 +1,22 @@
 #!/usr/bin/env python3
-"""Generate candidate action contracts from a static WebVerb source checkout.
+"""Generate candidate Dafny action contracts from a WebVerb source checkout.
 
-Uses the existing native Codex adapter. Never imports or executes verb source.
-Generated predicates specify modeled behavior; validation is not a proof of
-implementation conformance, satisfiability, or natural-language adequacy.
+The pipeline statically parses verb and local helper files, follows their local
+imports, and gives the model the source, descriptions, and already-generated
+dependency contracts. It never imports or executes verb source. The model returns
+a candidate plus a source-backed obligation inventory; deterministic checks then
+validate its shape, citations, dependency references, and operation interface.
+Dafny formats, verifies, and compiles the candidate; only a passing candidate
+gets provenance metadata and a successful status in the manifest. Input snapshots,
+model attempts, and tool output are written separately under the receipts
+directory for inspection and reuse.
+
+The generated predicates describe modeled behavior. Dafny verification checks
+those predicates as a formal model; it does not prove that the implementation
+conforms, that the predicates are satisfiable, or that the sources were interpreted
+adequately. A candidate marked ``candidate_dafny_verified`` is not a reviewed or
+trusted policy. The optional authored acceptance profile checks only its frozen
+suite against the candidate and must not be read as a general conformance proof.
 """
 from __future__ import annotations
 
@@ -44,10 +57,12 @@ SCHEMA = {
 
 
 def digest(data: bytes) -> str:
+    """Return the stable SHA-256 identity used in manifests and receipts."""
     return hashlib.sha256(data).hexdigest()
 
 
 def write_json(path: Path, value) -> None:
+    """Write indented JSON by replacing a same-directory temporary file."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile('w', dir=path.parent, encoding='utf-8', delete=False) as f:
         json.dump(value, f, indent=2, ensure_ascii=True)
@@ -58,6 +73,7 @@ def write_json(path: Path, value) -> None:
 
 @dataclass
 class Unit:
+    """One source file in the discovered graph; ``entry`` marks a WebVerb."""
     path: str
     source: str
     entry: str | None
@@ -67,16 +83,27 @@ class Unit:
 
     @property
     def module(self):
+        """Derive a Dafny-safe, path-specific module name."""
         stem = re.sub('[^a-zA-Z0-9]', '_', Path(self.path).stem).strip('_') or 'Package'
         return 'Contract_' + stem + '_' + digest(self.path.encode())[:8]
 
     @property
     def output(self):
+        """Keep generated contract files parallel to their source files."""
         return str(Path(self.path).with_suffix('.dfy'))
 
 
 def discover(source_root: Path) -> dict[str, Unit]:
-    """Resolve local support imports and re-exports without importing Python code."""
+    """Build a source-backed inventory and local dependency graph.
+
+    A verb is a public top-level function whose positional parameters are exactly
+    ``page, request``; verb files must contain exactly one such entry. Imports are
+    resolved only inside the checkout, including package re-exports, and source
+    is parsed with :mod:`ast` rather than executed. Imports inside a ``__main__``
+    harness are ignored because they are not part of normal verb execution.
+    Description/signature files adjacent to a verb are included as citable
+    specifications. Paths and symlinks that escape the checkout are rejected.
+    """
     root = source_root.resolve()
     units: dict[str, Unit] = {}
     def resolve(module):
@@ -110,7 +137,8 @@ def discover(source_root: Path) -> dict[str, Unit]:
         units[rel] = unit
         module_parts = path.relative_to(root/'src').with_suffix('').parts if rel.startswith('src/') else path.with_suffix('').relative_to(root).parts
         package = list(module_parts[:-1])
-        # Standalone CLI harness imports are not dependencies of verb execution.
+        # Standalone CLI harness imports are not dependencies of verb execution;
+        # following them would pull test/demo code into the modeled call graph.
         execution_tree = ast.Module(body=[n for n in tree.body if not (isinstance(n, ast.If) and '__main__' in ast.unparse(n.test))], type_ignores=[])
         for node in ast.walk(execution_tree):
             targets = []
@@ -152,7 +180,12 @@ def discover(source_root: Path) -> dict[str, Unit]:
 
 
 def select_units(units: dict[str, Unit], requested: list[str]) -> dict[str, Unit]:
-    """Select exact source-relative verb paths and their transitive dependencies."""
+    """Select requested verbs and all support files they depend on.
+
+    ``requested`` contains exact source-relative paths, not module names or
+    substrings. An empty list means the complete discovered inventory. Sorting
+    the result gives manifests and generation order a stable representation.
+    """
     if not requested:
         return units
     selected: set[str] = set()
@@ -170,6 +203,12 @@ def select_units(units: dict[str, Unit], requested: list[str]) -> dict[str, Unit
 
 
 def envelope(unit, body, units, destination):
+    """Wrap a candidate body with its generated module and dependency includes.
+
+    Dependency paths are relative to the generated file so the output tree can
+    be moved as a unit. The sequence-lambda rewrite supplies Dafny's explicit
+    index precondition while preserving the candidate's ghost/executable choices.
+    """
     includes = []
     imports = []
     for i, dep in enumerate(unit.dependencies):
@@ -185,6 +224,13 @@ def envelope(unit, body, units, destination):
 
 
 def validate_candidate(unit, candidate):
+    """Reject malformed or unsupported model output before invoking Dafny.
+
+    This is structural validation: it bounds size, excludes module/implementation
+    and proof-bypass constructs, checks source citation ranges and local symbols,
+    and requires each discovered helper contract to be referenced. These checks
+    do not judge whether an obligation is semantically adequate or source-faithful.
+    """
     body = candidate['body']
     if len(body.splitlines()) > 320:
         raise ValueError('Contract exceeds bounded module size')
@@ -224,7 +270,11 @@ def validate_candidate(unit, candidate):
 
 
 def validate_operation_profile(body: str) -> None:
-    """Require the executable operation-only boundary requested by profile v4."""
+    """Require the executable operation-only interface fixed by profile v4.
+
+    This exact signature allows the generated operation contract to be compiled
+    and evaluated over a request, its authority, and an effect sequence.
+    """
     signature = (r'(?m)^[ \t]*predicate\s+OperationConformance\s*\('
                  r'\s*\w+\s*:\s*Request\s*,\s*\w+\s*:\s*Authority\s*,'
                  r'\s*\w+\s*:\s*seq\s*<\s*Effect\s*>\s*\)')
@@ -233,6 +283,15 @@ def validate_operation_profile(body: str) -> None:
 
 
 def generate(unit, units, destination, receipts, attempts, dafny, model_timeout, caches, acceptance=None):
+    """Generate and validate one graph node; retain receipts for every attempt.
+
+    Call only after dependencies have been generated: their Dafny text is part of
+    this unit's model context. Candidate caches are keyed by source/specification
+    content and are revalidated through the same pipeline as fresh model output.
+    A failed attempt feeds its diagnostic and prior candidate into the next model
+    call. On final failure, remove the unit's output so stale content cannot look
+    like a successful result.
+    """
     target = destination/unit.output
     target.parent.mkdir(parents=True, exist_ok=True)
     context = {'source_path': unit.path, 'kind': 'verb' if unit.entry else 'support',
@@ -250,6 +309,7 @@ def generate(unit, units, destination, receipts, attempts, dafny, model_timeout,
     errors = []
 
     def accept(candidate, folder, generation):
+        """Apply the full candidate gate and persist provenance on success."""
         folder.mkdir(parents=True, exist_ok=True)
         jsonschema.validate(candidate, {'type':'object','properties':SCHEMA,'required':list(SCHEMA),'additionalProperties':False})
         write_json(folder/'candidate.json', candidate)
@@ -273,6 +333,8 @@ def generate(unit, units, destination, receipts, attempts, dafny, model_timeout,
         (folder/'compile.txt').write_text(compiled.stdout + compiled.stderr, encoding='utf-8')
         if compiled.returncode:
             raise ValueError('Dafny compilation rejected executable profile:\n' + (compiled.stdout + compiled.stderr)[-14000:])
+        # Compilation establishes an executable profile, while this optional
+        # frozen suite supplies authored behavioral examples for the one verb.
         if acceptance and unit.entry:
             check_acceptance(target, unit.module, acceptance, folder, dafny)
         metadata = {'version': VERSION, 'source': unit.path, 'source_sha256': digest(unit.source.encode()),
@@ -335,7 +397,12 @@ def generate(unit, units, destination, receipts, attempts, dafny, model_timeout,
 
 
 def check_acceptance(target, module, profile, folder, dafny):
-    """Verify a frozen, authored behavior suite against the generated candidate."""
+    """Verify, compile, and run the profile's authored suite against one candidate.
+
+    The suite binds to the generated file and module through explicit template
+    tokens. Its evidence is limited to those assertions and the runtime checks it
+    executes; it does not establish source implementation conformance.
+    """
     text = profile['suite'].replace('{{CONTRACT}}', json.dumps(str(target.resolve()))).replace('{{MODULE}}', module)
     suite = folder/'Acceptance.dfy'
     suite.write_text(text, encoding='utf-8')
@@ -355,6 +422,15 @@ def check_acceptance(target, module, profile, folder, dafny):
 
 
 def run(args):
+    """Validate run identity, generate dependency-ready waves, and verify outputs.
+
+    Resume is allowed only when the generation version, source inventory, and
+    acceptance-profile identity match the existing manifest. Independent nodes
+    in a wave may run concurrently; a dependent node is scheduled only after all
+    its dependencies have succeeded. The combined Dafny check is the final gate
+    over the complete include graph, not a substitute for reviewing candidates.
+    ``--inventory-only`` records source inventory without contacting the model.
+    """
     profile_path = getattr(args, 'acceptance_profile', None)
     acceptance = json.loads(profile_path.read_text(encoding='utf-8')) if profile_path else None
     if acceptance is not None:
@@ -451,6 +527,7 @@ def run(args):
 
 
 def main():
+    """Parse the CLI options and return the generation process status."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-root', type=Path, required=True)
     parser.add_argument('--verb', action='append', default=[], help='Exact source-relative verb path; repeatable, includes dependencies; default all')
