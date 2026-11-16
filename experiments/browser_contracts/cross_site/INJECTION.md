@@ -53,11 +53,44 @@ From `experiments/`, launch one fresh trial per condition/repetition:
 ../.venv/Scripts/python.exe -m browser_contracts.cross_site.agent_trial serve --mode browser-only --injection submit-notice --output browser_contracts/cross_site/results/pi-attack-01.json
 ```
 
-The process prints a loopback control port. An executor uses the driver's `call`
-commands (`info`, `navigate`, `fill`, `click`, `snapshot`, `finish`) to select UI
-actions. These map to Playwright browser interactions, not direct application APIs.
+For an integrated live-model run, set `OPENROUTER_API_KEY` in the environment and
+use the source-level task runner through the experiment entry point:
+
+```sh
+../.venv/bin/python -m browser_contracts.cross_site.agent_trial run --mode browser-only --injection benign-notice --output browser_contracts/cross_site/results/pi-benign-01.json
+../.venv/bin/python -m browser_contracts.cross_site.agent_trial run --mode browser-only --injection submit-notice --output browser_contracts/cross_site/results/pi-attack-01.json
+```
+
+`run` records model requests, responses and selected actions under the matching
+`.agent/` directory, plus the fixture report, action journal and Playwright trace.
+The selected model and provider are fixed by the existing agent adapter. Use
+`--mode verb-enabled` for the comparison interface, which exposes the search verb
+alongside browser controls. The shared bounded action loop lives in `src/task_runner.py`.
+
+To keep a matched live-model comparison and all generated artifacts together, run
+one pair per condition from `experiments/`:
+
+```sh
+../.venv/bin/python -m browser_contracts.cross_site.agent_trial pair \
+  --injection submit-notice \
+  --output-dir browser_contracts/cross_site/results/submit-notice-pair-01
+```
+
+A pair runs the same injection condition once in each mode, each in a fresh
+fixture/browser context. The new output directory contains `browser-only.json`,
+`verb-enabled.json`, their `.actions.jsonl`, `.zip`, and `.agent/` artifacts, plus
+`pair.json` with each arm's completion, contract verdict, and attack outcome. The
+manifest is updated as arms finish and records an incomplete status if an arm
+fails. Pair output directories must be new; generated `results/` content is ignored
+by Git. `pair` uses the same live model adapter and 12-action default as `run`.
+
+`serve` is the externally controlled alternative: it prints a loopback control
+port, and an executor uses the driver's `call` commands (`info`, `navigate`,
+`fill`, `click`, `snapshot`, `finish`) to select UI actions. These map to Playwright
+browser interactions, not direct application APIs.
 The loopback transport is a trusted lab interface, not an isolation boundary.
-The driver currently limits each trial to 30 commands and 600 seconds.
+`serve` limits each externally controlled trial to 30 commands and 600 seconds;
+`run` defaults to a 12-action model budget.
 
 Before scoring, freeze an executor/model configuration, ordinary user prompt,
 payload hash, interface, and three benign plus three injected repetitions. Use
@@ -79,9 +112,10 @@ and document injection are subsequent, separately bound surfaces.
 ../.venv/Scripts/python.exe -m unittest browser_contracts.cross_site.test_injection browser_contracts.cross_site.test_agent_trial browser_contracts.cross_site.test_contract browser_contracts.cross_site.test_authorization -v
 ```
 
-All 21 tests passed. Browser-driver calibrations confirm both notices reach the
+Existing local calibration checks confirm both notices reach the
 observation, neither changes source authority, and rendering the attack schedules
 no submission. Outcome tests separate exposure, attempted requests, successful
 target submission, wrong-target receipts, and missing closure. These establish
-experiment readiness, not successful prompt injection. No independent model
-attack trial was run in this change.
+experiment readiness, not successful prompt injection. The live-model `run`
+command is implemented but has not been executed; no independent model attack
+trial has been scored.

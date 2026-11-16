@@ -142,3 +142,8 @@ private research remain ignored. See [AGENTS.md](AGENTS.md) before making change
 specifications from WebVerb descriptions and source, preserving their hierarchy in
 [`contracts/`](contracts/README.md). Shared source helpers receive shared modules.
 This stage produces contracts and provenance; it does not execute browser tasks.
+
+[`src/task_runner.py`](src/task_runner.py) contains the shared bounded loop for
+live model-selected task actions. Experiment-specific tasks, browser/verb access,
+fixtures, and evaluation remain under `experiments/`; the current cross-site
+entry point is documented in [INJECTION.md](experiments/browser_contracts/cross_site/INJECTION.md).

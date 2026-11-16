@@ -19,8 +19,10 @@ a 180-second timeout and were stopped after timeouts. Subsequent preliminary run
 exposed Dafny syntax/bounds issues and a validator bug that interpreted URL text
 as comments. That validator was corrected before the full sweep.
 
-Actual prompt versions are retained in `generation-history/`; the latest prompt
-and schema are also exposed at the root of this folder. Earlier candidates were
+Prompt versions used for the recorded contract runs are retained in
+`generation-history/`; `generation-prompt.txt` is the prompt snapshot for the
+published contracts. The active generator prompt lives in the repository-root
+`prompt.md` and is loaded by `src/contract_generation.py`. Earlier candidates were
 reused only after checking their source inputs and revalidating them with the
 current dependency modules. Raw requests, responses, failed attempts, and repair
 receipts remain in ignored local storage. The generation script does not execute
