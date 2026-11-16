@@ -64,7 +64,7 @@ remain separate questions.
 
 ## Generator change
 
-`contract_generation.py` now uses profile `verb-operation-contracts-v2` and asks for
+`src/contract_generation.py` now uses profile `verb-operation-contracts-v2` and asks for
 these operation/control/data-flow distinctions. Previous generated contracts remain
 v1 artifacts. Resume rejects a different profile; candidate-cache reuse requires
 matching profile and prompt. Use fresh output and receipts for v2 generation.

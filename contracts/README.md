@@ -46,7 +46,7 @@ From the repository root, with the existing Python environment and native Codex
 profile configured:
 
 ```sh
-.venv/bin/python contract_generation.py \
+.venv/bin/python src/contract_generation.py \
   --source-root /path/to/VerbsCreation \
   --output /path/to/new-contracts \
   --receipts /path/to/new-receipts

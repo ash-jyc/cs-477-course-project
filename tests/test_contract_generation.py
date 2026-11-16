@@ -10,7 +10,7 @@ from unittest.mock import patch
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / 'src'))
 from contract_generation import Unit, discover, envelope, validate_candidate, select_units, run, validate_operation_profile
 
 

@@ -21,7 +21,7 @@ import sys
 import tempfile
 import jsonschema
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'experiments'))
 from browser_contracts.agent_trials.codex_model import Agent
 from browser_contracts.agent_trials.model import tool

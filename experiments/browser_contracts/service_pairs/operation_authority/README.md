@@ -8,7 +8,7 @@ requirement audit; [PROGRESS.md](PROGRESS.md) preserves earlier attempts.
 
 ## Pipeline
 
-1. `contract_generation.py` at the repository root uses the native Codex adapter.
+1. `src/contract_generation.py` uses the native Codex adapter.
    Profile `verb-operation-contracts-v4` preserves executable Dafny predicates.
    The [reviewed generated candidate](../../../../contracts/revisions/operation-v4-gmail-executable/REVIEW.md)
    supplies `Requires`, `OperationConformance`, and `StructuralCompletion`.

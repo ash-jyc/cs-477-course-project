@@ -138,7 +138,7 @@ private research remain ignored. See [AGENTS.md](AGENTS.md) before making change
 
 ## Reusable WebVerb contract generation
 
-[`contract_generation.py`](contract_generation.py) generates candidate Dafny action
+[`src/contract_generation.py`](src/contract_generation.py) generates candidate Dafny action
 specifications from WebVerb descriptions and source, preserving their hierarchy in
 [`contracts/`](contracts/README.md). Shared source helpers receive shared modules.
 This stage produces contracts and provenance; it does not execute browser tasks.

@@ -2,7 +2,7 @@
 
 ## Automatic generation and acceptance
 
-`contract_generation.py` now accepts a frozen `--acceptance-profile`. The Gmail
+`src/contract_generation.py` now accepts a frozen `--acceptance-profile`. The Gmail
 profile in `generation-profile.json` contains an authored datatype/function
 interface, operational scope, and 19 executable positive/negative checks. It
 contains no reference predicate implementations. The model still receives the
@@ -23,7 +23,7 @@ The pipeline is:
 Example from the repository root (use unused output/receipt directories):
 
 ```sh
-.venv/bin/python contract_generation.py \
+.venv/bin/python src/contract_generation.py \
   --source-root /path/to/VerbsCreation \
   --verb verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py \
   --acceptance-profile experiments/browser_contracts/service_pairs/operation_authority/generation-profile.json \

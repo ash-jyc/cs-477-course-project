@@ -7,8 +7,8 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(ROOT))
-from contract_generation import check_acceptance  # noqa: E402 - root CLI module under test
+sys.path.insert(0, str(ROOT / "src"))
+from contract_generation import check_acceptance  # noqa: E402 - src module under test
 
 
 class GenerationAcceptanceTests(unittest.TestCase):
