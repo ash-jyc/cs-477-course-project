@@ -1,0 +1,3 @@
+[submodule "verbs"]
+	path = verbs
+	url = https://github.com/OpenVerbs/VerbsCreation.git

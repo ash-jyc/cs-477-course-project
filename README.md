@@ -88,6 +88,7 @@ study](archive/browser_contracts/ax_mapping/WEBVERB-CANDIDATES.md) is archived.
 | [paper/proposal/](paper/proposal/README.md) | Earlier proposal sources and rendered documents |
 | [Working notes](paper/proposal/working-notes.md) | Current research direction, decisions, and open questions |
 | [contracts/](contracts/README.md) | Generated WebVerb Dafny action specifications and provenance |
+| [verbs/](verbs/) | Pinned `OpenVerbs/VerbsCreation` source submodule used by the contract generator |
 | [archive/](archive/README.md) | Earlier browser/MCP studies, contract drafts, and other historical experiments |
 | [.agents/](.agents/skills/cs-477-research/SKILL.md) | Repository research guidance |
 
@@ -142,7 +143,9 @@ before making changes.
 [`src/contract_generation.py`](src/contract_generation.py) generates candidate Dafny action
 specifications from WebVerb descriptions and source, preserving their hierarchy in
 [`contracts/`](contracts/README.md). Shared source helpers receive shared modules.
-This stage produces contracts and provenance; it does not execute browser tasks.
+The source checkout is pinned in [`verbs/`](verbs/); generated output mirrors its
+source-relative `verbs/` and `src/` trees under `contracts/`. This stage produces
+contracts and provenance; it does not execute browser tasks.
 
 [`src/task_runner.py`](src/task_runner.py) contains the shared bounded loop for
 live model-selected task actions. The OpenRouter and native Codex model adapters

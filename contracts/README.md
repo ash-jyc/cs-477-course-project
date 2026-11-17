@@ -7,11 +7,24 @@ helpers; its active instructions are in the repository-root [`prompt.md`](../pro
 It writes reusable action-level Dafny specifications. It does not run verbs, browser
 tasks, or execution-trace experiments.
 
+The source checkout is the [`verbs/`](../verbs/) Git submodule, pinned to
+`78b1945a698297a49e35d97553325126acb17931` from `OpenVerbs/VerbsCreation`.
+Initialize it after cloning with `git submodule update --init --recursive`.
+Generated files follow the source-relative tree: for example,
+`verbs/<site>/<action>/<source>.py` maps to
+`contracts/verbs/<site>/<action>/<source>.dfy`, while shared helpers under
+`src/` map to `contracts/src/`. This keeps each generated contract beside the
+same relative path in the source scaffold without copying verb implementations
+into `contracts/`.
+
 The retained catalog contains **173 verb contracts and 5 shared modules**. These
 are candidate specifications requiring semantic review; a successful Dafny check
 does not prove that a specification captures the intended behavior or that the
 Python implementation conforms to it. The current corpus has not been regenerated
-under the latest operation-focused prompt.
+under the latest operation-focused prompt. The pinned source submodule currently
+contains 160 verbs and two helpers; 13 verb and three helper inputs in the retained
+catalog are absent from that pinned commit. The full source coverage gap is
+recorded in [`GENERATION.md`](GENERATION.md).
 
 ## Contents
 
@@ -39,7 +52,7 @@ existing Python environment:
 
 ```sh
 .venv/bin/python src/contract_generation.py \
-  --source-root /path/to/VerbsCreation \
+  --source-root ./verbs \
   --output /path/to/new-contracts \
   --receipts /path/to/new-receipts
 ```

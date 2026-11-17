@@ -7,6 +7,19 @@ modules. Outputs mirror the source checkout beneath `contracts/`. The inventory,
 source commit, exact source/specification hashes, and per-file status are recorded
 in `manifest.json`.
 
+The checked-in `verbs/` submodule is pinned to the recorded source commit, but it
+does not contain every input identified by the retained catalog. A static
+inventory of the pinned submodule finds 160 verbs and two helpers. The manifest
+also identifies 13 verb sources and three helper sources absent from that commit.
+Their hashes remain recorded in `manifest.json`, but the source bytes are not
+included in this submodule. The available separate `VerbsCreation` checkout has
+matching bytes for these paths as untracked files; it remains untouched and is
+not a reproducible input to this repository. Regenerating from `verbs/` therefore
+reproduces only the 160-verb/two-helper source inventory until a reproducible
+upstream revision containing all those source files is identified and pinned.
+The checked-in candidate outputs and their source identities are retained as
+historical artifacts in the meantime.
+
 Generation uses the native Codex adapter with the configured `gpt-6-sol` model and
 `high` reasoning effort. This is the requested CLI model identity; the retained
 response stream does not independently attest the backend model identity.
