@@ -14,7 +14,6 @@ The active [research plan](../paper/mxc/RESEARCH.md) and
 semantic restriction. The [pilot results](mxc/RESULTS.md) distinguish measured
 runtime behavior from remaining lifecycle, platform and generalization questions.
 
-Supporting generator/model infrastructure remains in [src/](../src/); backlogged
-studies and historical pilots are indexed in [archive/](../archive/README.md).
+Legacy generator/agent tooling and backlogged studies are archived in [archive/](../archive/README.md).
 The [runbook](RUNBOOK.md) gives active MXC entry points alongside archived backlog
 reproduction.

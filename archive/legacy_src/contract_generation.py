@@ -34,11 +34,11 @@ import sys
 import tempfile
 import jsonschema
 
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-from src.codex_agent import Agent
-from src.openrouter_agent import tool
+ROOT = Path(__file__).resolve().parents[2]
+LEGACY_SRC = Path(__file__).resolve().parent
+if str(LEGACY_SRC) not in sys.path:
+    sys.path.insert(0, str(LEGACY_SRC))
+from codex_agent import Agent, tool
 
 VERSION = 'verb-operation-contracts-v4'
 PROMPT = (ROOT / 'archive/generated_contracts/prompt.md').read_text(encoding='utf-8').removesuffix('\n')

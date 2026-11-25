@@ -18,7 +18,7 @@ Run untrusted contributed WebVerbs under **runtime Microsoft Execution Container
 ## Non-Goals & Dropped Ideas
 - **Paired browser-agent vs. MCP live cohorts (`#35`):** Backlogged under `archive/browser_injection/` so paired-agent orchestration does not block runtime MXC containment and semantic mediation work.
 - **RedTeamCUA indirect prompt-injection & privacy cohorts (`#33`, `#34`, `#36`):** Backlogged under `archive/browser_injection/`; direct malicious-code controls calibrate MXC containment first.
-- **Broad WebVerb Dafny corpus regeneration & source analysis (`#30`–`#32`, `archive/generated_contracts/`, `src/contract_generation.py`):** Backlogged; candidate action contracts remain archived for provenance (`archive/generated_contracts/`) and are not active generation targets.
+- **Broad WebVerb Dafny corpus regeneration & source analysis (`#30`–`#32`, `archive/generated_contracts/`, `archive/legacy_src/contract_generation.py`):** Backlogged; candidate action contracts and the generator remain archived for provenance (`archive/generated_contracts/`) and are not active generation targets.
 - **Verus migration / verifier comparison:** Backlogged; existing Dafny models remain the formal baseline without an active Rust/Verus rewrite.
 - **Arbitrary website semantic grounding or general Playwright security wrapper:** Out of scope; the pilot uses an exact compatibility adapter for the hash-pinned search verb (`search_github_repos` at `5622d970d7e96989309a7818ba911cf4548d7eeb`).
 - **Keeping cross-package imports from backlogged folders:** Eliminated by copying the four reused fixture/gate/contract modules into self-contained `experiments/mxc/` and archiving `generated_contracts/`, `prompt.md`, `browser_injection/`, and `datasets/` under `archive/`.

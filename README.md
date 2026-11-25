@@ -66,8 +66,7 @@ comparisons are not prerequisites. See the [research plan](paper/mxc/RESEARCH.md
 | [paper/mxc/](paper/mxc/RESEARCH.md) | Active MXC research and evaluation plans |
 | [experiments/](experiments/README.md) | Self-contained active MXC pilot (`experiments/mxc/`) |
 | [verbs/](verbs/) | Pinned contributed WebVerb source submodule |
-| [src/](src/) | Shared contract generator and live-agent adapters (supporting infrastructure) |
-| [archive/](archive/README.md) | Historical and backlogged pilots, datasets, and generated WebVerb contracts |
+| [archive/](archive/README.md) | Historical and backlogged pilots, datasets, legacy generator/agent tools, and generated WebVerb contracts |
 | [paper/](paper/README.md) | Earlier paper and proposal artifacts; no new MXC results implied |
 | [.agents/](.agents/skills/cs-477-research/SKILL.md) | Current research guidance |
 

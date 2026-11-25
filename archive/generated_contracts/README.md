@@ -5,7 +5,7 @@
 > generated specifications are not evidence that either layer is implemented.
 
 `archive/generated_contracts/` is the checked-in output of the source-to-Dafny generator in
-[`src/contract_generation.py`](../../src/contract_generation.py). The generator reads
+[`archive/legacy_src/contract_generation.py`](../legacy_src/contract_generation.py). The generator reads
 WebVerb descriptions, request/result types, implementation source, and shared
 helpers; its active instructions are in [`prompt.md`](prompt.md).
 It writes reusable action-level Dafny specifications. It does not run verbs, browser
@@ -56,7 +56,7 @@ From the repository root, using the configured native Codex profile and the
 existing Python environment:
 
 ```sh
-.venv/bin/python src/contract_generation.py \
+.venv/bin/python archive/legacy_src/contract_generation.py \
   --source-root ./verbs \
   --output /path/to/new-contracts \
   --receipts /path/to/new-receipts

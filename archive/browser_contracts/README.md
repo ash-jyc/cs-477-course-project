@@ -6,7 +6,7 @@ active experiment is the [MXC containment pilot](../../experiments/mxc/README.md
 while the paired browser-agent study in [browser injection](../browser_injection/README.md)
 is backlogged.
 The shared WebVerb specification generator and its retained corpus remain
-in [`src/contract_generation.py`](../../src/contract_generation.py) and
+in [`archive/legacy_src/contract_generation.py`](../legacy_src/contract_generation.py) and
 [`archive/generated_contracts/`](../generated_contracts/README.md).
 
 ## What was in this package
@@ -31,11 +31,10 @@ The former root-level Python files (`app.py`, `checker.py`, `mcp_demo.py`,
 shared PDF-pilot modules. `MODULES.md`, each study README, and adjacent manifests
 describe the original division of responsibility and evidence limits.
 
-The reusable model adapters now live at the repository source root:
-[`src/openrouter_agent.py`](../../src/openrouter_agent.py) makes one live
-OpenRouter tool-call decision at a time, while
-[`src/codex_agent.py`](../../src/codex_agent.py) provides structured decisions
-through the native Codex CLI. [`src/task_runner.py`](../../src/task_runner.py)
+The legacy native model adapter and task loop live in `archive/legacy_src/`
+(`openrouter_agent.py` was removed):
+[`archive/legacy_src/codex_agent.py`](../legacy_src/codex_agent.py) provides structured decisions
+through the native Codex CLI, and [`archive/legacy_src/task_runner.py`](../legacy_src/task_runner.py)
 executes selected actions through an experiment-supplied tool adapter.
 
 ## Running archived code

@@ -11,7 +11,34 @@ import subprocess
 import tempfile
 import tomllib
 import jsonschema
-from src.openrouter_agent import FINISH, dump
+
+
+def dump(path, value):
+    path.write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
+
+
+def tool(name, description, properties, required):
+    return {
+        'type': 'function',
+        'function': {
+            'name': name,
+            'description': description,
+            'parameters': {
+                'type': 'object',
+                'properties': properties,
+                'required': required,
+                'additionalProperties': False,
+            },
+        },
+    }
+
+
+FINISH = tool(
+    'finish',
+    'Finish the task and report what you observed. Do not claim hidden effects were verified.',
+    {'message': {'type': 'string'}},
+    ['message'],
+)
 
 
 class Agent:

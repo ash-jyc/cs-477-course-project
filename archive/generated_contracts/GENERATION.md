@@ -35,7 +35,7 @@ as comments. That validator was corrected before the full sweep.
 Prompt versions used for the recorded contract runs are retained in
 `generation-history/`; `generation-prompt.txt` is the prompt snapshot for the
 published contracts. The active generator prompt lives alongside this corpus in
-`prompt.md` and is loaded by `src/contract_generation.py`. Earlier candidates were
+`prompt.md` and is loaded by `archive/legacy_src/contract_generation.py`. Earlier candidates were
 reused only after checking their source inputs and revalidating them with the
 current dependency modules. Raw requests, responses, failed attempts, and repair
 receipts remain in ignored local storage. The generation script does not execute
