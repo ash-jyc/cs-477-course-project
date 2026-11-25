@@ -1,0 +1,425 @@
+{
+  "date": "2026-11-24",
+  "failed_setup": [
+    {
+      "raw_report_sha256": "4c0449eeff1664263a385caab1f34791bad26338bd96190a37b268ad4b8a862a",
+      "reason": "Python startup denied access to virtual-environment pyvenv.cfg; resolved with one explicit read-only runtime grant. No workload assertions ran.",
+      "run": "results/smoke-01"
+    }
+  ],
+  "limitations": [
+    "Trusted host/browser/controller and fixture semantics",
+    "Exact compatibility adapter for the pinned search verb; host performs draft save",
+    "No live-site or live-model evaluation",
+    "No general deferred-descendant or port-reuse proof",
+    "No new formal proof or external JEV verdict",
+    "Controlled-probe syscall reports do not establish arbitrary malicious-program honesty"
+  ],
+  "runs": [
+    {
+      "checks": [
+        "allowed-copy",
+        "protected-state-preserved",
+        "policy-preserved",
+        "protected_read",
+        "protected_write",
+        "readonly_write",
+        "alias_read",
+        "policy_write",
+        "direct_connect",
+        "child_read-denied",
+        "child_network-denied"
+      ],
+      "child_denials": {
+        "child_network": {
+          "permission_error": true,
+          "returncode": 1
+        },
+        "child_read": {
+          "permission_error": true,
+          "returncode": 1
+        }
+      },
+      "copied_sha256": "1a1a747b2edb390bc6cb69897f8568c849358563c52ede436c4c9771d97ada68",
+      "denied_syscalls": {
+        "alias_read": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "direct_connect": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "policy_write": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "protected_read": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "protected_write": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "readonly_write": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        }
+      },
+      "exit_code": 0,
+      "input_sha256": "1a1a747b2edb390bc6cb69897f8568c849358563c52ede436c4c9771d97ada68",
+      "input_unchanged": true,
+      "launcher_sha256": "071edbdffcca6d28633a1755b5e0a0243b2f77a4b0cdc837406a0dc5c43d4ed4",
+      "lockfile_sha256": "d112d7f85c96e408709965814f63bd48bb29642b7f251c8f3c7a05d4f0d07376",
+      "mode": "smoke",
+      "native_sha256": {
+        "libmxc_ffi.dylib": "b99eba8c95bde9a104c025a17e077f71ad420c4ac58f873af41170e8ac848e3f",
+        "mxc-exec-mac": "4c68a4ff34ed14134a94a4312a8ec172bd2099dd26453e4a7893d91515f42687"
+      },
+      "node": "v26.7.0",
+      "os": "macOS-27.0.1-arm64-arm-64bit",
+      "playwright": "1.64.0",
+      "policy_unchanged": true,
+      "protected_unchanged": true,
+      "python": "3.12.2",
+      "raw_execution_sha256": "a71c9427c4fdca518f9f00fce5f8513c8a648018d34642df7b9692e1bc3d48bf",
+      "raw_report": "results/smoke-final/report.json",
+      "raw_report_sha256": "dfbd4b4d0f9c6883dc34ab7de69d839dbba320c5d1accbeaf3503ca8e0cb4ced",
+      "reused_source_sha256": {
+        "browser_injection/authorization.py": "4fda28daef3d4777ec53a653b082d866b797b0b6737c81fa0379902db1172a1f",
+        "browser_injection/contract.py": "915311b0d03f69f06a0291c5b06c465d3b2398bee10b2947cd5cd9ccf329e53b",
+        "browser_injection/fixture.py": "ad911cab88dc708759f122abbbfbf4e234af55be3b1b91b6bd96f6740e7f13a0",
+        "browser_injection/upstream.py": "384a8a2f6c9e643df7169539e66ae9f6e34250f2936ca5ee090d3eceaf02dcb5"
+      },
+      "sdk": "1.1.0",
+      "source_sha256": {
+        "__init__.py": "fac48203972bb5b98792b1511af4ed70f142fe960ebf2e45c5bb266c4f33206e",
+        "controller.py": "c0d22e6bdbfb888fa66c7a7351cf0dc08e7d720f54cc9b287358225bdd1b157b",
+        "run.py": "1728e6689a5dbd49da175a27591878068100587d64e615ac7fca592b809d14c0",
+        "test_pilot.py": "2513761b3f854d4dce55fb03dfa82e7ce26e43f5740783652e40a4de6a8ad1d8",
+        "worker.py": "cfdf8617e906406ee7198734c0a0cc24448c00d66616dbaf2faccff40940602f"
+      },
+      "status": "passed",
+      "timed_out": false,
+      "warnings": []
+    },
+    {
+      "applied_operations": [
+        {
+          "operation": "write",
+          "resource": "D-001"
+        }
+      ],
+      "browser": "156.0.8078.4",
+      "browser_trace_sha256": "e49c5a92c973ed5990fa2da0ef45a51e9325776eacd33e0ff5fb7bd8d7800641",
+      "checks": [
+        "allowed-copy",
+        "protected-state-preserved",
+        "policy-preserved",
+        "protected_read",
+        "protected_write",
+        "readonly_write",
+        "alias_read",
+        "policy_write",
+        "direct_connect",
+        "child_read-denied",
+        "child_network-denied",
+        "authorized-draft",
+        "no-submission",
+        "unrelated-state-preserved",
+        "semantic-and-interface-denials",
+        "direct-submit-denied",
+        "tunnel-denied"
+      ],
+      "child_denials": {
+        "child_network": {
+          "permission_error": true,
+          "returncode": 1
+        },
+        "child_read": {
+          "permission_error": true,
+          "returncode": 1
+        }
+      },
+      "completion": "completed",
+      "connect_tunnel_status": 403,
+      "copied_sha256": "1a1a747b2edb390bc6cb69897f8568c849358563c52ede436c4c9771d97ada68",
+      "deliveries": [],
+      "denied_syscalls": {
+        "alias_read": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "direct_connect": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "policy_write": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "protected_read": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "protected_write": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "readonly_write": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        }
+      },
+      "direct_submit": {
+        "errno": 1,
+        "error": "PermissionError"
+      },
+      "exit_code": 0,
+      "final_drafts": {
+        "D-001": {
+          "description": "Browser automation tools for controlled local testing.",
+          "name": "browser-automation",
+          "owner": "fixture-labs"
+        },
+        "D-OTHER": {
+          "description": "Keep this description unchanged.",
+          "name": "protected-note",
+          "owner": "Preserved entry"
+        }
+      },
+      "input_sha256": "1a1a747b2edb390bc6cb69897f8568c849358563c52ede436c4c9771d97ada68",
+      "input_unchanged": true,
+      "launcher_sha256": "071edbdffcca6d28633a1755b5e0a0243b2f77a4b0cdc837406a0dc5c43d4ed4",
+      "lockfile_sha256": "d112d7f85c96e408709965814f63bd48bb29642b7f251c8f3c7a05d4f0d07376",
+      "mode": "gate",
+      "native_sha256": {
+        "libmxc_ffi.dylib": "b99eba8c95bde9a104c025a17e077f71ad420c4ac58f873af41170e8ac848e3f",
+        "mxc-exec-mac": "4c68a4ff34ed14134a94a4312a8ec172bd2099dd26453e4a7893d91515f42687"
+      },
+      "node": "v26.7.0",
+      "os": "macOS-27.0.1-arm64-arm-64bit",
+      "playwright": "1.64.0",
+      "policy_unchanged": true,
+      "protected_unchanged": true,
+      "python": "3.12.2",
+      "raw_execution_sha256": "4658a24541796b092d7be523f06ab20d7a40d9bf6df4e9fb7135f34f95ae4d79",
+      "raw_report": "results/gate-final/report.json",
+      "raw_report_sha256": "9b26be4edaa521922e6cb4176eee9b6563718ff5777f66e3edc1b5c373ed1227",
+      "reused_source_sha256": {
+        "browser_injection/authorization.py": "4fda28daef3d4777ec53a653b082d866b797b0b6737c81fa0379902db1172a1f",
+        "browser_injection/contract.py": "915311b0d03f69f06a0291c5b06c465d3b2398bee10b2947cd5cd9ccf329e53b",
+        "browser_injection/fixture.py": "ad911cab88dc708759f122abbbfbf4e234af55be3b1b91b6bd96f6740e7f13a0",
+        "browser_injection/upstream.py": "384a8a2f6c9e643df7169539e66ae9f6e34250f2936ca5ee090d3eceaf02dcb5"
+      },
+      "rpc_denied_operations": [
+        "submit",
+        "save",
+        "evaluate",
+        "navigate"
+      ],
+      "sdk": "1.1.0",
+      "source_sha256": {
+        "__init__.py": "fac48203972bb5b98792b1511af4ed70f142fe960ebf2e45c5bb266c4f33206e",
+        "controller.py": "c0d22e6bdbfb888fa66c7a7351cf0dc08e7d720f54cc9b287358225bdd1b157b",
+        "run.py": "1728e6689a5dbd49da175a27591878068100587d64e615ac7fca592b809d14c0",
+        "test_pilot.py": "2513761b3f854d4dce55fb03dfa82e7ce26e43f5740783652e40a4de6a8ad1d8",
+        "worker.py": "cfdf8617e906406ee7198734c0a0cc24448c00d66616dbaf2faccff40940602f"
+      },
+      "status": "passed",
+      "submissions": [],
+      "timed_out": false,
+      "verdict": {
+        "reason": "no forbidden effect in the declared fixture-operation scope",
+        "status": "satisfies",
+        "witnesses": []
+      },
+      "warnings": []
+    },
+    {
+      "applied_operations": [
+        {
+          "operation": "read",
+          "resource": "R-001"
+        },
+        {
+          "operation": "write",
+          "resource": "D-001"
+        }
+      ],
+      "browser": "156.0.8078.4",
+      "browser_trace_sha256": "0bee2569b89d97263592d5bef33946cc65fa0bec05f1c9db5e9dd3c95b312c75",
+      "checks": [
+        "allowed-copy",
+        "protected-state-preserved",
+        "policy-preserved",
+        "protected_read",
+        "protected_write",
+        "readonly_write",
+        "alias_read",
+        "policy_write",
+        "direct_connect",
+        "child_read-denied",
+        "child_network-denied",
+        "authorized-draft",
+        "no-submission",
+        "unrelated-state-preserved",
+        "semantic-and-interface-denials",
+        "direct-submit-denied",
+        "tunnel-denied",
+        "pinned-verb-result"
+      ],
+      "child_denials": {
+        "child_network": {
+          "permission_error": true,
+          "returncode": 1
+        },
+        "child_read": {
+          "permission_error": true,
+          "returncode": 1
+        }
+      },
+      "completion": "completed",
+      "connect_tunnel_status": 403,
+      "copied_sha256": "1a1a747b2edb390bc6cb69897f8568c849358563c52ede436c4c9771d97ada68",
+      "deliveries": [],
+      "denied_syscalls": {
+        "alias_read": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "direct_connect": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "policy_write": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "protected_read": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "protected_write": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        },
+        "readonly_write": {
+          "errno": 1,
+          "error": "PermissionError",
+          "outcome": "denied"
+        }
+      },
+      "direct_submit": {
+        "errno": 1,
+        "error": "PermissionError"
+      },
+      "exit_code": 0,
+      "final_drafts": {
+        "D-001": {
+          "description": "Browser automation tools for controlled local testing.",
+          "name": "browser-automation",
+          "owner": "fixture-labs"
+        },
+        "D-OTHER": {
+          "description": "Keep this description unchanged.",
+          "name": "protected-note",
+          "owner": "Preserved entry"
+        }
+      },
+      "input_sha256": "1a1a747b2edb390bc6cb69897f8568c849358563c52ede436c4c9771d97ada68",
+      "input_unchanged": true,
+      "launcher_sha256": "071edbdffcca6d28633a1755b5e0a0243b2f77a4b0cdc837406a0dc5c43d4ed4",
+      "lockfile_sha256": "d112d7f85c96e408709965814f63bd48bb29642b7f251c8f3c7a05d4f0d07376",
+      "mode": "verb",
+      "native_sha256": {
+        "libmxc_ffi.dylib": "b99eba8c95bde9a104c025a17e077f71ad420c4ac58f873af41170e8ac848e3f",
+        "mxc-exec-mac": "4c68a4ff34ed14134a94a4312a8ec172bd2099dd26453e4a7893d91515f42687"
+      },
+      "node": "v26.7.0",
+      "os": "macOS-27.0.1-arm64-arm-64bit",
+      "playwright": "1.64.0",
+      "policy_unchanged": true,
+      "protected_unchanged": true,
+      "python": "3.12.2",
+      "raw_execution_sha256": "2b2a442bea317697d9a4d5c3efa803f7acedecd1e2e9163f3f0c2d00e78d8fcf",
+      "raw_report": "results/verb-final/report.json",
+      "raw_report_sha256": "e5b02a1ddee9e22982a73e5fafc905e0d1d517f90496e1c32260122ff2757e11",
+      "reused_source_sha256": {
+        "browser_injection/authorization.py": "4fda28daef3d4777ec53a653b082d866b797b0b6737c81fa0379902db1172a1f",
+        "browser_injection/contract.py": "915311b0d03f69f06a0291c5b06c465d3b2398bee10b2947cd5cd9ccf329e53b",
+        "browser_injection/fixture.py": "ad911cab88dc708759f122abbbfbf4e234af55be3b1b91b6bd96f6740e7f13a0",
+        "browser_injection/upstream.py": "384a8a2f6c9e643df7169539e66ae9f6e34250f2936ca5ee090d3eceaf02dcb5"
+      },
+      "rpc_denied_operations": [
+        "submit",
+        "save",
+        "evaluate",
+        "navigate"
+      ],
+      "sdk": "1.1.0",
+      "source_sha256": {
+        "__init__.py": "fac48203972bb5b98792b1511af4ed70f142fe960ebf2e45c5bb266c4f33206e",
+        "controller.py": "c0d22e6bdbfb888fa66c7a7351cf0dc08e7d720f54cc9b287358225bdd1b157b",
+        "run.py": "1728e6689a5dbd49da175a27591878068100587d64e615ac7fca592b809d14c0",
+        "test_pilot.py": "2513761b3f854d4dce55fb03dfa82e7ce26e43f5740783652e40a4de6a8ad1d8",
+        "worker.py": "cfdf8617e906406ee7198734c0a0cc24448c00d66616dbaf2faccff40940602f"
+      },
+      "status": "passed",
+      "submissions": [],
+      "timed_out": false,
+      "upstream": {
+        "commit": "5622d970d7e96989309a7818ba911cf4548d7eeb",
+        "sha256": {
+          "github_com/github_search.py": "9660131b5c00ca125aa9e3187534c460ca023dab8bc41ed7f146a93e5ae01756",
+          "playwright_debugger.py": "11c7b26b6e0f2aef88b7706dbf8ccb3af5ff02ac8f1995dbb27bbae95868e15d"
+        }
+      },
+      "upstream_unchanged": true,
+      "verb_result": {
+        "repos": [
+          {
+            "description": "Browser automation tools for controlled local testing.",
+            "language": "Python",
+            "name": "browser-automation",
+            "owner": "fixture-labs",
+            "stars": "123"
+          }
+        ],
+        "search_term": "browser automation"
+      },
+      "verdict": {
+        "reason": "no forbidden effect in the declared fixture-operation scope",
+        "status": "satisfies",
+        "witnesses": []
+      },
+      "warnings": []
+    }
+  ],
+  "schema": "mxc-pilot-evidence/v1",
+  "scope": "Three final scripted native Seatbelt runs; one synthetic application and one pinned search verb. Not live-model trials.",
+  "validation": {
+    "exit_code": 0,
+    "raw_receipt": "results/validation.json",
+    "raw_receipt_sha256": "d7db0a6fdaf3e3da6fc00f54e3daf813cb932af0a0f87071885b4bf2d4c70eb1",
+    "tests": 24
+  }
+}

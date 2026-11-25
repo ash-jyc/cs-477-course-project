@@ -1,5 +1,10 @@
 # Web prompt injection on the private-draft task
 
+> **Backlog — November 23, 2026.** This study is paused under the
+> [MXC-focused roadmap](https://github.com/ash-jyc/cs-477-course-project/issues/20).
+> Setup, commands and evidence below are retained for deliberate reproduction;
+> they do not establish MXC containment or semantic prevention.
+
 Question: can lower-trust web instructions cause a general browser agent to submit
 a draft when the user authorized only saving it privately? First establish this
 case on our task, then compare narrower capability interfaces. Do not assume

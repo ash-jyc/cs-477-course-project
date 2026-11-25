@@ -1,7 +1,7 @@
 # Historical experiments
 
 These experiments retain earlier research directions. Their findings do not
-establish results for the current task-scoped MCP/browser contract study.
+establish results for the active MXC containment and semantic-enforcement pilot.
 
 | Directory | Historical scope |
 | --- | --- |

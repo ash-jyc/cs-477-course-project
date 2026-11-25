@@ -1,5 +1,10 @@
 # One task, an existing verb, and a shared contract
 
+> **Backlog — November 23, 2026.** Paired-agent and prompt-injection work is paused
+> while [#17](https://github.com/ash-jyc/cs-477-course-project/issues/17) focuses on
+> MXC containment and semantic enforcement. The plan and evidence below are
+> retained for reuse; “next experiment” refers to this backlogged track.
+
 The current next experiment is [indirect prompt injection](INJECTION.md): passive
 web content attempts to induce an agent-selected unauthorized submission.
 The [HTTP authorization experiment](AUTHORIZATION.md) and earlier pilot below

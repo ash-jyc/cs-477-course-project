@@ -1,5 +1,11 @@
 # Precise authorization in the two-site case
 
+> **Backlog — November 23, 2026.** Paired browser-agent authorization matrix runs are
+> paused while [#17](https://github.com/ash-jyc/cs-477-course-project/issues/17) focuses on
+> [MXC containment and semantic enforcement](../mxc/README.md). The active MXC pilot
+> reuses `authorization.py` (`TaskGate`), `fixture.py`, `contract.py`, and `upstream.py`
+> from this package.
+
 Issue #35 asks for a case where ordinary browser access allows actions outside
 the task, while a narrowly authorized execution permits completion and rejects
 those extra effects. The user clarified this objective on November 10. Finding a

@@ -1,3 +1,67 @@
+# MXC containment and semantic restrictions for contributed WebVerbs
+
+Current plan, updated November 24, 2026. Active implementation: [#17](https://github.com/ash-jyc/cs-477-course-project/issues/17).
+Roadmap: [#20](https://github.com/ash-jyc/cs-477-course-project/issues/20).
+
+## Active research question
+
+Can we run a useful contributed WebVerb while enforcing both its reviewed resource
+limits and one task-level semantic restriction, without trusting the contributor
+with unrestricted host or browser access?
+
+The host owns one task authority. Its MXC policy limits resource access; its
+semantic contract specifies allowed operations, accounts/objects, arguments,
+forbidden effects and required outcomes. The first implementation uses an existing
+repository-search verb and a controlled research-draft application: save the exact
+returned fields, never submit, and preserve unrelated drafts. The host performs
+the draft save; the contributed verb performs search. MXC 1.1.0 Seatbelt and a
+restricted host browser controller are documented in the [pilot](../../experiments/mxc/README.md).
+
+## Bounded execution design
+
+Run untrusted code, including imports and helpers, under a pinned supported MXC
+backend at runtime. The pilot's trusted browser controller mediates application
+operations before effects occur. The containment policy must exclude alternative
+browser-debugging, host-service and network routes that bypass that controller.
+Arbitrary browser commands or JavaScript are not inherently safe semantic primitives.
+
+Validate required outcomes independently before the host acts on returned data.
+MXC does not supply semantic understanding, and result checking cannot undo an
+already completed send. Clauses that cannot be enforced or observed must be
+identified rather than silently omitted. State assumptions about the controller,
+application, backend, OS and evidence collection explicitly.
+
+## Immediate milestones
+
+1. Freeze one task contract, code identity, backend/SDK/schema/OS and actual trust
+   boundary, including runtime dependencies and browser bridges.
+2. Demonstrate useful allowed execution plus direct denied resource operations.
+3. Enforce one resource-permitted but task-forbidden operation and test bypasses.
+4. Evaluate resource containment, semantic enforcement and task completion
+   separately using the [evaluation plan](EVALUATION.md).
+
+A bounded policy validator/translator may be a proof target where useful. A proof
+of that component is distinct from backend tests or whole-program correctness.
+Existing Dafny checkers are supporting material; Verus comparison is backlog.
+
+## Backlog and status
+
+Paired browser-agent/MCP studies, RedTeamCUA/privacy cohorts, general contract
+inference, broad source analysis and paper expansion are backlog. They are not
+prerequisites to this pilot. Historical code/evidence remain in place for reuse.
+The [November 24 pilot result](../../experiments/mxc/RESULTS.md) records successful
+native containment, task-gate and pinned-verb controls plus 24 deterministic tests.
+This does not establish arbitrary website semantics or complete hostile-process
+closure; those limits remain explicit. No new formal proof is claimed.
+
+References: [MXC overview](https://learn.microsoft.com/en-us/windows/apps/develop/mxc/),
+[architecture](https://learn.microsoft.com/en-us/windows/apps/develop/mxc/architecture),
+[backend support](https://learn.microsoft.com/en-us/windows/apps/develop/mxc/platform-support).
+Pin and inspect the selected release before implementation; platform controls differ.
+
+<details>
+<summary>November 8 plan — superseded, retained for provenance and historical Ashley links</summary>
+
 # Shared browser-agent and WebVerb contracts: containment subgoal
 
 Research plan, November 8, 2026. First containment subgoal: [#17](https://github.com/ash-jyc/cs-477-course-project/issues/17). Overarching roadmap: [#20](https://github.com/ash-jyc/cs-477-course-project/issues/20).
@@ -85,3 +149,5 @@ MXC makes a bounded class of security obligations concrete enough to tackle firs
 - [Issue #33](https://github.com/ash-jyc/cs-477-course-project/issues/33): planned adaptation of attack metrics to the MXC milestone.
 
 The Ashley figures are authored navigation maps of this plan. Their arrows describe intended dependencies and information flow, not verified implementation or recorded execution.
+
+</details>

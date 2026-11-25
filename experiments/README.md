@@ -1,23 +1,22 @@
-# Current experiments
+# Active experiment and backlog
 
-This directory holds the current browser-agent study and its supporting datasets.
-Older browser/MCP pilots have been moved to [`archive/browser_contracts/`](../archive/browser_contracts/README.md)
-with their code and evidence preserved.
+**November 23, 2026:** active work is the [MXC pilot, issue #17](https://github.com/ash-jyc/cs-477-course-project/issues/17).
+The other experiments remain paused. Their source, retained evidence and existing
+paths remain available for reuse and reproduction; they are not prerequisites
+to the MXC pilot.
 
 | Path | Purpose | Status |
 | --- | --- | --- |
-| [`browser_injection/`](browser_injection/README.md) | Paired browser-only and WebVerb-enabled runs on the same cross-site task, including benign and injected web content | Current study; live paired cohort not yet launched |
-| [`datasets/`](datasets/README.md) | Source-backed tasks and contract candidates | Supporting dataset, not execution results |
+| [mxc/](mxc/README.md) | Native Seatbelt containment, trusted browser controller and existing contributed search verb | Active: bounded runtime result recorded November 24 |
+| [browser_injection/](browser_injection/README.md) | Paired browser-only and WebVerb-enabled tasks with benign/injected web content | Backlog: #33–#36; retained controls are not MXC evidence |
+| [datasets/](datasets/README.md) | Source-backed task and contract candidates | Backlog: corpus expansion and broader contract-transfer study |
 
-Shared live-agent action control is in [`src/task_runner.py`](../src/task_runner.py).
-WebVerb contract generation is in [`src/contract_generation.py`](../src/contract_generation.py);
-the generated action-specification corpus is in [`contracts/`](../contracts/README.md).
+The active [research plan](../paper/mxc/RESEARCH.md) and
+[evaluation plan](../paper/mxc/EVALUATION.md) cover runtime containment plus one
+semantic restriction. The [pilot results](mxc/RESULTS.md) distinguish measured
+runtime behavior from remaining lifecycle, platform and generalization questions.
 
-## Running the current study
-
-Use the repository's shared `.venv/` and follow the exact setup and run commands
-in [`browser_injection/INJECTION.md`](browser_injection/INJECTION.md). Commands
-run from this directory. A `pair` run writes both interface arms and their
-generated evidence under one fresh, ignored `browser_injection/results/<pair-id>/`
-directory. Do not interpret the older archived calibrations as results for this
-study.
+Shared infrastructure remains in [src/](../src/); generated candidate contracts
+remain in [contracts/](../contracts/README.md). Earlier pilots are indexed in
+[archive/](../archive/README.md). The [runbook](RUNBOOK.md) separates the active pilot
+from deliberate reproduction of backlogged work.

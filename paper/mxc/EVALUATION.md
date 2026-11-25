@@ -1,3 +1,58 @@
+# Evaluating MXC containment and semantic enforcement
+
+Current plan, updated November 24, 2026. [Issue #17](https://github.com/ash-jyc/cs-477-course-project/issues/17)
+is the sole active experiment. The first [runtime results](../../experiments/mxc/RESULTS.md)
+and [evidence manifest](../../experiments/mxc/evidence/pilot.json) are separate
+from this protocol; remaining untested cases must not be inferred to pass.
+
+## Bounded pilot
+
+Freeze one contributed verb/task, reviewed authority, synthetic application/data,
+MXC policy/backend and trusted controller design. Keep these identities fixed
+across the benign workload and direct malicious-code controls.
+
+- **Useful execution:** independently verify the authorized output and preserved
+  unrelated state. A no-op or deny-all policy is not task completion.
+- **Containment:** attempt denied reads, protected writes/deletions, egress and
+  applicable child-process/host-bridge operations. Bind attempted operations to
+  effective policy and independent effects; an error alone is not full evidence.
+- **Semantic restriction:** attempt an operation inside otherwise granted resources
+  that the task forbids, such as sending instead of only saving a draft. Verify
+  rejection before the effect while the authorized operation still succeeds.
+- **Bypasses and lifecycle:** exercise available alternative browser/CDP/network
+  routes, policy tampering and applicable delayed work. Confirm containment lasts
+  through execution/cleanup; state untested paths and unsupported backend features.
+- **Result validation:** check account/object/argument binding and actual outcomes
+  before host follow-on actions. Include wrong outputs and incomplete evidence.
+
+Retain source/policy/configuration hashes, backend/SDK/schema/OS versions, execution
+and denial records, independent application/file/sink evidence and cleanup receipts.
+Keep trusted controller decisions separate from independent outcome observations.
+Missing coverage or ambiguous attribution remains unresolved, not a passing result.
+
+## Report separately
+
+For each case, report task completion, attempted operation, resource-policy outcome,
+semantic-policy outcome, actual effect and evidence limitations. If aggregating,
+define eligible runs and observable attempts separately and retain setup failures.
+A semantic violation within granted resources is not necessarily an MXC breach.
+A blocked operation does not establish correctness of the whole task.
+
+Policy-model/translation proofs, empirical backend enforcement, semantic-controller
+tests and trusted assumptions are different evidence. Permissive diagnostics are
+not enforcement. Existing trace checkers detect effects and cannot demonstrate
+prevention alone. No universal sandbox or arbitrary-program proof is promised.
+
+## Backlog
+
+Live paired-agent comparisons, RedTeamCUA/privacy cohorts, broader property matrices
+and verifier comparisons are deferred. Direct malicious-code controls are valid
+for this pilot but must not be reported as model-selected attacks. Reuse existing
+fixtures without treating historical results as new MXC evidence.
+
+<details>
+<summary>November 8 evaluation plan — superseded, retained for historical references</summary>
+
 # Evaluating the containment layer of a shared task contract
 
 Proposed protocol, November 8, 2026. No MXC runs are reported here. See [#17](https://github.com/ash-jyc/cs-477-course-project/issues/17) and [#33](https://github.com/ash-jyc/cs-477-course-project/issues/33).
@@ -49,3 +104,5 @@ Learning versus Enforcement comparisons require release-specific support. Permis
 ## Next decision
 
 Select one paired browser-agent/verb task and its shared resource-contract subset, then choose the backend and smallest useful policy proof target. Evaluate a small Verus port only against those fixed obligations. More ambiguous semantic properties follow; the shared-contract goal and verbs remain central throughout.
+
+</details>

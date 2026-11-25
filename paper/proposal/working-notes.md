@@ -1,4 +1,47 @@
-# Working notes on verifying browser agent behavior
+# Working notes on constrained WebVerb execution
+
+Updated November 24, 2026. This focus supersedes the earlier schedules and
+paired-agent-first priorities retained below.
+
+## Current focus: MXC containment and semantic restrictions
+
+The user asked to reduce concurrent experiments, focus on MXC and backlog the
+other work. [Issue #17](https://github.com/ash-jyc/cs-477-course-project/issues/17)
+is the sole active implementation issue; [#20](https://github.com/ash-jyc/cs-477-course-project/issues/20)
+is the roadmap. All other open research issues are backlog, not completed.
+
+One reviewed task authority supplies both the containment policy and the semantic
+contract. MXC enforces supported resource restrictions during execution, including
+untrusted code loading and descendants. Trusted application-level mediation must
+check supported operation/argument restrictions before effects occur; independent
+result validation checks required outcomes afterward. Neither component can be
+controlled by the contributed code.
+
+Bound the pilot to one contributed verb/task, one backend and one semantic rule
+(candidate: create the authorized draft, never send, in a synthetic application).
+First establish useful runtime containment, then the semantic rule and available
+bypass controls. Direct unrestricted browser/CDP or host/network bridges would
+undermine the claim. Unknown or unsupported clauses remain explicit.
+
+The [research plan](../mxc/RESEARCH.md) and [evaluation plan](../mxc/EVALUATION.md)
+define the current sequence. Broader browser-agent/MCP comparisons, injection and
+privacy cohorts, corpus generation, source analysis, paper expansion and verifier
+comparisons are backlog. Relevant fixtures/checkers may be reused without making
+their entire studies prerequisites. No new delivery dates are assigned here.
+
+The [November 24 pilot](../../experiments/mxc/RESULTS.md) now provides bounded native
+Seatbelt runtime evidence: allowed execution, denied resource probes, a scoped
+browser controller, and the unchanged existing search verb. The host saves its
+returned fields to a synthetic private draft. The final three modes and 24 tests
+pass; hostile deferred-process closure and arbitrary website semantics remain open.
+Existing trace checking is detection; policy proofs, backend enforcement tests, semantic controls,
+completion and evidence limits must remain distinct. Source/evidence paths stay
+intact. Issue labels record priorities; private Project fields could not be updated
+with the current credentials and may still reflect old dates/statuses.
+
+<details>
+<summary>Earlier research direction and evidence — priorities superseded</summary>
+
 Updated November 10, 2026. These editable notes preserve the earlier decision history below.
 
 ## Overarching research goal (clarified November 8, 2026)
@@ -1357,3 +1400,5 @@ scoped existing-application example, not automatic contract inference, an
 upstream-published contract, a prevention mechanism, or complete browser isolation.
 Fifty-four tests passed; effect/client replays verify eight/three Dafny units.
 JEV's development-review confidence remained below threshold and is unresolved.
+
+</details>

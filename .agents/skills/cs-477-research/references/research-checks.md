@@ -1,7 +1,8 @@
 # Research checks
 
-Read the section matching the current task. These checks support the central task-contract transfer
-question; they are not a requirement to implement every proposed phase at once.
+Read only sections relevant to the active MXC pilot. The paired-execution and
+agent-evaluation sections support backlogged studies when explicitly reactivated;
+they are not prerequisites to containment and semantic-enforcement work.
 
 ## Select and specify a security property
 

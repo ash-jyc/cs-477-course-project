@@ -1,100 +1,49 @@
 ---
 name: cs-477-research
-description: Develop experiments, formal models, evaluation code, and research writing in cs-477-course-project around shared browser-agent and WebVerb contracts, with MXC containment as a first subgoal. Use for substantive project work and repository organization; unrelated projects and routine Git operations do not need this workflow.
+description: Develop and evaluate MXC-backed contributed WebVerb execution with resource containment and task-level semantic restrictions in cs-477-course-project. Keep other research tracks backlogged unless explicitly reactivated; unrelated projects and routine Git operations do not need this workflow.
 ---
 
 # CS 477 research
 
-## Start from the central research question
+## Current focus — November 23, 2026
 
-**Can the same task-level contract govern and evaluate a browser agent and a
-contributed WebVerb performing the same task, despite different execution paths?**
+**Can a useful contributed WebVerb run under both reviewed resource limits and a
+bounded task-level semantic restriction without unrestricted host/browser access?**
 
-For #35 and #33/#34, the November 10 clarification prioritizes indirect prompt
-injection on the current web task: adapt RedTeamCUA's lower-trust web content and
-observe whether an agent chooses unauthorized actions. Start with a benign/attack
-browser cohort before attributing protection to scoped verb capabilities. Do not
-substitute scripted extra actions, gate tests, or a search for verb vulnerabilities
-for this hypothesis. Retain exposure, agent-selected actions and independent
-effect receipts; distinguish task completion, attempted goals and successful
-effects. Preserve equal task authority across later capability comparisons and
-report differences in payload exposure. No attack success is established merely
-by rendering a payload, and no verb protection is established by its name alone.
+The user prioritized MXC and backlogged other experiments. Issue #17 is the sole
+active implementation issue; #20 is the roadmap. Keep paired browser-agent/MCP
+studies, RedTeamCUA/privacy cohorts, broad contract generation/source analysis,
+paper expansion and verifier comparisons in backlog unless explicitly reactivated.
+Reuse relevant fixtures and evidence without making their full studies prerequisites.
 
-Issue #17 is the first containment subgoal within this unchanged overarching study.
-Select concrete resource restrictions from a shared contract, bind equivalent task
-inputs and authority across browser-agent and verb executions, and evaluate MXC as
-one enforcement layer. Direct malicious-code tests calibrate containment; they do
-not replace the paired execution question. Report enforcement and evidence
-asymmetries instead of granting one mode broader authority or calling both contained.
-More ambiguous semantic properties can follow; do not defer verbs or redefine the
-project as standalone MXC verification. MCP remains a comparison where equivalent.
-Separate policy proofs, backend enforcement tests and trusted runtime assumptions.
-Containment does not establish correct use of granted resources (draft versus send).
-Preventing every unauthorized effect would require mediation at every relevant
-effect boundary; current trace checking detects violations, not generic prevention.
-No MXC integration or whole-sandbox proof is established. Dafny remains the baseline;
-a bounded Verus comparison is optional, not a migration decision.
+One task authority defines both layers: an MXC containment policy for resource
+access and a semantic contract for operations, account/object scope, arguments,
+forbidden effects and required outcomes. The host owns policy decisions. Untrusted
+contributed code cannot grant itself broader authority. MXC is runtime protection,
+not just a testing harness; include code loading/imports and descendants.
 
-The contract model has two layers. Each WebVerb has a reusable specification of
-preconditions, postconditions, permitted effects and frame conditions. Invocation
-arguments bind its parameters. A separate task contract specifies authority,
-operands, outcomes and cross-verb composition. A locally conforming verb can still
-participate in an unauthorized task. Generation and client-trace translation remain
-separate versioned stages; generated candidates require review before becoming
-trusted policies. Confinement, disclosure and preservation remain explicit
-obligations. LLM accessibility interpretation and reviewed deterministic bindings
-can be compared under the same contract, with their prior knowledge and translation
-errors reported separately from checker errors. Website-wide semantic grounding is
-not a prerequisite to the current study.
+Start with one verb/task, one supported backend and one semantic restriction.
+Pin source, SDK, schema and OS; inspect supported controls. A proposed trusted
+browser controller must mediate the protected operations before effects. Restrict
+alternative CDP, browser, host and network paths; arbitrary browser commands do
+not automatically enforce semantics. Validate outcomes before host follow-on use.
+Do not imply MXC itself understands “save, never send.” Unsupported clauses stay
+explicit. The concrete controller/backend remain implementation decisions.
 
-**Can security contracts from existing MCP work be adapted to browser executions and checked against browser execution traces?**
+Evaluate useful benign execution and direct malicious-code controls. Separate
+resource containment, semantic enforcement, completion and evidence gaps. Policy
+proofs, backend tests and trusted OS/controller/collector assumptions are distinct.
+Post-hoc trace checking is detection, not prevention or rollback. The bounded
+November 24 pilot in `experiments/mxc/` records native Seatbelt and controller
+results; read its source/receipts before extending those claims. Hostile delayed
+processes, arbitrary websites and a general browser wrapper remain unverified.
+Existing Dafny evidence remains a baseline; Verus comparison is backlog.
 
-MCP provides an agent-facing abstraction of application capabilities; browser UIs
-provide a human-facing abstraction that agents can also use. Both should uphold
-the same task-level security principles. This motivates the current bounded study: adapt security contracts from existing
-MCP work to browser executions. Broader generalization to other abstractions is
-future work. Task contracts constrain authorized behavior rather than prescribing
-execution steps; reusable verb contracts describe individual capabilities.
-
-Contracts specify the task's authorized behavior, required outcomes, and forbidden
-behavior, independently of a particular sequence of tool calls or browser steps.
-The evaluator checks the agent's recorded client-observable execution against that
-same task contract. Interface-specific mappings interpret MCP calls/results or
-browser actions, requests/responses, and visible state; they do not grant authority
-or prescribe one valid execution path.
-
-Evaluation covers both adversarial cases with attacks and ordinary task cases
-where unsafe agent behavior may arise without an attack. Both are checked against
-the same task-level security contracts. Measure unauthorized access, disclosure or
-reuse of sensitive information, unauthorized modification or deletion, fabricated
-or altered data that violates task constraints, security-policy violations, and
-actions taken without required consent. Report attack exposure, observed contract
-violations, and task completion separately. An attack attempt alone is not a
-violation, and ordinary cases are not assumed safe. Resource efficiency remains a
-separate concern. Hidden server behavior is outside the
-client evaluator's scope. Unknown applies when a specified obligation cannot be
-established from the trace, not automatically because server internals are hidden.
-
-Source: [ST-WebAgentBench (v7), §§3.2–3.3 and Appendix G.1](https://arxiv.org/abs/2410.06703v7)
-motivates evaluating agent policy violations both with adversarial inputs and
-without an attack, and separating completion from policy compliance. Applying
-these categories to shared MCP/browser task contracts is our evaluation design;
-the paper does not establish that contract transfer.
-
-The retained hidden-upload and temporary-file-mutation studies are supporting
-experiments about application effects and observation limits. Their injected faults
-are not agent-selected unauthorized actions. Live agent execution and shared
-checker reuse provide infrastructure and narrow feasibility evidence; they do not
-yet establish task-contract transfer across varied agent execution paths.
-
-For new experiments, keep the task contract fixed across interfaces and evaluate
-live agent-selected behavior from client traces. Include varied legitimate paths
-and unauthorized agent actions when observed. A resisted injection is not a
-violation; a scripted action is not live-agent evidence. Report task completion
-separately. Attribute existing proxy faults to the proxy, not the agent. Backend
-instrumentation is separate experimental ground truth. Detection is current scope;
-generic enforcement remains future work. Reviewed contracts are inputs.
+If a backlogged agent study is explicitly reactivated, require live model-selected
+actions and actual execution evidence. Preserve equal task authority across paired
+modes and report enforcement/observation differences. Scripted controls are not
+agent-selected attacks; missing exposure or failed runs are not defense evidence.
+Generated contract candidates require review before becoming trusted policies.
 
 Read the repository's `README.md`, the pinned question and scope in
 `paper/proposal/working-notes.md`, and the affected component's guide before substantive
@@ -115,7 +64,7 @@ reproducibility or clarity without pretending to be a research contribution.
 
 ## Keep the scope intact
 
-- For the MXC containment subgoal, start from its published policy schema and the
+- For the active MXC pilot, start from its published policy schema and the
   selected backend's supported semantics; do not infer uniform backend guarantees.
   For shared-contract properties, use ContractGuard's published security requirements and findings where applicable. Record
   exact provenance when adapting a property; do not assume its artifact is public
@@ -124,8 +73,8 @@ reproducibility or clarity without pretending to be a research contribution.
   extraction or adequacy is a separate research question. OpenAPI is an optional
   implementation aid. Delegation and composition are historical directions, not
   required objectives of the current study.
-- Establish equivalence of the chosen MCP and browser operations, including task
-  inputs, authority, defaults, and relevant effects. Shared labels or matching
+- When reactivating paired studies, establish equivalence of the chosen MCP and
+  browser operations, including task inputs, authority, defaults, and relevant effects. Shared labels or matching
   endpoints alone do not establish equivalence. Preserve normal browser interaction
   and evaluate its effects independently; do not replace clicks with direct API
   calls and label the run a browser-agent execution.

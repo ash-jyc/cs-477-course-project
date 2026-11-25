@@ -1,5 +1,9 @@
 # Generated WebVerb action contracts
 
+> **November 23, 2026:** broad contract generation is backlog. This corpus remains
+> supporting material for [MXC containment and semantic enforcement](../paper/mxc/RESEARCH.md);
+> generated specifications are not evidence that either layer is implemented.
+
 `contracts/` is the checked-in output of the source-to-Dafny generator in
 [`src/contract_generation.py`](../src/contract_generation.py). The generator reads
 WebVerb descriptions, request/result types, implementation source, and shared
@@ -43,7 +47,8 @@ These generated action contracts are not instantiated task policies. Older Gmail
 revisions and the hand-authored S1 authority prototype are archived in
 [`archive/contracts/`](../archive/contracts/README.md). The supporting operation-
 authority pilot is in [`archive/browser_contracts/service_pairs/`](../archive/browser_contracts/service_pairs/);
-the active behavioral experiment is in [`experiments/browser_injection/`](../experiments/browser_injection/README.md).
+the active runtime containment experiment is in [`experiments/mxc/`](../experiments/mxc/README.md)
+(while [`experiments/browser_injection/`](../experiments/browser_injection/README.md) is backlogged).
 
 ## Generate
 

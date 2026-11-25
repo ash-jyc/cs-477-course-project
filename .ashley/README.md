@@ -1,5 +1,16 @@
 # Ashley Development workspace
 
+> **Historical workspace:** the figures and standalone HTML snapshot reflect the
+> November 8 study. They have not been regenerated for the November 23 MXC focus.
+> Use the current [research plan](../paper/mxc/RESEARCH.md),
+> [evaluation plan](../paper/mxc/EVALUATION.md) and [roadmap](https://github.com/ash-jyc/cs-477-course-project/issues/20)
+> for active work. Linked older sections are retained as collapsed history.
+
+The November 23 source-link check preserved the 18 previously valid anchors.
+Three existing anchors remain stale: `Observed evidence and verification` in
+the FileBrowser policy guide, and `Check` / `RelateToExecution` in its Dafny source.
+The November 8 validation record below does not describe the current checkout.
+
 This repository's `workspace.json` uses `ashley-development/v1` from the
 Research Hub / Atlas MVP repository. It is for Ashley's **Development** view,
 not the Reading upload format or connected Atlas viewer.

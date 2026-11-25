@@ -1,5 +1,10 @@
 # Living research paper
 
+> **Current priority — November 23, 2026:** [MXC containment and semantic restrictions](mxc/RESEARCH.md).
+> Paper expansion and the earlier milestones below are backlog. This paper and
+> its rendered artifacts retain the earlier study scope; no new MXC results or
+> remote publication are implied by the repository cleanup.
+
 **Can security contracts from existing MCP work be adapted to browser executions and checked against browser execution traces?**
 
 MCP provides an agent-facing abstraction of application capabilities; browser UIs
