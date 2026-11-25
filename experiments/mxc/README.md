@@ -24,6 +24,13 @@ The first bounded implementation of these steps is runtime-tested on macOS arm64
 See [RESULTS.md](RESULTS.md) for exact runs, checks and limitations. This is not
 completion of every broader acceptance criterion in issue #17.
 
+## How verification splits across the two layers
+
+| Layer | Current Python Implementation | Formal Verification Target (Dafny) | Trusted Computing Base (Empirically Tested) |
+| --- | --- | --- | --- |
+| **1. MXC Containment (`TaskContract → policy.json`)** | `request_for(...)` in [`run.py`](run.py) builds the Seatbelt JSON policy with explicit `readonlyPaths`, `readwritePaths`, `deniedPaths`, `inheritDefaultEnvironment: False`, and a single `networkProxy` exception for the broker port. | **Policy Translator / Validator:** Prove that any generated/accepted MXC `policy.json` never grants unauthorized file/env access and permits no network destination except `BrokerPort` (**non-bypassability of Layer 2**). | MXC SDK `1.1.0` (`mxc-exec-mac`, `libmxc_ffi.dylib`) and macOS Seatbelt kernel enforcement (tested by direct OS/symlink/socket/child-process probes in [`worker.py`](worker.py)). |
+| **2. Task Semantic Contract (Pre-Effect Gate + Post-Hoc Checker)** | `authorize_call(...)` in [`controller.py`](controller.py) + `TaskGate` in [`../browser_injection/authorization.py`](../browser_injection/authorization.py) block forbidden operations before browser effects; `evaluate(...)` in [`../browser_injection/contract.py`](../browser_injection/contract.py) checks the independent fixture ledger after exit. | **Semantic Gate & Trace Checker:** Prove that any RPC/HTTP operation permitted by the gate and any trace accepted by the evaluator only reads `R-001` and writes exact source fields to `D-001`, never submits, and preserves `D-OTHER`. | Host Python runner, headless Chromium outside MXC, and the local HTTP fixture ledger ([`../browser_injection/fixture.py`](../browser_injection/fixture.py)). |
+
 ## Execution and trust boundary
 
 The host constructs the task contract and MXC request. The workload cannot edit

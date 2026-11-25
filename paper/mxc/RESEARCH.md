@@ -40,9 +40,24 @@ application, backend, OS and evidence collection explicitly.
 4. Evaluate resource containment, semantic enforcement and task completion
    separately using the [evaluation plan](EVALUATION.md).
 
-A bounded policy validator/translator may be a proof target where useful. A proof
-of that component is distinct from backend tests or whole-program correctness.
-Existing Dafny checkers are supporting material; Verus comparison is backlog.
+## Formal verification vs. empirical runtime checks across both layers
+
+Both layers of the architecture have an explicit formal verification target (in Dafny) paired with empirical runtime tests, while keeping the OS sandbox binary and host browser in the explicitly declared trusted computing base:
+
+1. **Layer 1 — MXC Resource Containment (`TaskContract → MXC policy.json`):**
+   - **What is trusted (tested empirically, not formally proved):** The MXC 1.1.0 runtime (`mxc-exec-mac`, `libmxc_ffi.dylib`) and macOS Seatbelt kernel mechanism.
+   - **What requires formal verification (Dafny Policy Translator / Validator):** MXC only enforces the JSON configuration (`policy.json`) the host gives it. A buggy policy (e.g., leaving `hostLoopback: "allow"`, omitting `protected/` or `policy.json` from `deniedPaths`, allowing overlapping `readwritePaths`, or setting `inheritDefaultEnvironment: true`) would allow untrusted code to leak host data or bypass the browser controller. The Dafny verification target models the reviewed task resource contract and MXC's policy schema/precedence to prove **Sound Policy Translation & Non-Bypassability**: any accepted `policy.json` grants a subset of authorized file paths, denies all protected/policy paths and environment inheritance, and denies every network route except the trusted `BrokerPort`.
+   - **Empirical runtime check:** Direct malicious OS probes inside real MXC Seatbelt (`worker.py`) attempting protected file reads/writes, symlink traversal, policy edits, direct socket connections to the application port, and child-process bypasses.
+
+2. **Layer 2 — Task-Level Semantic Contract (Pre-Effect Gate + Post-Execution Trace Checker):**
+   - **How this connects to our earlier contract work:** Our original post-hoc browser trace contract ("read search result `R-001`, write exact fields to draft `D-001`, never submit, preserve `D-OTHER`") moves into Layer 2—upgraded with pre-effect enforcement (`authorize_call` in `controller.py` and `TaskGate` in `authorization.py`) before browser mutation, plus post-execution trace checking (`evaluate` in `contract.py`) over the independent fixture ledger.
+   - **What requires formal verification (Dafny Semantic Gate & Trace Checker):** Prove that every RPC/HTTP request accepted by the pre-effect gate (and every execution trace accepted as `Satisfies` by the post-run checker) conforms to the task's semantic authority: only `R-001` is read, only `D-001` is written with exact authorized fields, `D-OTHER` is preserved, and no submission or third-site disclosure occurs.
+   - **Empirical runtime check:** Running the unchanged contributed WebVerb (`search_github_repos`) through `RestrictedPage` and testing adversarial RPC/HTTP calls (`submit`, wrong-owner `save`, arbitrary JS `evaluate`, unrelated navigation, and `CONNECT` tunneling).
+
+3. **End-to-end composition:**
+   - **Layer 1's proof + MXC Seatbelt** ensure the untrusted verb has *no path to the application or host resources except through the Broker port*.
+   - **Layer 2's proof + Host Controller** ensure that *through the Broker port*, no task-forbidden semantic effect can be executed on the application.
+   - Existing Dafny checkers are supporting material; Verus comparison is backlog.
 
 ## Backlog and status
 
