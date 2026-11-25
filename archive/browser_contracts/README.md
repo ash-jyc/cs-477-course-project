@@ -3,11 +3,11 @@
 This directory retains the earlier browser/MCP contract experiments, source,
 tests, and evidence. They are research history and calibration material; the
 active experiment is the [MXC containment pilot](../../experiments/mxc/README.md),
-while the paired browser-agent study in [browser injection](../../experiments/browser_injection/README.md)
+while the paired browser-agent study in [browser injection](../browser_injection/README.md)
 is backlogged.
 The shared WebVerb specification generator and its retained corpus remain
 in [`src/contract_generation.py`](../../src/contract_generation.py) and
-[`contracts/`](../../contracts/README.md).
+[`archive/generated_contracts/`](../generated_contracts/README.md).
 
 ## What was in this package
 

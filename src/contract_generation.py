@@ -41,7 +41,7 @@ from src.codex_agent import Agent
 from src.openrouter_agent import tool
 
 VERSION = 'verb-operation-contracts-v4'
-PROMPT = (ROOT / 'prompt.md').read_text(encoding='utf-8').removesuffix('\n')
+PROMPT = (ROOT / 'archive/generated_contracts/prompt.md').read_text(encoding='utf-8').removesuffix('\n')
 SCHEMA = {
     'body': {'type': 'string', 'minLength': 20},
     'obligations': {'type': 'array', 'items': {'type': 'object', 'properties': {

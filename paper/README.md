@@ -109,9 +109,9 @@ these empirical questions remain unresolved.
 
 ## Repository organization
 
-Current experiments and their datasets live in `../experiments/`. The paper
-builder replays retained browser/MCP evidence from `../archive/` and uses the
-current dataset validation record from `../experiments/`. The earlier proposal is
+Current experiments live in `../experiments/`. The paper
+builder replays retained browser/MCP evidence from `../archive/` (including
+archived datasets under `../archive/datasets/`). The earlier proposal is
 in [proposal/](proposal/README.md), with current research notes in
 [working-notes.md](proposal/working-notes.md).
 

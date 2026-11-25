@@ -38,9 +38,10 @@ raw reports; [README.md](README.md) gives the plan and reproduction commands.
   traces and RPC/HTTP decisions are retained separately from the fixture ledger.
 
 All three final MXC executions exited zero, without timeout or returned warnings.
-The final command sequence also passed 30 unit/regression tests: six compiled Dafny
-policy-validator tests in `test_policy.py`, seven pilot tests in `test_pilot.py`,
-and 17 existing authorization/contract tests. New tests cover invalid authority,
+The final command sequence also passed 30 self-contained unit/regression tests
+under `mxc/test_*.py`: six compiled Dafny policy-validator tests in `test_policy.py`,
+seven pilot tests in `test_pilot.py`, five gate tests in `test_authorization.py`,
+and twelve evaluator tests in `test_contract.py`. New tests cover invalid authority,
 duplicate JSON keys, pre-effect rejection, fail-closed evidence checks, the
 unmediated submission control, and negative Dafny policy checks (`nestedPty: true`
 when `seatbelt.config` is omitted, `hostLoopback: allow`, path overlaps, sibling

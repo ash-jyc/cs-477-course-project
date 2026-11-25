@@ -8,15 +8,15 @@ macOS Seatbelt runs and their limits. Raw receipts are in ignored `mxc/results/`
 
 ## Backlog
 
-**November 23, 2026:** these runners are retained for reproduction and reuse.
-They are not the active research queue. Current work is [MXC containment and
-semantic enforcement](../paper/mxc/RESEARCH.md), tracked in
+**November 24, 2026:** these runners are archived under [`archive/`](../archive/README.md)
+for reproduction and reuse. They are not the active research queue. Current work is
+[MXC containment and semantic enforcement](../paper/mxc/RESEARCH.md), tracked in
 [issue #17](https://github.com/ash-jyc/cs-477-course-project/issues/17).
-The following runner belongs to the backlogged browser-injection study.
+The following runner belongs to the archived browser-injection study (run from `archive/`).
 
-| Backlogged study | Existing entry point | Guide |
+| Backlogged study | Archived entry point | Guide |
 | --- | --- | --- |
-| Cross-site browser prompt injection | `browser_injection/agent_trial.py` | [Setup and evidence](browser_injection/INJECTION.md) |
+| Cross-site browser prompt injection | `browser_injection/agent_trial.py` | [Setup and evidence](../archive/browser_injection/INJECTION.md) |
 
 The existing browser runner accepts `run` for a single live-model arm or `pair`
 for both interfaces under one condition. Its guide retains setup and evidence

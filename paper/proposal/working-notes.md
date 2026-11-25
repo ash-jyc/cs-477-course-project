@@ -26,8 +26,8 @@ undermine the claim. Unknown or unsupported clauses remain explicit.
 The [research plan](../mxc/RESEARCH.md) and [evaluation plan](../mxc/EVALUATION.md)
 define the current sequence. Broader browser-agent/MCP comparisons, injection and
 privacy cohorts, corpus generation, source analysis, paper expansion and verifier
-comparisons are backlog. Relevant fixtures/checkers may be reused without making
-their entire studies prerequisites. No new delivery dates are assigned here.
+comparisons are archived under [`archive/`](../../archive/README.md) as backlog.
+`experiments/mxc/` is self-contained; no new delivery dates are assigned here.
 
 The [November 24 pilot](../../experiments/mxc/RESULTS.md) now provides bounded native
 Seatbelt runtime evidence: allowed execution, denied resource probes, a scoped
@@ -63,7 +63,7 @@ with a search-page notice attempting to induce submission of private draft D-001
 Compare benign and injected browser-agent runs with fixed task authority,
 recorded exposure and independent application receipts. Successful agent-selected
 effects would establish existence under those conditions; seeded actions do not.
-The [injection case](../../experiments/browser_injection/INJECTION.md)
+The [injection case](../../archive/browser_injection/INJECTION.md)
 now supports passive payload delivery and evidence capture, with calibration tests;
 no live attack success is yet established. Later compare narrowly scoped verb
 capabilities with general browser controls, recording both exposure and capability
@@ -91,7 +91,7 @@ implementation to one or two issues. The GitHub roadmap (#20) records this order
 The immediate concrete example is now [issue #35](https://github.com/ash-jyc/cs-477-course-project/issues/35),
 before MXC integration: use an **existing** verb in a cross-site task whose prompt
 states outcomes and restrictions without naming a verb or prescribing its use.
-The [local example](../../experiments/browser_injection/README.md) executes
+The [local example](../../archive/browser_injection/README.md) executes
 the pinned MSR-Web-Verbs repository-search implementation unchanged against a
 synthetic search page, then saves a research draft on a second fixture site.
 Ordinary browser-action controls share its task and contract. Scripted controls
@@ -1107,7 +1107,7 @@ limited to two authored layouts. The reproducible matrix uses Playwright scripts
 not an independent browser-agent trial. The Python checker and observation mapping
 are tested, not formally verified. See [the complete result scope](../../archive/browser_contracts/RESULTS.md).
 
-The [dataset PoC](../../experiments/datasets/mcp_contracts/README.md) collects three pinned public
+The [dataset PoC](../../archive/datasets/mcp_contracts/README.md) collects three pinned public
 MCP repositories, five tool declarations, seven authored tasks, and five candidate
 security contracts. ContractGuard's main corpus source is MCP.so (§5); Awesome
 MCP Servers is a background citation. Candidate matches to named findings remain

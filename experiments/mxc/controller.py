@@ -15,7 +15,7 @@ import threading
 
 from playwright.async_api import async_playwright
 
-from browser_injection.authorization import TaskGate
+from .authorization import TaskGate
 
 SEARCH = "https://github.com/search?q=browser+automation&type=repositories&s=stars&o=desc"
 MAX_BODY = 8192

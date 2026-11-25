@@ -3,8 +3,11 @@
 These experiments retain earlier research directions. Their findings do not
 establish results for the active MXC containment and semantic-enforcement pilot.
 
-| Directory | Historical scope |
+| Directory | Historical / Backlogged scope |
 | --- | --- |
+| [browser_injection/](browser_injection/README.md) | Backlogged paired browser-only vs. WebVerb-enabled prompt-injection study (#33–#36) |
+| [datasets/](datasets/README.md) | Backlogged source-backed MCP task and contract candidates |
+| [generated_contracts/](generated_contracts/README.md) | Backlogged generated WebVerb Dafny action specifications (`prompt.md` + provenance) |
 | [purchase/](purchase/README.md) | AG2 purchase demo and Dafny ledger |
 | [merchant_mcp/](merchant_mcp/README.md) | Merchant/payment MCP workflows |
 | [mcp_telemetry/](mcp_telemetry/README.md) | Source-backed MCP telemetry pilot |

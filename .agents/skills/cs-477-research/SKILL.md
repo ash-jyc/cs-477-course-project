@@ -118,8 +118,9 @@ needed. A missing dependency is a reported limitation, not a passing check.
 - Keep mission, decisions, and open questions in `paper/proposal/working-notes.md`; keep
   the root README a concise project map and entry point. Track actionable work in
   the existing issues when issue updates are part of the authorized task.
-- Current experiments and supporting datasets live under `experiments/`; historical
-  packages live together under `archive/`; the earlier proposal is in `paper/proposal/`.
+- Current experiments live under `experiments/` (solely self-contained `experiments/mxc/`);
+  historical and backlogged packages (`browser_injection/`, `datasets/`,
+  `generated_contracts/`, etc.) live together under `archive/`; the earlier proposal is in `paper/proposal/`.
   Run experiment commands from the appropriate workspace using `../.venv/`. Preserve
   package names and historical evidence identities when organizing files. Create a
   new experiment directory only when the current question needs one.

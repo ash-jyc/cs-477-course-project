@@ -6,7 +6,7 @@ import unittest
 from urllib.parse import urlencode
 from urllib.request import ProxyHandler, Request, build_opener
 
-from browser_injection.fixture import Fixture, REPOSITORY, serve
+from .fixture import Fixture, REPOSITORY, serve
 from .controller import Controller, Denied, SEARCH, authorize_call, unique_object
 from .run import request_for, validate
 

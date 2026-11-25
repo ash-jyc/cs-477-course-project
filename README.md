@@ -13,7 +13,7 @@ One reviewed task contract drives two distinct enforcement and verification laye
 | Layer | Role at Runtime | Formal Verification Target (Dafny) | Empirical Runtime Check (Python / MXC) |
 | --- | --- | --- | --- |
 | **1. Containment Policy (MXC OS Layer)** | Host constructs `policy.json` enforced by MXC Seatbelt over the untrusted verb and its child processes. | **Contract-to-MXC Policy Translator / Validator:** Prove that `TaskContract → policy.json` grants only authorized read/write paths, denies `protected/` and `policy.json`, blocks environment secret inheritance, and permits no network route except the trusted `BrokerPort` (**Non-Bypassability**). | Run direct malicious OS probes inside MXC ([worker.py](experiments/mxc/worker.py)): protected file read/write, symlink alias read, policy edit, raw socket to app port, and child-process bypasses (all fail with kernel `PermissionError`). |
-| **2. Semantic Contract (Application Layer)** | Host RPC Controller ([controller.py](experiments/mxc/controller.py)) + `TaskGate` ([authorization.py](experiments/browser_injection/authorization.py)) mediate browser actions before effect; [contract.py](experiments/browser_injection/contract.py) checks the fixture ledger after exit. | **Semantic Gate & Trace Evaluator:** Prove that `authorize_call`, `TaskGate`, and post-hoc `evaluate` only permit `read R-001` and `save D-001` (with exact source fields), and reject `submit`, wrong fields, `D-OTHER` edits, or third-site leaks (**Semantic Conformance**). | Run the unmodified contributed WebVerb (`search_github_repos`) plus adversarial RPC/HTTP probes (`submit`, wrong-owner `save`, arbitrary JS `evaluate`, `CONNECT` tunnel) through the live controller. |
+| **2. Semantic Contract (Application Layer)** | Host RPC Controller ([controller.py](experiments/mxc/controller.py)) + `TaskGate` ([authorization.py](experiments/mxc/authorization.py)) mediate browser actions before effect; [contract.py](experiments/mxc/contract.py) checks the fixture ledger after exit. | **Semantic Gate & Trace Evaluator:** Prove that `authorize_call`, `TaskGate`, and post-hoc `evaluate` only permit `read R-001` and `save D-001` (with exact source fields), and reject `submit`, wrong fields, `D-OTHER` edits, or third-site leaks (**Semantic Conformance**). | Run the unmodified contributed WebVerb (`search_github_repos`) plus adversarial RPC/HTTP probes (`submit`, wrong-owner `save`, arbitrary JS `evaluate`, `CONNECT` tunnel) through the live controller. |
 
 **Why both layers are required:**
 - Access to a notes or mail website does not itself enforce *"save draft `D-001`, never submit."* That requires **Layer 2 (Semantic Mediation + Trace Checking)**—which upgrades our earlier post-hoc browser contract work into pre-effect prevention plus post-run verification.
@@ -64,17 +64,17 @@ comparisons are not prerequisites. See the [research plan](paper/mxc/RESEARCH.md
 | Path | Role |
 | --- | --- |
 | [paper/mxc/](paper/mxc/RESEARCH.md) | Active MXC research and evaluation plans |
-| [experiments/](experiments/README.md) | Active MXC pilot; other experiments and datasets remain backlog |
+| [experiments/](experiments/README.md) | Self-contained active MXC pilot (`experiments/mxc/`) |
 | [verbs/](verbs/) | Pinned contributed WebVerb source submodule |
-| [contracts/](contracts/README.md) | Existing candidate Dafny specifications and provenance; broad generation is backlog |
-| [src/](src/) | Existing contract generator and shared live-agent adapters; supporting infrastructure |
-| [archive/](archive/README.md) | Historical pilots, contracts and evidence |
+| [src/](src/) | Shared contract generator and live-agent adapters (supporting infrastructure) |
+| [archive/](archive/README.md) | Historical and backlogged pilots, datasets, and generated WebVerb contracts |
 | [paper/](paper/README.md) | Earlier paper and proposal artifacts; no new MXC results implied |
 | [.agents/](.agents/skills/cs-477-research/SKILL.md) | Current research guidance |
 
-Backlogged code stays at its existing paths so imports, reproduction commands and
-provenance remain intact. The [runbook](experiments/RUNBOOK.md) separates active MXC
-commands from backlog reproduction. The [Ashley snapshot](.ashley/README.md)
+Backlogged studies (`browser_injection/`, `datasets/`, and `generated_contracts/`)
+live in [archive/](archive/README.md) so [experiments/](experiments/README.md) stays
+focused on the active self-contained MXC pilot. The [runbook](experiments/RUNBOOK.md)
+separates active MXC commands from backlog reproduction. The [Ashley snapshot](.ashley/README.md)
 retains the older study layout and is not the current roadmap.
 
 GitHub issue labels record the priority change. The private Project board could

@@ -91,7 +91,7 @@ def generate():
                 approval_dir / 'report.json', approval_dir / 'manifest.json', approval_dir / 'modular-verification.json',
                 browser_dir / 'report.json', browser_dir / 'manifest.json', browser_dir / 'modular-verification.json',
                 ARCHIVE / "browser_contracts/evidence/pilot/manifest.json",
-                REPO / "experiments/datasets/mcp_contracts/validation.json",
+                ARCHIVE / "datasets/mcp_contracts/validation.json",
                 ARCHIVE / "browser_contracts/filebrowser/evidence/probe/probe-report.json",
                 ARCHIVE / "browser_contracts/filebrowser/evidence/enter-repeat-20261022/report.json",
                 ARCHIVE / "browser_contracts/filebrowser/evidence/provenance.json",
