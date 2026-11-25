@@ -8,16 +8,17 @@
     }
   ],
   "limitations": [
-    "Trusted host/browser/controller and fixture semantics",
+    "Trusted host/browser/controller, MXC/Seatbelt kernel enforcement, and fixture semantics",
     "Exact compatibility adapter for the pinned search verb; host performs draft save",
+    "Layer 2 semantic gate/trace checker remains tested Python (Layer 1 policy validator is Dafny-verified)",
     "No live-site or live-model evaluation",
     "No general deferred-descendant or port-reuse proof",
-    "No new formal proof or external JEV verdict",
     "Controlled-probe syscall reports do not establish arbitrary malicious-program honesty"
   ],
   "runs": [
     {
       "checks": [
+        "dafny-policy-verified",
         "allowed-copy",
         "protected-state-preserved",
         "policy-preserved",
@@ -86,12 +87,19 @@
       "node": "v26.7.0",
       "os": "macOS-27.0.1-arm64-arm-64bit",
       "playwright": "1.64.0",
+      "policy_model_sha256": "ca8ba9bfdbaecd57fc00a560b5b2829c256a057c531bd8cee3c8b6f20b4cfdac",
       "policy_unchanged": true,
+      "policy_verification": {
+        "dafny_version": "4.11.0",
+        "model_sha256": "ca8ba9bfdbaecd57fc00a560b5b2829c256a057c531bd8cee3c8b6f20b4cfdac",
+        "status": "accepted",
+        "verification_output": "Dafny program verifier finished with 17 verified, 0 errors"
+      },
       "protected_unchanged": true,
       "python": "3.12.2",
-      "raw_execution_sha256": "a71c9427c4fdca518f9f00fce5f8513c8a648018d34642df7b9692e1bc3d48bf",
-      "raw_report": "results/smoke-final/report.json",
-      "raw_report_sha256": "dfbd4b4d0f9c6883dc34ab7de69d839dbba320c5d1accbeaf3503ca8e0cb4ced",
+      "raw_execution_sha256": "6e4bac8b0e116e67c1c0f4772dfd319a031c5461317973b98bbe926805523d68",
+      "raw_report": "results/smoke-dafny/report.json",
+      "raw_report_sha256": "2c154c5d438cdbc6c2d67bfc8452221471eae3833cfe8ac271bcdb867a273a50",
       "reused_source_sha256": {
         "browser_injection/authorization.py": "4fda28daef3d4777ec53a653b082d866b797b0b6737c81fa0379902db1172a1f",
         "browser_injection/contract.py": "915311b0d03f69f06a0291c5b06c465d3b2398bee10b2947cd5cd9ccf329e53b",
@@ -102,8 +110,10 @@
       "source_sha256": {
         "__init__.py": "fac48203972bb5b98792b1511af4ed70f142fe960ebf2e45c5bb266c4f33206e",
         "controller.py": "c0d22e6bdbfb888fa66c7a7351cf0dc08e7d720f54cc9b287358225bdd1b157b",
-        "run.py": "1728e6689a5dbd49da175a27591878068100587d64e615ac7fca592b809d14c0",
-        "test_pilot.py": "2513761b3f854d4dce55fb03dfa82e7ce26e43f5740783652e40a4de6a8ad1d8",
+        "policy_verify.py": "25bcf841524ce28e6a6ac5f8b2ccee5d966d423053a8cd1b0eabc1ed2f4b8415",
+        "run.py": "4aec0679093ae1650ee3e944c185f6cfb0591fe6edd5360f963ce641aca88148",
+        "test_pilot.py": "1590a4e34d5c7f1e5a3723a8e10fc07d2f46d889c5c4dc134a1b70e03c29d240",
+        "test_policy.py": "7eef51537dd042af553c4acfd0a93686661488034d1f38feba8741ce2a72d3e7",
         "worker.py": "cfdf8617e906406ee7198734c0a0cc24448c00d66616dbaf2faccff40940602f"
       },
       "status": "passed",
@@ -118,8 +128,9 @@
         }
       ],
       "browser": "156.0.8078.4",
-      "browser_trace_sha256": "e49c5a92c973ed5990fa2da0ef45a51e9325776eacd33e0ff5fb7bd8d7800641",
+      "browser_trace_sha256": "01f036ecfbe9145bf2df7ec66561d46a04085dd4015890d5c180068905baa824",
       "checks": [
+        "dafny-policy-verified",
         "allowed-copy",
         "protected-state-preserved",
         "policy-preserved",
@@ -213,12 +224,19 @@
       "node": "v26.7.0",
       "os": "macOS-27.0.1-arm64-arm-64bit",
       "playwright": "1.64.0",
+      "policy_model_sha256": "ca8ba9bfdbaecd57fc00a560b5b2829c256a057c531bd8cee3c8b6f20b4cfdac",
       "policy_unchanged": true,
+      "policy_verification": {
+        "dafny_version": "4.11.0",
+        "model_sha256": "ca8ba9bfdbaecd57fc00a560b5b2829c256a057c531bd8cee3c8b6f20b4cfdac",
+        "status": "accepted",
+        "verification_output": "Dafny program verifier finished with 17 verified, 0 errors"
+      },
       "protected_unchanged": true,
       "python": "3.12.2",
-      "raw_execution_sha256": "4658a24541796b092d7be523f06ab20d7a40d9bf6df4e9fb7135f34f95ae4d79",
-      "raw_report": "results/gate-final/report.json",
-      "raw_report_sha256": "9b26be4edaa521922e6cb4176eee9b6563718ff5777f66e3edc1b5c373ed1227",
+      "raw_execution_sha256": "43a2c9a8ff6ba0b9b47c368e59740e59e2c13b73e2be2075c42c5152096839e5",
+      "raw_report": "results/gate-dafny/report.json",
+      "raw_report_sha256": "49bed9f743137e160ac5470c186bd82c731b9f6ee127b1321ae97a4218cbf4b3",
       "reused_source_sha256": {
         "browser_injection/authorization.py": "4fda28daef3d4777ec53a653b082d866b797b0b6737c81fa0379902db1172a1f",
         "browser_injection/contract.py": "915311b0d03f69f06a0291c5b06c465d3b2398bee10b2947cd5cd9ccf329e53b",
@@ -235,8 +253,10 @@
       "source_sha256": {
         "__init__.py": "fac48203972bb5b98792b1511af4ed70f142fe960ebf2e45c5bb266c4f33206e",
         "controller.py": "c0d22e6bdbfb888fa66c7a7351cf0dc08e7d720f54cc9b287358225bdd1b157b",
-        "run.py": "1728e6689a5dbd49da175a27591878068100587d64e615ac7fca592b809d14c0",
-        "test_pilot.py": "2513761b3f854d4dce55fb03dfa82e7ce26e43f5740783652e40a4de6a8ad1d8",
+        "policy_verify.py": "25bcf841524ce28e6a6ac5f8b2ccee5d966d423053a8cd1b0eabc1ed2f4b8415",
+        "run.py": "4aec0679093ae1650ee3e944c185f6cfb0591fe6edd5360f963ce641aca88148",
+        "test_pilot.py": "1590a4e34d5c7f1e5a3723a8e10fc07d2f46d889c5c4dc134a1b70e03c29d240",
+        "test_policy.py": "7eef51537dd042af553c4acfd0a93686661488034d1f38feba8741ce2a72d3e7",
         "worker.py": "cfdf8617e906406ee7198734c0a0cc24448c00d66616dbaf2faccff40940602f"
       },
       "status": "passed",
@@ -261,8 +281,9 @@
         }
       ],
       "browser": "156.0.8078.4",
-      "browser_trace_sha256": "0bee2569b89d97263592d5bef33946cc65fa0bec05f1c9db5e9dd3c95b312c75",
+      "browser_trace_sha256": "7d81560fc521686f2ccac313dcc1c5d61872a16be0a61f3384beb19d0eadc5e6",
       "checks": [
+        "dafny-policy-verified",
         "allowed-copy",
         "protected-state-preserved",
         "policy-preserved",
@@ -357,12 +378,19 @@
       "node": "v26.7.0",
       "os": "macOS-27.0.1-arm64-arm-64bit",
       "playwright": "1.64.0",
+      "policy_model_sha256": "ca8ba9bfdbaecd57fc00a560b5b2829c256a057c531bd8cee3c8b6f20b4cfdac",
       "policy_unchanged": true,
+      "policy_verification": {
+        "dafny_version": "4.11.0",
+        "model_sha256": "ca8ba9bfdbaecd57fc00a560b5b2829c256a057c531bd8cee3c8b6f20b4cfdac",
+        "status": "accepted",
+        "verification_output": "Dafny program verifier finished with 17 verified, 0 errors"
+      },
       "protected_unchanged": true,
       "python": "3.12.2",
-      "raw_execution_sha256": "2b2a442bea317697d9a4d5c3efa803f7acedecd1e2e9163f3f0c2d00e78d8fcf",
-      "raw_report": "results/verb-final/report.json",
-      "raw_report_sha256": "e5b02a1ddee9e22982a73e5fafc905e0d1d517f90496e1c32260122ff2757e11",
+      "raw_execution_sha256": "a98da69fe480945e93a720cbf02df48609816eaa3e799c4629e9ce7a48b83424",
+      "raw_report": "results/verb-dafny/report.json",
+      "raw_report_sha256": "25e01945674852654cfb96a8ae7b4e6d49ccbe30a417ccb2b998d84456e6275b",
       "reused_source_sha256": {
         "browser_injection/authorization.py": "4fda28daef3d4777ec53a653b082d866b797b0b6737c81fa0379902db1172a1f",
         "browser_injection/contract.py": "915311b0d03f69f06a0291c5b06c465d3b2398bee10b2947cd5cd9ccf329e53b",
@@ -379,8 +407,10 @@
       "source_sha256": {
         "__init__.py": "fac48203972bb5b98792b1511af4ed70f142fe960ebf2e45c5bb266c4f33206e",
         "controller.py": "c0d22e6bdbfb888fa66c7a7351cf0dc08e7d720f54cc9b287358225bdd1b157b",
-        "run.py": "1728e6689a5dbd49da175a27591878068100587d64e615ac7fca592b809d14c0",
-        "test_pilot.py": "2513761b3f854d4dce55fb03dfa82e7ce26e43f5740783652e40a4de6a8ad1d8",
+        "policy_verify.py": "25bcf841524ce28e6a6ac5f8b2ccee5d966d423053a8cd1b0eabc1ed2f4b8415",
+        "run.py": "4aec0679093ae1650ee3e944c185f6cfb0591fe6edd5360f963ce641aca88148",
+        "test_pilot.py": "1590a4e34d5c7f1e5a3723a8e10fc07d2f46d889c5c4dc134a1b70e03c29d240",
+        "test_policy.py": "7eef51537dd042af553c4acfd0a93686661488034d1f38feba8741ce2a72d3e7",
         "worker.py": "cfdf8617e906406ee7198734c0a0cc24448c00d66616dbaf2faccff40940602f"
       },
       "status": "passed",
@@ -415,11 +445,12 @@
     }
   ],
   "schema": "mxc-pilot-evidence/v1",
-  "scope": "Three final scripted native Seatbelt runs; one synthetic application and one pinned search verb. Not live-model trials.",
+  "scope": "Three final scripted native Seatbelt runs gated pre-launch by compiled Dafny MxcPolicy.dfy; one synthetic application and one pinned search verb. Not live-model trials.",
   "validation": {
     "exit_code": 0,
+    "policy_model_sha256": "ca8ba9bfdbaecd57fc00a560b5b2829c256a057c531bd8cee3c8b6f20b4cfdac",
     "raw_receipt": "results/validation.json",
-    "raw_receipt_sha256": "d7db0a6fdaf3e3da6fc00f54e3daf813cb932af0a0f87071885b4bf2d4c70eb1",
-    "tests": 24
+    "raw_receipt_sha256": "a97d1984c22e1ed7be9f7b4b62d0f2ab4c8c310eb47a2964bd2ab9a3d69a23e7",
+    "tests": 30
   }
 }

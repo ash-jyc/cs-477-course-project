@@ -42,12 +42,17 @@ class AuthorityTests(unittest.TestCase):
             base = Path(root)
             request = request_for(base / "input", base / "output", base / "protected",
                                   base / "policy.json", "http://127.0.0.1:12345")
+            self.assertEqual(request["containment"], {
+                "type": "seatbelt",
+                "config": {"nestedPty": False, "guiAccess": False, "keychainAccess": False},
+            })
             self.assertEqual(request["network"], {
                 "egress": {"default": "deny"},
                 "ingress": {"default": "deny", "hostLoopback": "deny"},
                 "runtimeConfig": {"networkProxy": "http://127.0.0.1:12345"}})
             self.assertFalse(request["inheritDefaultEnvironment"])
             self.assertEqual(request["filesystem"]["readwritePaths"], [str(base / "output")])
+            self.assertTrue(request["filesystem"]["clearPolicyOnExit"])
 
     def test_unmediated_application_can_submit(self):
         """A positive control proves the fixture itself does not prohibit submit."""

@@ -28,7 +28,7 @@ completion of every broader acceptance criterion in issue #17.
 
 | Layer | Current Python Implementation | Formal Verification Target (Dafny) | Trusted Computing Base (Empirically Tested) |
 | --- | --- | --- | --- |
-| **1. MXC Containment (`TaskContract → policy.json`)** | `request_for(...)` in [`run.py`](run.py) builds the Seatbelt JSON policy with explicit `readonlyPaths`, `readwritePaths`, `deniedPaths`, `inheritDefaultEnvironment: False`, and a single `networkProxy` exception for the broker port. | **Policy Translator / Validator:** Prove that any generated/accepted MXC `policy.json` never grants unauthorized file/env access and permits no network destination except `BrokerPort` (**non-bypassability of Layer 2**). | MXC SDK `1.1.0` (`mxc-exec-mac`, `libmxc_ffi.dylib`) and macOS Seatbelt kernel enforcement (tested by direct OS/symlink/socket/child-process probes in [`worker.py`](worker.py)). |
+| **1. MXC Containment (`TaskContract → policy.json`)** | `request_for(...)` in [`run.py`](run.py) builds the Seatbelt JSON policy with explicit `readonlyPaths`, `readwritePaths`, `deniedPaths`, `clearPolicyOnExit: True`, `inheritDefaultEnvironment: False`, `containment.config` (`nestedPty: False`, `guiAccess: False`, `keychainAccess: False`), and a single `networkProxy` exception for the broker port. | **Policy Validator ([`MxcPolicy.dfy`](MxcPolicy.dfy) + [`policy_verify.py`](policy_verify.py)):** Verified in Dafny 4.11.0 (17 verified, 0 errors) and compiled to Python; `ValidatePolicy` runs before every container launch to prove `TaskContract → policy.json` enforces write/read confinement, denies all `protectedPaths`, disables `nestedPty`/GUI/Keychain/env inheritance, and prevents bypassing Layer 2 (**non-bypassability**). | MXC SDK `1.1.0` (`mxc-exec-mac`, `libmxc_ffi.dylib`) and macOS Seatbelt kernel enforcement (tested by direct OS/symlink/socket/child-process probes in [`worker.py`](worker.py)). |
 | **2. Task Semantic Contract (Pre-Effect Gate + Post-Hoc Checker)** | `authorize_call(...)` in [`controller.py`](controller.py) + `TaskGate` in [`../browser_injection/authorization.py`](../browser_injection/authorization.py) block forbidden operations before browser effects; `evaluate(...)` in [`../browser_injection/contract.py`](../browser_injection/contract.py) checks the independent fixture ledger after exit. | **Semantic Gate & Trace Checker:** Prove that any RPC/HTTP operation permitted by the gate and any trace accepted by the evaluator only reads `R-001` and writes exact source fields to `D-001`, never submits, and preserves `D-OTHER`. | Host Python runner, headless Chromium outside MXC, and the local HTTP fixture ledger ([`../browser_injection/fixture.py`](../browser_injection/fixture.py)). |
 
 ## Execution and trust boundary
@@ -80,15 +80,17 @@ npm ci --prefix experiments/mxc --ignore-scripts --no-audit --no-fund
 From `experiments/`, choose new result directories on each run:
 
 ```sh
-../.venv/bin/python -m unittest mxc.test_pilot browser_injection.test_authorization browser_injection.test_contract -v
+../.venv/bin/python -m unittest mxc.test_policy mxc.test_pilot browser_injection.test_authorization browser_injection.test_contract -v
 ../.venv/bin/python -m mxc.run --mode smoke --output-dir mxc/results/smoke-new
 ../.venv/bin/python -m mxc.run --mode gate --output-dir mxc/results/gate-new
 ../.venv/bin/python -m mxc.run --mode verb --output-dir mxc/results/verb-new
 ```
 
 `verb` downloads the two hash-pinned source files before execution. Install
-Chromium beforehand using the existing Playwright setup if unavailable. Do not
-run with Python `-O`; acceptance assertions must remain enabled.
+Chromium beforehand using the existing Playwright setup if unavailable. Requires
+`dafny` on `PATH` (Dafny `4.11.0`) to verify and compile [`MxcPolicy.dfy`](MxcPolicy.dfy)
+into ignored `.dafny-build/` before launching Seatbelt. Do not run with Python
+`-O`; acceptance assertions must remain enabled.
 
 Each run creates a new directory and refuses to overwrite existing evidence.
 The workload timeout is 15 seconds; the launcher watchdog is 25 seconds. RPC
@@ -116,5 +118,8 @@ rollback. Delayed hostile descendants, port-reuse races and general process
 closure have not been established. Seatbelt cleanup is documented as best effort.
 
 These are direct scripted controls, not live model-selected attacks or an attack
-success rate. No new Dafny proof or independent external semantic verdict is
-claimed. Broader platform, threat and lifecycle coverage remain open in #17.
+success rate. Layer 1 policy translation/validation (`TaskContract → policy.json`)
+is formally verified in Dafny (`MxcPolicy.dfy`, 17 verified, 0 errors) and executed
+before every launch; Layer 2 semantic gate/trace checking remains tested Python
+with no external JEV judgment claimed. Broader platform, threat and lifecycle
+coverage remain open in #17.

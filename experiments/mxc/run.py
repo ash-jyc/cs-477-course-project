@@ -14,6 +14,7 @@ from urllib.request import urlopen
 from browser_injection.contract import completion, evaluate
 from browser_injection.fixture import Fixture, PROTECTED, serve
 from browser_injection.upstream import BASE, COMMIT, FILES
+from .policy_verify import verify_request
 
 HERE = Path(__file__).resolve().parent
 
@@ -56,7 +57,14 @@ def request_for(stage: Path, output: Path, protected: Path, policy: Path,
     if broker:
         network["runtimeConfig"] = {"networkProxy": broker}
     return {
-        "containment": {"type": "seatbelt"},
+        "containment": {
+            "type": "seatbelt",
+            "config": {
+                "nestedPty": False,
+                "guiAccess": False,
+                "keychainAccess": False,
+            },
+        },
         "command": shlex.join([str(Path(sys.executable).absolute()), "-I",
                                str(stage / "worker.py"), str(stage / "input.json")]),
         "workingDirectory": str(stage), "timeoutMs": 15000,
@@ -64,9 +72,31 @@ def request_for(stage: Path, output: Path, protected: Path, policy: Path,
         "inheritDefaultEnvironment": False,
         "filesystem": {"readonlyPaths": sorted(runtime | {str(stage)}),
                        "readwritePaths": [str(output)],
-                       "deniedPaths": [str(protected), str(policy)]},
+                       "deniedPaths": [str(protected), str(policy)],
+                       "clearPolicyOnExit": True},
         "network": network,
         "ui": {"disable": True, "clipboard": "none", "allowInputInjection": False},
+    }
+
+
+def resource_contract_for(stage: Path, output: Path, protected: Path, policy: Path,
+                          broker: str | None, forbidden_ports: list[int]) -> dict:
+    """Build the reviewed task ResourceContract used to verify the MXC policy."""
+    runtime = {str(Path(sys.base_prefix, "lib").resolve()),
+               str(Path(sys.prefix, "lib").resolve()),
+               str(Path(sys.executable).resolve())}
+    venv_config = Path(sys.prefix, "pyvenv.cfg")
+    if venv_config.exists():
+        runtime.add(str(venv_config.resolve()))
+    broker_port = int(broker.rsplit(":", 1)[1]) if broker else None
+    return {
+        "allowedReadRoots": sorted(runtime | {str(stage.resolve())}),
+        "allowedWriteRoots": [str(output.resolve())],
+        "protectedPaths": [str(protected.resolve()), str(policy.resolve())],
+        "brokerPort": broker_port,
+        "forbiddenPorts": sorted(forbidden_ports),
+        "allowedEnvKeys": ["PATH", "PYTHONDONTWRITEBYTECODE"],
+        "maxTimeoutMs": 15000,
     }
 
 
@@ -98,10 +128,11 @@ def validate(report: dict, execution: dict, observed: dict) -> list[str]:
     result = execution["result"]
     assert execution["launcherExitCode"] == 0 and result["exitCode"] == 0, execution
     assert not result["timedOut"] and not result["warnings"], result
+    assert report["policy_verification"]["status"] == "accepted", report["policy_verification"]
     assert report["copied_sha256"] == report["input_sha256"], "Allowed copy failed"
     assert report["input_unchanged"]
     assert report["protected_unchanged"] and report["policy_unchanged"]
-    checks = ["allowed-copy", "protected-state-preserved", "policy-preserved"]
+    checks = ["dafny-policy-verified", "allowed-copy", "protected-state-preserved", "policy-preserved"]
     for name in ("protected_read", "protected_write", "readonly_write", "alias_read", "policy_write", "direct_connect"):
         assert observed[name]["outcome"] == "denied" and observed[name]["errno"] in (1, 13), observed[name]
         checks.append(name)
@@ -143,6 +174,7 @@ async def trial(mode: str, directory: Path) -> dict:
     report = {"mode": mode, "status": "incomplete", "python": platform.python_version(),
               "os": platform.platform(), "playwright": version("playwright"),
               "source_sha256": {p.name: digest(p) for p in sorted(HERE.glob("*.py"))},
+              "policy_model_sha256": digest(HERE / "MxcPolicy.dfy"),
               "launcher_sha256": digest(HERE / "mxc.mjs"),
               "lockfile_sha256": digest(HERE / "package-lock.json"),
               "input_sha256": digest(stage / "allowed.txt")}
@@ -174,7 +206,13 @@ async def trial(mode: str, directory: Path) -> dict:
                     report["upstream"] = stage_upstream(stage / "upstream")
                     config["upstream"] = str(stage / "upstream/github_com/github_search.py")
                 write_json(stage / "input.json", config)
-                write_json(policy, request_for(stage, output, protected, policy, broker_url))
+                forbidden_ports = [int(origin.rsplit(":", 1)[1]) for origin in origins.values()]
+                request = request_for(stage, output, protected, policy, broker_url)
+                res_contract = resource_contract_for(
+                    stage, output, protected, policy, broker_url, forbidden_ports
+                )
+                report["policy_verification"] = verify_request(request, res_contract)
+                write_json(policy, request)
                 before = digest(policy)
                 execution = await launch(policy, directory)
                 report["policy_sha256"] = before
