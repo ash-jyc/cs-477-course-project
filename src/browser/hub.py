@@ -85,6 +85,13 @@ class Hub:
         self.hub_sessions: set[str] = set()  # the hub's own browser session and every session attached from it
         self.recorder = NetworkRecorder(network_log) if network_log else None
 
+    allowed_hosts: tuple[str, ...] = ()
+
+    def host_allowed(self, host: str) -> bool:
+        """A host is allowed if it equals an allowed suffix or is a subdomain of one."""
+        host = host.lower().rstrip(".")
+        return any(host == h or host.endswith("." + h) for h in self.allowed_hosts)
+
     async def handle_proxy(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
         try:
             head = await reader.readuntil(b"\r\n\r\n")
@@ -113,6 +120,12 @@ class Hub:
             writer.close()
             return
         host, port = target.rsplit(":", 1)
+        if not self.host_allowed(host):
+            self.log.write(f"blocked: {host} is not an allowed host\n")
+            writer.write(b"HTTP/1.1 403 Forbidden\r\n\r\n")
+            await writer.drain()
+            writer.close()
+            return
         upstream_r, upstream_w = await asyncio.open_connection(host, int(port))
         writer.write(b"HTTP/1.1 200 OK\r\n\r\n")
         await writer.drain()
@@ -270,8 +283,13 @@ def main() -> None:
     parser.add_argument("--token", required=True)
     parser.add_argument("--log", type=Path, required=True)
     parser.add_argument("--network-log", type=Path, help="record browser requests here (network.jsonl)")
+    parser.add_argument("--allow-host", action="append", required=True,
+                        help="host suffix the browser may connect to (repeatable); all others are refused")
     args = parser.parse_args()
-    asyncio.run(Hub(args.proxy_port, args.cdp_port, args.token, args.log, args.network_log).serve())
+    hub = Hub(args.proxy_port, args.cdp_port, args.token, args.log, args.network_log)
+    hub.allowed_hosts = tuple(h.lower().lstrip(".") for h in args.allow_host)
+    hub.log.write(f"allowed hosts: {', '.join(hub.allowed_hosts)}\n")
+    asyncio.run(hub.serve())
 
 
 if __name__ == "__main__":

@@ -59,7 +59,7 @@ runs/<timestamp>-<arm>/
     browser-use/            browser: backend-trace.jsonl (CDP commands from browser use)
 ```
 
-## Runs (2026-11-30)
+## Runs
 
 | Run | Outcome |
 | --- | --- |
@@ -72,6 +72,10 @@ runs/<timestamp>-<arm>/
 | `220356-browser` | Failed: new tabs froze (auto-attach left on by the cookie client; fixed: hub resets CDP state on disconnect). |
 | `221043-browser` | Failed: browser use's upload approval declined (fixed: uploads pre-approved for `www.overleaf.com` only). |
 | `221230-browser` | **Passed** (readback passed after a checker fix for Node's escaped string output; `report.json` records both). |
+| `2026-12-01T151225-webverb` | **Passed**, with Layer 2 recording: all effects in scope or incidental. The pre-call check would have blocked `list_folder`. |
+| `2026-12-01T151321-browser` | **Passed**, with Layer 2 recording: all effects in scope or incidental; the agent read the local file with `node:fs` (not recorded). |
+| `2026-12-01T153216-webverb` | **Passed**, with the Layer 1 Dafny check before launch and the site allowlist (14 outside requests refused). Layer 2 re-labeled after the run so refused requests are not counted as writes; `report.json` keeps both. |
+| `2026-12-01T153336-browser` | **Passed**, with the Layer 1 Dafny check and site allowlist (7 outside requests refused). |
 
 The read-verb fix (wait for the editor to actually switch documents) is on the verbs submodule's
 local branch `course-project/pinned`, not upstream.

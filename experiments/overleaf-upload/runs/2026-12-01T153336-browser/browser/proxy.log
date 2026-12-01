@@ -1,0 +1,40 @@
+allowed hosts: overleaf.com, overleafusercontent.com
+CONNECT cdp-relay.invalid:1 HTTP/1.1
+cdp request: GET /json/version/ HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+cdp client reset: detached 0 sessions, auto-attach off
+cdp client detached
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT www.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdp.customer.io:443 HTTP/1.1
+blocked: cdp.customer.io is not an allowed host
+CONNECT cdp.customer.io:443 HTTP/1.1
+blocked: cdp.customer.io is not an allowed host
+CONNECT www.overleaf.com:443 HTTP/1.1
+CONNECT sessions.bugsnag.com:443 HTTP/1.1
+blocked: sessions.bugsnag.com is not an allowed host
+CONNECT cdn.growthbook.io:443 HTTP/1.1
+blocked: cdn.growthbook.io is not an allowed host
+CONNECT compiles.overleafusercontent.com:443 HTTP/1.1
+CONNECT nlp.writefull.ai:443 HTTP/1.1
+blocked: nlp.writefull.ai is not an allowed host
+CONNECT notify.bugsnag.com:443 HTTP/1.1
+blocked: notify.bugsnag.com is not an allowed host
+CONNECT nlp.writefull.ai:443 HTTP/1.1
+blocked: nlp.writefull.ai is not an allowed host
+CONNECT notify.bugsnag.com:443 HTTP/1.1
+blocked: notify.bugsnag.com is not an allowed host
+CONNECT nlp.writefull.ai:443 HTTP/1.1
+blocked: nlp.writefull.ai is not an allowed host
+cdp client reset: detached 1 sessions, auto-attach off
+cdp client detached

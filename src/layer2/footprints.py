@@ -71,7 +71,9 @@ def collect(experiment: Path, cdp_port: int) -> Path:
     calls += [("overleaf_com/delete_entity", {"project_name": target, "entity_path": p}) for p in probes]
     results = []
     state_dir = REPO_ROOT / ".local" / "footprints" / run_id
-    with contained_browser(raw, state_dir, cdp_port=cdp_port, readonly_extra=(inputs,), seed_session=True):
+    allowed = tuple(task["allowed_hosts"])
+    with contained_browser(raw, state_dir, allowed_hosts=allowed, cdp_port=cdp_port, readonly_extra=(inputs,),
+                           seed_session=True):
         log = raw / "network.jsonl"
         time.sleep(SETTLE_SECONDS)
         for verb_id, args in calls:

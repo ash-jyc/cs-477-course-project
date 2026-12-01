@@ -34,7 +34,7 @@ from src.browser.launch import contained_browser
 from src.browser.session import DEFAULT_PROFILE
 from src.compiler import REPO_ROOT
 from src.verbs_container import VERBS_REPO, verbs_policy
-from src import browser_use
+from src import browser_use, layer1
 
 NODE = shutil.which("node") or "/opt/homebrew/bin/node"
 # Codex login used for agent runs (a separate CODEX_HOME, not the personal ~/.codex). Override with EXPERIMENT_CODEX_HOME.
@@ -198,9 +198,16 @@ def run_arm(arm: str, task: dict, rendered: dict, run_dir: Path, upload_dir: Pat
     if arm == "webverb":
         (arm_dir / "verbs").mkdir(parents=True, exist_ok=True)
         verbs_policy_path = arm_dir / "verbs" / "verbs-policy.json"
-        write_json(verbs_policy_path, verbs_policy(cdp_port=cdp_port, home=verbs_home,
-                                                   trace_file=arm_dir / "verbs" / "trace.jsonl",
-                                                   input_dir=upload_dir, timeout_ms=1500000))
+        policy = verbs_policy(cdp_port=cdp_port, home=verbs_home, trace_file=arm_dir / "verbs" / "trace.jsonl",
+                              input_dir=upload_dir, timeout_ms=1500000)
+        fs = policy["filesystem"]
+        # Layer 1: the Dafny model must accept the verbs server's policy before Codex can start it.
+        layer1.validate(policy, layer1.contract(
+            read_roots=fs["readonlyPaths"], write_roots=fs["readwritePaths"],
+            protected=[Path(p) for p in fs["deniedPaths"]], broker_port=cdp_port, forbidden_ports=[9222],
+            env_keys=list(policy["environment"]), max_timeout_ms=1500000),
+            arm_dir / "verbs" / "layer1-validation.json")
+        write_json(verbs_policy_path, policy)
     backend_socket = browser_home = None
     if arm == "browser":
         (arm_dir / "browser-use").mkdir(parents=True, exist_ok=True)
@@ -209,7 +216,8 @@ def run_arm(arm: str, task: dict, rendered: dict, run_dir: Path, upload_dir: Pat
         browser_use.write_browser_home(browser_home, [task["site"]])
     command = codex_command(arm, arm_dir / "codex", verbs_policy_path, backend_socket, browser_home)
     write_json(arm_dir / "codex" / "command.json", {"argv": command, "prompt": rendered["prompt"]})
-    with contained_browser(arm_dir, state_dir, cdp_port=cdp_port, readonly_extra=(upload_dir,), seed_session=True) as cdp_url:
+    with contained_browser(arm_dir, state_dir, allowed_hosts=tuple(task["allowed_hosts"]), cdp_port=cdp_port,
+                           readonly_extra=(upload_dir,), seed_session=True) as cdp_url:
         backend = None
         if arm == "browser":
             backend = subprocess.Popen([sys.executable, "-m", "src.browser.bua_backend", "--socket", backend_socket,

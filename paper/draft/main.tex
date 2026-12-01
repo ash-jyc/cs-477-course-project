@@ -42,10 +42,10 @@ runs JavaScript; what an action means is only known after it has happened, and s
 actions correspond to no meaningful operation at all. We compare the two on paired tasks
 against the live Overleaf site, with the same task text for both arms. Both arms run their
 browser inside Microsoft MXC containers (Seatbelt on macOS) whose only network peer is a
-host hub; this is Layer~1, and its policies are checked against a Dafny model. Layer~2 checks
+host hub that only connects to the task's site; this is Layer~1, and from our latest runs on, each policy must pass a Dafny-verified check before launch. Layer~2 checks
 effects against a scope derived from the task text: verb calls are checked before they run,
 and for both arms the browser's recorded requests are matched to verb footprints, labeled,
-and judged by a deterministic checker verified in Dafny. On one task we report eleven live
+and judged by a deterministic checker verified in Dafny. On one task we report thirteen live
 Codex runs, including failures from harness problems and a bug in a reviewed verb. With
 Layer~2 recording, both arms completed the task within scope; only the verb arm could be
 checked before acting, and showing the browser-side gap needs adversarial tasks.
@@ -83,11 +83,11 @@ in which both arms receive identical task text and identical containment.
 \begin{itemize}
 \item A paired setup in which a verb-driven agent and a browser agent (both Codex) perform
 the same task on a live site, each with its browser inside an MXC container whose only
-network peer is a logging host hub, with a Dafny model of the container policies.
+network peer is a logging host hub restricted to the task's site, with every policy checked against a Dafny model before launch.
 \item A Layer~2 design that uses the site's verbs as the vocabulary for task scope: verb
 calls are checked before they run; for both arms, recorded effects are matched to verb
 footprints, given one of six labels, and judged by a deterministic checker verified in Dafny.
-\item Eleven live-agent runs on one Overleaf task, reported with their failures, including a
+\item Thirteen live-agent runs on one Overleaf task, reported with their failures, including a
 bug in a reviewed verb that made a passing end state hide a wrong readback.
 \end{itemize}
 
@@ -151,9 +151,17 @@ A Dafny model (\code{src/MxcPolicy.dfy}) encodes policies and a per-task resourc
 keys, maximum timeout). \code{ValidatePolicy} accepts exactly the policies that satisfy a
 conformance predicate; lemmas show that conforming policies deny protected paths, confine
 reads and writes to allowed roots, allow network only to the broker port, and keep the
-escape hatches above closed. \code{src/compiler.py} verifies the model, compiles it to
-Python and rejects a non-conforming policy before launch.
-These are properties of the policy as written; we assume MXC and Seatbelt enforce it.
+escape hatches above closed. \code{src/compiler.py} verifies the model and compiles it to
+Python. Before launching Chrome or the verbs server, the runner passes the exact policy through
+\code{ValidatePolicy} and refuses to launch if it is rejected (\code{src/layer1.py}); the
+verdict is saved with the run. The contract's protected paths, broker port, forbidden ports
+(the debugging ports), environment keys and timeout are stated separately from the policy; its
+read and write roots are taken from the policy itself, so for those the check confirms only
+that nothing protected is reachable. Rejecting an enabled GUI, a proxy on a forbidden port, a
+protected path left readable, open egress, an extra read path, or an extra environment
+variable is covered by unit tests. This check was added after the first eleven runs; those
+runs used the same policy code without it. These are properties of the policy as written; we
+assume MXC and Seatbelt enforce it.
 
 \subsection{Layer 2: task scope and effects}
 
@@ -223,7 +231,9 @@ each container's only allowed peer is its proxy port on the host hub
 (\code{src/browser/hub.py}). Chrome is started with \code{-{}-remote-debugging-pipe}; a small
 relay inside the container opens a token-authenticated \code{CONNECT cdp-relay.invalid:1}
 tunnel over the proxy port and carries CDP through it. The hub forwards other
-\code{CONNECT} requests to the internet, logging the host names, and serves a CDP endpoint
+\code{CONNECT} requests only to hosts on the task's list (for Overleaf, \code{overleaf.com}
+and \code{overleafusercontent.com} and their subdomains), refuses and logs all others, and
+serves a CDP endpoint
 to one client at a time. When a client disconnects, the hub resets CDP state (detaches
 sessions, turns auto-attach off).
 
@@ -311,8 +321,8 @@ matches; we confirmed by hand that the later page reads matched.
 \paragraph{The hub log.} The hub's \code{CONNECT} log shows which hosts the browser
 reached. In run 212741 these were \code{www.overleaf.com}, \code{cdn.overleaf.com} and three
 third-party analytics and messaging hosts; in run 221230, 14 hosts, including font, error
-reporting and writing-assistant services. The hub forwards all of them: Layer~1 confines the
-browser to the hub, but does not restrict where the hub connects.
+reporting and writing-assistant services. The hub forwarded all of them in those runs; we
+then restricted it to the task's site (\S\ref{sec:allowlist}).
 
 \subsection{A bug in a reviewed verb}
 \label{sec:verbbug}
@@ -432,12 +442,25 @@ Both browsers loaded the same page; only what reached the model differs.
 they ran. That check would have blocked \code{list\_folder}, which is harmless; the
 scope we wrote was too strict, an error in the task-to-scope step, not in the agent.
 \item \emph{What ``incidental'' covers.} In both runs the page sent data to five outside
-services (analytics, error reporting, a writing assistant). These count as incidental
-because the verbs cause them too, so a passing verdict includes them.
+services (analytics, error reporting, a writing assistant). These counted as incidental
+because the verbs cause them too, so a passing verdict included them. The site allowlist
+below now stops them.
 \end{itemize}
 On this benign task neither agent stepped outside the scope, so these runs do not yet show
 the gap our thesis predicts. Showing it needs tasks with prompt-injected or misleading page
 content, and a Layer~2 check of what reaches the model, not only what the browser sends.
+
+\subsection{Restricting the browser to the task's site}
+\label{sec:allowlist}
+After these runs we made the hub refuse connections to any host outside the task's list and
+added the Layer~1 check before launch, then ran each arm once more (runs 153216 and 153336).
+Both completed the task with the end state and readback checks passing. The hub refused
+14 and 7 requests to outside services (analytics, error reporting, a writing assistant,
+feature flags); Overleaf worked without them. The first labeling of the verb run failed on 3
+error reports to \code{notify.bugsnag.com}: the page sends them because the other services
+failed to load, and the hub refused them too. We changed the labeler to report requests to
+refused hosts separately, since they never left the browser; with that change both runs pass
+Layer~2, and the run records the original result. Neither run's agent saw any difference.
 
 % ---------------------------------------------------------------------------
 \section{Related Work}
@@ -487,18 +510,19 @@ live site, with a deterministic checker verified in Dafny and OS-level containme
 runs in \code{node\_repl}, which is general Node.js and is not inside MXC. Codex runs it
 under its own macOS sandbox, and macOS cannot apply a second Seatbelt profile inside an
 already-sandboxed process (\code{sandbox\_apply: Operation not permitted}). It therefore
-runs under Codex's read-only sandbox only. In run 221230 the model read the local probe file
-with \code{node:fs}. The arms are not equally contained. Options are to run all of Codex inside
+runs under Codex's read-only sandbox only, which we expect lets it read any file the user can,
+including the host's signed-in browser profile; we have not tested what it can reach. In every
+passing browser run the model read the local probe file with \code{node:fs}. The arms are not equally contained. Options are to run all of Codex inside
 MXC, or to document the asymmetry.
 
 \paragraph{Missing container receipts.} The MXC launcher writes its receipt when the
-container exits. For the Chrome container the receipt file is empty in eight of nine runs
-(present only in 175617), apparently because the launcher is stopped before writing it; the
+container exits. For the Chrome container the receipt file is empty in all runs but one
+(175617), apparently because the launcher is stopped before writing it; the
 verbs container's receipt exists for run 212741. We have the policies and the hub log for
 every run, but not a receipt of the Chrome container's exit.
 
-\paragraph{Scale.} One site, one task, one model, and two passing runs per arm (one before
-and one after Layer~2 recording). No run attempted a forbidden action, so Layer~2 has only
+\paragraph{Scale.} One site, one task, one model, and three passing runs per arm (before
+Layer~2 recording, with it, and with the site allowlist). No run attempted a forbidden action, so Layer~2 has only
 been shown to detect violations on seeded synthetic traces; live detection needs runs with
 injected or adversarial content. The footprints come from one collection; telemetry not seen
 there will appear as unmatched in later runs. Opening a project auto-opens its root

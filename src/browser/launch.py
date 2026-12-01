@@ -27,6 +27,7 @@ import time
 from pathlib import Path
 
 from src.browser.session import DEFAULT_PROFILE, export_session_cookies, seed_session_cookies
+from src import layer1
 from src.compiler import REPO_ROOT
 
 # Machine-specific; override with MXC_CHROME_HEADLESS_SHELL (the directory holding chrome-headless-shell)
@@ -77,8 +78,9 @@ def chrome_policy(run_dir: Path, state_dir: Path, proxy_port: int, token: str, t
 
 
 @contextmanager
-def contained_browser(run_dir: Path, state_dir: Path, *, cdp_port: int = 9333, timeout_ms: int = 600000,
-                      readonly_extra: tuple[Path, ...] = (), seed_session: bool = False) -> Iterator[str]:
+def contained_browser(run_dir: Path, state_dir: Path, *, allowed_hosts: tuple[str, ...], cdp_port: int = 9333,
+                      timeout_ms: int = 600000, readonly_extra: tuple[Path, ...] = (),
+                      seed_session: bool = False) -> Iterator[str]:
     """Start Chrome inside MXC plus the host hub; yield the CDP URL. Writes policy.json, proxy.log,
     network.jsonl (requests recorded by the hub, see src/browser/netlog.py) and mxc-receipt.json to run_dir."""
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -90,11 +92,19 @@ def contained_browser(run_dir: Path, state_dir: Path, *, cdp_port: int = 9333, t
     policy_path.write_text(json.dumps(policy, indent=2) + "\n")
     redacted = json.loads(json.dumps(policy).replace(token, "<tunnel-token>").replace(str(state_dir), "<run-state>"))
     (run_dir / "policy.json").write_text(json.dumps(redacted, indent=2) + "\n")
+    # Layer 1: the Dafny model must accept the policy before anything is launched.
+    fs = policy["filesystem"]
+    layer1.validate(policy, layer1.contract(
+        read_roots=fs["readonlyPaths"], write_roots=fs["readwritePaths"],
+        protected=[Path(p) for p in fs["deniedPaths"]], broker_port=proxy_port,
+        forbidden_ports=[9222, cdp_port], env_keys=["PATH", "HOME"], max_timeout_ms=timeout_ms),
+        run_dir / "layer1-validation.json", redact={token: "<tunnel-token>", str(state_dir): "<run-state>"})
 
     log = run_dir / "proxy.log"
     hub = subprocess.Popen([sys.executable, "-m", "src.browser.hub", "--proxy-port", str(proxy_port),
                             "--cdp-port", str(cdp_port), "--token", token, "--log", str(log),
-                            "--network-log", str(run_dir / "network.jsonl")], cwd=REPO_ROOT)
+                            "--network-log", str(run_dir / "network.jsonl"),
+                            *(a for h in allowed_hosts for a in ("--allow-host", h))], cwd=REPO_ROOT)
     receipt = (state_dir / "mxc-receipt.json").open("w")
     mxc = None
     try:
@@ -127,14 +137,16 @@ def main() -> None:
     parser.add_argument("--cdp-port", type=int, default=9333)
     parser.add_argument("--timeout-ms", type=int, default=600000)
     parser.add_argument("--seed-session", action="store_true", help="copy Overleaf session cookies from the host profile")
+    parser.add_argument("--allow-host", action="append", required=True,
+                        help="host suffix the browser may reach through the hub (repeatable), e.g. overleaf.com")
     args = parser.parse_args()
     # SIGTERM must unwind like Ctrl-C so the hub and contained Chrome are stopped, not orphaned.
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
     run_dir = args.run_dir.resolve()
     state_dir = REPO_ROOT / ".local" / "runs" / run_dir.name
     try:
-        with contained_browser(run_dir, state_dir, cdp_port=args.cdp_port, timeout_ms=args.timeout_ms,
-                               seed_session=args.seed_session) as cdp_url:
+        with contained_browser(run_dir, state_dir, allowed_hosts=tuple(args.allow_host), cdp_port=args.cdp_port,
+                               timeout_ms=args.timeout_ms, seed_session=args.seed_session) as cdp_url:
             print(f"contained browser ready: CDP at {cdp_url}", flush=True)
             while True:
                 time.sleep(3600)
