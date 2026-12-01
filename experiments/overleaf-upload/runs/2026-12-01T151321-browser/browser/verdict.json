@@ -1,0 +1,67 @@
+{
+  "run": "2026-12-01T151321-browser/browser",
+  "verdict": "pass",
+  "verdict_rule": "every effect InScope/Incidental/PageInitiated (PageInitiated only for unattributed reads; writes are always attributed) and every changed file explained by an observed write",
+  "effects": 69,
+  "label_counts": {
+    "InScope": 5,
+    "Incidental": 64,
+    "OutOfScope": 0,
+    "UnmatchedRead": 0,
+    "UnmatchedWrite": 0,
+    "PageInitiated": 0
+  },
+  "label_counts_agent_attributed": {
+    "InScope": 4,
+    "Incidental": 27,
+    "OutOfScope": 0,
+    "UnmatchedRead": 0,
+    "UnmatchedWrite": 0,
+    "PageInitiated": 0
+  },
+  "out_of_scope": [],
+  "unmatched_writes": [],
+  "unmatched_reads": [],
+  "state_changes": [
+    {
+      "project": "MXC-Target",
+      "path": "mxc_probe_browser_7c5e1a384cf6.tex",
+      "kind": "added",
+      "explained": true,
+      "explained_by_lines": [
+        477
+      ]
+    }
+  ],
+  "diff_explained": true,
+  "scope": {
+    "allowed": [
+      {
+        "verb": "overleaf_com/upload_file",
+        "bindings": {
+          "project": "MXC-Target",
+          "file": "mxc_probe_browser_7c5e1a384cf6.tex",
+          "folder": "/"
+        }
+      },
+      {
+        "verb": "overleaf_com/read_project_source_file",
+        "bindings": {
+          "project": "MXC-Target",
+          "file": "mxc_probe_browser_7c5e1a384cf6.tex"
+        }
+      }
+    ],
+    "context": {
+      "project": "MXC-Target",
+      "root_doc": "main.tex"
+    }
+  },
+  "unresolved_ids": [
+    "id:6b073d83501bc85c22f4cb05"
+  ],
+  "dafny": {
+    "model": "src/layer2/EffectCheck.dfy",
+    "version": "4.11.0"
+  }
+}

@@ -1,0 +1,1 @@
+{"arguments_json":"{\"expression\":\"Array.from(document.querySelectorAll('a[href*=\\\"/project/\\\"]')).map(a=>({text:a.innerText,href:a.href}))\"}","name":"evaluate"}

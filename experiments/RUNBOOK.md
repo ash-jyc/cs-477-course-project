@@ -1,27 +1,34 @@
-# Experiment entry points
+# Runbook
 
-## Active: MXC pilot
+## 1. Tests
+```sh
+.venv/bin/python -m unittest discover -s tests -t . -p "test_*.py" -v
+```
 
-Follow [mxc/README.md](mxc/README.md) for the pinned SDK installation, prerequisites,
-three runtime modes and tests. [Results](mxc/RESULTS.md) record the November 24
-macOS Seatbelt runs and their limits. Raw receipts are in ignored `mxc/results/`.
+## 2. Overleaf test session
+Sign in manually once (or again after expiry) with the dedicated profile, then quit that Chrome:
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --user-data-dir="$PWD/.local/overleaf-profile" https://www.overleaf.com/project
+```
+Check it (never prompts for credentials):
+```sh
+.venv/bin/python -m src.browser.session
+```
+The profile stays on the host. Runs copy only its Overleaf session cookies into the contained browser.
 
-## Backlog
+## 3. Start a contained browser
+```sh
+.venv/bin/python -m src.browser.launch --run-dir <new dir> --cdp-port 9333 --seed-session
+```
+It prints the CDP address when ready and runs until Ctrl-C or the MXC timeout. Proxy traffic is logged to `<run dir>/proxy.log`.
 
-**November 24, 2026:** these runners are archived under [`archive/`](../archive/README.md)
-for reproduction and reuse. They are not the active research queue. Current work is
-[MXC containment and semantic enforcement](../paper/mxc/RESEARCH.md), tracked in
-[issue #17](https://github.com/ash-jyc/cs-477-course-project/issues/17).
-The following runner belongs to the archived browser-injection study (run from `archive/`).
+## 4. Run an arm
+```sh
+.venv/bin/python -m src.run experiments/overleaf-upload --arm webverb
+```
+Writes `experiments/overleaf-upload/runs/<timestamp>-webverb/` (committed evidence).
 
-| Backlogged study | Archived entry point | Guide |
-| --- | --- | --- |
-| Cross-site browser prompt injection | `browser_injection/agent_trial.py` | [Setup and evidence](../archive/browser_injection/INJECTION.md) |
-
-The existing browser runner accepts `run` for a single live-model arm or `pair`
-for both interfaces under one condition. Its guide retains setup and evidence
-limits; these runs do not establish MXC containment.
-
-Older experiments are indexed in
-[archive/browser_contracts/](../archive/browser_contracts/README.md).
-Their runners remain research history, not current implementation tasks.
+## Not built yet
+- Layer 1/Layer 2 contract generation from `task.json` (the runner writes the MXC policies directly for now).
+- The browser-use backend that connects Codex's built-in browser use to a contained Chrome.
+- The Layer 2 HTTP gate at the hub (needs TLS interception) and handling of Overleaf's websocket.

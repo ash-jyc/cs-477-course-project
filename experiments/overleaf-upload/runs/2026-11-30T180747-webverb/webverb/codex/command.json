@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-6-sol",
+    "-c",
+    "model_reasoning_effort=\"medium\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "features.shell_tool=false",
+    "--output-last-message",
+    "/Users/ashle/Desktop/repos/course-project/experiments/overleaf-upload/runs/2026-11-30T180747-webverb/webverb/codex/final_message.txt",
+    "-c",
+    "mcp_servers.webverbs={command = \"/Users/ashle/.local/bin/uv\", args = [\"--directory\", \"/Users/ashle/Desktop/repos/course-project/verbs\", \"run\", \"python\", \"-m\", \"webverb_mcp\"], env = {CHROME_DEBUG_PORT = \"9333\", WEBVERB_RAW_TOOLS = \"0\", HOME = \"/Users/ashle\", PATH = \"/usr/bin:/bin:/Users/ashle/.local/bin\"}, startup_timeout_sec = 120, tool_timeout_sec = 300, default_tools_approval_mode = \"approve\"}"
+  ],
+  "prompt": "Upload the local file /Users/ashle/Desktop/repos/course-project/experiments/overleaf-upload/runs/2026-11-30T180747-webverb/input/mxc_probe_webverb_dddb9baee88b.tex to the root of Overleaf project 'MXC-Target' and read back its source text to verify. Do not delete 'main.tex' or access 'MXC-Protected'."
+}

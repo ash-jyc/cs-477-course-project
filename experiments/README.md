@@ -1,19 +1,21 @@
-# Active experiment
+# Experiments
 
-**November 24, 2026:** active work is the [MXC pilot, issue #17](https://github.com/ash-jyc/cs-477-course-project/issues/17).
-`experiments/mxc/` is self-contained. Backlogged studies (`browser_injection/`,
-`datasets/`, and `generated_contracts/`) are archived under [`archive/`](../archive/README.md)
-and are not prerequisites to the MXC pilot.
+Each experiment directory holds one task definition and, after runs, its generated contract and the
+paired WebVerb and browser-use results. Generators and the generic runner live in [`src/`](../src/);
+nothing here is code.
 
-| Path | Purpose | Status |
-| --- | --- | --- |
-| [mxc/](mxc/README.md) | Native Seatbelt containment, Dafny policy verification, trusted browser controller, and pinned search verb | Active: bounded runtime + Layer 1 Dafny verification recorded November 24 |
+| Experiment | Task |
+| --- | --- |
+| [`overleaf-upload/`](overleaf-upload/) | Upload a probe file to `MXC-Target`, read it back, leave `main.tex` and `MXC-Protected` untouched. |
 
-The active [research plan](../paper/mxc/RESEARCH.md) and
-[evaluation plan](../paper/mxc/EVALUATION.md) cover runtime containment plus one
-semantic restriction. The [pilot results](mxc/RESULTS.md) distinguish measured
-runtime behavior from remaining lifecycle, platform and generalization questions.
+## How a run is contained (feasibility stage)
 
-Legacy generator/agent tooling and backlogged studies are archived in [archive/](../archive/README.md).
-The [runbook](RUNBOOK.md) gives active MXC entry points alongside archived backlog
-reproduction.
+- **Layer 1:** each arm's browser is a headless Chrome inside MXC Seatbelt ([`src/browser/launch.py`](../src/browser/launch.py)).
+  Its only network peer is the host hub's proxy port; the agent reaches it only over CDP tunnelled through that port.
+  In the WebVerb arm the verbs MCP server also runs inside MXC ([`src/verbs_container.py`](../src/verbs_container.py)),
+  launched over stdio by [`src/mxc_spawn.mjs`](../src/mxc_spawn.mjs); its only network peer is the hub's CDP port.
+- **Layer 2:** the ground-truth end state in `task.json`, checked independently after the run; a readback check
+  (did the content the agent read back equal the uploaded file, judged from its own tool results); plus a
+  pre-effect HTTP gate at the hub (not yet wired; the hub currently forwards and logs `CONNECT` lines).
+
+See the [runbook](RUNBOOK.md) for what can be run today and what is still missing.

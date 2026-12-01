@@ -1,0 +1,9 @@
+{
+  "arguments": {
+    "expression": "Array.from(document.querySelectorAll('a[href*=\"/project/\"]')).map(a=>({text:a.innerText,href:a.href}))"
+  },
+  "call_id": "codex-step-07",
+  "driver": "live-codex",
+  "model": "gpt-6-sol",
+  "name": "evaluate"
+}

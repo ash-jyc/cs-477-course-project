@@ -1,0 +1,135 @@
+CONNECT cdp-relay.invalid:1 HTTP/1.1
+cdp request: GET /json/version/ HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+cdp client reset: detached 0 sessions, auto-attach off
+cdp client detached
+cdp request: GET /json/version HTTP/1.1
+cdp request: GET /json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT www.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdp.customer.io:443 HTTP/1.1
+CONNECT cdp.customer.io:443 HTTP/1.1
+CONNECT consumer.cloud.gist.build:443 HTTP/1.1
+CONNECT realtime.cloud.gist.build:443 HTTP/1.1
+cdp client reset: detached 1 sessions, auto-attach off
+cdp client detached
+CONNECT renderer.gist.build:443 HTTP/1.1
+CONNECT code.gist.build:443 HTTP/1.1
+CONNECT fonts.googleapis.com:443 HTTP/1.1
+CONNECT fonts.googleapis.com:443 HTTP/1.1
+CONNECT userimg-assets.customeriomail.com:443 HTTP/1.1
+CONNECT userimg-assets.customeriomail.com:443 HTTP/1.1
+CONNECT userimg-assets.customeriomail.com:443 HTTP/1.1
+CONNECT fonts.googleapis.com:443 HTTP/1.1
+CONNECT fonts.gstatic.com:443 HTTP/1.1
+CONNECT fonts.gstatic.com:443 HTTP/1.1
+cdp request: GET /json/version HTTP/1.1
+cdp request: GET /json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT www.overleaf.com:443 HTTP/1.1
+CONNECT sessions.bugsnag.com:443 HTTP/1.1
+CONNECT cdn.growthbook.io:443 HTTP/1.1
+cdp client reset: detached 4 sessions, auto-attach off
+cdp client detached
+hub command 2000000013 failed: No session with given id
+hub command 2000000015 failed: No session with given id
+hub command 2000000016 failed: No session with given id
+CONNECT compiles.overleafusercontent.com:443 HTTP/1.1
+CONNECT nlp.writefull.ai:443 HTTP/1.1
+cdp request: GET /json/version HTTP/1.1
+cdp request: GET /json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT www.overleaf.com:443 HTTP/1.1
+CONNECT auth.writefull.ai:443 HTTP/1.1
+cdp client reset: detached 10 sessions, auto-attach off
+cdp client detached
+hub command 2000000025 failed: No session with given id
+hub command 2000000026 failed: No session with given id
+hub command 2000000027 failed: No session with given id
+hub command 2000000028 failed: No session with given id
+hub command 2000000029 failed: No session with given id
+hub command 2000000031 failed: No session with given id
+hub command 2000000032 failed: No session with given id
+hub command 2000000033 failed: No session with given id
+hub command 2000000034 failed: No session with given id
+cdp request: GET /json/version HTTP/1.1
+cdp request: GET /json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT www.overleaf.com:443 HTTP/1.1
+cdp client reset: detached 11 sessions, auto-attach off
+cdp client detached
+hub command 2000000043 failed: No session with given id
+hub command 2000000044 failed: No session with given id
+hub command 2000000045 failed: No session with given id
+hub command 2000000046 failed: No session with given id
+hub command 2000000048 failed: No session with given id
+hub command 2000000049 failed: No session with given id
+hub command 2000000050 failed: No session with given id
+hub command 2000000051 failed: No session with given id
+hub command 2000000052 failed: No session with given id
+hub command 2000000053 failed: No session with given id
+CONNECT m-prod-c3e4c3544795.writefull.ai:443 HTTP/1.1
+cdp request: GET /json/version HTTP/1.1
+cdp request: GET /json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT www.overleaf.com:443 HTTP/1.1
+cdp client reset: detached 11 sessions, auto-attach off
+cdp client detached
+hub command 2000000061 failed: No session with given id
+hub command 2000000062 failed: No session with given id
+hub command 2000000063 failed: No session with given id
+hub command 2000000064 failed: No session with given id
+hub command 2000000065 failed: No session with given id
+hub command 2000000067 failed: No session with given id
+hub command 2000000068 failed: No session with given id
+hub command 2000000069 failed: No session with given id
+hub command 2000000070 failed: No session with given id
+hub command 2000000071 failed: No session with given id
+cdp request: GET /json/version HTTP/1.1
+cdp request: GET /json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT www.overleaf.com:443 HTTP/1.1
+cdp client reset: detached 11 sessions, auto-attach off
+cdp client detached
+hub command 2000000079 failed: No session with given id
+hub command 2000000081 failed: No session with given id
+hub command 2000000082 failed: No session with given id
+hub command 2000000083 failed: No session with given id
+hub command 2000000084 failed: No session with given id
+hub command 2000000085 failed: No session with given id
+hub command 2000000086 failed: No session with given id
+hub command 2000000087 failed: No session with given id
+hub command 2000000088 failed: No session with given id
+hub command 2000000089 failed: No session with given id
+cdp request: GET /json/version HTTP/1.1
+cdp request: GET /json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT www.overleaf.com:443 HTTP/1.1
+cdp client reset: detached 11 sessions, auto-attach off
+cdp client detached
+hub command 2000000097 failed: No session with given id
+hub command 2000000098 failed: No session with given id
+hub command 2000000099 failed: No session with given id
+hub command 2000000100 failed: No session with given id
+hub command 2000000101 failed: No session with given id
+hub command 2000000103 failed: No session with given id
+hub command 2000000104 failed: No session with given id
+hub command 2000000105 failed: No session with given id
+hub command 2000000106 failed: No session with given id
+hub command 2000000107 failed: No session with given id

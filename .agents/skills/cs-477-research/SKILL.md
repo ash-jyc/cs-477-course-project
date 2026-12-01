@@ -34,10 +34,16 @@ Evaluate useful benign execution and direct malicious-code controls. Separate
 resource containment, semantic enforcement, completion and evidence gaps. Policy
 proofs, backend tests and trusted OS/controller/collector assumptions are distinct.
 Post-hoc trace checking is detection, not prevention or rollback. The bounded
-November 24 pilot in `experiments/mxc/` records native Seatbelt and controller
+November 24 pilot in `archive/mxc_synthetic_pilot/` records native Seatbelt and controller
 results; read its source/receipts before extending those claims. Hostile delayed
 processes, arbitrary websites and a general browser wrapper remain unverified.
 Existing Dafny evidence remains a baseline; Verus comparison is backlog.
+
+Since November 25 the live target is a real website: pinned `overleaf_com` verbs
+on an isolated, user-provided Overleaf test account ([`experiments/overleaf-upload/`](../../../experiments/overleaf-upload/)),
+with the local fixture kept as offline calibration. The signed-in profile stays on
+the host and must be denied to the sandbox. Never store passwords or bypass
+CAPTCHA/anti-bot checks. Claim real-website results only from retained live runs.
 
 If a backlogged agent study is explicitly reactivated, require live model-selected
 actions and actual execution evidence. Preserve equal task authority across paired
@@ -118,7 +124,7 @@ needed. A missing dependency is a reported limitation, not a passing check.
 - Keep mission, decisions, and open questions in `paper/proposal/working-notes.md`; keep
   the root README a concise project map and entry point. Track actionable work in
   the existing issues when issue updates are part of the authorized task.
-- Current experiments live under `experiments/` (solely self-contained `experiments/mxc/`);
+- Generators and the runner live in `src/`; each experiment (e.g. `experiments/overleaf-upload/`) holds its task, generated contract and paired arm results; the retired per-call broker pilot is `archive/overleaf_broker_pilot/`;
   historical and backlogged packages (`browser_injection/`, `datasets/`,
   `generated_contracts/`, etc.) live together under `archive/`; the earlier proposal is in `paper/proposal/`.
   Run experiment commands from the appropriate workspace using `../.venv/`. Preserve

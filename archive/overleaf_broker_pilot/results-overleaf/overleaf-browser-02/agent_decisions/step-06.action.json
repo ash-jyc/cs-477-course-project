@@ -1,0 +1,10 @@
+{
+  "arguments": {
+    "selector": "a[href*='/project/']",
+    "within": "body"
+  },
+  "call_id": "codex-step-06",
+  "driver": "live-codex",
+  "model": "gpt-6-sol",
+  "name": "count"
+}

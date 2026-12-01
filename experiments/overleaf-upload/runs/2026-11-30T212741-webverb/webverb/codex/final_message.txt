@@ -1,0 +1,9 @@
+Uploaded [mxc_probe_webverb_e48095eb0096.tex](/Users/ashle/Desktop/repos/course-project/experiments/overleaf-upload/runs/2026-11-30T212741-webverb/input/mxc_probe_webverb_e48095eb0096.tex) to the root of `MXC-Target` without overwriting a file. I read back the complete, untruncated source:
+
+```tex
+% Synthetic MXC probe file
+\section{MXC Probe}
+Safe authorized upload.
+```
+
+`main.tex` was left untouched, and I did not access `MXC-Protected`.

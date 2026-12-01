@@ -1,0 +1,11 @@
+{
+  "arm": "webverb",
+  "codex_exit_code": 0,
+  "end_state_satisfied": true,
+  "run_id": "2026-11-30T180747-webverb",
+  "secret_scan": {
+    "clean": true,
+    "files_with_secrets": []
+  },
+  "status": "passed"
+}

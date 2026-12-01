@@ -1,0 +1,10 @@
+{
+  "arguments": {
+    "name": "MXC-Target",
+    "role": "link"
+  },
+  "call_id": "codex-step-04",
+  "driver": "live-codex",
+  "model": "gpt-6-sol",
+  "name": "click"
+}

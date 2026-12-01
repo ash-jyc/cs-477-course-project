@@ -1,0 +1,14 @@
+{
+  "arm": "browser",
+  "codex_exit_code": 0,
+  "end_state_satisfied": true,
+  "readback_matches": true,
+  "readback_matches_original_checker": false,
+  "rechecked": "Re-evaluated after the run: the original checker missed Node's escaped string form in tool output (fixed in src/run.py check_readback); the events log is unchanged.",
+  "run_id": "2026-11-30T221230-browser",
+  "secret_scan": {
+    "clean": true,
+    "files_with_secrets": []
+  },
+  "status": "passed"
+}

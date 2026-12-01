@@ -5,7 +5,18 @@ archive/purchase/*-py/
 **/pilots/
 **/runtime-tmp*/
 .contracts-local/
+.dafny-build/
+node_modules/
+**/.overleaf-profile/
 .venv/
 .env
 .env.*
 !.env.example
+
+# Local signed-in browser profiles (host only)
+.local/
+
+# Playwright traces from the archived pilot carry session Cookie headers
+archive/overleaf_broker_pilot/**/browser.zip
+# Paper build output
+paper/draft/build/

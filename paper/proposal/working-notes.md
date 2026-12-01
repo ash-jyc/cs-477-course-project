@@ -1,43 +1,70 @@
-# Working notes on constrained WebVerb execution
+# Working notes on constrained WebVerb and Browser-Agent execution
 
-Updated November 24, 2026. This focus supersedes the earlier schedules and
-paired-agent-first priorities retained below.
+Updated November 29, 2026. This focus clarifies the unified Layer 1 + Layer 2
+generation pipeline and dual-mode (`--mode verb` and `--mode agent`) evaluation.
 
-## Current focus: MXC containment and semantic restrictions
+## Current focus: Generated Layer 1 (MXC Profile) + Layer 2 (Dafny Semantic Contract) across WebVerb and Browser-Agent modes
 
-The user asked to reduce concurrent experiments, focus on MXC and backlog the
-other work. [Issue #17](https://github.com/ash-jyc/cs-477-course-project/issues/17)
-is the sole active implementation issue; [#20](https://github.com/ash-jyc/cs-477-course-project/issues/20)
-is the roadmap. All other open research issues are backlog, not completed.
+[Issue #17](https://github.com/ash-jyc/cs-477-course-project/issues/17) is the active
+implementation issue; [#20](https://github.com/ash-jyc/cs-477-course-project/issues/20)
+is the roadmap. The Overleaf task is defined once in [`experiments/overleaf-upload/task.json`](../../experiments/overleaf-upload/task.json); generators live in `src/`. On November 30 the per-call broker design was retired to [`archive/overleaf_broker_pilot/`](../../archive/overleaf_broker_pilot/) in favour of containing each arm's browser in MXC.
 
-One reviewed task authority supplies both the containment policy and the semantic
-contract. MXC enforces supported resource restrictions during execution, including
-untrusted code loading and descendants. Trusted application-level mediation must
-check supported operation/argument restrictions before effects occur; independent
-result validation checks required outcomes afterward. Neither component can be
-controlled by the contributed code.
+### Core framing (clarified November 29, 2026)
 
-Bound the pilot to one contributed verb/task, one backend and one semantic rule
-(candidate: create the authorized draft, never send, in a synthetic application).
-First establish useful runtime containment, then the semantic rule and available
-bypass controls. Direct unrestricted browser/CDP or host/network bridges would
-undermine the claim. Unknown or unsupported clauses remain explicit.
+Can **one shared declarative task specification** generate both:
+1. **Layer 1 — MXC Container Profile (`policy.json`):** runtime OS/filesystem/network
+   containment enforced by MXC Seatbelt (validated before launch via `MxcPolicy.dfy` /
+   `policy_verify.py`) so the workload stays inside its workspace, cannot read host
+   secrets/profiles (e.g., `.overleaf-profile/`), and is forced through the host
+   `BrokerPort` (**non-bypassability**), and
+2. **Layer 2 — Formal Semantic Contract (`TaskSemantics.dfy` compiled to Python):**
+   one unified Dafny model compiled to executable Python that supplies **both**
+   pre-effect mediation (`AuthorizeAction`, blocking forbidden mutations before browser
+   execution) and post-run trace & state verification (`EvaluateTrace`, verifying task
+   completion and frame preservation from independent host receipts),
 
-The [research plan](../mxc/RESEARCH.md) and [evaluation plan](../mxc/EVALUATION.md)
-define the current sequence. Broader browser-agent/MCP comparisons, injection and
-privacy cohorts, corpus generation, source analysis, paper expansion and verifier
-comparisons are archived under [`archive/`](../../archive/README.md) as backlog.
-`experiments/mxc/` is self-contained; no new delivery dates are assigned here.
+and use those generated layers to govern and evaluate **both execution modes** on the
+same task:
+- **Mode A (`--mode verb`):** unmodified contributed WebVerb code running inside the
+  MXC container through the Layer 2 broker.
+- **Mode B (intended browser arm):** the model observes the page and selects each UI
+  action through the same guard and gate. The verb arm may be harness-driven.
+  Current `--mode agent` chooses site-specific helpers instead; see the
+  [arm definitions and evidence](../../experiments/README.md#who-chooses-the-action).
 
-The [November 24 pilot](../../experiments/mxc/RESULTS.md) now provides bounded native
-Seatbelt runtime evidence: allowed execution, denied resource probes, a scoped
-browser controller, and the unchanged existing search verb. The host saves its
-returned fields to a synthetic private draft. The final three modes and 24 tests
-pass; hostile deferred-process closure and arbitrary website semantics remain open.
-Existing trace checking is detection; policy proofs, backend enforcement tests, semantic controls,
-completion and evidence limits must remain distinct. Source/evidence paths stay
-intact. Issue labels record priorities; private Project fields could not be updated
-with the current credentials and may still reflect old dates/statuses.
+### Why we generate Layer 1 and Layer 2 instead of hand-coding per task
+
+- **Layer 1 generation:** Instead of hand-writing duplicate `request_for` and
+  `resource_contract_for` functions per experiment, the generator deterministically
+  synthesizes the task's `policy.json` profile from the task specification's resource
+  bounds and runs pre-launch validation (`MxcPolicy.dfy`).
+- **Separate container calibration from task execution:** Testing whether the MXC
+  Seatbelt binary enforces OS primitives (`deniedPaths`, symlinks, raw sockets, child
+  processes) is a one-time platform calibration check (`--mode smoke`). Task runs
+  (`--mode verb` and `--mode agent`) do not re-run kernel escape test suites inside the
+  task worker; they execute the task under the generated Layer 1 profile and verify
+  semantics through Layer 2.
+- **Layer 2 generation:** Instead of maintaining disconnected handwritten Python files
+  for pre-effect gates (`authorization.py` / `overleaf_gate.py`) and post-run trace
+  checkers (`contract.py` / `independent_readback`), the generator produces and compiles
+  a Dafny semantic contract (`TaskSemantics.dfy` → Python) that exports both
+  `AuthorizeAction` and `EvaluateTrace` from one formal specification.
+
+### Two evaluation targets
+
+1. **Offline Synthetic Baseline (GitHub Search → Notes Draft `D-001`):**
+   - The [November 24 pilot](../../archive/mxc_synthetic_pilot/RESULTS.md) provides bounded native
+     Seatbelt runtime evidence (`smoke`, `gate`, `verb` modes and 30 unit tests).
+   - Next step: wire the unified generator, compiled Dafny Layer 2 (`AuthorizeAction` +
+     `EvaluateTrace`), and `--mode agent` into the self-contained pipeline.
+2. **Live Real-Website Target (Overleaf Test Account — `www.overleaf.com`):**
+   - Uses unmodified pinned `overleaf_com` verbs (`upload_file`,
+     `read_project_source_file`, `delete_entity`) and browser-agent execution against an
+     isolated user-provided test account: upload and read back on `MXC-Target`, while
+     `delete_entity`, confused-deputy uploads, and `MXC-Protected` are blocked.
+   - The signed-in profile (now `.local/overleaf-profile/`) stays on the host and is denied to the
+     container in Layer 1. The live verb run passed; the live helper-based agent run
+     did not upload the file. Neither result demonstrates model-selected UI clicks.
 
 <details>
 <summary>Earlier research direction and evidence — priorities superseded</summary>

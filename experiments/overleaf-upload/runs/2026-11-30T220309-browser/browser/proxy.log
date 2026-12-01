@@ -1,0 +1,8 @@
+CONNECT cdp-relay.invalid:1 HTTP/1.1
+cdp request: GET /json/version/ HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+cdp client detached
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+cdp client detached

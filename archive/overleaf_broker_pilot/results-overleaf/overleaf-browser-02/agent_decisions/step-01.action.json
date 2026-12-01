@@ -1,0 +1,9 @@
+{
+  "arguments": {
+    "url": "https://www.overleaf.com/project"
+  },
+  "call_id": "codex-step-01",
+  "driver": "live-codex",
+  "model": "gpt-6-sol",
+  "name": "goto"
+}

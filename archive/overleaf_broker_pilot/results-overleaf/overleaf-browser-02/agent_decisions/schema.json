@@ -1,0 +1,25 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "arguments_json": {
+      "type": "string"
+    },
+    "name": {
+      "enum": [
+        "goto",
+        "click",
+        "set_input_files",
+        "wait_for",
+        "count",
+        "evaluate",
+        "finish"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "arguments_json"
+  ],
+  "type": "object"
+}
