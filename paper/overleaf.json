@@ -2,15 +2,14 @@
   "project_name": "CS 477 \u2014 Security Contracts Across Agent Interfaces",
   "project_url": "https://www.overleaf.com/project/6ad8d8cd726a39d4c0204f8a",
   "status": "sources-pushed; Overleaf compile unverified",
-  "local_source": "paper/main.tex",
-  "upload_bundle": "paper/build/overleaf-import.zip",
-  "last_verified_sync": "2026-10-25T21:53:46.390704+00:00",
+  "local_source": "paper/draft/main.tex",
+  "upload_bundle": null,
+  "last_verified_sync": "2026-12-01T21:16:51.237728+00:00",
   "source_sha256": {
-    "main.tex": "8980cb42895b0bb333bbe7a5ac551e76029a4ff421a699549e2a9661a342d642",
-    "references.bib": "e59b5d01c8db22e4cce143a4a402d8b70549f37273f1e0b1d4917011c359f46d",
-    "generated/results.tex": "56e837f4991f74c49e132a238378021671d58b376e183012c823892969c19017",
-    "generated/evidence.json": "1c57a75e8e8efb1d161648b23a2fa31030bd6ca7d13a9fbccf22f7f70e591dff"
+    "main.tex": "fb70e23e203c8e989898e22be06c7ff8754a8d4e165e5eb498ac7b9c1c088079",
+    "references.bib": "41867e9e7eea94e3c53b6bf83485a45f7777e2a00353368d58088316c7a13508",
+    "figures/pipeline.tex": "4dc170ff539ea7df210f68e1bfc2785087c5e2cf7e054f18ee542ccade0885ac"
   },
-  "verification": "Task-level authority, typed WebVerb vocabulary, translation boundaries and source-inspected candidates added. Existing local draft updates included. Abstract unchanged from pre-edit local draft. Deterministic evidence replays and local Tectonic build passed; all four remote source files byte-verified after fetch. Overleaf compilation unverified.",
-  "remote_commit": "1090eb1fcb7e41243eaa624fff9a2b125830ee08"
+  "verification": "paper/draft pushed as a fast-forward; remote files byte-verified after fetch. Local Tectonic build passed (6 pages); Overleaf compile unverified. Layer 2 PoC results filled in; no TODO placeholders remain.",
+  "remote_commit": "3c7cb3d8c5b6d868ed9c76cf65d7ab9e4eac64df"
 }

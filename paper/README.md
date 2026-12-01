@@ -1,5 +1,7 @@
 # Living research paper
 
+**Current draft:** [`draft/`](draft/) (`draft/main.tex`, WebVerb vs. browser-use paper; the files below are the older paper).
+
 > **Current priority — November 23, 2026:** [MXC containment and semantic restrictions](mxc/RESEARCH.md).
 > Paper expansion and the earlier milestones below are backlog. This paper and
 > its rendered artifacts retain the earlier study scope; no new MXC results or
@@ -45,6 +47,16 @@ checker reuse provide infrastructure and narrow feasibility evidence; they do no
 yet establish task-contract transfer across varied agent execution paths.
 
 [LaTeX source](main.tex) · [Sync record](overleaf.json). Earlier rendered proposal artifacts retain their historical scope.
+
+> **Sync state — November 27, 2026:** the Overleaf project still matches
+> `remote_commit` in `overleaf.json`; `main.tex`, `references.bib` and
+> `generated/results.tex` are byte-identical locally. Only
+> `generated/evidence.json` differs: the `archive/` path prefix from the repository
+> reorganization, plus two refreshed replay receipts. Archiving more code into
+> `browser_contracts/` had staled the approval-effects receipts, which hash the
+> whole package; rerunning both deterministic replays reproduced the retained
+> reports exactly and rewrote the receipts. `python3 paper/build.py` passes again.
+> The paper contains no MXC or Overleaf-target results.
 
 ## Current authoring and evaluation direction
 

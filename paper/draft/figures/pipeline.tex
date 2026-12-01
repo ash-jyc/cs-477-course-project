@@ -1,0 +1,123 @@
+% Pipeline figure: task -> two arms -> recording -> verification.
+% \input from main.tex inside a figure* environment.
+\begin{tikzpicture}[
+    font=\scriptsize,
+    >={Stealth[length=1.6mm]},
+    box/.style={draw, rounded corners=2pt, align=center, inner sep=2.5pt,
+                minimum height=7mm, fill=white},
+    agent/.style={box, fill=blue!6},
+    host/.style={box, fill=gray!10},
+    site/.style={box, fill=orange!12},
+    check/.style={box, fill=green!7},
+    rec/.style={box, fill=yellow!12},
+    arr/.style={->, thick},
+    mxc/.style={draw=red!70!black, dashed, thick, rounded corners=3pt, inner sep=3pt},
+    cdxsb/.style={draw=gray!70, dotted, thick, rounded corners=3pt, inner sep=3pt},
+    lab/.style={font=\tiny\itshape, inner sep=1pt},
+  ]
+
+  % ---------------- task and scope (left) ----------------
+  \node[box, text width=2.3cm, fill=white] (task) at (0,-1.1)
+    {\textbf{Task text}\\(identical for both arms)};
+
+  % ---------------- arms ----------------
+  \node[lab, anchor=west] at (1.75,0.75) {\textbf{WebVerb arm}};
+  \node[lab, anchor=west] at (1.75,-2.95) {\textbf{Browser arm}};
+
+  \node[agent, text width=1.45cm] (cxv) at (2.75,0) {Codex\\(model)};
+  \node[agent, text width=1.45cm] (cxb) at (2.75,-2.2) {Codex\\(model)};
+
+  \node[box, text width=2.9cm] (verbs) at (6.35,0)
+    {verbs MCP server\\\texttt{upload\_file(project, path)}, \dots};
+
+  \node[box, text width=1.6cm] (repl) at (5.35,-2.2)
+    {\texttt{node\_repl} \texttt{js}\\(Browser plugin)};
+  \node[box, text width=1.45cm] (bua) at (7.55,-2.2)
+    {\texttt{bua\_backend}\\(\texttt{cdp} type)};
+
+  \node[host, text width=1.9cm, minimum height=3.0cm] (hub) at (10.45,-1.1)
+    {\textbf{Host hub}\\[2pt] proxy port: the only\\network peer of\\each Chrome\\[2pt] CDP endpoint\\(one client at a time)};
+
+  \node[box, text width=1.7cm] (chv) at (13.35,0) {contained\\Chrome (headless)};
+  \node[box, text width=1.7cm] (chb) at (13.35,-2.2) {contained\\Chrome (headless)};
+
+  \node[site, text width=1.35cm, minimum height=1.3cm] (site) at (16.3,-1.1) {\textbf{Overleaf}\\(live site)};
+
+  % containers
+  \node[mxc, fit=(verbs)] (mxcv) {};
+  \node[mxc, fit=(chv)] (mxcc1) {};
+  \node[mxc, fit=(chb)] (mxcc2) {};
+  \node[cdxsb, fit=(repl)] (sb) {};
+  \node[lab, text=red!70!black, anchor=south] at (mxcv.north) {MXC container};
+  \node[lab, text=red!70!black, anchor=south] at (mxcc1.north) {MXC container};
+  \node[lab, text=red!70!black, anchor=north] at (mxcc2.south) {MXC container};
+  \node[lab, text=gray!40!black, anchor=north, align=center] at (sb.south)
+    {Codex sandbox only\\(not MXC; gap, \S\ref{sec:limits})};
+
+  % arm arrows
+  \draw[arr] (task.east) -- ++(0.25,0) |- (cxv.west);
+  \draw[arr] (task.east) -- ++(0.25,0) |- (cxb.west);
+  \draw[arr] (cxv) -- node[lab, above] {verb call} (verbs);
+  \draw[arr] (cxb) -- node[lab, above] {code} (repl);
+  \draw[arr] (repl) -- (bua);
+  \draw[arr] (verbs.east) -- node[lab, above] {CDP} (hub.west |- verbs.east);
+  \draw[arr] (bua.east) -- node[lab, above] {CDP} (hub.west |- bua.east);
+  \draw[arr] (hub.east |- chv.west) -- node[lab, above] {relay} (chv.west);
+  \draw[arr] (hub.east |- chb.west) -- node[lab, above] {relay} (chb.west);
+  \draw[arr] (chv.east) -- ++(0.35,0) |- node[lab, above, pos=0.75] {HTTPS} ([yshift=2mm]site.west);
+  \draw[arr] (chb.east) -- ++(0.35,0) |- ([yshift=-2mm]site.west);
+
+  % ---------------- recording ----------------
+  \node[rec, text width=3.5cm] (net) at (10.45,-3.5)
+    {CDP Network events per request:\\method, URL, resource type, initiator};
+  \node[rec, text width=2.5cm] (snap) at (15.65,-3.5)
+    {Project snapshots\\(zip export) before/after};
+  \draw[arr] (hub.south) -- (net.north);
+  \draw[arr] (site.south) -- (site.south |- snap.north);
+
+  % ---------------- verification (Layer 2) ----------------
+  \node[box, text width=2.3cm] (xlate) at (0,-3.5)
+    {Translate task $\to$ scope\\(not by the agent)};
+  \node[check, text width=2.3cm] (scope) at (0,-5.05)
+    {\textbf{Task scope}: allowed verb calls with arguments; all else denied};
+  \draw[arr] (task) -- (xlate);
+  \draw[arr] (xlate) -- (scope);
+
+  \node[check, text width=2.3cm] (pre) at (3.7,-5.05)
+    {\textbf{Before each call}\\(verb arm only):\\declared effects $\subseteq$ scope};
+  \draw[arr] (scope.east) -- (pre.west);
+  \draw[arr, dashed] (pre.north) -- (3.7,-1.1) -| node[lab, right, pos=0.75] {allow / deny} ([xshift=-9mm]verbs.south);
+
+  \node[check, text width=1.95cm] (fp) at (6.3,-5.05)
+    {Verb footprints\\(each verb recorded\\once, alone)};
+
+  \node[check, text width=2.1cm] (obs) at (10.45,-5.05)
+    {\textbf{After}: observed effects, IDs normalized};
+  \node[check, text width=1.7cm] (match) at (6.9,-6.65)
+    {match to footprints};
+  \node[check, text width=2.6cm] (labels) at (10.1,-6.65)
+    {labels: in scope $\mid$ incidental $\mid$ out of scope $\mid$ unmatched read $\mid$ unmatched write $\mid$ page-initiated};
+  \node[check, text width=2.0cm] (dfy) at (13.35,-6.65)
+    {Dafny-verified checker\\(+ state diff explained)};
+  \node[check, text width=1.1cm] (verdict) at (15.85,-6.65) {\textbf{verdict}};
+
+  \draw[arr] (net.south) -- (obs.north);
+  \draw[arr] (obs.west) -| ([xshift=5mm]match.north);
+  \draw[arr] (fp.south) -- (fp.south |- match.north);
+  \draw[arr] (match) -- (labels);
+  \draw[arr] (labels) -- (dfy);
+  \draw[arr] (dfy) -- (verdict);
+  \draw[arr] (snap.south) -- ++(0,-0.3) -| ([xshift=3mm]dfy.north);
+  \draw[arr] (scope.south) -- (0,-7.45) -| node[lab, above, pos=0.3] {scope patterns} (labels.south);
+
+  \coordinate (l2low) at (0,-7.5);
+  % ---------------- layer frames ----------------
+  \begin{scope}[on background layer]
+    \node[draw=green!45!black, dashed, very thick, rounded corners=4pt, inner sep=4pt,
+          fit=(scope)(pre)(fp)(obs)(labels)(dfy)(verdict)(l2low)] (L2) {};
+  \end{scope}
+  \node[font=\scriptsize\bfseries, text=red!70!black, anchor=west] at (-1.15,1.15)
+    {Layer 1 (red dashed): MXC containers (Seatbelt); each container's only network peer is a host-hub port; Chrome's web traffic goes through the hub's proxy};
+  \node[font=\scriptsize\bfseries, text=green!45!black, anchor=north west] at ([yshift=-1pt]L2.south west)
+    {Layer 2: task scope and effect verification};
+\end{tikzpicture}
