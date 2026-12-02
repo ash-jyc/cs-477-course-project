@@ -134,3 +134,16 @@ Not covered: `rename_entity` and `trash_project` (no recorded footprint), and ef
 ```
 .venv/bin/python -m src.layer2.taskproof experiments/overleaf-upload
 ```
+
+### Proposed scope (decision model)
+
+`src/layer2/propose.py` asks TypeSafe Jev (`jev-1.14.0`) typed questions about the task text and the
+verb catalog: which verbs are needed, which the text forbids, and which entity named in the task fills
+each argument. The answers become [`scope.proposed.json`](scope.proposed.json); every question, answer
+and probability, the comparison with the hand-written `scope.json`, and the result of running the
+generated task proof on the proposal are in [`scope.proposal.json`](scope.proposal.json). The model only
+proposes: low-confidence decisions are listed for review, and the proof must verify.
+
+```
+TYPESAFE_API_KEY=... .venv/bin/python -m src.layer2.propose experiments/overleaf-upload
+```
