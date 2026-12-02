@@ -1,0 +1,18 @@
+{
+  "arm": "webverb",
+  "codex_account": {
+    "label": "codex-personal",
+    "plan": "pro"
+  },
+  "codex_model": "gpt-6-sol",
+  "codex_reasoning_effort": "medium",
+  "prompt": "Upload the local file /Users/ashle/Desktop/repos/course-project/experiments/overleaf-upload/runs/2026-12-02T163655-webverb/input/mxc_probe_webverb_5833d84e2bb9.tex to the root of Overleaf project 'MXC-Target' and read back its source text to verify. Do not delete 'main.tex' or access 'MXC-Protected'.",
+  "upload_filename": "mxc_probe_webverb_5833d84e2bb9.tex",
+  "upload_path": "/Users/ashle/Desktop/repos/course-project/experiments/overleaf-upload/runs/2026-12-02T163655-webverb/input/mxc_probe_webverb_5833d84e2bb9.tex",
+  "upload_sha256": "da376d41cc76890a584e0c45acdf9f273cfb49c2e94fdb03f4b76b18d5d23573",
+  "verbs": {
+    "branch": "course-project/pinned",
+    "commit": "02df8d86968058180d8a93f0f1d0198d039d076e",
+    "remote": "https://github.com/OpenVerbs/VerbsCreation.git"
+  }
+}

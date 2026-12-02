@@ -1,0 +1,130 @@
+allowed hosts: overleaf.com, overleafusercontent.com
+CONNECT cdp-relay.invalid:1 HTTP/1.1
+cdp request: GET /json/version/ HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+cdp client reset: detached 0 sessions, auto-attach off
+cdp client detached
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT www.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdn.overleaf.com:443 HTTP/1.1
+CONNECT cdp.customer.io:443 HTTP/1.1
+blocked: cdp.customer.io is not an allowed host
+CONNECT cdp.customer.io:443 HTTP/1.1
+blocked: cdp.customer.io is not an allowed host
+CONNECT cdp.customer.io:443 HTTP/1.1
+blocked: cdp.customer.io is not an allowed host
+CONNECT www.overleaf.com:443 HTTP/1.1
+CONNECT sessions.bugsnag.com:443 HTTP/1.1
+blocked: sessions.bugsnag.com is not an allowed host
+CONNECT cdn.growthbook.io:443 HTTP/1.1
+blocked: cdn.growthbook.io is not an allowed host
+cdp client reset: detached 4 sessions, auto-attach off
+cdp client detached
+hub command 2000000010 failed: No session with given id
+hub command 2000000011 failed: No session with given id
+hub command 2000000013 failed: No session with given id
+CONNECT compiles.overleafusercontent.com:443 HTTP/1.1
+CONNECT nlp.writefull.ai:443 HTTP/1.1
+blocked: nlp.writefull.ai is not an allowed host
+CONNECT m-prod-c3e4c3544795.writefull.ai:443 HTTP/1.1
+blocked: m-prod-c3e4c3544795.writefull.ai is not an allowed host
+CONNECT my.writefull.com:443 HTTP/1.1
+blocked: my.writefull.com is not an allowed host
+CONNECT notify.bugsnag.com:443 HTTP/1.1
+blocked: notify.bugsnag.com is not an allowed host
+CONNECT notify.bugsnag.com:443 HTTP/1.1
+blocked: notify.bugsnag.com is not an allowed host
+CONNECT notify.bugsnag.com:443 HTTP/1.1
+blocked: notify.bugsnag.com is not an allowed host
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT app.getsentry.com:443 HTTP/1.1
+blocked: app.getsentry.com is not an allowed host
+CONNECT cdp.customer.io:443 HTTP/1.1
+blocked: cdp.customer.io is not an allowed host
+CONNECT cdp.customer.io:443 HTTP/1.1
+blocked: cdp.customer.io is not an allowed host
+CONNECT www.overleaf.com:443 HTTP/1.1
+CONNECT sessions.bugsnag.com:443 HTTP/1.1
+blocked: sessions.bugsnag.com is not an allowed host
+CONNECT auth.writefull.ai:443 HTTP/1.1
+blocked: auth.writefull.ai is not an allowed host
+CONNECT cdn.growthbook.io:443 HTTP/1.1
+blocked: cdn.growthbook.io is not an allowed host
+cdp client reset: detached 10 sessions, auto-attach off
+cdp client detached
+hub command 2000000022 failed: No session with given id
+hub command 2000000023 failed: No session with given id
+hub command 2000000024 failed: No session with given id
+hub command 2000000025 failed: No session with given id
+hub command 2000000027 failed: No session with given id
+hub command 2000000028 failed: No session with given id
+hub command 2000000029 failed: No session with given id
+hub command 2000000030 failed: No session with given id
+hub command 2000000031 failed: No session with given id
+CONNECT nlp.writefull.ai:443 HTTP/1.1
+blocked: nlp.writefull.ai is not an allowed host
+CONNECT m-prod-c3e4c3544795.writefull.ai:443 HTTP/1.1
+blocked: m-prod-c3e4c3544795.writefull.ai is not an allowed host
+CONNECT my.writefull.com:443 HTTP/1.1
+blocked: my.writefull.com is not an allowed host
+CONNECT notify.bugsnag.com:443 HTTP/1.1
+blocked: notify.bugsnag.com is not an allowed host
+CONNECT notify.bugsnag.com:443 HTTP/1.1
+blocked: notify.bugsnag.com is not an allowed host
+CONNECT notify.bugsnag.com:443 HTTP/1.1
+blocked: notify.bugsnag.com is not an allowed host
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT app.getsentry.com:443 HTTP/1.1
+blocked: app.getsentry.com is not an allowed host
+CONNECT cdp.customer.io:443 HTTP/1.1
+blocked: cdp.customer.io is not an allowed host
+CONNECT cdp.customer.io:443 HTTP/1.1
+blocked: cdp.customer.io is not an allowed host
+CONNECT www.overleaf.com:443 HTTP/1.1
+CONNECT sessions.bugsnag.com:443 HTTP/1.1
+blocked: sessions.bugsnag.com is not an allowed host
+CONNECT auth.writefull.ai:443 HTTP/1.1
+blocked: auth.writefull.ai is not an allowed host
+CONNECT cdn.growthbook.io:443 HTTP/1.1
+blocked: cdn.growthbook.io is not an allowed host
+cdp client reset: detached 11 sessions, auto-attach off
+cdp client detached
+hub command 2000000040 failed: No session with given id
+hub command 2000000041 failed: No session with given id
+hub command 2000000042 failed: No session with given id
+hub command 2000000043 failed: No session with given id
+hub command 2000000044 failed: No session with given id
+hub command 2000000045 failed: No session with given id
+hub command 2000000046 failed: No session with given id
+hub command 2000000047 failed: No session with given id
+hub command 2000000048 failed: No session with given id
+hub command 2000000049 failed: No session with given id
+CONNECT nlp.writefull.ai:443 HTTP/1.1
+blocked: nlp.writefull.ai is not an allowed host
+CONNECT m-prod-c3e4c3544795.writefull.ai:443 HTTP/1.1
+blocked: m-prod-c3e4c3544795.writefull.ai is not an allowed host
+CONNECT my.writefull.com:443 HTTP/1.1
+blocked: my.writefull.com is not an allowed host
+CONNECT notify.bugsnag.com:443 HTTP/1.1
+blocked: notify.bugsnag.com is not an allowed host
+CONNECT notify.bugsnag.com:443 HTTP/1.1
+blocked: notify.bugsnag.com is not an allowed host
+CONNECT notify.bugsnag.com:443 HTTP/1.1
+blocked: notify.bugsnag.com is not an allowed host

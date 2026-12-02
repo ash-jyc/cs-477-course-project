@@ -1,0 +1,12 @@
+{
+  "dafny_version": "4.11.0",
+  "inputs": {
+    "footprints/patterns.json": "36c3719aa89660681406f502cd53cf62e30d8bdeffcb3266d887be8b9e944273",
+    "scope.json": "d79f98e2e9ca37cc189e8ec9ac396e05ae6b635534cf0e71f7fe92f734105370",
+    "task.json": "f74b1d88d509d5cf9d22ba6579cdc2d19c1569131912495f0e3d9f8e159e5897"
+  },
+  "sha256": "ddbd8705e6f6ada53b6de519e1c60fa85364ae0b1b283749ee580239d772685d",
+  "status": "verified (cached)",
+  "task_file": "experiments/overleaf-upload/OverleafUploadTask.dfy",
+  "unjudged_calls": []
+}
