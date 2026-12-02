@@ -217,6 +217,25 @@ module TaskProps {
     assert ([p] + rest)[i + 1] == rest[i];
   }
 
+  lemma IncidentalHead(e: Effect, p: Pattern, rest: seq<Pattern>, s: Scope)
+    requires p.incidental && Match(p, e).Some? && Sanctioned(Match(p, e).value, s.context)
+    ensures IsIncidental(e, [p] + rest, s)
+  { assert ([p] + rest)[0] == p; }
+
+  lemma IncidentalCons(e: Effect, p: Pattern, rest: seq<Pattern>, s: Scope)
+    requires IsIncidental(e, rest, s)
+    ensures IsIncidental(e, [p] + rest, s)
+  {
+    var i :| 0 <= i < |rest| && rest[i].incidental && Match(rest[i], e).Some? && Sanctioned(Match(rest[i], e).value, s.context);
+    assert ([p] + rest)[i + 1] == rest[i];
+  }
+
+  // An incidental effect is labeled InScope or Incidental: it never fails a run.
+  lemma IncidentalAcceptable(e: Effect, pats: seq<Pattern>, s: Scope)
+    requires IsIncidental(e, pats, s)
+    ensures LabelOf(e, pats, s) in {InScope, Incidental}
+  {}
+
   // ---- run-level consequences -----------------------------------------------------------------
 
   // A run that passes contains no agent-attributed effect that is neither InScope nor Incidental.

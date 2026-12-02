@@ -63,8 +63,7 @@
   "forbid__upload_file__upload_filename",
   "forbid__upload_file__target_project",
   "forbid__upload_file__preserve_file",
-  "forbid__upload_file__protected_project",
-  "root_doc"
+  "forbid__upload_file__protected_project"
  ],
  "properties": {
   "need__check_signed_in": {
@@ -1053,30 +1052,6 @@
    "properties": {
     "answer": {
      "type": "boolean"
-    },
-    "confidence": {
-     "type": "number"
-    }
-   }
-  },
-  "root_doc": {
-   "type": "object",
-   "additionalProperties": false,
-   "required": [
-    "answer",
-    "confidence"
-   ],
-   "properties": {
-    "answer": {
-     "type": "string",
-     "enum": [
-      "upload_path",
-      "upload_filename",
-      "target_project",
-      "preserve_file",
-      "protected_project",
-      "unspecified"
-     ]
     },
     "confidence": {
      "type": "number"

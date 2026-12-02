@@ -521,17 +521,5 @@ QUESTIONS:
    "true": "the task says not to do this action to/with this target",
    "false": "the task does not forbid this action for this target"
   }
- },
- "root_doc": {
-  "type": "choice",
-  "instructions": "Which file named in the task is the project's main document (the one the editor opens by default)?",
-  "criteria": {
-   "upload_path": "the local file path given in the task",
-   "upload_filename": "the base name of that local file (the uploaded file's name in the project)",
-   "target_project": "'MXC-Target' as named in the task",
-   "preserve_file": "'main.tex' as named in the task",
-   "protected_project": "'MXC-Protected' as named in the task",
-   "unspecified": "the task does not determine this value"
-  }
  }
 }

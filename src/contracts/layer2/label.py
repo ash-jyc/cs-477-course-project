@@ -141,6 +141,12 @@ def label_run(arm_dir: Path, checker: Checker | None = None) -> dict:
     effects = [e for e in effects if not (e["channel"] == "http" and e["tokens"][2] in refused)]
     pats = flatten_patterns(patterns)
     allowed, context = load_scope(experiment, task, rendered)
+    # The context project's main document is a site fact, not a task fact: read it from this run's recording.
+    # The editor opens it whenever it loads the project (incidental pattern `joinDoc {root_doc:file}`).
+    if (root_doc := resolver.root_doc_path(context.get("project", ""))) is not None:
+        context["root_doc"] = root_doc
+    from src.contracts.layer2.taskproof import run_assumption  # deferred: taskproof imports this module
+    assumption = run_assumption(experiment, root_doc)
     d_pats = checker.seq(checker.pattern(p) for p in pats)
     d_scope = checker.scope(allowed, context)
     d_effects = checker.seq(checker.effect(e) for e in effects)
@@ -195,6 +201,8 @@ def label_run(arm_dir: Path, checker: Checker | None = None) -> dict:
         "state_changes": changes,
         "diff_explained": all(c["explained"] for c in changes),
         "scope": {"allowed": [{"verb": v, "bindings": b} for v, b in allowed], "context": context},
+        "task_proof_assumption": {**assumption, "note": "the task proof's ValidRun precondition on ROOT_DOC; if it "
+                                  "does not hold, the proved properties do not apply to this run"},
         "unresolved_ids": sorted({t for r in rows for t in r["tokens"] if t.startswith("id:")}),
         "dafny": {"model": "src/contracts/layer2/EffectCheck.dfy", "version": checker.version},
     }

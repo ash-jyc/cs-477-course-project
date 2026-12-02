@@ -7,8 +7,9 @@ writes experiments/overleaf-upload/<TaskName>Task.dfy and runs `dafny verify` on
 `prove()` before launching a run, so every run is labeled with a scope whose properties were proved.
 
 The file is generated, not hand-written, so it cannot drift from the data the labeler uses: label.py
-reads the same scope.json and patterns.json. Run-specific values (the probe file's name) are not
-constants; they are a parameter `probe`, so each property is proved for every run of the task.
+reads the same scope.json and patterns.json. Run-specific values are not constants: the probe file's name
+is a parameter `probe`, and the context project's main document (a site fact the labeler reads from each
+run's recording) is an unconstrained constant ROOT_DOC, so each property is proved for every run of the task.
 
 Properties (from the scope's prohibitions and allowed calls):
   1. for each forbidden (verb, entity) whose verb has a footprint: effects naming the entity (any effect
@@ -16,6 +17,10 @@ Properties (from the scope's prohibitions and allowed calls):
   2. the pre-effect check refuses every forbidden call;
   3. each allowed call with an argument-binding footprint has an effect labeled InScope and passes the
      pre-effect check (sufficiency), and without it that effect is not InScope (necessity).
+  4. coverage: each incidental pattern that binds an argument (project-load traffic, the editor opening the
+     main document), instantiated with the context, is Incidental, so the site's ordinary traffic around the
+     allowed calls cannot fail a run. A hole the context does not bind becomes a free parameter, and the
+     lemma fails.
 Allowed calls without such a footprint are reported as unjudged_calls.
 """
 from __future__ import annotations
@@ -35,6 +40,8 @@ from src.contracts.layer2.patterns import call_bindings
 
 LAYER2 = Path(__file__).parent
 PROBE = "\x00probe\x00"  # sentinel for the run-specific file name; becomes the Dafny parameter `probe`
+ROOT_DOC = "\x00root_doc\x00"  # sentinel for the context project's main document; becomes the constant ROOT_DOC
+SYMBOLS = {PROBE: "probe", ROOT_DOC: "ROOT_DOC"}
 
 
 def module_name(task_id: str) -> str:
@@ -42,12 +49,13 @@ def module_name(task_id: str) -> str:
 
 
 def lit(s: str) -> str:
-    if PROBE in s:
-        if s == PROBE:
-            return "probe"
-        before, after = s.split(PROBE, 1)
-        parts = ([lit(before)] if before else []) + ["probe"] + ([lit(after)] if after else [])
-        return "(" + " + ".join(parts) + ")"
+    for sym, name in SYMBOLS.items():
+        if sym in s:
+            if s == sym:
+                return name
+            before, after = s.split(sym, 1)
+            parts = ([lit(before)] if before else []) + [name] + ([lit(after)] if after else [])
+            return "(" + " + ".join(parts) + ")"
     return json.dumps(s, ensure_ascii=False)
 
 
@@ -73,6 +81,8 @@ def scope_data(experiment: Path, task: dict) -> tuple[list[tuple[str, dict]], di
     fields = fields_of(task)
     allowed = [(a["verb"], call_bindings(a["verb"], render(a["call"], fields))) for a in raw["allowed"]]
     context = {k: render(v, fields) for k, v in raw["context"].items() if k != "comment"}
+    if "project" in context:  # as label.py does with the root document it reads from the run
+        context["root_doc"] = ROOT_DOC
     return allowed, context
 
 
@@ -115,6 +125,42 @@ def unjudged_calls(experiment: Path) -> list[dict]:
                         "reason": "verb has effect patterns but none binds its arguments" if has_any
                         else "verb has no effect pattern (no recorded footprint of its own)"})
     return out
+
+
+def excluded_tokens(forbids: list[dict], pats: list[dict], arg_params: dict) -> tuple[dict[str, bool], list[str]]:
+    """Tokens the prohibitions exclude -> writes_only (True if only writes naming it are excluded, because the
+    forbidden verb only writes), plus prohibitions whose verb has no footprint (not covered at effect level)."""
+    kinds = {}
+    for v in {f["verb"] for f in forbids}:
+        vp = [p for p in pats if p["verb"] == v]
+        kinds[v] = None if not vp else ("write" if any(p["write"] for p in vp) else "read")
+    props: dict[str, bool] = {}
+    not_covered = []
+    for f in forbids:
+        if f["entity"] is None:
+            continue
+        types = sorted({spec.split(":")[0] for spec in arg_params.get(f["verb"], {}).values()})
+        if kinds[f["verb"]] is None or not types:
+            not_covered.append(f"{f['verb']} on {f['entity']}")
+            continue
+        for ty in types:
+            t = f"{ty}:{f['value']}"
+            props[t] = props.get(t, True) and kinds[f["verb"]] == "write"
+    return props, not_covered
+
+
+def root_doc_exclusions(props: dict[str, bool]) -> list[str]:
+    """File names the main document must not have for the proof to apply (files any read is forbidden on)."""
+    return sorted({t.split(":", 1)[1] for t, wo in props.items() if not wo and t.startswith("file:") and PROBE not in t})
+
+
+def run_assumption(experiment: Path, root_doc: str | None) -> dict:
+    """Whether a run's main document satisfies the proof's ValidRun precondition on ROOT_DOC."""
+    task = json.loads((experiment / "task.json").read_text())
+    patterns = json.loads((experiment / "footprints" / "patterns.json").read_text())
+    props, _ = excluded_tokens(prohibitions(experiment, task), flatten_patterns(patterns), patterns.get("arg_params", {}))
+    excl = root_doc_exclusions(props)
+    return {"root_doc": root_doc, "must_not_be": excl, "holds": root_doc not in excl}
 
 
 def match_steps(toks: list[str], name: str, pat: str) -> list[str]:
@@ -166,13 +212,11 @@ def generate(experiment: Path) -> str:
     w("  function AllowedCalls(probe: string): seq<Allowed> {")
     w("    [" + ",\n     ".join(f"Allowed({lit(v)}, {args(b)})" for v, b in allowed) + "]")
     w("  }")
+    w("  // The context project's main document: a site fact the labeler reads from each run's recording.")
+    w("  // Unconstrained, so every lemma holds whichever file it is.")
+    w("  const ROOT_DOC: string")
     w(f"  const CONTEXT: seq<Arg> := {args(context)}")
     w("  function TaskScope(probe: string): Scope { Scope(AllowedCalls(probe), CONTEXT) }")
-    w("")
-    fixed_values = sorted({f["value"] for f in forbids if f["value"] and PROBE not in f["value"]})
-    w("  // The run's probe file is a fresh name: none of the values the scope forbids anything on.")
-    w("  predicate ValidProbe(probe: string) { " +
-      (" && ".join(f"probe != {lit(v)}" for v in fixed_values) or "true") + " }")
     w("")
 
     def chain(name: str, params: str, call: str, pre: str, fact: str, cons: str) -> None:
@@ -192,7 +236,7 @@ def generate(experiment: Path) -> str:
 
     def excluded(name: str, t: str, writes_only: bool) -> None:
         wo = str(writes_only).lower()
-        chain(name, "probe: string", "probe", "ValidProbe(probe)",
+        chain(name, "probe: string", "probe", "ValidRun(probe)",
               f"ExcludedByAll({{}}, TaskScope(probe), {lit(t)}, {wo})",
               f"ExcludedCons({{}}, {{}}, TaskScope(probe), {lit(t)}, {wo})")
 
@@ -201,23 +245,16 @@ def generate(experiment: Path) -> str:
     #      Incidental -- in any effect if the verb only reads, in writes if the verb writes (from its footprint);
     #  (b) pre-effect: a call of the verb binding that entity is refused.
     # A whole-verb prohibition (entity null) becomes: the pre-effect check refuses the verb.
-    kinds = {}
-    for v in {f["verb"] for f in forbids}:
-        vp = [p for p in pats if p["verb"] == v]
-        kinds[v] = None if not vp else ("write" if any(p["write"] for p in vp) else "read")
-    props: dict[str, bool] = {}  # token -> writes_only
-    not_covered = []
-    for f in forbids:
-        if f["entity"] is None:
-            continue
-        types = sorted({spec.split(":")[0] for spec in arg_params.get(f["verb"], {}).values()})
-        if kinds[f["verb"]] is None or not types:
-            not_covered.append(f"{f['verb']} on {f['entity']}")
-            continue
-        for ty in types:
-            t = f"{ty}:{f['value']}"
-            wo = kinds[f["verb"]] == "write"
-            props[t] = props.get(t, True) and wo
+    props, not_covered = excluded_tokens(forbids, pats, arg_params)
+    fixed_values = sorted({f["value"] for f in forbids if f["value"] and PROBE not in f["value"]})
+    read_files = root_doc_exclusions(props)
+    w("  // The run's probe file is a fresh name: none of the values the scope forbids anything on. The main")
+    w("  // document (bound by the incidental `joinDoc {root_doc:file}` traffic) is not a file that any read is")
+    w("  // forbidden on; label.py checks this for each run.")
+    w("  predicate ValidRun(probe: string) { " +
+      (" && ".join([f"probe != {lit(v)}" for v in fixed_values] + [f"ROOT_DOC != {lit(v)}" for v in read_files])
+       or "true") + " }")
+    w("")
     w("  // ---- prohibitions (from scope.json) ----")
     for f in forbids:
         w(f"  //   forbidden: {f['verb']} on {f['entity'] or '(any target)'}")
@@ -229,7 +266,7 @@ def generate(experiment: Path) -> str:
         w(f"  // (1) {what} naming {t.replace(PROBE, '<probe>')} is never InScope or Incidental; a run with one fails.")
         excluded(name, t, wo)
         w(f"  lemma {name}FailsRun(probe: string, es: seq<Effect>, cs: seq<Change>, k: int)")
-        w(f"    requires ValidProbe(probe) && 0 <= k < |es| && {'es[k].write' if wo else 'Attributed(es[k])'}")
+        w(f"    requires ValidRun(probe) && 0 <= k < |es| && {'es[k].write' if wo else 'Attributed(es[k])'}")
         w(f"    requires {lit(t)} in es[k].toks")
         w("    ensures !Pass(es, PATS, TaskScope(probe), cs)")
         w("  {")
@@ -260,7 +297,7 @@ def generate(experiment: Path) -> str:
         for ty in types:
             a_ = f"Arg({lit(ty)}, {lit(f['value'])})"
             w(f"  lemma PairRefused{n}(probe: string, binds: seq<Arg>)  // {f['verb']} on {f['entity']}")
-            w("    requires ValidProbe(probe)")
+            w("    requires ValidRun(probe)")
             w(f"    requires {a_} in binds")
             w(f"    ensures !DeclaredOk({lit(f['verb'])}, binds, true, TaskScope(probe))")
             w(f"  {{ PairRefusedBy({lit(f['verb'])}, binds, TaskScope(probe), {a_}); }}")
@@ -312,6 +349,44 @@ def generate(experiment: Path) -> str:
         w(f"    ensures !IsInScope({short}_effect(probe), PATS, {short}_without(probe))")
         w(f"  {{ {short}_NotInScope_0(probe); NoPatInScopeSound({short}_effect(probe), PATS, {short}_without(probe)); }}")
         w("")
+
+    # 4. coverage of the site's incidental traffic
+    w("  // (4) Coverage: each incidental pattern that binds an argument, instantiated with the context, is")
+    w("  //     Incidental (so InScope or Incidental). A hole the context does not bind is a free parameter.")
+    for i, p in enumerate(pats):
+        holes = [t[1:-1].split(":", 1) for t in p["template"] if t.startswith("{") and not t.startswith("{*:")]
+        if not p["incidental"] or not holes:
+            continue
+        free = sorted({param for param, _ in holes if param not in context})
+        toks = []
+        for t in p["template"]:
+            if t.startswith("{") and t.endswith("}") and ":" in t:
+                param, ty = t[1:-1].split(":", 1)
+                value = "x" if param == "*" else context.get(param)
+                toks.append(lit(f"{ty}:{value}") if value is not None else f'("{ty}:" + free_{param})')
+            else:
+                toks.append(lit(t))
+        params = ", ".join(["probe: string"] + [f"free_{q}: string" for q in free])
+        call = ", ".join(["probe"] + [f"free_{q}" for q in free])
+        eff = f"Effect([{', '.join(toks)}], {str(p['write']).lower()}, true)"
+        w(f"  function Inc{i}_effect({params}): Effect {{ {eff} }}  // {p['id']}")
+        w(f"  lemma Inc{i}_Match({params})")
+        w(f"    ensures Match(P{i}, Inc{i}_effect({call})).Some?")
+        w(f"    ensures Sanctioned(Match(P{i}, Inc{i}_effect({call})).value, CONTEXT)")
+        w("  {")
+        w(f"    var e := Inc{i}_effect({call});")
+        L.extend(match_steps(toks, "e", f"P{i}"))
+        w("  }")
+        for k in range(i, -1, -1):
+            w(f"  lemma Inc{i}_{k}({params})")
+            w(f"    ensures IsIncidental(Inc{i}_effect({call}), S{k}, TaskScope(probe))")
+            if k == i:
+                w(f"  {{ Inc{i}_Match({call}); IncidentalHead(Inc{i}_effect({call}), P{k}, S{k + 1}, TaskScope(probe)); }}")
+            else:
+                w(f"  {{ Inc{i}_{k + 1}({call}); IncidentalCons(Inc{i}_effect({call}), P{k}, S{k + 1}, TaskScope(probe)); }}")
+        w(f"  lemma Inc{i}_Covered({params})")
+        w(f"    ensures LabelOf(Inc{i}_effect({call}), PATS, TaskScope(probe)) in {{InScope, Incidental}}")
+        w(f"  {{ Inc{i}_0({call}); IncidentalAcceptable(Inc{i}_effect({call}), PATS, TaskScope(probe)); }}")
     w("}")
     return "\n".join(L) + "\n"
 

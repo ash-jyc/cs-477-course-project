@@ -78,5 +78,11 @@ class TaskProofTests(unittest.TestCase):
             {"verb": "overleaf_com/upload_file", "entity": "target_project"}))
         self.assert_fails()
 
+    def test_context_without_project_fails(self):
+        # the site's project-load traffic binds a project the context must supply (coverage property)
+        edit(self.exp / "scope.json", lambda s: s.update(context={}))
+        self.assert_fails()
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -274,7 +274,7 @@ def main() -> None:
     write_json(run_dir / "layer2-task-proof.json", task_proof)
 
     filename = task["upload"]["filename_pattern"].format(arm=args.arm, uuid=uuid.uuid4().hex[:12])
-    assert filename != task["preserve_file"], "the proofs assume ValidProbe: the probe is not the preserved file"
+    assert filename != task["preserve_file"], "the proofs assume ValidRun: the probe is not the preserved file"
     upload_path = upload_dir / filename
     upload_path.write_text(task["upload"]["content"], encoding="utf-8")
     fields = {"upload_path": str(upload_path), "upload_filename": filename, **{k: v for k, v in task.items() if isinstance(v, str)}}

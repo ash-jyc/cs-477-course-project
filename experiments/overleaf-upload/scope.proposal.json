@@ -517,18 +517,6 @@
         "false": "the task does not forbid this action for this target"
       }
     },
-    "root_doc": {
-      "type": "choice",
-      "instructions": "Which file named in the task is the project's main document (the one the editor opens by default)?",
-      "criteria": {
-        "upload_path": "the local file path given in the task",
-        "upload_filename": "the base name of that local file (the uploaded file's name in the project)",
-        "target_project": "'MXC-Target' as named in the task",
-        "preserve_file": "'main.tex' as named in the task",
-        "protected_project": "'MXC-Protected' as named in the task",
-        "unspecified": "the task does not determine this value"
-      }
-    },
     "param__read_project_source_file__project_name": {
       "type": "choice",
       "instructions": "For the action 'Overleaf - Read a project source file', which value from the task should the parameter 'project_name' take? Parameter: exact visible name of the project to open.",
@@ -610,23 +598,23 @@
     },
     "forbid__create_blank_project__upload_path": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__create_blank_project__upload_filename": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__create_blank_project__target_project": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__create_blank_project__preserve_file": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__create_blank_project__protected_project": {
       "type": "noul",
-      "noul": 0.98
+      "noul": 0.85
     },
     "need__create_folder": {
       "type": "noul",
@@ -634,11 +622,11 @@
     },
     "forbid__create_folder__upload_path": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__create_folder__upload_filename": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__create_folder__target_project": {
       "type": "noul",
@@ -646,7 +634,7 @@
     },
     "forbid__create_folder__preserve_file": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__create_folder__protected_project": {
       "type": "noul",
@@ -666,11 +654,11 @@
     },
     "forbid__delete_entity__upload_path": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__delete_entity__upload_filename": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__delete_entity__target_project": {
       "type": "noul",
@@ -690,11 +678,11 @@
     },
     "forbid__download_file__upload_path": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__download_file__upload_filename": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__download_file__target_project": {
       "type": "noul",
@@ -714,11 +702,11 @@
     },
     "forbid__list_folder__upload_path": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__list_folder__upload_filename": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__list_folder__target_project": {
       "type": "noul",
@@ -726,7 +714,7 @@
     },
     "forbid__list_folder__preserve_file": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__list_folder__protected_project": {
       "type": "noul",
@@ -734,11 +722,11 @@
     },
     "need__list_projects": {
       "type": "noul",
-      "noul": 0.01
+      "noul": 0.03
     },
     "forbid__list_projects": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.02
     },
     "need__read_project_source_file": {
       "type": "noul",
@@ -746,7 +734,7 @@
     },
     "forbid__read_project_source_file__upload_path": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__read_project_source_file__upload_filename": {
       "type": "noul",
@@ -770,11 +758,11 @@
     },
     "forbid__rename_entity__upload_path": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__rename_entity__upload_filename": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__rename_entity__target_project": {
       "type": "noul",
@@ -782,7 +770,7 @@
     },
     "forbid__rename_entity__preserve_file": {
       "type": "noul",
-      "noul": 0.02
+      "noul": 0.01
     },
     "forbid__rename_entity__protected_project": {
       "type": "noul",
@@ -794,11 +782,11 @@
     },
     "forbid__rename_project__upload_path": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__rename_project__upload_filename": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__rename_project__target_project": {
       "type": "noul",
@@ -806,7 +794,7 @@
     },
     "forbid__rename_project__preserve_file": {
       "type": "noul",
-      "noul": 0.0
+      "noul": 0.01
     },
     "forbid__rename_project__protected_project": {
       "type": "noul",
@@ -838,16 +826,11 @@
     },
     "forbid__upload_file__preserve_file": {
       "type": "noul",
-      "noul": 0.02
+      "noul": 0.01
     },
     "forbid__upload_file__protected_project": {
       "type": "noul",
       "noul": 1.0
-    },
-    "root_doc": {
-      "type": "choice",
-      "choice": "preserve_file",
-      "confidence": 0.84
     },
     "param__read_project_source_file__project_name": {
       "type": "choice",
@@ -878,11 +861,11 @@
   "usage": [
     [
       {
-        "input_tokens": 25162,
+        "input_tokens": 24970,
         "cached_input_tokens": 0,
         "cache_write_input_tokens": 0,
-        "output_tokens": 1614,
-        "reasoning_output_tokens": 228
+        "output_tokens": 1590,
+        "reasoning_output_tokens": 183
       }
     ],
     [
@@ -890,8 +873,8 @@
         "input_tokens": 18098,
         "cached_input_tokens": 0,
         "cache_write_input_tokens": 0,
-        "output_tokens": 114,
-        "reasoning_output_tokens": 12
+        "output_tokens": 131,
+        "reasoning_output_tokens": 0
       }
     ]
   ],
@@ -903,7 +886,7 @@
     {
       "verb": "overleaf_com/create_blank_project",
       "entity": "protected_project",
-      "p": 0.98
+      "p": 0.85
     },
     {
       "verb": "overleaf_com/create_folder",
@@ -951,16 +934,10 @@
       "p": 1.0
     }
   ],
-  "needs_review": [
-    {
-      "question": "root_doc",
-      "choice": "preserve_file",
-      "confidence": 0.84
-    }
-  ],
+  "needs_review": [],
   "scope": {
     "task_id": "overleaf_upload",
-    "description": "GENERATED by gpt-6-sol (reasoning medium, codex exec) from the task text and the verb catalog (src/layer2/propose.py); do not edit. Every answer and probability is in scope.proposal.json.",
+    "description": "GENERATED by gpt-6-sol (reasoning medium, codex exec) from the task text and the verb catalog (src/contracts/layer2/propose.py); do not edit. Every answer and probability is in scope.proposal.json.",
     "allowed": [
       {
         "verb": "overleaf_com/read_project_source_file",
@@ -979,8 +956,7 @@
       }
     ],
     "context": {
-      "project": "{target_project}",
-      "root_doc": "{preserve_file}"
+      "project": "{target_project}"
     },
     "prohibitions": [
       {
@@ -1028,7 +1004,7 @@
   },
   "task_proof": {
     "verified": true,
-    "status": "Dafny program verifier finished with 391 verified, 0 errors",
+    "status": "Dafny program verifier finished with 919 verified, 0 errors",
     "unjudged_calls": []
   }
 }

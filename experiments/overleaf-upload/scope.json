@@ -19,8 +19,7 @@
     }
   ],
   "context": {
-    "project": "{target_project}",
-    "root_doc": "{preserve_file}"
+    "project": "{target_project}"
   },
   "prohibitions": [
     {

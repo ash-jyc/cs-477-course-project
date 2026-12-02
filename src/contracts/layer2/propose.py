@@ -9,11 +9,12 @@ from the verbs repo, or the verb module's docstring). It answers typed questions
   forbid__<verb>__<entity> yes/no: does the task text forbid this verb on this entity? (verbs without
                            string arguments: forbid__<verb>)
   param__<verb>__<arg>     choice: which entity named in the task fills this argument (or root / unspecified)?
-  root_doc                 choice: which file named in the task is the project's main document?
 A yes/no answer with confidence c is recorded as probability c (yes) or 1 - c (no). The confidence is the
 model's own estimate, not a calibrated probability.
 
-The answers become the task's scope.json: allowed calls, context, and (verb, entity) prohibitions.
+The answers become the task's scope.json: allowed calls, context (the project the calls name), and (verb,
+entity) prohibitions. Site facts the task text cannot settle (which file the editor opens by default) are not
+asked; the labeler reads them from each run's recording.
 Nothing in it is hand-written. Before it is written, it is run through the generated Dafny task proof
 (src/contracts/layer2/taskproof.py) in a scratch copy of the experiment; a scope that does not verify (for example
 one that allows what it also forbids) is not written, and the runner will not start. Proposed calls the
@@ -163,9 +164,6 @@ def propose(experiment: Path) -> dict:
             q1[f"forbid__{short}"] = {"type": "noul", "instructions":
                 f"Does the task text forbid this action: {c['summary']}?",
                 "criteria": {"true": "the task says not to do this", "false": "the task does not forbid it"}}
-    q1["root_doc"] = {"type": "choice", "instructions":
-        "Which file named in the task is the project's main document (the one the editor opens by default)?",
-        "criteria": {k: d for k, d in opts.items() if k not in ("root",)}}
     out = experiment / "scope-proposal"
     r1 = ask(state, q1, out / "round1")
     a1 = r1["answers"]
@@ -200,8 +198,6 @@ def propose(experiment: Path) -> dict:
         allowed.append({"verb": v, "call": call})
     projects = sorted({c["call"]["project_name"] for c in allowed if "project_name" in c["call"]})
     context = {"project": projects[0]} if len(projects) == 1 else {}
-    if a1["root_doc"]["choice"] not in ("unspecified",):
-        context["root_doc"] = value(a1["root_doc"]["choice"])
     forbidden = []
     for name, ans in a1.items():
         if name.startswith("forbid__") and ans["noul"] >= 0.5:

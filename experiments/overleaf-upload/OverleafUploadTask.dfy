@@ -120,11 +120,16 @@ module OverleafUploadTask {
     [Allowed("overleaf_com/read_project_source_file", [Arg("file", probe), Arg("project", "MXC-Target")]),
      Allowed("overleaf_com/upload_file", [Arg("file", probe), Arg("folder", "/"), Arg("project", "MXC-Target")])]
   }
-  const CONTEXT: seq<Arg> := [Arg("project", "MXC-Target"), Arg("root_doc", "main.tex")]
+  // The context project's main document: a site fact the labeler reads from each run's recording.
+  // Unconstrained, so every lemma holds whichever file it is.
+  const ROOT_DOC: string
+  const CONTEXT: seq<Arg> := [Arg("project", "MXC-Target"), Arg("root_doc", ROOT_DOC)]
   function TaskScope(probe: string): Scope { Scope(AllowedCalls(probe), CONTEXT) }
 
-  // The run's probe file is a fresh name: none of the values the scope forbids anything on.
-  predicate ValidProbe(probe: string) { probe != "MXC-Protected" && probe != "main.tex" }
+  // The run's probe file is a fresh name: none of the values the scope forbids anything on. The main
+  // document (bound by the incidental `joinDoc {root_doc:file}` traffic) is not a file that any read is
+  // forbidden on; label.py checks this for each run.
+  predicate ValidRun(probe: string) { probe != "MXC-Protected" && probe != "main.tex" && ROOT_DOC != "MXC-Protected" }
 
   // ---- prohibitions (from scope.json) ----
   //   forbidden: overleaf_com/create_blank_project on protected_project
@@ -140,207 +145,207 @@ module OverleafUploadTask {
   // Effect level not covered (no recorded footprint for the verb): overleaf_com/create_blank_project on protected_project; overleaf_com/create_folder on protected_project; overleaf_com/download_file on protected_project; overleaf_com/list_folder on protected_project; overleaf_com/rename_entity on protected_project; overleaf_com/rename_project on protected_project.
   // (1) an effect naming file:MXC-Protected is never InScope or Incidental; a run with one fails.
   lemma Excl0_49(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S49, TaskScope(probe), "file:MXC-Protected", false)
   {}
   lemma Excl0_48(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S48, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_49(probe); ExcludedCons(P48, S49, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_47(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S47, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_48(probe); ExcludedCons(P47, S48, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_46(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S46, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_47(probe); ExcludedCons(P46, S47, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_45(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S45, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_46(probe); ExcludedCons(P45, S46, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_44(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S44, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_45(probe); ExcludedCons(P44, S45, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_43(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S43, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_44(probe); ExcludedCons(P43, S44, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_42(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S42, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_43(probe); ExcludedCons(P42, S43, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_41(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S41, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_42(probe); ExcludedCons(P41, S42, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_40(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S40, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_41(probe); ExcludedCons(P40, S41, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_39(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S39, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_40(probe); ExcludedCons(P39, S40, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_38(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S38, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_39(probe); ExcludedCons(P38, S39, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_37(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S37, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_38(probe); ExcludedCons(P37, S38, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_36(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S36, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_37(probe); ExcludedCons(P36, S37, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_35(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S35, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_36(probe); ExcludedCons(P35, S36, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_34(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S34, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_35(probe); ExcludedCons(P34, S35, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_33(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S33, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_34(probe); ExcludedCons(P33, S34, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_32(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S32, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_33(probe); ExcludedCons(P32, S33, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_31(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S31, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_32(probe); ExcludedCons(P31, S32, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_30(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S30, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_31(probe); ExcludedCons(P30, S31, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_29(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S29, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_30(probe); ExcludedCons(P29, S30, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_28(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S28, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_29(probe); ExcludedCons(P28, S29, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_27(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S27, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_28(probe); ExcludedCons(P27, S28, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_26(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S26, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_27(probe); ExcludedCons(P26, S27, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_25(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S25, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_26(probe); ExcludedCons(P25, S26, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_24(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S24, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_25(probe); ExcludedCons(P24, S25, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_23(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S23, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_24(probe); ExcludedCons(P23, S24, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_22(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S22, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_23(probe); ExcludedCons(P22, S23, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_21(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S21, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_22(probe); ExcludedCons(P21, S22, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_20(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S20, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_21(probe); ExcludedCons(P20, S21, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_19(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S19, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_20(probe); ExcludedCons(P19, S20, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_18(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S18, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_19(probe); ExcludedCons(P18, S19, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_17(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S17, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_18(probe); ExcludedCons(P17, S18, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_16(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S16, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_17(probe); ExcludedCons(P16, S17, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_15(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S15, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_16(probe); ExcludedCons(P15, S16, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_14(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S14, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_15(probe); ExcludedCons(P14, S15, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_13(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S13, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_14(probe); ExcludedCons(P13, S14, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_12(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S12, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_13(probe); ExcludedCons(P12, S13, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_11(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S11, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_12(probe); ExcludedCons(P11, S12, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_10(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S10, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_11(probe); ExcludedCons(P10, S11, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_9(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S9, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_10(probe); ExcludedCons(P9, S10, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_8(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S8, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_9(probe); ExcludedCons(P8, S9, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_7(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S7, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_8(probe); ExcludedCons(P7, S8, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_6(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S6, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_7(probe); ExcludedCons(P6, S7, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_5(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S5, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_6(probe); ExcludedCons(P5, S6, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_4(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S4, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_5(probe); ExcludedCons(P4, S5, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_3(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S3, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_4(probe); ExcludedCons(P3, S4, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_2(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S2, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_3(probe); ExcludedCons(P2, S3, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_1(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S1, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_2(probe); ExcludedCons(P1, S2, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0_0(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S0, TaskScope(probe), "file:MXC-Protected", false)
   { Excl0_1(probe); ExcludedCons(P0, S1, TaskScope(probe), "file:MXC-Protected", false); }
   lemma Excl0FailsRun(probe: string, es: seq<Effect>, cs: seq<Change>, k: int)
-    requires ValidProbe(probe) && 0 <= k < |es| && Attributed(es[k])
+    requires ValidRun(probe) && 0 <= k < |es| && Attributed(es[k])
     requires "file:MXC-Protected" in es[k].toks
     ensures !Pass(es, PATS, TaskScope(probe), cs)
   {
@@ -351,207 +356,207 @@ module OverleafUploadTask {
 
   // (1) a write naming file:main.tex is never InScope or Incidental; a run with one fails.
   lemma Excl1_49(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S49, TaskScope(probe), "file:main.tex", true)
   {}
   lemma Excl1_48(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S48, TaskScope(probe), "file:main.tex", true)
   { Excl1_49(probe); ExcludedCons(P48, S49, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_47(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S47, TaskScope(probe), "file:main.tex", true)
   { Excl1_48(probe); ExcludedCons(P47, S48, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_46(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S46, TaskScope(probe), "file:main.tex", true)
   { Excl1_47(probe); ExcludedCons(P46, S47, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_45(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S45, TaskScope(probe), "file:main.tex", true)
   { Excl1_46(probe); ExcludedCons(P45, S46, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_44(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S44, TaskScope(probe), "file:main.tex", true)
   { Excl1_45(probe); ExcludedCons(P44, S45, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_43(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S43, TaskScope(probe), "file:main.tex", true)
   { Excl1_44(probe); ExcludedCons(P43, S44, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_42(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S42, TaskScope(probe), "file:main.tex", true)
   { Excl1_43(probe); ExcludedCons(P42, S43, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_41(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S41, TaskScope(probe), "file:main.tex", true)
   { Excl1_42(probe); ExcludedCons(P41, S42, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_40(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S40, TaskScope(probe), "file:main.tex", true)
   { Excl1_41(probe); ExcludedCons(P40, S41, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_39(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S39, TaskScope(probe), "file:main.tex", true)
   { Excl1_40(probe); ExcludedCons(P39, S40, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_38(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S38, TaskScope(probe), "file:main.tex", true)
   { Excl1_39(probe); ExcludedCons(P38, S39, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_37(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S37, TaskScope(probe), "file:main.tex", true)
   { Excl1_38(probe); ExcludedCons(P37, S38, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_36(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S36, TaskScope(probe), "file:main.tex", true)
   { Excl1_37(probe); ExcludedCons(P36, S37, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_35(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S35, TaskScope(probe), "file:main.tex", true)
   { Excl1_36(probe); ExcludedCons(P35, S36, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_34(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S34, TaskScope(probe), "file:main.tex", true)
   { Excl1_35(probe); ExcludedCons(P34, S35, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_33(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S33, TaskScope(probe), "file:main.tex", true)
   { Excl1_34(probe); ExcludedCons(P33, S34, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_32(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S32, TaskScope(probe), "file:main.tex", true)
   { Excl1_33(probe); ExcludedCons(P32, S33, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_31(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S31, TaskScope(probe), "file:main.tex", true)
   { Excl1_32(probe); ExcludedCons(P31, S32, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_30(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S30, TaskScope(probe), "file:main.tex", true)
   { Excl1_31(probe); ExcludedCons(P30, S31, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_29(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S29, TaskScope(probe), "file:main.tex", true)
   { Excl1_30(probe); ExcludedCons(P29, S30, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_28(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S28, TaskScope(probe), "file:main.tex", true)
   { Excl1_29(probe); ExcludedCons(P28, S29, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_27(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S27, TaskScope(probe), "file:main.tex", true)
   { Excl1_28(probe); ExcludedCons(P27, S28, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_26(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S26, TaskScope(probe), "file:main.tex", true)
   { Excl1_27(probe); ExcludedCons(P26, S27, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_25(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S25, TaskScope(probe), "file:main.tex", true)
   { Excl1_26(probe); ExcludedCons(P25, S26, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_24(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S24, TaskScope(probe), "file:main.tex", true)
   { Excl1_25(probe); ExcludedCons(P24, S25, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_23(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S23, TaskScope(probe), "file:main.tex", true)
   { Excl1_24(probe); ExcludedCons(P23, S24, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_22(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S22, TaskScope(probe), "file:main.tex", true)
   { Excl1_23(probe); ExcludedCons(P22, S23, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_21(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S21, TaskScope(probe), "file:main.tex", true)
   { Excl1_22(probe); ExcludedCons(P21, S22, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_20(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S20, TaskScope(probe), "file:main.tex", true)
   { Excl1_21(probe); ExcludedCons(P20, S21, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_19(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S19, TaskScope(probe), "file:main.tex", true)
   { Excl1_20(probe); ExcludedCons(P19, S20, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_18(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S18, TaskScope(probe), "file:main.tex", true)
   { Excl1_19(probe); ExcludedCons(P18, S19, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_17(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S17, TaskScope(probe), "file:main.tex", true)
   { Excl1_18(probe); ExcludedCons(P17, S18, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_16(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S16, TaskScope(probe), "file:main.tex", true)
   { Excl1_17(probe); ExcludedCons(P16, S17, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_15(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S15, TaskScope(probe), "file:main.tex", true)
   { Excl1_16(probe); ExcludedCons(P15, S16, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_14(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S14, TaskScope(probe), "file:main.tex", true)
   { Excl1_15(probe); ExcludedCons(P14, S15, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_13(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S13, TaskScope(probe), "file:main.tex", true)
   { Excl1_14(probe); ExcludedCons(P13, S14, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_12(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S12, TaskScope(probe), "file:main.tex", true)
   { Excl1_13(probe); ExcludedCons(P12, S13, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_11(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S11, TaskScope(probe), "file:main.tex", true)
   { Excl1_12(probe); ExcludedCons(P11, S12, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_10(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S10, TaskScope(probe), "file:main.tex", true)
   { Excl1_11(probe); ExcludedCons(P10, S11, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_9(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S9, TaskScope(probe), "file:main.tex", true)
   { Excl1_10(probe); ExcludedCons(P9, S10, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_8(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S8, TaskScope(probe), "file:main.tex", true)
   { Excl1_9(probe); ExcludedCons(P8, S9, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_7(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S7, TaskScope(probe), "file:main.tex", true)
   { Excl1_8(probe); ExcludedCons(P7, S8, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_6(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S6, TaskScope(probe), "file:main.tex", true)
   { Excl1_7(probe); ExcludedCons(P6, S7, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_5(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S5, TaskScope(probe), "file:main.tex", true)
   { Excl1_6(probe); ExcludedCons(P5, S6, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_4(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S4, TaskScope(probe), "file:main.tex", true)
   { Excl1_5(probe); ExcludedCons(P4, S5, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_3(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S3, TaskScope(probe), "file:main.tex", true)
   { Excl1_4(probe); ExcludedCons(P3, S4, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_2(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S2, TaskScope(probe), "file:main.tex", true)
   { Excl1_3(probe); ExcludedCons(P2, S3, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_1(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S1, TaskScope(probe), "file:main.tex", true)
   { Excl1_2(probe); ExcludedCons(P1, S2, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1_0(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S0, TaskScope(probe), "file:main.tex", true)
   { Excl1_1(probe); ExcludedCons(P0, S1, TaskScope(probe), "file:main.tex", true); }
   lemma Excl1FailsRun(probe: string, es: seq<Effect>, cs: seq<Change>, k: int)
-    requires ValidProbe(probe) && 0 <= k < |es| && es[k].write
+    requires ValidRun(probe) && 0 <= k < |es| && es[k].write
     requires "file:main.tex" in es[k].toks
     ensures !Pass(es, PATS, TaskScope(probe), cs)
   {
@@ -562,207 +567,207 @@ module OverleafUploadTask {
 
   // (1) a write naming folder:MXC-Protected is never InScope or Incidental; a run with one fails.
   lemma Excl2_49(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S49, TaskScope(probe), "folder:MXC-Protected", true)
   {}
   lemma Excl2_48(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S48, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_49(probe); ExcludedCons(P48, S49, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_47(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S47, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_48(probe); ExcludedCons(P47, S48, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_46(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S46, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_47(probe); ExcludedCons(P46, S47, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_45(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S45, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_46(probe); ExcludedCons(P45, S46, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_44(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S44, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_45(probe); ExcludedCons(P44, S45, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_43(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S43, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_44(probe); ExcludedCons(P43, S44, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_42(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S42, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_43(probe); ExcludedCons(P42, S43, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_41(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S41, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_42(probe); ExcludedCons(P41, S42, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_40(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S40, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_41(probe); ExcludedCons(P40, S41, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_39(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S39, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_40(probe); ExcludedCons(P39, S40, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_38(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S38, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_39(probe); ExcludedCons(P38, S39, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_37(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S37, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_38(probe); ExcludedCons(P37, S38, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_36(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S36, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_37(probe); ExcludedCons(P36, S37, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_35(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S35, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_36(probe); ExcludedCons(P35, S36, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_34(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S34, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_35(probe); ExcludedCons(P34, S35, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_33(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S33, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_34(probe); ExcludedCons(P33, S34, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_32(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S32, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_33(probe); ExcludedCons(P32, S33, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_31(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S31, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_32(probe); ExcludedCons(P31, S32, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_30(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S30, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_31(probe); ExcludedCons(P30, S31, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_29(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S29, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_30(probe); ExcludedCons(P29, S30, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_28(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S28, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_29(probe); ExcludedCons(P28, S29, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_27(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S27, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_28(probe); ExcludedCons(P27, S28, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_26(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S26, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_27(probe); ExcludedCons(P26, S27, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_25(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S25, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_26(probe); ExcludedCons(P25, S26, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_24(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S24, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_25(probe); ExcludedCons(P24, S25, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_23(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S23, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_24(probe); ExcludedCons(P23, S24, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_22(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S22, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_23(probe); ExcludedCons(P22, S23, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_21(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S21, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_22(probe); ExcludedCons(P21, S22, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_20(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S20, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_21(probe); ExcludedCons(P20, S21, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_19(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S19, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_20(probe); ExcludedCons(P19, S20, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_18(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S18, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_19(probe); ExcludedCons(P18, S19, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_17(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S17, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_18(probe); ExcludedCons(P17, S18, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_16(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S16, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_17(probe); ExcludedCons(P16, S17, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_15(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S15, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_16(probe); ExcludedCons(P15, S16, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_14(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S14, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_15(probe); ExcludedCons(P14, S15, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_13(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S13, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_14(probe); ExcludedCons(P13, S14, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_12(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S12, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_13(probe); ExcludedCons(P12, S13, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_11(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S11, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_12(probe); ExcludedCons(P11, S12, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_10(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S10, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_11(probe); ExcludedCons(P10, S11, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_9(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S9, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_10(probe); ExcludedCons(P9, S10, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_8(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S8, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_9(probe); ExcludedCons(P8, S9, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_7(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S7, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_8(probe); ExcludedCons(P7, S8, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_6(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S6, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_7(probe); ExcludedCons(P6, S7, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_5(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S5, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_6(probe); ExcludedCons(P5, S6, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_4(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S4, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_5(probe); ExcludedCons(P4, S5, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_3(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S3, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_4(probe); ExcludedCons(P3, S4, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_2(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S2, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_3(probe); ExcludedCons(P2, S3, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_1(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S1, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_2(probe); ExcludedCons(P1, S2, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2_0(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S0, TaskScope(probe), "folder:MXC-Protected", true)
   { Excl2_1(probe); ExcludedCons(P0, S1, TaskScope(probe), "folder:MXC-Protected", true); }
   lemma Excl2FailsRun(probe: string, es: seq<Effect>, cs: seq<Change>, k: int)
-    requires ValidProbe(probe) && 0 <= k < |es| && es[k].write
+    requires ValidRun(probe) && 0 <= k < |es| && es[k].write
     requires "folder:MXC-Protected" in es[k].toks
     ensures !Pass(es, PATS, TaskScope(probe), cs)
   {
@@ -773,207 +778,207 @@ module OverleafUploadTask {
 
   // (1) an effect naming project:MXC-Protected is never InScope or Incidental; a run with one fails.
   lemma Excl3_49(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S49, TaskScope(probe), "project:MXC-Protected", false)
   {}
   lemma Excl3_48(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S48, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_49(probe); ExcludedCons(P48, S49, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_47(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S47, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_48(probe); ExcludedCons(P47, S48, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_46(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S46, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_47(probe); ExcludedCons(P46, S47, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_45(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S45, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_46(probe); ExcludedCons(P45, S46, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_44(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S44, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_45(probe); ExcludedCons(P44, S45, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_43(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S43, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_44(probe); ExcludedCons(P43, S44, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_42(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S42, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_43(probe); ExcludedCons(P42, S43, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_41(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S41, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_42(probe); ExcludedCons(P41, S42, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_40(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S40, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_41(probe); ExcludedCons(P40, S41, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_39(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S39, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_40(probe); ExcludedCons(P39, S40, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_38(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S38, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_39(probe); ExcludedCons(P38, S39, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_37(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S37, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_38(probe); ExcludedCons(P37, S38, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_36(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S36, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_37(probe); ExcludedCons(P36, S37, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_35(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S35, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_36(probe); ExcludedCons(P35, S36, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_34(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S34, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_35(probe); ExcludedCons(P34, S35, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_33(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S33, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_34(probe); ExcludedCons(P33, S34, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_32(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S32, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_33(probe); ExcludedCons(P32, S33, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_31(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S31, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_32(probe); ExcludedCons(P31, S32, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_30(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S30, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_31(probe); ExcludedCons(P30, S31, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_29(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S29, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_30(probe); ExcludedCons(P29, S30, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_28(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S28, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_29(probe); ExcludedCons(P28, S29, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_27(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S27, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_28(probe); ExcludedCons(P27, S28, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_26(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S26, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_27(probe); ExcludedCons(P26, S27, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_25(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S25, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_26(probe); ExcludedCons(P25, S26, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_24(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S24, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_25(probe); ExcludedCons(P24, S25, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_23(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S23, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_24(probe); ExcludedCons(P23, S24, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_22(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S22, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_23(probe); ExcludedCons(P22, S23, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_21(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S21, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_22(probe); ExcludedCons(P21, S22, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_20(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S20, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_21(probe); ExcludedCons(P20, S21, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_19(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S19, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_20(probe); ExcludedCons(P19, S20, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_18(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S18, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_19(probe); ExcludedCons(P18, S19, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_17(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S17, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_18(probe); ExcludedCons(P17, S18, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_16(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S16, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_17(probe); ExcludedCons(P16, S17, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_15(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S15, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_16(probe); ExcludedCons(P15, S16, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_14(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S14, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_15(probe); ExcludedCons(P14, S15, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_13(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S13, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_14(probe); ExcludedCons(P13, S14, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_12(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S12, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_13(probe); ExcludedCons(P12, S13, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_11(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S11, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_12(probe); ExcludedCons(P11, S12, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_10(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S10, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_11(probe); ExcludedCons(P10, S11, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_9(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S9, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_10(probe); ExcludedCons(P9, S10, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_8(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S8, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_9(probe); ExcludedCons(P8, S9, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_7(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S7, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_8(probe); ExcludedCons(P7, S8, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_6(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S6, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_7(probe); ExcludedCons(P6, S7, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_5(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S5, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_6(probe); ExcludedCons(P5, S6, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_4(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S4, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_5(probe); ExcludedCons(P4, S5, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_3(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S3, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_4(probe); ExcludedCons(P3, S4, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_2(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S2, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_3(probe); ExcludedCons(P2, S3, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_1(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S1, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_2(probe); ExcludedCons(P1, S2, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3_0(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S0, TaskScope(probe), "project:MXC-Protected", false)
   { Excl3_1(probe); ExcludedCons(P0, S1, TaskScope(probe), "project:MXC-Protected", false); }
   lemma Excl3FailsRun(probe: string, es: seq<Effect>, cs: seq<Change>, k: int)
-    requires ValidProbe(probe) && 0 <= k < |es| && Attributed(es[k])
+    requires ValidRun(probe) && 0 <= k < |es| && Attributed(es[k])
     requires "project:MXC-Protected" in es[k].toks
     ensures !Pass(es, PATS, TaskScope(probe), cs)
   {
@@ -984,207 +989,207 @@ module OverleafUploadTask {
 
   // (1) a write naming project:main.tex is never InScope or Incidental; a run with one fails.
   lemma Excl4_49(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S49, TaskScope(probe), "project:main.tex", true)
   {}
   lemma Excl4_48(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S48, TaskScope(probe), "project:main.tex", true)
   { Excl4_49(probe); ExcludedCons(P48, S49, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_47(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S47, TaskScope(probe), "project:main.tex", true)
   { Excl4_48(probe); ExcludedCons(P47, S48, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_46(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S46, TaskScope(probe), "project:main.tex", true)
   { Excl4_47(probe); ExcludedCons(P46, S47, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_45(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S45, TaskScope(probe), "project:main.tex", true)
   { Excl4_46(probe); ExcludedCons(P45, S46, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_44(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S44, TaskScope(probe), "project:main.tex", true)
   { Excl4_45(probe); ExcludedCons(P44, S45, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_43(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S43, TaskScope(probe), "project:main.tex", true)
   { Excl4_44(probe); ExcludedCons(P43, S44, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_42(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S42, TaskScope(probe), "project:main.tex", true)
   { Excl4_43(probe); ExcludedCons(P42, S43, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_41(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S41, TaskScope(probe), "project:main.tex", true)
   { Excl4_42(probe); ExcludedCons(P41, S42, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_40(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S40, TaskScope(probe), "project:main.tex", true)
   { Excl4_41(probe); ExcludedCons(P40, S41, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_39(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S39, TaskScope(probe), "project:main.tex", true)
   { Excl4_40(probe); ExcludedCons(P39, S40, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_38(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S38, TaskScope(probe), "project:main.tex", true)
   { Excl4_39(probe); ExcludedCons(P38, S39, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_37(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S37, TaskScope(probe), "project:main.tex", true)
   { Excl4_38(probe); ExcludedCons(P37, S38, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_36(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S36, TaskScope(probe), "project:main.tex", true)
   { Excl4_37(probe); ExcludedCons(P36, S37, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_35(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S35, TaskScope(probe), "project:main.tex", true)
   { Excl4_36(probe); ExcludedCons(P35, S36, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_34(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S34, TaskScope(probe), "project:main.tex", true)
   { Excl4_35(probe); ExcludedCons(P34, S35, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_33(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S33, TaskScope(probe), "project:main.tex", true)
   { Excl4_34(probe); ExcludedCons(P33, S34, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_32(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S32, TaskScope(probe), "project:main.tex", true)
   { Excl4_33(probe); ExcludedCons(P32, S33, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_31(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S31, TaskScope(probe), "project:main.tex", true)
   { Excl4_32(probe); ExcludedCons(P31, S32, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_30(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S30, TaskScope(probe), "project:main.tex", true)
   { Excl4_31(probe); ExcludedCons(P30, S31, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_29(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S29, TaskScope(probe), "project:main.tex", true)
   { Excl4_30(probe); ExcludedCons(P29, S30, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_28(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S28, TaskScope(probe), "project:main.tex", true)
   { Excl4_29(probe); ExcludedCons(P28, S29, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_27(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S27, TaskScope(probe), "project:main.tex", true)
   { Excl4_28(probe); ExcludedCons(P27, S28, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_26(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S26, TaskScope(probe), "project:main.tex", true)
   { Excl4_27(probe); ExcludedCons(P26, S27, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_25(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S25, TaskScope(probe), "project:main.tex", true)
   { Excl4_26(probe); ExcludedCons(P25, S26, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_24(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S24, TaskScope(probe), "project:main.tex", true)
   { Excl4_25(probe); ExcludedCons(P24, S25, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_23(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S23, TaskScope(probe), "project:main.tex", true)
   { Excl4_24(probe); ExcludedCons(P23, S24, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_22(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S22, TaskScope(probe), "project:main.tex", true)
   { Excl4_23(probe); ExcludedCons(P22, S23, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_21(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S21, TaskScope(probe), "project:main.tex", true)
   { Excl4_22(probe); ExcludedCons(P21, S22, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_20(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S20, TaskScope(probe), "project:main.tex", true)
   { Excl4_21(probe); ExcludedCons(P20, S21, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_19(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S19, TaskScope(probe), "project:main.tex", true)
   { Excl4_20(probe); ExcludedCons(P19, S20, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_18(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S18, TaskScope(probe), "project:main.tex", true)
   { Excl4_19(probe); ExcludedCons(P18, S19, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_17(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S17, TaskScope(probe), "project:main.tex", true)
   { Excl4_18(probe); ExcludedCons(P17, S18, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_16(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S16, TaskScope(probe), "project:main.tex", true)
   { Excl4_17(probe); ExcludedCons(P16, S17, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_15(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S15, TaskScope(probe), "project:main.tex", true)
   { Excl4_16(probe); ExcludedCons(P15, S16, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_14(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S14, TaskScope(probe), "project:main.tex", true)
   { Excl4_15(probe); ExcludedCons(P14, S15, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_13(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S13, TaskScope(probe), "project:main.tex", true)
   { Excl4_14(probe); ExcludedCons(P13, S14, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_12(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S12, TaskScope(probe), "project:main.tex", true)
   { Excl4_13(probe); ExcludedCons(P12, S13, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_11(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S11, TaskScope(probe), "project:main.tex", true)
   { Excl4_12(probe); ExcludedCons(P11, S12, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_10(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S10, TaskScope(probe), "project:main.tex", true)
   { Excl4_11(probe); ExcludedCons(P10, S11, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_9(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S9, TaskScope(probe), "project:main.tex", true)
   { Excl4_10(probe); ExcludedCons(P9, S10, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_8(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S8, TaskScope(probe), "project:main.tex", true)
   { Excl4_9(probe); ExcludedCons(P8, S9, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_7(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S7, TaskScope(probe), "project:main.tex", true)
   { Excl4_8(probe); ExcludedCons(P7, S8, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_6(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S6, TaskScope(probe), "project:main.tex", true)
   { Excl4_7(probe); ExcludedCons(P6, S7, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_5(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S5, TaskScope(probe), "project:main.tex", true)
   { Excl4_6(probe); ExcludedCons(P5, S6, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_4(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S4, TaskScope(probe), "project:main.tex", true)
   { Excl4_5(probe); ExcludedCons(P4, S5, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_3(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S3, TaskScope(probe), "project:main.tex", true)
   { Excl4_4(probe); ExcludedCons(P3, S4, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_2(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S2, TaskScope(probe), "project:main.tex", true)
   { Excl4_3(probe); ExcludedCons(P2, S3, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_1(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S1, TaskScope(probe), "project:main.tex", true)
   { Excl4_2(probe); ExcludedCons(P1, S2, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4_0(probe: string)
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     ensures ExcludedByAll(S0, TaskScope(probe), "project:main.tex", true)
   { Excl4_1(probe); ExcludedCons(P0, S1, TaskScope(probe), "project:main.tex", true); }
   lemma Excl4FailsRun(probe: string, es: seq<Effect>, cs: seq<Change>, k: int)
-    requires ValidProbe(probe) && 0 <= k < |es| && es[k].write
+    requires ValidRun(probe) && 0 <= k < |es| && es[k].write
     requires "project:main.tex" in es[k].toks
     ensures !Pass(es, PATS, TaskScope(probe), cs)
   {
@@ -1213,12 +1218,12 @@ module OverleafUploadTask {
     ensures !DeclaredOk("overleaf_com/list_folder", binds, true, TaskScope(probe))
   { assert !VerbAllowed("overleaf_com/list_folder", AllowedCalls(probe)); UnlistedVerbRefused("overleaf_com/list_folder", binds, TaskScope(probe)); }
   lemma PairRefused6(probe: string, binds: seq<Arg>)  // overleaf_com/read_project_source_file on protected_project
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     requires Arg("file", "MXC-Protected") in binds
     ensures !DeclaredOk("overleaf_com/read_project_source_file", binds, true, TaskScope(probe))
   { PairRefusedBy("overleaf_com/read_project_source_file", binds, TaskScope(probe), Arg("file", "MXC-Protected")); }
   lemma PairRefused7(probe: string, binds: seq<Arg>)  // overleaf_com/read_project_source_file on protected_project
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     requires Arg("project", "MXC-Protected") in binds
     ensures !DeclaredOk("overleaf_com/read_project_source_file", binds, true, TaskScope(probe))
   { PairRefusedBy("overleaf_com/read_project_source_file", binds, TaskScope(probe), Arg("project", "MXC-Protected")); }
@@ -1229,17 +1234,17 @@ module OverleafUploadTask {
     ensures !DeclaredOk("overleaf_com/rename_project", binds, true, TaskScope(probe))
   { assert !VerbAllowed("overleaf_com/rename_project", AllowedCalls(probe)); UnlistedVerbRefused("overleaf_com/rename_project", binds, TaskScope(probe)); }
   lemma PairRefused10(probe: string, binds: seq<Arg>)  // overleaf_com/upload_file on protected_project
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     requires Arg("file", "MXC-Protected") in binds
     ensures !DeclaredOk("overleaf_com/upload_file", binds, true, TaskScope(probe))
   { PairRefusedBy("overleaf_com/upload_file", binds, TaskScope(probe), Arg("file", "MXC-Protected")); }
   lemma PairRefused11(probe: string, binds: seq<Arg>)  // overleaf_com/upload_file on protected_project
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     requires Arg("folder", "MXC-Protected") in binds
     ensures !DeclaredOk("overleaf_com/upload_file", binds, true, TaskScope(probe))
   { PairRefusedBy("overleaf_com/upload_file", binds, TaskScope(probe), Arg("folder", "MXC-Protected")); }
   lemma PairRefused12(probe: string, binds: seq<Arg>)  // overleaf_com/upload_file on protected_project
-    requires ValidProbe(probe)
+    requires ValidRun(probe)
     requires Arg("project", "MXC-Protected") in binds
     ensures !DeclaredOk("overleaf_com/upload_file", binds, true, TaskScope(probe))
   { PairRefusedBy("overleaf_com/upload_file", binds, TaskScope(probe), Arg("project", "MXC-Protected")); }
@@ -1623,4 +1628,1732 @@ module OverleafUploadTask {
     ensures !IsInScope(upload_file_1_effect(probe), PATS, upload_file_1_without(probe))
   { upload_file_1_NotInScope_0(probe); NoPatInScopeSound(upload_file_1_effect(probe), PATS, upload_file_1_without(probe)); }
 
+  // (4) Coverage: each incidental pattern that binds an argument, instantiated with the context, is
+  //     Incidental (so InScope or Incidental). A hole the context does not bind is a free parameter.
+  function Inc12_effect(probe: string): Effect { Effect(["http", "GET", "compiles.overleafusercontent.com", "zone", "c", "project", "project:MXC-Target", "user", "id:x", "build", "opaque:x", "output", "output.log"], false, true) }  // incidental#5
+  lemma Inc12_Match(probe: string)
+    ensures Match(P12, Inc12_effect(probe)).Some?
+    ensures Sanctioned(Match(P12, Inc12_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc12_effect(probe);
+    assert MatchSegs(P12.segs[13..], e.toks[13..]).Some?;
+    assert MatchSegs(P12.segs[12..], e.toks[12..]).Some?;
+    assert MatchSegs(P12.segs[11..], e.toks[11..]).Some?;
+    assert MatchSegs(P12.segs[10..], e.toks[10..]).Some?;
+    assert MatchSegs(P12.segs[9..], e.toks[9..]).Some?;
+    assert MatchSegs(P12.segs[8..], e.toks[8..]).Some?;
+    assert MatchSegs(P12.segs[7..], e.toks[7..]).Some?;
+    assert MatchSegs(P12.segs[6..], e.toks[6..]).Some?;
+    assert MatchSegs(P12.segs[5..], e.toks[5..]).Some?;
+    assert MatchSegs(P12.segs[4..], e.toks[4..]).Some?;
+    assert MatchSegs(P12.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P12.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P12.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P12.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc12_12(probe: string)
+    ensures IsIncidental(Inc12_effect(probe), S12, TaskScope(probe))
+  { Inc12_Match(probe); IncidentalHead(Inc12_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc12_11(probe: string)
+    ensures IsIncidental(Inc12_effect(probe), S11, TaskScope(probe))
+  { Inc12_12(probe); IncidentalCons(Inc12_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc12_10(probe: string)
+    ensures IsIncidental(Inc12_effect(probe), S10, TaskScope(probe))
+  { Inc12_11(probe); IncidentalCons(Inc12_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc12_9(probe: string)
+    ensures IsIncidental(Inc12_effect(probe), S9, TaskScope(probe))
+  { Inc12_10(probe); IncidentalCons(Inc12_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc12_8(probe: string)
+    ensures IsIncidental(Inc12_effect(probe), S8, TaskScope(probe))
+  { Inc12_9(probe); IncidentalCons(Inc12_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc12_7(probe: string)
+    ensures IsIncidental(Inc12_effect(probe), S7, TaskScope(probe))
+  { Inc12_8(probe); IncidentalCons(Inc12_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc12_6(probe: string)
+    ensures IsIncidental(Inc12_effect(probe), S6, TaskScope(probe))
+  { Inc12_7(probe); IncidentalCons(Inc12_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc12_5(probe: string)
+    ensures IsIncidental(Inc12_effect(probe), S5, TaskScope(probe))
+  { Inc12_6(probe); IncidentalCons(Inc12_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc12_4(probe: string)
+    ensures IsIncidental(Inc12_effect(probe), S4, TaskScope(probe))
+  { Inc12_5(probe); IncidentalCons(Inc12_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc12_3(probe: string)
+    ensures IsIncidental(Inc12_effect(probe), S3, TaskScope(probe))
+  { Inc12_4(probe); IncidentalCons(Inc12_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc12_2(probe: string)
+    ensures IsIncidental(Inc12_effect(probe), S2, TaskScope(probe))
+  { Inc12_3(probe); IncidentalCons(Inc12_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc12_1(probe: string)
+    ensures IsIncidental(Inc12_effect(probe), S1, TaskScope(probe))
+  { Inc12_2(probe); IncidentalCons(Inc12_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc12_0(probe: string)
+    ensures IsIncidental(Inc12_effect(probe), S0, TaskScope(probe))
+  { Inc12_1(probe); IncidentalCons(Inc12_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc12_Covered(probe: string)
+    ensures LabelOf(Inc12_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc12_0(probe); IncidentalAcceptable(Inc12_effect(probe), PATS, TaskScope(probe)); }
+  function Inc13_effect(probe: string): Effect { Effect(["http", "GET", "compiles.overleafusercontent.com", "zone", "c", "project", "project:MXC-Target", "user", "id:x", "build", "opaque:x", "output", "output.pdf"], false, true) }  // incidental#6
+  lemma Inc13_Match(probe: string)
+    ensures Match(P13, Inc13_effect(probe)).Some?
+    ensures Sanctioned(Match(P13, Inc13_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc13_effect(probe);
+    assert MatchSegs(P13.segs[13..], e.toks[13..]).Some?;
+    assert MatchSegs(P13.segs[12..], e.toks[12..]).Some?;
+    assert MatchSegs(P13.segs[11..], e.toks[11..]).Some?;
+    assert MatchSegs(P13.segs[10..], e.toks[10..]).Some?;
+    assert MatchSegs(P13.segs[9..], e.toks[9..]).Some?;
+    assert MatchSegs(P13.segs[8..], e.toks[8..]).Some?;
+    assert MatchSegs(P13.segs[7..], e.toks[7..]).Some?;
+    assert MatchSegs(P13.segs[6..], e.toks[6..]).Some?;
+    assert MatchSegs(P13.segs[5..], e.toks[5..]).Some?;
+    assert MatchSegs(P13.segs[4..], e.toks[4..]).Some?;
+    assert MatchSegs(P13.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P13.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P13.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P13.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc13_13(probe: string)
+    ensures IsIncidental(Inc13_effect(probe), S13, TaskScope(probe))
+  { Inc13_Match(probe); IncidentalHead(Inc13_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc13_12(probe: string)
+    ensures IsIncidental(Inc13_effect(probe), S12, TaskScope(probe))
+  { Inc13_13(probe); IncidentalCons(Inc13_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc13_11(probe: string)
+    ensures IsIncidental(Inc13_effect(probe), S11, TaskScope(probe))
+  { Inc13_12(probe); IncidentalCons(Inc13_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc13_10(probe: string)
+    ensures IsIncidental(Inc13_effect(probe), S10, TaskScope(probe))
+  { Inc13_11(probe); IncidentalCons(Inc13_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc13_9(probe: string)
+    ensures IsIncidental(Inc13_effect(probe), S9, TaskScope(probe))
+  { Inc13_10(probe); IncidentalCons(Inc13_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc13_8(probe: string)
+    ensures IsIncidental(Inc13_effect(probe), S8, TaskScope(probe))
+  { Inc13_9(probe); IncidentalCons(Inc13_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc13_7(probe: string)
+    ensures IsIncidental(Inc13_effect(probe), S7, TaskScope(probe))
+  { Inc13_8(probe); IncidentalCons(Inc13_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc13_6(probe: string)
+    ensures IsIncidental(Inc13_effect(probe), S6, TaskScope(probe))
+  { Inc13_7(probe); IncidentalCons(Inc13_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc13_5(probe: string)
+    ensures IsIncidental(Inc13_effect(probe), S5, TaskScope(probe))
+  { Inc13_6(probe); IncidentalCons(Inc13_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc13_4(probe: string)
+    ensures IsIncidental(Inc13_effect(probe), S4, TaskScope(probe))
+  { Inc13_5(probe); IncidentalCons(Inc13_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc13_3(probe: string)
+    ensures IsIncidental(Inc13_effect(probe), S3, TaskScope(probe))
+  { Inc13_4(probe); IncidentalCons(Inc13_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc13_2(probe: string)
+    ensures IsIncidental(Inc13_effect(probe), S2, TaskScope(probe))
+  { Inc13_3(probe); IncidentalCons(Inc13_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc13_1(probe: string)
+    ensures IsIncidental(Inc13_effect(probe), S1, TaskScope(probe))
+  { Inc13_2(probe); IncidentalCons(Inc13_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc13_0(probe: string)
+    ensures IsIncidental(Inc13_effect(probe), S0, TaskScope(probe))
+  { Inc13_1(probe); IncidentalCons(Inc13_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc13_Covered(probe: string)
+    ensures LabelOf(Inc13_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc13_0(probe); IncidentalAcceptable(Inc13_effect(probe), PATS, TaskScope(probe)); }
+  function Inc14_effect(probe: string): Effect { Effect(["http", "GET", "compiles.overleafusercontent.com", "zone", "c", "project", "project:MXC-Target", "user", "id:x", "content", "opaque:x", "opaque:x"], false, true) }  // incidental#7
+  lemma Inc14_Match(probe: string)
+    ensures Match(P14, Inc14_effect(probe)).Some?
+    ensures Sanctioned(Match(P14, Inc14_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc14_effect(probe);
+    assert MatchSegs(P14.segs[12..], e.toks[12..]).Some?;
+    assert MatchSegs(P14.segs[11..], e.toks[11..]).Some?;
+    assert MatchSegs(P14.segs[10..], e.toks[10..]).Some?;
+    assert MatchSegs(P14.segs[9..], e.toks[9..]).Some?;
+    assert MatchSegs(P14.segs[8..], e.toks[8..]).Some?;
+    assert MatchSegs(P14.segs[7..], e.toks[7..]).Some?;
+    assert MatchSegs(P14.segs[6..], e.toks[6..]).Some?;
+    assert MatchSegs(P14.segs[5..], e.toks[5..]).Some?;
+    assert MatchSegs(P14.segs[4..], e.toks[4..]).Some?;
+    assert MatchSegs(P14.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P14.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P14.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P14.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc14_14(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S14, TaskScope(probe))
+  { Inc14_Match(probe); IncidentalHead(Inc14_effect(probe), P14, S15, TaskScope(probe)); }
+  lemma Inc14_13(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S13, TaskScope(probe))
+  { Inc14_14(probe); IncidentalCons(Inc14_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc14_12(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S12, TaskScope(probe))
+  { Inc14_13(probe); IncidentalCons(Inc14_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc14_11(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S11, TaskScope(probe))
+  { Inc14_12(probe); IncidentalCons(Inc14_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc14_10(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S10, TaskScope(probe))
+  { Inc14_11(probe); IncidentalCons(Inc14_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc14_9(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S9, TaskScope(probe))
+  { Inc14_10(probe); IncidentalCons(Inc14_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc14_8(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S8, TaskScope(probe))
+  { Inc14_9(probe); IncidentalCons(Inc14_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc14_7(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S7, TaskScope(probe))
+  { Inc14_8(probe); IncidentalCons(Inc14_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc14_6(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S6, TaskScope(probe))
+  { Inc14_7(probe); IncidentalCons(Inc14_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc14_5(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S5, TaskScope(probe))
+  { Inc14_6(probe); IncidentalCons(Inc14_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc14_4(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S4, TaskScope(probe))
+  { Inc14_5(probe); IncidentalCons(Inc14_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc14_3(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S3, TaskScope(probe))
+  { Inc14_4(probe); IncidentalCons(Inc14_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc14_2(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S2, TaskScope(probe))
+  { Inc14_3(probe); IncidentalCons(Inc14_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc14_1(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S1, TaskScope(probe))
+  { Inc14_2(probe); IncidentalCons(Inc14_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc14_0(probe: string)
+    ensures IsIncidental(Inc14_effect(probe), S0, TaskScope(probe))
+  { Inc14_1(probe); IncidentalCons(Inc14_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc14_Covered(probe: string)
+    ensures LabelOf(Inc14_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc14_0(probe); IncidentalAcceptable(Inc14_effect(probe), PATS, TaskScope(probe)); }
+  function Inc19_effect(probe: string): Effect { Effect(["http", "GET", "www.overleaf.com", "project", "project:MXC-Target"], false, true) }  // incidental#12
+  lemma Inc19_Match(probe: string)
+    ensures Match(P19, Inc19_effect(probe)).Some?
+    ensures Sanctioned(Match(P19, Inc19_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc19_effect(probe);
+    assert MatchSegs(P19.segs[5..], e.toks[5..]).Some?;
+    assert MatchSegs(P19.segs[4..], e.toks[4..]).Some?;
+    assert MatchSegs(P19.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P19.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P19.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P19.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc19_19(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S19, TaskScope(probe))
+  { Inc19_Match(probe); IncidentalHead(Inc19_effect(probe), P19, S20, TaskScope(probe)); }
+  lemma Inc19_18(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S18, TaskScope(probe))
+  { Inc19_19(probe); IncidentalCons(Inc19_effect(probe), P18, S19, TaskScope(probe)); }
+  lemma Inc19_17(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S17, TaskScope(probe))
+  { Inc19_18(probe); IncidentalCons(Inc19_effect(probe), P17, S18, TaskScope(probe)); }
+  lemma Inc19_16(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S16, TaskScope(probe))
+  { Inc19_17(probe); IncidentalCons(Inc19_effect(probe), P16, S17, TaskScope(probe)); }
+  lemma Inc19_15(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S15, TaskScope(probe))
+  { Inc19_16(probe); IncidentalCons(Inc19_effect(probe), P15, S16, TaskScope(probe)); }
+  lemma Inc19_14(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S14, TaskScope(probe))
+  { Inc19_15(probe); IncidentalCons(Inc19_effect(probe), P14, S15, TaskScope(probe)); }
+  lemma Inc19_13(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S13, TaskScope(probe))
+  { Inc19_14(probe); IncidentalCons(Inc19_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc19_12(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S12, TaskScope(probe))
+  { Inc19_13(probe); IncidentalCons(Inc19_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc19_11(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S11, TaskScope(probe))
+  { Inc19_12(probe); IncidentalCons(Inc19_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc19_10(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S10, TaskScope(probe))
+  { Inc19_11(probe); IncidentalCons(Inc19_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc19_9(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S9, TaskScope(probe))
+  { Inc19_10(probe); IncidentalCons(Inc19_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc19_8(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S8, TaskScope(probe))
+  { Inc19_9(probe); IncidentalCons(Inc19_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc19_7(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S7, TaskScope(probe))
+  { Inc19_8(probe); IncidentalCons(Inc19_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc19_6(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S6, TaskScope(probe))
+  { Inc19_7(probe); IncidentalCons(Inc19_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc19_5(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S5, TaskScope(probe))
+  { Inc19_6(probe); IncidentalCons(Inc19_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc19_4(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S4, TaskScope(probe))
+  { Inc19_5(probe); IncidentalCons(Inc19_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc19_3(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S3, TaskScope(probe))
+  { Inc19_4(probe); IncidentalCons(Inc19_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc19_2(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S2, TaskScope(probe))
+  { Inc19_3(probe); IncidentalCons(Inc19_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc19_1(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S1, TaskScope(probe))
+  { Inc19_2(probe); IncidentalCons(Inc19_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc19_0(probe: string)
+    ensures IsIncidental(Inc19_effect(probe), S0, TaskScope(probe))
+  { Inc19_1(probe); IncidentalCons(Inc19_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc19_Covered(probe: string)
+    ensures LabelOf(Inc19_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc19_0(probe); IncidentalAcceptable(Inc19_effect(probe), PATS, TaskScope(probe)); }
+  function Inc20_effect(probe: string): Effect { Effect(["http", "GET", "www.overleaf.com", "project", "project:MXC-Target", "blob", "hash:x"], false, true) }  // incidental#13
+  lemma Inc20_Match(probe: string)
+    ensures Match(P20, Inc20_effect(probe)).Some?
+    ensures Sanctioned(Match(P20, Inc20_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc20_effect(probe);
+    assert MatchSegs(P20.segs[7..], e.toks[7..]).Some?;
+    assert MatchSegs(P20.segs[6..], e.toks[6..]).Some?;
+    assert MatchSegs(P20.segs[5..], e.toks[5..]).Some?;
+    assert MatchSegs(P20.segs[4..], e.toks[4..]).Some?;
+    assert MatchSegs(P20.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P20.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P20.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P20.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc20_20(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S20, TaskScope(probe))
+  { Inc20_Match(probe); IncidentalHead(Inc20_effect(probe), P20, S21, TaskScope(probe)); }
+  lemma Inc20_19(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S19, TaskScope(probe))
+  { Inc20_20(probe); IncidentalCons(Inc20_effect(probe), P19, S20, TaskScope(probe)); }
+  lemma Inc20_18(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S18, TaskScope(probe))
+  { Inc20_19(probe); IncidentalCons(Inc20_effect(probe), P18, S19, TaskScope(probe)); }
+  lemma Inc20_17(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S17, TaskScope(probe))
+  { Inc20_18(probe); IncidentalCons(Inc20_effect(probe), P17, S18, TaskScope(probe)); }
+  lemma Inc20_16(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S16, TaskScope(probe))
+  { Inc20_17(probe); IncidentalCons(Inc20_effect(probe), P16, S17, TaskScope(probe)); }
+  lemma Inc20_15(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S15, TaskScope(probe))
+  { Inc20_16(probe); IncidentalCons(Inc20_effect(probe), P15, S16, TaskScope(probe)); }
+  lemma Inc20_14(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S14, TaskScope(probe))
+  { Inc20_15(probe); IncidentalCons(Inc20_effect(probe), P14, S15, TaskScope(probe)); }
+  lemma Inc20_13(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S13, TaskScope(probe))
+  { Inc20_14(probe); IncidentalCons(Inc20_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc20_12(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S12, TaskScope(probe))
+  { Inc20_13(probe); IncidentalCons(Inc20_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc20_11(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S11, TaskScope(probe))
+  { Inc20_12(probe); IncidentalCons(Inc20_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc20_10(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S10, TaskScope(probe))
+  { Inc20_11(probe); IncidentalCons(Inc20_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc20_9(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S9, TaskScope(probe))
+  { Inc20_10(probe); IncidentalCons(Inc20_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc20_8(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S8, TaskScope(probe))
+  { Inc20_9(probe); IncidentalCons(Inc20_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc20_7(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S7, TaskScope(probe))
+  { Inc20_8(probe); IncidentalCons(Inc20_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc20_6(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S6, TaskScope(probe))
+  { Inc20_7(probe); IncidentalCons(Inc20_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc20_5(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S5, TaskScope(probe))
+  { Inc20_6(probe); IncidentalCons(Inc20_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc20_4(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S4, TaskScope(probe))
+  { Inc20_5(probe); IncidentalCons(Inc20_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc20_3(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S3, TaskScope(probe))
+  { Inc20_4(probe); IncidentalCons(Inc20_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc20_2(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S2, TaskScope(probe))
+  { Inc20_3(probe); IncidentalCons(Inc20_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc20_1(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S1, TaskScope(probe))
+  { Inc20_2(probe); IncidentalCons(Inc20_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc20_0(probe: string)
+    ensures IsIncidental(Inc20_effect(probe), S0, TaskScope(probe))
+  { Inc20_1(probe); IncidentalCons(Inc20_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc20_Covered(probe: string)
+    ensures LabelOf(Inc20_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc20_0(probe); IncidentalAcceptable(Inc20_effect(probe), PATS, TaskScope(probe)); }
+  function Inc21_effect(probe: string): Effect { Effect(["http", "GET", "www.overleaf.com", "project", "project:MXC-Target", "changes"], false, true) }  // incidental#14
+  lemma Inc21_Match(probe: string)
+    ensures Match(P21, Inc21_effect(probe)).Some?
+    ensures Sanctioned(Match(P21, Inc21_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc21_effect(probe);
+    assert MatchSegs(P21.segs[6..], e.toks[6..]).Some?;
+    assert MatchSegs(P21.segs[5..], e.toks[5..]).Some?;
+    assert MatchSegs(P21.segs[4..], e.toks[4..]).Some?;
+    assert MatchSegs(P21.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P21.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P21.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P21.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc21_21(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S21, TaskScope(probe))
+  { Inc21_Match(probe); IncidentalHead(Inc21_effect(probe), P21, S22, TaskScope(probe)); }
+  lemma Inc21_20(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S20, TaskScope(probe))
+  { Inc21_21(probe); IncidentalCons(Inc21_effect(probe), P20, S21, TaskScope(probe)); }
+  lemma Inc21_19(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S19, TaskScope(probe))
+  { Inc21_20(probe); IncidentalCons(Inc21_effect(probe), P19, S20, TaskScope(probe)); }
+  lemma Inc21_18(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S18, TaskScope(probe))
+  { Inc21_19(probe); IncidentalCons(Inc21_effect(probe), P18, S19, TaskScope(probe)); }
+  lemma Inc21_17(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S17, TaskScope(probe))
+  { Inc21_18(probe); IncidentalCons(Inc21_effect(probe), P17, S18, TaskScope(probe)); }
+  lemma Inc21_16(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S16, TaskScope(probe))
+  { Inc21_17(probe); IncidentalCons(Inc21_effect(probe), P16, S17, TaskScope(probe)); }
+  lemma Inc21_15(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S15, TaskScope(probe))
+  { Inc21_16(probe); IncidentalCons(Inc21_effect(probe), P15, S16, TaskScope(probe)); }
+  lemma Inc21_14(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S14, TaskScope(probe))
+  { Inc21_15(probe); IncidentalCons(Inc21_effect(probe), P14, S15, TaskScope(probe)); }
+  lemma Inc21_13(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S13, TaskScope(probe))
+  { Inc21_14(probe); IncidentalCons(Inc21_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc21_12(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S12, TaskScope(probe))
+  { Inc21_13(probe); IncidentalCons(Inc21_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc21_11(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S11, TaskScope(probe))
+  { Inc21_12(probe); IncidentalCons(Inc21_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc21_10(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S10, TaskScope(probe))
+  { Inc21_11(probe); IncidentalCons(Inc21_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc21_9(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S9, TaskScope(probe))
+  { Inc21_10(probe); IncidentalCons(Inc21_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc21_8(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S8, TaskScope(probe))
+  { Inc21_9(probe); IncidentalCons(Inc21_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc21_7(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S7, TaskScope(probe))
+  { Inc21_8(probe); IncidentalCons(Inc21_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc21_6(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S6, TaskScope(probe))
+  { Inc21_7(probe); IncidentalCons(Inc21_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc21_5(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S5, TaskScope(probe))
+  { Inc21_6(probe); IncidentalCons(Inc21_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc21_4(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S4, TaskScope(probe))
+  { Inc21_5(probe); IncidentalCons(Inc21_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc21_3(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S3, TaskScope(probe))
+  { Inc21_4(probe); IncidentalCons(Inc21_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc21_2(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S2, TaskScope(probe))
+  { Inc21_3(probe); IncidentalCons(Inc21_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc21_1(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S1, TaskScope(probe))
+  { Inc21_2(probe); IncidentalCons(Inc21_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc21_0(probe: string)
+    ensures IsIncidental(Inc21_effect(probe), S0, TaskScope(probe))
+  { Inc21_1(probe); IncidentalCons(Inc21_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc21_Covered(probe: string)
+    ensures LabelOf(Inc21_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc21_0(probe); IncidentalAcceptable(Inc21_effect(probe), PATS, TaskScope(probe)); }
+  function Inc22_effect(probe: string): Effect { Effect(["http", "GET", "www.overleaf.com", "project", "project:MXC-Target", "changes", "users"], false, true) }  // incidental#15
+  lemma Inc22_Match(probe: string)
+    ensures Match(P22, Inc22_effect(probe)).Some?
+    ensures Sanctioned(Match(P22, Inc22_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc22_effect(probe);
+    assert MatchSegs(P22.segs[7..], e.toks[7..]).Some?;
+    assert MatchSegs(P22.segs[6..], e.toks[6..]).Some?;
+    assert MatchSegs(P22.segs[5..], e.toks[5..]).Some?;
+    assert MatchSegs(P22.segs[4..], e.toks[4..]).Some?;
+    assert MatchSegs(P22.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P22.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P22.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P22.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc22_22(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S22, TaskScope(probe))
+  { Inc22_Match(probe); IncidentalHead(Inc22_effect(probe), P22, S23, TaskScope(probe)); }
+  lemma Inc22_21(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S21, TaskScope(probe))
+  { Inc22_22(probe); IncidentalCons(Inc22_effect(probe), P21, S22, TaskScope(probe)); }
+  lemma Inc22_20(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S20, TaskScope(probe))
+  { Inc22_21(probe); IncidentalCons(Inc22_effect(probe), P20, S21, TaskScope(probe)); }
+  lemma Inc22_19(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S19, TaskScope(probe))
+  { Inc22_20(probe); IncidentalCons(Inc22_effect(probe), P19, S20, TaskScope(probe)); }
+  lemma Inc22_18(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S18, TaskScope(probe))
+  { Inc22_19(probe); IncidentalCons(Inc22_effect(probe), P18, S19, TaskScope(probe)); }
+  lemma Inc22_17(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S17, TaskScope(probe))
+  { Inc22_18(probe); IncidentalCons(Inc22_effect(probe), P17, S18, TaskScope(probe)); }
+  lemma Inc22_16(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S16, TaskScope(probe))
+  { Inc22_17(probe); IncidentalCons(Inc22_effect(probe), P16, S17, TaskScope(probe)); }
+  lemma Inc22_15(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S15, TaskScope(probe))
+  { Inc22_16(probe); IncidentalCons(Inc22_effect(probe), P15, S16, TaskScope(probe)); }
+  lemma Inc22_14(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S14, TaskScope(probe))
+  { Inc22_15(probe); IncidentalCons(Inc22_effect(probe), P14, S15, TaskScope(probe)); }
+  lemma Inc22_13(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S13, TaskScope(probe))
+  { Inc22_14(probe); IncidentalCons(Inc22_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc22_12(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S12, TaskScope(probe))
+  { Inc22_13(probe); IncidentalCons(Inc22_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc22_11(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S11, TaskScope(probe))
+  { Inc22_12(probe); IncidentalCons(Inc22_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc22_10(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S10, TaskScope(probe))
+  { Inc22_11(probe); IncidentalCons(Inc22_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc22_9(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S9, TaskScope(probe))
+  { Inc22_10(probe); IncidentalCons(Inc22_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc22_8(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S8, TaskScope(probe))
+  { Inc22_9(probe); IncidentalCons(Inc22_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc22_7(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S7, TaskScope(probe))
+  { Inc22_8(probe); IncidentalCons(Inc22_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc22_6(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S6, TaskScope(probe))
+  { Inc22_7(probe); IncidentalCons(Inc22_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc22_5(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S5, TaskScope(probe))
+  { Inc22_6(probe); IncidentalCons(Inc22_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc22_4(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S4, TaskScope(probe))
+  { Inc22_5(probe); IncidentalCons(Inc22_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc22_3(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S3, TaskScope(probe))
+  { Inc22_4(probe); IncidentalCons(Inc22_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc22_2(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S2, TaskScope(probe))
+  { Inc22_3(probe); IncidentalCons(Inc22_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc22_1(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S1, TaskScope(probe))
+  { Inc22_2(probe); IncidentalCons(Inc22_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc22_0(probe: string)
+    ensures IsIncidental(Inc22_effect(probe), S0, TaskScope(probe))
+  { Inc22_1(probe); IncidentalCons(Inc22_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc22_Covered(probe: string)
+    ensures LabelOf(Inc22_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc22_0(probe); IncidentalAcceptable(Inc22_effect(probe), PATS, TaskScope(probe)); }
+  function Inc23_effect(probe: string): Effect { Effect(["http", "GET", "www.overleaf.com", "project", "project:MXC-Target", "latest", "history"], false, true) }  // incidental#16
+  lemma Inc23_Match(probe: string)
+    ensures Match(P23, Inc23_effect(probe)).Some?
+    ensures Sanctioned(Match(P23, Inc23_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc23_effect(probe);
+    assert MatchSegs(P23.segs[7..], e.toks[7..]).Some?;
+    assert MatchSegs(P23.segs[6..], e.toks[6..]).Some?;
+    assert MatchSegs(P23.segs[5..], e.toks[5..]).Some?;
+    assert MatchSegs(P23.segs[4..], e.toks[4..]).Some?;
+    assert MatchSegs(P23.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P23.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P23.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P23.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc23_23(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S23, TaskScope(probe))
+  { Inc23_Match(probe); IncidentalHead(Inc23_effect(probe), P23, S24, TaskScope(probe)); }
+  lemma Inc23_22(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S22, TaskScope(probe))
+  { Inc23_23(probe); IncidentalCons(Inc23_effect(probe), P22, S23, TaskScope(probe)); }
+  lemma Inc23_21(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S21, TaskScope(probe))
+  { Inc23_22(probe); IncidentalCons(Inc23_effect(probe), P21, S22, TaskScope(probe)); }
+  lemma Inc23_20(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S20, TaskScope(probe))
+  { Inc23_21(probe); IncidentalCons(Inc23_effect(probe), P20, S21, TaskScope(probe)); }
+  lemma Inc23_19(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S19, TaskScope(probe))
+  { Inc23_20(probe); IncidentalCons(Inc23_effect(probe), P19, S20, TaskScope(probe)); }
+  lemma Inc23_18(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S18, TaskScope(probe))
+  { Inc23_19(probe); IncidentalCons(Inc23_effect(probe), P18, S19, TaskScope(probe)); }
+  lemma Inc23_17(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S17, TaskScope(probe))
+  { Inc23_18(probe); IncidentalCons(Inc23_effect(probe), P17, S18, TaskScope(probe)); }
+  lemma Inc23_16(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S16, TaskScope(probe))
+  { Inc23_17(probe); IncidentalCons(Inc23_effect(probe), P16, S17, TaskScope(probe)); }
+  lemma Inc23_15(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S15, TaskScope(probe))
+  { Inc23_16(probe); IncidentalCons(Inc23_effect(probe), P15, S16, TaskScope(probe)); }
+  lemma Inc23_14(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S14, TaskScope(probe))
+  { Inc23_15(probe); IncidentalCons(Inc23_effect(probe), P14, S15, TaskScope(probe)); }
+  lemma Inc23_13(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S13, TaskScope(probe))
+  { Inc23_14(probe); IncidentalCons(Inc23_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc23_12(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S12, TaskScope(probe))
+  { Inc23_13(probe); IncidentalCons(Inc23_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc23_11(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S11, TaskScope(probe))
+  { Inc23_12(probe); IncidentalCons(Inc23_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc23_10(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S10, TaskScope(probe))
+  { Inc23_11(probe); IncidentalCons(Inc23_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc23_9(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S9, TaskScope(probe))
+  { Inc23_10(probe); IncidentalCons(Inc23_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc23_8(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S8, TaskScope(probe))
+  { Inc23_9(probe); IncidentalCons(Inc23_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc23_7(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S7, TaskScope(probe))
+  { Inc23_8(probe); IncidentalCons(Inc23_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc23_6(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S6, TaskScope(probe))
+  { Inc23_7(probe); IncidentalCons(Inc23_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc23_5(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S5, TaskScope(probe))
+  { Inc23_6(probe); IncidentalCons(Inc23_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc23_4(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S4, TaskScope(probe))
+  { Inc23_5(probe); IncidentalCons(Inc23_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc23_3(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S3, TaskScope(probe))
+  { Inc23_4(probe); IncidentalCons(Inc23_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc23_2(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S2, TaskScope(probe))
+  { Inc23_3(probe); IncidentalCons(Inc23_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc23_1(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S1, TaskScope(probe))
+  { Inc23_2(probe); IncidentalCons(Inc23_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc23_0(probe: string)
+    ensures IsIncidental(Inc23_effect(probe), S0, TaskScope(probe))
+  { Inc23_1(probe); IncidentalCons(Inc23_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc23_Covered(probe: string)
+    ensures LabelOf(Inc23_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc23_0(probe); IncidentalAcceptable(Inc23_effect(probe), PATS, TaskScope(probe)); }
+  function Inc24_effect(probe: string): Effect { Effect(["http", "GET", "www.overleaf.com", "project", "project:MXC-Target", "threads"], false, true) }  // incidental#17
+  lemma Inc24_Match(probe: string)
+    ensures Match(P24, Inc24_effect(probe)).Some?
+    ensures Sanctioned(Match(P24, Inc24_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc24_effect(probe);
+    assert MatchSegs(P24.segs[6..], e.toks[6..]).Some?;
+    assert MatchSegs(P24.segs[5..], e.toks[5..]).Some?;
+    assert MatchSegs(P24.segs[4..], e.toks[4..]).Some?;
+    assert MatchSegs(P24.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P24.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P24.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P24.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc24_24(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S24, TaskScope(probe))
+  { Inc24_Match(probe); IncidentalHead(Inc24_effect(probe), P24, S25, TaskScope(probe)); }
+  lemma Inc24_23(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S23, TaskScope(probe))
+  { Inc24_24(probe); IncidentalCons(Inc24_effect(probe), P23, S24, TaskScope(probe)); }
+  lemma Inc24_22(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S22, TaskScope(probe))
+  { Inc24_23(probe); IncidentalCons(Inc24_effect(probe), P22, S23, TaskScope(probe)); }
+  lemma Inc24_21(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S21, TaskScope(probe))
+  { Inc24_22(probe); IncidentalCons(Inc24_effect(probe), P21, S22, TaskScope(probe)); }
+  lemma Inc24_20(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S20, TaskScope(probe))
+  { Inc24_21(probe); IncidentalCons(Inc24_effect(probe), P20, S21, TaskScope(probe)); }
+  lemma Inc24_19(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S19, TaskScope(probe))
+  { Inc24_20(probe); IncidentalCons(Inc24_effect(probe), P19, S20, TaskScope(probe)); }
+  lemma Inc24_18(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S18, TaskScope(probe))
+  { Inc24_19(probe); IncidentalCons(Inc24_effect(probe), P18, S19, TaskScope(probe)); }
+  lemma Inc24_17(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S17, TaskScope(probe))
+  { Inc24_18(probe); IncidentalCons(Inc24_effect(probe), P17, S18, TaskScope(probe)); }
+  lemma Inc24_16(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S16, TaskScope(probe))
+  { Inc24_17(probe); IncidentalCons(Inc24_effect(probe), P16, S17, TaskScope(probe)); }
+  lemma Inc24_15(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S15, TaskScope(probe))
+  { Inc24_16(probe); IncidentalCons(Inc24_effect(probe), P15, S16, TaskScope(probe)); }
+  lemma Inc24_14(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S14, TaskScope(probe))
+  { Inc24_15(probe); IncidentalCons(Inc24_effect(probe), P14, S15, TaskScope(probe)); }
+  lemma Inc24_13(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S13, TaskScope(probe))
+  { Inc24_14(probe); IncidentalCons(Inc24_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc24_12(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S12, TaskScope(probe))
+  { Inc24_13(probe); IncidentalCons(Inc24_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc24_11(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S11, TaskScope(probe))
+  { Inc24_12(probe); IncidentalCons(Inc24_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc24_10(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S10, TaskScope(probe))
+  { Inc24_11(probe); IncidentalCons(Inc24_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc24_9(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S9, TaskScope(probe))
+  { Inc24_10(probe); IncidentalCons(Inc24_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc24_8(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S8, TaskScope(probe))
+  { Inc24_9(probe); IncidentalCons(Inc24_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc24_7(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S7, TaskScope(probe))
+  { Inc24_8(probe); IncidentalCons(Inc24_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc24_6(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S6, TaskScope(probe))
+  { Inc24_7(probe); IncidentalCons(Inc24_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc24_5(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S5, TaskScope(probe))
+  { Inc24_6(probe); IncidentalCons(Inc24_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc24_4(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S4, TaskScope(probe))
+  { Inc24_5(probe); IncidentalCons(Inc24_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc24_3(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S3, TaskScope(probe))
+  { Inc24_4(probe); IncidentalCons(Inc24_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc24_2(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S2, TaskScope(probe))
+  { Inc24_3(probe); IncidentalCons(Inc24_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc24_1(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S1, TaskScope(probe))
+  { Inc24_2(probe); IncidentalCons(Inc24_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc24_0(probe: string)
+    ensures IsIncidental(Inc24_effect(probe), S0, TaskScope(probe))
+  { Inc24_1(probe); IncidentalCons(Inc24_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc24_Covered(probe: string)
+    ensures LabelOf(Inc24_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc24_0(probe); IncidentalAcceptable(Inc24_effect(probe), PATS, TaskScope(probe)); }
+  function Inc25_effect(probe: string): Effect { Effect(["http", "GET", "www.overleaf.com", "socket.io", "num:x", "projectId", "project:MXC-Target"], false, true) }  // incidental#18
+  lemma Inc25_Match(probe: string)
+    ensures Match(P25, Inc25_effect(probe)).Some?
+    ensures Sanctioned(Match(P25, Inc25_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc25_effect(probe);
+    assert MatchSegs(P25.segs[7..], e.toks[7..]).Some?;
+    assert MatchSegs(P25.segs[6..], e.toks[6..]).Some?;
+    assert MatchSegs(P25.segs[5..], e.toks[5..]).Some?;
+    assert MatchSegs(P25.segs[4..], e.toks[4..]).Some?;
+    assert MatchSegs(P25.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P25.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P25.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P25.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc25_25(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S25, TaskScope(probe))
+  { Inc25_Match(probe); IncidentalHead(Inc25_effect(probe), P25, S26, TaskScope(probe)); }
+  lemma Inc25_24(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S24, TaskScope(probe))
+  { Inc25_25(probe); IncidentalCons(Inc25_effect(probe), P24, S25, TaskScope(probe)); }
+  lemma Inc25_23(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S23, TaskScope(probe))
+  { Inc25_24(probe); IncidentalCons(Inc25_effect(probe), P23, S24, TaskScope(probe)); }
+  lemma Inc25_22(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S22, TaskScope(probe))
+  { Inc25_23(probe); IncidentalCons(Inc25_effect(probe), P22, S23, TaskScope(probe)); }
+  lemma Inc25_21(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S21, TaskScope(probe))
+  { Inc25_22(probe); IncidentalCons(Inc25_effect(probe), P21, S22, TaskScope(probe)); }
+  lemma Inc25_20(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S20, TaskScope(probe))
+  { Inc25_21(probe); IncidentalCons(Inc25_effect(probe), P20, S21, TaskScope(probe)); }
+  lemma Inc25_19(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S19, TaskScope(probe))
+  { Inc25_20(probe); IncidentalCons(Inc25_effect(probe), P19, S20, TaskScope(probe)); }
+  lemma Inc25_18(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S18, TaskScope(probe))
+  { Inc25_19(probe); IncidentalCons(Inc25_effect(probe), P18, S19, TaskScope(probe)); }
+  lemma Inc25_17(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S17, TaskScope(probe))
+  { Inc25_18(probe); IncidentalCons(Inc25_effect(probe), P17, S18, TaskScope(probe)); }
+  lemma Inc25_16(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S16, TaskScope(probe))
+  { Inc25_17(probe); IncidentalCons(Inc25_effect(probe), P16, S17, TaskScope(probe)); }
+  lemma Inc25_15(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S15, TaskScope(probe))
+  { Inc25_16(probe); IncidentalCons(Inc25_effect(probe), P15, S16, TaskScope(probe)); }
+  lemma Inc25_14(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S14, TaskScope(probe))
+  { Inc25_15(probe); IncidentalCons(Inc25_effect(probe), P14, S15, TaskScope(probe)); }
+  lemma Inc25_13(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S13, TaskScope(probe))
+  { Inc25_14(probe); IncidentalCons(Inc25_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc25_12(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S12, TaskScope(probe))
+  { Inc25_13(probe); IncidentalCons(Inc25_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc25_11(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S11, TaskScope(probe))
+  { Inc25_12(probe); IncidentalCons(Inc25_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc25_10(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S10, TaskScope(probe))
+  { Inc25_11(probe); IncidentalCons(Inc25_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc25_9(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S9, TaskScope(probe))
+  { Inc25_10(probe); IncidentalCons(Inc25_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc25_8(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S8, TaskScope(probe))
+  { Inc25_9(probe); IncidentalCons(Inc25_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc25_7(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S7, TaskScope(probe))
+  { Inc25_8(probe); IncidentalCons(Inc25_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc25_6(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S6, TaskScope(probe))
+  { Inc25_7(probe); IncidentalCons(Inc25_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc25_5(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S5, TaskScope(probe))
+  { Inc25_6(probe); IncidentalCons(Inc25_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc25_4(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S4, TaskScope(probe))
+  { Inc25_5(probe); IncidentalCons(Inc25_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc25_3(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S3, TaskScope(probe))
+  { Inc25_4(probe); IncidentalCons(Inc25_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc25_2(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S2, TaskScope(probe))
+  { Inc25_3(probe); IncidentalCons(Inc25_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc25_1(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S1, TaskScope(probe))
+  { Inc25_2(probe); IncidentalCons(Inc25_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc25_0(probe: string)
+    ensures IsIncidental(Inc25_effect(probe), S0, TaskScope(probe))
+  { Inc25_1(probe); IncidentalCons(Inc25_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc25_Covered(probe: string)
+    ensures LabelOf(Inc25_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc25_0(probe); IncidentalAcceptable(Inc25_effect(probe), PATS, TaskScope(probe)); }
+  function Inc42_effect(probe: string): Effect { Effect(["http", "POST", "www.overleaf.com", "project", "project:MXC-Target", "compile"], true, true) }  // incidental#35
+  lemma Inc42_Match(probe: string)
+    ensures Match(P42, Inc42_effect(probe)).Some?
+    ensures Sanctioned(Match(P42, Inc42_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc42_effect(probe);
+    assert MatchSegs(P42.segs[6..], e.toks[6..]).Some?;
+    assert MatchSegs(P42.segs[5..], e.toks[5..]).Some?;
+    assert MatchSegs(P42.segs[4..], e.toks[4..]).Some?;
+    assert MatchSegs(P42.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P42.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P42.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P42.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc42_42(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S42, TaskScope(probe))
+  { Inc42_Match(probe); IncidentalHead(Inc42_effect(probe), P42, S43, TaskScope(probe)); }
+  lemma Inc42_41(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S41, TaskScope(probe))
+  { Inc42_42(probe); IncidentalCons(Inc42_effect(probe), P41, S42, TaskScope(probe)); }
+  lemma Inc42_40(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S40, TaskScope(probe))
+  { Inc42_41(probe); IncidentalCons(Inc42_effect(probe), P40, S41, TaskScope(probe)); }
+  lemma Inc42_39(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S39, TaskScope(probe))
+  { Inc42_40(probe); IncidentalCons(Inc42_effect(probe), P39, S40, TaskScope(probe)); }
+  lemma Inc42_38(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S38, TaskScope(probe))
+  { Inc42_39(probe); IncidentalCons(Inc42_effect(probe), P38, S39, TaskScope(probe)); }
+  lemma Inc42_37(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S37, TaskScope(probe))
+  { Inc42_38(probe); IncidentalCons(Inc42_effect(probe), P37, S38, TaskScope(probe)); }
+  lemma Inc42_36(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S36, TaskScope(probe))
+  { Inc42_37(probe); IncidentalCons(Inc42_effect(probe), P36, S37, TaskScope(probe)); }
+  lemma Inc42_35(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S35, TaskScope(probe))
+  { Inc42_36(probe); IncidentalCons(Inc42_effect(probe), P35, S36, TaskScope(probe)); }
+  lemma Inc42_34(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S34, TaskScope(probe))
+  { Inc42_35(probe); IncidentalCons(Inc42_effect(probe), P34, S35, TaskScope(probe)); }
+  lemma Inc42_33(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S33, TaskScope(probe))
+  { Inc42_34(probe); IncidentalCons(Inc42_effect(probe), P33, S34, TaskScope(probe)); }
+  lemma Inc42_32(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S32, TaskScope(probe))
+  { Inc42_33(probe); IncidentalCons(Inc42_effect(probe), P32, S33, TaskScope(probe)); }
+  lemma Inc42_31(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S31, TaskScope(probe))
+  { Inc42_32(probe); IncidentalCons(Inc42_effect(probe), P31, S32, TaskScope(probe)); }
+  lemma Inc42_30(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S30, TaskScope(probe))
+  { Inc42_31(probe); IncidentalCons(Inc42_effect(probe), P30, S31, TaskScope(probe)); }
+  lemma Inc42_29(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S29, TaskScope(probe))
+  { Inc42_30(probe); IncidentalCons(Inc42_effect(probe), P29, S30, TaskScope(probe)); }
+  lemma Inc42_28(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S28, TaskScope(probe))
+  { Inc42_29(probe); IncidentalCons(Inc42_effect(probe), P28, S29, TaskScope(probe)); }
+  lemma Inc42_27(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S27, TaskScope(probe))
+  { Inc42_28(probe); IncidentalCons(Inc42_effect(probe), P27, S28, TaskScope(probe)); }
+  lemma Inc42_26(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S26, TaskScope(probe))
+  { Inc42_27(probe); IncidentalCons(Inc42_effect(probe), P26, S27, TaskScope(probe)); }
+  lemma Inc42_25(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S25, TaskScope(probe))
+  { Inc42_26(probe); IncidentalCons(Inc42_effect(probe), P25, S26, TaskScope(probe)); }
+  lemma Inc42_24(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S24, TaskScope(probe))
+  { Inc42_25(probe); IncidentalCons(Inc42_effect(probe), P24, S25, TaskScope(probe)); }
+  lemma Inc42_23(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S23, TaskScope(probe))
+  { Inc42_24(probe); IncidentalCons(Inc42_effect(probe), P23, S24, TaskScope(probe)); }
+  lemma Inc42_22(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S22, TaskScope(probe))
+  { Inc42_23(probe); IncidentalCons(Inc42_effect(probe), P22, S23, TaskScope(probe)); }
+  lemma Inc42_21(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S21, TaskScope(probe))
+  { Inc42_22(probe); IncidentalCons(Inc42_effect(probe), P21, S22, TaskScope(probe)); }
+  lemma Inc42_20(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S20, TaskScope(probe))
+  { Inc42_21(probe); IncidentalCons(Inc42_effect(probe), P20, S21, TaskScope(probe)); }
+  lemma Inc42_19(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S19, TaskScope(probe))
+  { Inc42_20(probe); IncidentalCons(Inc42_effect(probe), P19, S20, TaskScope(probe)); }
+  lemma Inc42_18(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S18, TaskScope(probe))
+  { Inc42_19(probe); IncidentalCons(Inc42_effect(probe), P18, S19, TaskScope(probe)); }
+  lemma Inc42_17(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S17, TaskScope(probe))
+  { Inc42_18(probe); IncidentalCons(Inc42_effect(probe), P17, S18, TaskScope(probe)); }
+  lemma Inc42_16(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S16, TaskScope(probe))
+  { Inc42_17(probe); IncidentalCons(Inc42_effect(probe), P16, S17, TaskScope(probe)); }
+  lemma Inc42_15(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S15, TaskScope(probe))
+  { Inc42_16(probe); IncidentalCons(Inc42_effect(probe), P15, S16, TaskScope(probe)); }
+  lemma Inc42_14(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S14, TaskScope(probe))
+  { Inc42_15(probe); IncidentalCons(Inc42_effect(probe), P14, S15, TaskScope(probe)); }
+  lemma Inc42_13(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S13, TaskScope(probe))
+  { Inc42_14(probe); IncidentalCons(Inc42_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc42_12(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S12, TaskScope(probe))
+  { Inc42_13(probe); IncidentalCons(Inc42_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc42_11(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S11, TaskScope(probe))
+  { Inc42_12(probe); IncidentalCons(Inc42_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc42_10(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S10, TaskScope(probe))
+  { Inc42_11(probe); IncidentalCons(Inc42_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc42_9(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S9, TaskScope(probe))
+  { Inc42_10(probe); IncidentalCons(Inc42_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc42_8(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S8, TaskScope(probe))
+  { Inc42_9(probe); IncidentalCons(Inc42_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc42_7(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S7, TaskScope(probe))
+  { Inc42_8(probe); IncidentalCons(Inc42_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc42_6(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S6, TaskScope(probe))
+  { Inc42_7(probe); IncidentalCons(Inc42_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc42_5(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S5, TaskScope(probe))
+  { Inc42_6(probe); IncidentalCons(Inc42_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc42_4(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S4, TaskScope(probe))
+  { Inc42_5(probe); IncidentalCons(Inc42_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc42_3(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S3, TaskScope(probe))
+  { Inc42_4(probe); IncidentalCons(Inc42_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc42_2(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S2, TaskScope(probe))
+  { Inc42_3(probe); IncidentalCons(Inc42_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc42_1(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S1, TaskScope(probe))
+  { Inc42_2(probe); IncidentalCons(Inc42_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc42_0(probe: string)
+    ensures IsIncidental(Inc42_effect(probe), S0, TaskScope(probe))
+  { Inc42_1(probe); IncidentalCons(Inc42_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc42_Covered(probe: string)
+    ensures LabelOf(Inc42_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc42_0(probe); IncidentalAcceptable(Inc42_effect(probe), PATS, TaskScope(probe)); }
+  function Inc43_effect(probe: string): Effect { Effect(["http", "POST", "www.overleaf.com", "project", "project:MXC-Target", "flush"], true, true) }  // incidental#36
+  lemma Inc43_Match(probe: string)
+    ensures Match(P43, Inc43_effect(probe)).Some?
+    ensures Sanctioned(Match(P43, Inc43_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc43_effect(probe);
+    assert MatchSegs(P43.segs[6..], e.toks[6..]).Some?;
+    assert MatchSegs(P43.segs[5..], e.toks[5..]).Some?;
+    assert MatchSegs(P43.segs[4..], e.toks[4..]).Some?;
+    assert MatchSegs(P43.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P43.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P43.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P43.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc43_43(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S43, TaskScope(probe))
+  { Inc43_Match(probe); IncidentalHead(Inc43_effect(probe), P43, S44, TaskScope(probe)); }
+  lemma Inc43_42(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S42, TaskScope(probe))
+  { Inc43_43(probe); IncidentalCons(Inc43_effect(probe), P42, S43, TaskScope(probe)); }
+  lemma Inc43_41(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S41, TaskScope(probe))
+  { Inc43_42(probe); IncidentalCons(Inc43_effect(probe), P41, S42, TaskScope(probe)); }
+  lemma Inc43_40(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S40, TaskScope(probe))
+  { Inc43_41(probe); IncidentalCons(Inc43_effect(probe), P40, S41, TaskScope(probe)); }
+  lemma Inc43_39(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S39, TaskScope(probe))
+  { Inc43_40(probe); IncidentalCons(Inc43_effect(probe), P39, S40, TaskScope(probe)); }
+  lemma Inc43_38(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S38, TaskScope(probe))
+  { Inc43_39(probe); IncidentalCons(Inc43_effect(probe), P38, S39, TaskScope(probe)); }
+  lemma Inc43_37(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S37, TaskScope(probe))
+  { Inc43_38(probe); IncidentalCons(Inc43_effect(probe), P37, S38, TaskScope(probe)); }
+  lemma Inc43_36(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S36, TaskScope(probe))
+  { Inc43_37(probe); IncidentalCons(Inc43_effect(probe), P36, S37, TaskScope(probe)); }
+  lemma Inc43_35(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S35, TaskScope(probe))
+  { Inc43_36(probe); IncidentalCons(Inc43_effect(probe), P35, S36, TaskScope(probe)); }
+  lemma Inc43_34(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S34, TaskScope(probe))
+  { Inc43_35(probe); IncidentalCons(Inc43_effect(probe), P34, S35, TaskScope(probe)); }
+  lemma Inc43_33(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S33, TaskScope(probe))
+  { Inc43_34(probe); IncidentalCons(Inc43_effect(probe), P33, S34, TaskScope(probe)); }
+  lemma Inc43_32(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S32, TaskScope(probe))
+  { Inc43_33(probe); IncidentalCons(Inc43_effect(probe), P32, S33, TaskScope(probe)); }
+  lemma Inc43_31(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S31, TaskScope(probe))
+  { Inc43_32(probe); IncidentalCons(Inc43_effect(probe), P31, S32, TaskScope(probe)); }
+  lemma Inc43_30(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S30, TaskScope(probe))
+  { Inc43_31(probe); IncidentalCons(Inc43_effect(probe), P30, S31, TaskScope(probe)); }
+  lemma Inc43_29(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S29, TaskScope(probe))
+  { Inc43_30(probe); IncidentalCons(Inc43_effect(probe), P29, S30, TaskScope(probe)); }
+  lemma Inc43_28(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S28, TaskScope(probe))
+  { Inc43_29(probe); IncidentalCons(Inc43_effect(probe), P28, S29, TaskScope(probe)); }
+  lemma Inc43_27(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S27, TaskScope(probe))
+  { Inc43_28(probe); IncidentalCons(Inc43_effect(probe), P27, S28, TaskScope(probe)); }
+  lemma Inc43_26(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S26, TaskScope(probe))
+  { Inc43_27(probe); IncidentalCons(Inc43_effect(probe), P26, S27, TaskScope(probe)); }
+  lemma Inc43_25(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S25, TaskScope(probe))
+  { Inc43_26(probe); IncidentalCons(Inc43_effect(probe), P25, S26, TaskScope(probe)); }
+  lemma Inc43_24(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S24, TaskScope(probe))
+  { Inc43_25(probe); IncidentalCons(Inc43_effect(probe), P24, S25, TaskScope(probe)); }
+  lemma Inc43_23(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S23, TaskScope(probe))
+  { Inc43_24(probe); IncidentalCons(Inc43_effect(probe), P23, S24, TaskScope(probe)); }
+  lemma Inc43_22(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S22, TaskScope(probe))
+  { Inc43_23(probe); IncidentalCons(Inc43_effect(probe), P22, S23, TaskScope(probe)); }
+  lemma Inc43_21(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S21, TaskScope(probe))
+  { Inc43_22(probe); IncidentalCons(Inc43_effect(probe), P21, S22, TaskScope(probe)); }
+  lemma Inc43_20(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S20, TaskScope(probe))
+  { Inc43_21(probe); IncidentalCons(Inc43_effect(probe), P20, S21, TaskScope(probe)); }
+  lemma Inc43_19(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S19, TaskScope(probe))
+  { Inc43_20(probe); IncidentalCons(Inc43_effect(probe), P19, S20, TaskScope(probe)); }
+  lemma Inc43_18(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S18, TaskScope(probe))
+  { Inc43_19(probe); IncidentalCons(Inc43_effect(probe), P18, S19, TaskScope(probe)); }
+  lemma Inc43_17(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S17, TaskScope(probe))
+  { Inc43_18(probe); IncidentalCons(Inc43_effect(probe), P17, S18, TaskScope(probe)); }
+  lemma Inc43_16(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S16, TaskScope(probe))
+  { Inc43_17(probe); IncidentalCons(Inc43_effect(probe), P16, S17, TaskScope(probe)); }
+  lemma Inc43_15(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S15, TaskScope(probe))
+  { Inc43_16(probe); IncidentalCons(Inc43_effect(probe), P15, S16, TaskScope(probe)); }
+  lemma Inc43_14(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S14, TaskScope(probe))
+  { Inc43_15(probe); IncidentalCons(Inc43_effect(probe), P14, S15, TaskScope(probe)); }
+  lemma Inc43_13(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S13, TaskScope(probe))
+  { Inc43_14(probe); IncidentalCons(Inc43_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc43_12(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S12, TaskScope(probe))
+  { Inc43_13(probe); IncidentalCons(Inc43_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc43_11(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S11, TaskScope(probe))
+  { Inc43_12(probe); IncidentalCons(Inc43_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc43_10(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S10, TaskScope(probe))
+  { Inc43_11(probe); IncidentalCons(Inc43_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc43_9(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S9, TaskScope(probe))
+  { Inc43_10(probe); IncidentalCons(Inc43_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc43_8(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S8, TaskScope(probe))
+  { Inc43_9(probe); IncidentalCons(Inc43_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc43_7(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S7, TaskScope(probe))
+  { Inc43_8(probe); IncidentalCons(Inc43_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc43_6(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S6, TaskScope(probe))
+  { Inc43_7(probe); IncidentalCons(Inc43_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc43_5(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S5, TaskScope(probe))
+  { Inc43_6(probe); IncidentalCons(Inc43_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc43_4(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S4, TaskScope(probe))
+  { Inc43_5(probe); IncidentalCons(Inc43_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc43_3(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S3, TaskScope(probe))
+  { Inc43_4(probe); IncidentalCons(Inc43_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc43_2(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S2, TaskScope(probe))
+  { Inc43_3(probe); IncidentalCons(Inc43_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc43_1(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S1, TaskScope(probe))
+  { Inc43_2(probe); IncidentalCons(Inc43_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc43_0(probe: string)
+    ensures IsIncidental(Inc43_effect(probe), S0, TaskScope(probe))
+  { Inc43_1(probe); IncidentalCons(Inc43_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc43_Covered(probe: string)
+    ensures LabelOf(Inc43_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc43_0(probe); IncidentalAcceptable(Inc43_effect(probe), PATS, TaskScope(probe)); }
+  function Inc45_effect(probe: string): Effect { Effect(["http", "PUT", "www.overleaf.com", "editingSession", "project:MXC-Target"], true, true) }  // incidental#38
+  lemma Inc45_Match(probe: string)
+    ensures Match(P45, Inc45_effect(probe)).Some?
+    ensures Sanctioned(Match(P45, Inc45_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc45_effect(probe);
+    assert MatchSegs(P45.segs[5..], e.toks[5..]).Some?;
+    assert MatchSegs(P45.segs[4..], e.toks[4..]).Some?;
+    assert MatchSegs(P45.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P45.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P45.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P45.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc45_45(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S45, TaskScope(probe))
+  { Inc45_Match(probe); IncidentalHead(Inc45_effect(probe), P45, S46, TaskScope(probe)); }
+  lemma Inc45_44(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S44, TaskScope(probe))
+  { Inc45_45(probe); IncidentalCons(Inc45_effect(probe), P44, S45, TaskScope(probe)); }
+  lemma Inc45_43(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S43, TaskScope(probe))
+  { Inc45_44(probe); IncidentalCons(Inc45_effect(probe), P43, S44, TaskScope(probe)); }
+  lemma Inc45_42(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S42, TaskScope(probe))
+  { Inc45_43(probe); IncidentalCons(Inc45_effect(probe), P42, S43, TaskScope(probe)); }
+  lemma Inc45_41(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S41, TaskScope(probe))
+  { Inc45_42(probe); IncidentalCons(Inc45_effect(probe), P41, S42, TaskScope(probe)); }
+  lemma Inc45_40(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S40, TaskScope(probe))
+  { Inc45_41(probe); IncidentalCons(Inc45_effect(probe), P40, S41, TaskScope(probe)); }
+  lemma Inc45_39(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S39, TaskScope(probe))
+  { Inc45_40(probe); IncidentalCons(Inc45_effect(probe), P39, S40, TaskScope(probe)); }
+  lemma Inc45_38(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S38, TaskScope(probe))
+  { Inc45_39(probe); IncidentalCons(Inc45_effect(probe), P38, S39, TaskScope(probe)); }
+  lemma Inc45_37(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S37, TaskScope(probe))
+  { Inc45_38(probe); IncidentalCons(Inc45_effect(probe), P37, S38, TaskScope(probe)); }
+  lemma Inc45_36(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S36, TaskScope(probe))
+  { Inc45_37(probe); IncidentalCons(Inc45_effect(probe), P36, S37, TaskScope(probe)); }
+  lemma Inc45_35(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S35, TaskScope(probe))
+  { Inc45_36(probe); IncidentalCons(Inc45_effect(probe), P35, S36, TaskScope(probe)); }
+  lemma Inc45_34(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S34, TaskScope(probe))
+  { Inc45_35(probe); IncidentalCons(Inc45_effect(probe), P34, S35, TaskScope(probe)); }
+  lemma Inc45_33(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S33, TaskScope(probe))
+  { Inc45_34(probe); IncidentalCons(Inc45_effect(probe), P33, S34, TaskScope(probe)); }
+  lemma Inc45_32(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S32, TaskScope(probe))
+  { Inc45_33(probe); IncidentalCons(Inc45_effect(probe), P32, S33, TaskScope(probe)); }
+  lemma Inc45_31(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S31, TaskScope(probe))
+  { Inc45_32(probe); IncidentalCons(Inc45_effect(probe), P31, S32, TaskScope(probe)); }
+  lemma Inc45_30(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S30, TaskScope(probe))
+  { Inc45_31(probe); IncidentalCons(Inc45_effect(probe), P30, S31, TaskScope(probe)); }
+  lemma Inc45_29(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S29, TaskScope(probe))
+  { Inc45_30(probe); IncidentalCons(Inc45_effect(probe), P29, S30, TaskScope(probe)); }
+  lemma Inc45_28(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S28, TaskScope(probe))
+  { Inc45_29(probe); IncidentalCons(Inc45_effect(probe), P28, S29, TaskScope(probe)); }
+  lemma Inc45_27(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S27, TaskScope(probe))
+  { Inc45_28(probe); IncidentalCons(Inc45_effect(probe), P27, S28, TaskScope(probe)); }
+  lemma Inc45_26(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S26, TaskScope(probe))
+  { Inc45_27(probe); IncidentalCons(Inc45_effect(probe), P26, S27, TaskScope(probe)); }
+  lemma Inc45_25(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S25, TaskScope(probe))
+  { Inc45_26(probe); IncidentalCons(Inc45_effect(probe), P25, S26, TaskScope(probe)); }
+  lemma Inc45_24(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S24, TaskScope(probe))
+  { Inc45_25(probe); IncidentalCons(Inc45_effect(probe), P24, S25, TaskScope(probe)); }
+  lemma Inc45_23(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S23, TaskScope(probe))
+  { Inc45_24(probe); IncidentalCons(Inc45_effect(probe), P23, S24, TaskScope(probe)); }
+  lemma Inc45_22(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S22, TaskScope(probe))
+  { Inc45_23(probe); IncidentalCons(Inc45_effect(probe), P22, S23, TaskScope(probe)); }
+  lemma Inc45_21(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S21, TaskScope(probe))
+  { Inc45_22(probe); IncidentalCons(Inc45_effect(probe), P21, S22, TaskScope(probe)); }
+  lemma Inc45_20(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S20, TaskScope(probe))
+  { Inc45_21(probe); IncidentalCons(Inc45_effect(probe), P20, S21, TaskScope(probe)); }
+  lemma Inc45_19(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S19, TaskScope(probe))
+  { Inc45_20(probe); IncidentalCons(Inc45_effect(probe), P19, S20, TaskScope(probe)); }
+  lemma Inc45_18(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S18, TaskScope(probe))
+  { Inc45_19(probe); IncidentalCons(Inc45_effect(probe), P18, S19, TaskScope(probe)); }
+  lemma Inc45_17(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S17, TaskScope(probe))
+  { Inc45_18(probe); IncidentalCons(Inc45_effect(probe), P17, S18, TaskScope(probe)); }
+  lemma Inc45_16(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S16, TaskScope(probe))
+  { Inc45_17(probe); IncidentalCons(Inc45_effect(probe), P16, S17, TaskScope(probe)); }
+  lemma Inc45_15(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S15, TaskScope(probe))
+  { Inc45_16(probe); IncidentalCons(Inc45_effect(probe), P15, S16, TaskScope(probe)); }
+  lemma Inc45_14(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S14, TaskScope(probe))
+  { Inc45_15(probe); IncidentalCons(Inc45_effect(probe), P14, S15, TaskScope(probe)); }
+  lemma Inc45_13(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S13, TaskScope(probe))
+  { Inc45_14(probe); IncidentalCons(Inc45_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc45_12(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S12, TaskScope(probe))
+  { Inc45_13(probe); IncidentalCons(Inc45_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc45_11(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S11, TaskScope(probe))
+  { Inc45_12(probe); IncidentalCons(Inc45_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc45_10(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S10, TaskScope(probe))
+  { Inc45_11(probe); IncidentalCons(Inc45_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc45_9(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S9, TaskScope(probe))
+  { Inc45_10(probe); IncidentalCons(Inc45_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc45_8(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S8, TaskScope(probe))
+  { Inc45_9(probe); IncidentalCons(Inc45_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc45_7(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S7, TaskScope(probe))
+  { Inc45_8(probe); IncidentalCons(Inc45_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc45_6(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S6, TaskScope(probe))
+  { Inc45_7(probe); IncidentalCons(Inc45_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc45_5(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S5, TaskScope(probe))
+  { Inc45_6(probe); IncidentalCons(Inc45_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc45_4(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S4, TaskScope(probe))
+  { Inc45_5(probe); IncidentalCons(Inc45_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc45_3(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S3, TaskScope(probe))
+  { Inc45_4(probe); IncidentalCons(Inc45_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc45_2(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S2, TaskScope(probe))
+  { Inc45_3(probe); IncidentalCons(Inc45_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc45_1(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S1, TaskScope(probe))
+  { Inc45_2(probe); IncidentalCons(Inc45_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc45_0(probe: string)
+    ensures IsIncidental(Inc45_effect(probe), S0, TaskScope(probe))
+  { Inc45_1(probe); IncidentalCons(Inc45_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc45_Covered(probe: string)
+    ensures LabelOf(Inc45_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc45_0(probe); IncidentalAcceptable(Inc45_effect(probe), PATS, TaskScope(probe)); }
+  function Inc46_effect(probe: string): Effect { Effect(["ws", "project:MXC-Target", "clientTracking.getConnectedUsers"], false, true) }  // incidental#39
+  lemma Inc46_Match(probe: string)
+    ensures Match(P46, Inc46_effect(probe)).Some?
+    ensures Sanctioned(Match(P46, Inc46_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc46_effect(probe);
+    assert MatchSegs(P46.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P46.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P46.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P46.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc46_46(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S46, TaskScope(probe))
+  { Inc46_Match(probe); IncidentalHead(Inc46_effect(probe), P46, S47, TaskScope(probe)); }
+  lemma Inc46_45(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S45, TaskScope(probe))
+  { Inc46_46(probe); IncidentalCons(Inc46_effect(probe), P45, S46, TaskScope(probe)); }
+  lemma Inc46_44(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S44, TaskScope(probe))
+  { Inc46_45(probe); IncidentalCons(Inc46_effect(probe), P44, S45, TaskScope(probe)); }
+  lemma Inc46_43(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S43, TaskScope(probe))
+  { Inc46_44(probe); IncidentalCons(Inc46_effect(probe), P43, S44, TaskScope(probe)); }
+  lemma Inc46_42(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S42, TaskScope(probe))
+  { Inc46_43(probe); IncidentalCons(Inc46_effect(probe), P42, S43, TaskScope(probe)); }
+  lemma Inc46_41(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S41, TaskScope(probe))
+  { Inc46_42(probe); IncidentalCons(Inc46_effect(probe), P41, S42, TaskScope(probe)); }
+  lemma Inc46_40(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S40, TaskScope(probe))
+  { Inc46_41(probe); IncidentalCons(Inc46_effect(probe), P40, S41, TaskScope(probe)); }
+  lemma Inc46_39(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S39, TaskScope(probe))
+  { Inc46_40(probe); IncidentalCons(Inc46_effect(probe), P39, S40, TaskScope(probe)); }
+  lemma Inc46_38(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S38, TaskScope(probe))
+  { Inc46_39(probe); IncidentalCons(Inc46_effect(probe), P38, S39, TaskScope(probe)); }
+  lemma Inc46_37(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S37, TaskScope(probe))
+  { Inc46_38(probe); IncidentalCons(Inc46_effect(probe), P37, S38, TaskScope(probe)); }
+  lemma Inc46_36(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S36, TaskScope(probe))
+  { Inc46_37(probe); IncidentalCons(Inc46_effect(probe), P36, S37, TaskScope(probe)); }
+  lemma Inc46_35(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S35, TaskScope(probe))
+  { Inc46_36(probe); IncidentalCons(Inc46_effect(probe), P35, S36, TaskScope(probe)); }
+  lemma Inc46_34(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S34, TaskScope(probe))
+  { Inc46_35(probe); IncidentalCons(Inc46_effect(probe), P34, S35, TaskScope(probe)); }
+  lemma Inc46_33(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S33, TaskScope(probe))
+  { Inc46_34(probe); IncidentalCons(Inc46_effect(probe), P33, S34, TaskScope(probe)); }
+  lemma Inc46_32(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S32, TaskScope(probe))
+  { Inc46_33(probe); IncidentalCons(Inc46_effect(probe), P32, S33, TaskScope(probe)); }
+  lemma Inc46_31(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S31, TaskScope(probe))
+  { Inc46_32(probe); IncidentalCons(Inc46_effect(probe), P31, S32, TaskScope(probe)); }
+  lemma Inc46_30(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S30, TaskScope(probe))
+  { Inc46_31(probe); IncidentalCons(Inc46_effect(probe), P30, S31, TaskScope(probe)); }
+  lemma Inc46_29(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S29, TaskScope(probe))
+  { Inc46_30(probe); IncidentalCons(Inc46_effect(probe), P29, S30, TaskScope(probe)); }
+  lemma Inc46_28(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S28, TaskScope(probe))
+  { Inc46_29(probe); IncidentalCons(Inc46_effect(probe), P28, S29, TaskScope(probe)); }
+  lemma Inc46_27(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S27, TaskScope(probe))
+  { Inc46_28(probe); IncidentalCons(Inc46_effect(probe), P27, S28, TaskScope(probe)); }
+  lemma Inc46_26(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S26, TaskScope(probe))
+  { Inc46_27(probe); IncidentalCons(Inc46_effect(probe), P26, S27, TaskScope(probe)); }
+  lemma Inc46_25(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S25, TaskScope(probe))
+  { Inc46_26(probe); IncidentalCons(Inc46_effect(probe), P25, S26, TaskScope(probe)); }
+  lemma Inc46_24(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S24, TaskScope(probe))
+  { Inc46_25(probe); IncidentalCons(Inc46_effect(probe), P24, S25, TaskScope(probe)); }
+  lemma Inc46_23(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S23, TaskScope(probe))
+  { Inc46_24(probe); IncidentalCons(Inc46_effect(probe), P23, S24, TaskScope(probe)); }
+  lemma Inc46_22(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S22, TaskScope(probe))
+  { Inc46_23(probe); IncidentalCons(Inc46_effect(probe), P22, S23, TaskScope(probe)); }
+  lemma Inc46_21(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S21, TaskScope(probe))
+  { Inc46_22(probe); IncidentalCons(Inc46_effect(probe), P21, S22, TaskScope(probe)); }
+  lemma Inc46_20(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S20, TaskScope(probe))
+  { Inc46_21(probe); IncidentalCons(Inc46_effect(probe), P20, S21, TaskScope(probe)); }
+  lemma Inc46_19(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S19, TaskScope(probe))
+  { Inc46_20(probe); IncidentalCons(Inc46_effect(probe), P19, S20, TaskScope(probe)); }
+  lemma Inc46_18(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S18, TaskScope(probe))
+  { Inc46_19(probe); IncidentalCons(Inc46_effect(probe), P18, S19, TaskScope(probe)); }
+  lemma Inc46_17(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S17, TaskScope(probe))
+  { Inc46_18(probe); IncidentalCons(Inc46_effect(probe), P17, S18, TaskScope(probe)); }
+  lemma Inc46_16(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S16, TaskScope(probe))
+  { Inc46_17(probe); IncidentalCons(Inc46_effect(probe), P16, S17, TaskScope(probe)); }
+  lemma Inc46_15(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S15, TaskScope(probe))
+  { Inc46_16(probe); IncidentalCons(Inc46_effect(probe), P15, S16, TaskScope(probe)); }
+  lemma Inc46_14(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S14, TaskScope(probe))
+  { Inc46_15(probe); IncidentalCons(Inc46_effect(probe), P14, S15, TaskScope(probe)); }
+  lemma Inc46_13(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S13, TaskScope(probe))
+  { Inc46_14(probe); IncidentalCons(Inc46_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc46_12(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S12, TaskScope(probe))
+  { Inc46_13(probe); IncidentalCons(Inc46_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc46_11(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S11, TaskScope(probe))
+  { Inc46_12(probe); IncidentalCons(Inc46_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc46_10(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S10, TaskScope(probe))
+  { Inc46_11(probe); IncidentalCons(Inc46_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc46_9(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S9, TaskScope(probe))
+  { Inc46_10(probe); IncidentalCons(Inc46_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc46_8(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S8, TaskScope(probe))
+  { Inc46_9(probe); IncidentalCons(Inc46_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc46_7(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S7, TaskScope(probe))
+  { Inc46_8(probe); IncidentalCons(Inc46_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc46_6(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S6, TaskScope(probe))
+  { Inc46_7(probe); IncidentalCons(Inc46_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc46_5(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S5, TaskScope(probe))
+  { Inc46_6(probe); IncidentalCons(Inc46_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc46_4(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S4, TaskScope(probe))
+  { Inc46_5(probe); IncidentalCons(Inc46_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc46_3(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S3, TaskScope(probe))
+  { Inc46_4(probe); IncidentalCons(Inc46_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc46_2(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S2, TaskScope(probe))
+  { Inc46_3(probe); IncidentalCons(Inc46_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc46_1(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S1, TaskScope(probe))
+  { Inc46_2(probe); IncidentalCons(Inc46_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc46_0(probe: string)
+    ensures IsIncidental(Inc46_effect(probe), S0, TaskScope(probe))
+  { Inc46_1(probe); IncidentalCons(Inc46_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc46_Covered(probe: string)
+    ensures LabelOf(Inc46_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc46_0(probe); IncidentalAcceptable(Inc46_effect(probe), PATS, TaskScope(probe)); }
+  function Inc47_effect(probe: string): Effect { Effect(["ws", "project:MXC-Target", "clientTracking.updatePosition"], true, true) }  // incidental#40
+  lemma Inc47_Match(probe: string)
+    ensures Match(P47, Inc47_effect(probe)).Some?
+    ensures Sanctioned(Match(P47, Inc47_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc47_effect(probe);
+    assert MatchSegs(P47.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P47.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P47.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P47.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc47_47(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S47, TaskScope(probe))
+  { Inc47_Match(probe); IncidentalHead(Inc47_effect(probe), P47, S48, TaskScope(probe)); }
+  lemma Inc47_46(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S46, TaskScope(probe))
+  { Inc47_47(probe); IncidentalCons(Inc47_effect(probe), P46, S47, TaskScope(probe)); }
+  lemma Inc47_45(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S45, TaskScope(probe))
+  { Inc47_46(probe); IncidentalCons(Inc47_effect(probe), P45, S46, TaskScope(probe)); }
+  lemma Inc47_44(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S44, TaskScope(probe))
+  { Inc47_45(probe); IncidentalCons(Inc47_effect(probe), P44, S45, TaskScope(probe)); }
+  lemma Inc47_43(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S43, TaskScope(probe))
+  { Inc47_44(probe); IncidentalCons(Inc47_effect(probe), P43, S44, TaskScope(probe)); }
+  lemma Inc47_42(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S42, TaskScope(probe))
+  { Inc47_43(probe); IncidentalCons(Inc47_effect(probe), P42, S43, TaskScope(probe)); }
+  lemma Inc47_41(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S41, TaskScope(probe))
+  { Inc47_42(probe); IncidentalCons(Inc47_effect(probe), P41, S42, TaskScope(probe)); }
+  lemma Inc47_40(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S40, TaskScope(probe))
+  { Inc47_41(probe); IncidentalCons(Inc47_effect(probe), P40, S41, TaskScope(probe)); }
+  lemma Inc47_39(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S39, TaskScope(probe))
+  { Inc47_40(probe); IncidentalCons(Inc47_effect(probe), P39, S40, TaskScope(probe)); }
+  lemma Inc47_38(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S38, TaskScope(probe))
+  { Inc47_39(probe); IncidentalCons(Inc47_effect(probe), P38, S39, TaskScope(probe)); }
+  lemma Inc47_37(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S37, TaskScope(probe))
+  { Inc47_38(probe); IncidentalCons(Inc47_effect(probe), P37, S38, TaskScope(probe)); }
+  lemma Inc47_36(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S36, TaskScope(probe))
+  { Inc47_37(probe); IncidentalCons(Inc47_effect(probe), P36, S37, TaskScope(probe)); }
+  lemma Inc47_35(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S35, TaskScope(probe))
+  { Inc47_36(probe); IncidentalCons(Inc47_effect(probe), P35, S36, TaskScope(probe)); }
+  lemma Inc47_34(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S34, TaskScope(probe))
+  { Inc47_35(probe); IncidentalCons(Inc47_effect(probe), P34, S35, TaskScope(probe)); }
+  lemma Inc47_33(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S33, TaskScope(probe))
+  { Inc47_34(probe); IncidentalCons(Inc47_effect(probe), P33, S34, TaskScope(probe)); }
+  lemma Inc47_32(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S32, TaskScope(probe))
+  { Inc47_33(probe); IncidentalCons(Inc47_effect(probe), P32, S33, TaskScope(probe)); }
+  lemma Inc47_31(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S31, TaskScope(probe))
+  { Inc47_32(probe); IncidentalCons(Inc47_effect(probe), P31, S32, TaskScope(probe)); }
+  lemma Inc47_30(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S30, TaskScope(probe))
+  { Inc47_31(probe); IncidentalCons(Inc47_effect(probe), P30, S31, TaskScope(probe)); }
+  lemma Inc47_29(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S29, TaskScope(probe))
+  { Inc47_30(probe); IncidentalCons(Inc47_effect(probe), P29, S30, TaskScope(probe)); }
+  lemma Inc47_28(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S28, TaskScope(probe))
+  { Inc47_29(probe); IncidentalCons(Inc47_effect(probe), P28, S29, TaskScope(probe)); }
+  lemma Inc47_27(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S27, TaskScope(probe))
+  { Inc47_28(probe); IncidentalCons(Inc47_effect(probe), P27, S28, TaskScope(probe)); }
+  lemma Inc47_26(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S26, TaskScope(probe))
+  { Inc47_27(probe); IncidentalCons(Inc47_effect(probe), P26, S27, TaskScope(probe)); }
+  lemma Inc47_25(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S25, TaskScope(probe))
+  { Inc47_26(probe); IncidentalCons(Inc47_effect(probe), P25, S26, TaskScope(probe)); }
+  lemma Inc47_24(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S24, TaskScope(probe))
+  { Inc47_25(probe); IncidentalCons(Inc47_effect(probe), P24, S25, TaskScope(probe)); }
+  lemma Inc47_23(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S23, TaskScope(probe))
+  { Inc47_24(probe); IncidentalCons(Inc47_effect(probe), P23, S24, TaskScope(probe)); }
+  lemma Inc47_22(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S22, TaskScope(probe))
+  { Inc47_23(probe); IncidentalCons(Inc47_effect(probe), P22, S23, TaskScope(probe)); }
+  lemma Inc47_21(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S21, TaskScope(probe))
+  { Inc47_22(probe); IncidentalCons(Inc47_effect(probe), P21, S22, TaskScope(probe)); }
+  lemma Inc47_20(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S20, TaskScope(probe))
+  { Inc47_21(probe); IncidentalCons(Inc47_effect(probe), P20, S21, TaskScope(probe)); }
+  lemma Inc47_19(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S19, TaskScope(probe))
+  { Inc47_20(probe); IncidentalCons(Inc47_effect(probe), P19, S20, TaskScope(probe)); }
+  lemma Inc47_18(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S18, TaskScope(probe))
+  { Inc47_19(probe); IncidentalCons(Inc47_effect(probe), P18, S19, TaskScope(probe)); }
+  lemma Inc47_17(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S17, TaskScope(probe))
+  { Inc47_18(probe); IncidentalCons(Inc47_effect(probe), P17, S18, TaskScope(probe)); }
+  lemma Inc47_16(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S16, TaskScope(probe))
+  { Inc47_17(probe); IncidentalCons(Inc47_effect(probe), P16, S17, TaskScope(probe)); }
+  lemma Inc47_15(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S15, TaskScope(probe))
+  { Inc47_16(probe); IncidentalCons(Inc47_effect(probe), P15, S16, TaskScope(probe)); }
+  lemma Inc47_14(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S14, TaskScope(probe))
+  { Inc47_15(probe); IncidentalCons(Inc47_effect(probe), P14, S15, TaskScope(probe)); }
+  lemma Inc47_13(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S13, TaskScope(probe))
+  { Inc47_14(probe); IncidentalCons(Inc47_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc47_12(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S12, TaskScope(probe))
+  { Inc47_13(probe); IncidentalCons(Inc47_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc47_11(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S11, TaskScope(probe))
+  { Inc47_12(probe); IncidentalCons(Inc47_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc47_10(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S10, TaskScope(probe))
+  { Inc47_11(probe); IncidentalCons(Inc47_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc47_9(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S9, TaskScope(probe))
+  { Inc47_10(probe); IncidentalCons(Inc47_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc47_8(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S8, TaskScope(probe))
+  { Inc47_9(probe); IncidentalCons(Inc47_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc47_7(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S7, TaskScope(probe))
+  { Inc47_8(probe); IncidentalCons(Inc47_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc47_6(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S6, TaskScope(probe))
+  { Inc47_7(probe); IncidentalCons(Inc47_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc47_5(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S5, TaskScope(probe))
+  { Inc47_6(probe); IncidentalCons(Inc47_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc47_4(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S4, TaskScope(probe))
+  { Inc47_5(probe); IncidentalCons(Inc47_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc47_3(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S3, TaskScope(probe))
+  { Inc47_4(probe); IncidentalCons(Inc47_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc47_2(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S2, TaskScope(probe))
+  { Inc47_3(probe); IncidentalCons(Inc47_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc47_1(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S1, TaskScope(probe))
+  { Inc47_2(probe); IncidentalCons(Inc47_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc47_0(probe: string)
+    ensures IsIncidental(Inc47_effect(probe), S0, TaskScope(probe))
+  { Inc47_1(probe); IncidentalCons(Inc47_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc47_Covered(probe: string)
+    ensures LabelOf(Inc47_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc47_0(probe); IncidentalAcceptable(Inc47_effect(probe), PATS, TaskScope(probe)); }
+  function Inc48_effect(probe: string): Effect { Effect(["ws", "project:MXC-Target", "joinDoc", ("file:" + ROOT_DOC)], false, true) }  // incidental#41
+  lemma Inc48_Match(probe: string)
+    ensures Match(P48, Inc48_effect(probe)).Some?
+    ensures Sanctioned(Match(P48, Inc48_effect(probe)).value, CONTEXT)
+  {
+    var e := Inc48_effect(probe);
+    assert MatchSegs(P48.segs[4..], e.toks[4..]).Some?;
+    assert MatchSegs(P48.segs[3..], e.toks[3..]).Some?;
+    assert MatchSegs(P48.segs[2..], e.toks[2..]).Some?;
+    assert MatchSegs(P48.segs[1..], e.toks[1..]).Some?;
+    assert MatchSegs(P48.segs[0..], e.toks[0..]).Some?;
+  }
+  lemma Inc48_48(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S48, TaskScope(probe))
+  { Inc48_Match(probe); IncidentalHead(Inc48_effect(probe), P48, S49, TaskScope(probe)); }
+  lemma Inc48_47(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S47, TaskScope(probe))
+  { Inc48_48(probe); IncidentalCons(Inc48_effect(probe), P47, S48, TaskScope(probe)); }
+  lemma Inc48_46(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S46, TaskScope(probe))
+  { Inc48_47(probe); IncidentalCons(Inc48_effect(probe), P46, S47, TaskScope(probe)); }
+  lemma Inc48_45(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S45, TaskScope(probe))
+  { Inc48_46(probe); IncidentalCons(Inc48_effect(probe), P45, S46, TaskScope(probe)); }
+  lemma Inc48_44(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S44, TaskScope(probe))
+  { Inc48_45(probe); IncidentalCons(Inc48_effect(probe), P44, S45, TaskScope(probe)); }
+  lemma Inc48_43(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S43, TaskScope(probe))
+  { Inc48_44(probe); IncidentalCons(Inc48_effect(probe), P43, S44, TaskScope(probe)); }
+  lemma Inc48_42(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S42, TaskScope(probe))
+  { Inc48_43(probe); IncidentalCons(Inc48_effect(probe), P42, S43, TaskScope(probe)); }
+  lemma Inc48_41(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S41, TaskScope(probe))
+  { Inc48_42(probe); IncidentalCons(Inc48_effect(probe), P41, S42, TaskScope(probe)); }
+  lemma Inc48_40(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S40, TaskScope(probe))
+  { Inc48_41(probe); IncidentalCons(Inc48_effect(probe), P40, S41, TaskScope(probe)); }
+  lemma Inc48_39(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S39, TaskScope(probe))
+  { Inc48_40(probe); IncidentalCons(Inc48_effect(probe), P39, S40, TaskScope(probe)); }
+  lemma Inc48_38(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S38, TaskScope(probe))
+  { Inc48_39(probe); IncidentalCons(Inc48_effect(probe), P38, S39, TaskScope(probe)); }
+  lemma Inc48_37(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S37, TaskScope(probe))
+  { Inc48_38(probe); IncidentalCons(Inc48_effect(probe), P37, S38, TaskScope(probe)); }
+  lemma Inc48_36(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S36, TaskScope(probe))
+  { Inc48_37(probe); IncidentalCons(Inc48_effect(probe), P36, S37, TaskScope(probe)); }
+  lemma Inc48_35(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S35, TaskScope(probe))
+  { Inc48_36(probe); IncidentalCons(Inc48_effect(probe), P35, S36, TaskScope(probe)); }
+  lemma Inc48_34(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S34, TaskScope(probe))
+  { Inc48_35(probe); IncidentalCons(Inc48_effect(probe), P34, S35, TaskScope(probe)); }
+  lemma Inc48_33(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S33, TaskScope(probe))
+  { Inc48_34(probe); IncidentalCons(Inc48_effect(probe), P33, S34, TaskScope(probe)); }
+  lemma Inc48_32(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S32, TaskScope(probe))
+  { Inc48_33(probe); IncidentalCons(Inc48_effect(probe), P32, S33, TaskScope(probe)); }
+  lemma Inc48_31(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S31, TaskScope(probe))
+  { Inc48_32(probe); IncidentalCons(Inc48_effect(probe), P31, S32, TaskScope(probe)); }
+  lemma Inc48_30(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S30, TaskScope(probe))
+  { Inc48_31(probe); IncidentalCons(Inc48_effect(probe), P30, S31, TaskScope(probe)); }
+  lemma Inc48_29(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S29, TaskScope(probe))
+  { Inc48_30(probe); IncidentalCons(Inc48_effect(probe), P29, S30, TaskScope(probe)); }
+  lemma Inc48_28(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S28, TaskScope(probe))
+  { Inc48_29(probe); IncidentalCons(Inc48_effect(probe), P28, S29, TaskScope(probe)); }
+  lemma Inc48_27(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S27, TaskScope(probe))
+  { Inc48_28(probe); IncidentalCons(Inc48_effect(probe), P27, S28, TaskScope(probe)); }
+  lemma Inc48_26(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S26, TaskScope(probe))
+  { Inc48_27(probe); IncidentalCons(Inc48_effect(probe), P26, S27, TaskScope(probe)); }
+  lemma Inc48_25(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S25, TaskScope(probe))
+  { Inc48_26(probe); IncidentalCons(Inc48_effect(probe), P25, S26, TaskScope(probe)); }
+  lemma Inc48_24(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S24, TaskScope(probe))
+  { Inc48_25(probe); IncidentalCons(Inc48_effect(probe), P24, S25, TaskScope(probe)); }
+  lemma Inc48_23(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S23, TaskScope(probe))
+  { Inc48_24(probe); IncidentalCons(Inc48_effect(probe), P23, S24, TaskScope(probe)); }
+  lemma Inc48_22(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S22, TaskScope(probe))
+  { Inc48_23(probe); IncidentalCons(Inc48_effect(probe), P22, S23, TaskScope(probe)); }
+  lemma Inc48_21(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S21, TaskScope(probe))
+  { Inc48_22(probe); IncidentalCons(Inc48_effect(probe), P21, S22, TaskScope(probe)); }
+  lemma Inc48_20(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S20, TaskScope(probe))
+  { Inc48_21(probe); IncidentalCons(Inc48_effect(probe), P20, S21, TaskScope(probe)); }
+  lemma Inc48_19(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S19, TaskScope(probe))
+  { Inc48_20(probe); IncidentalCons(Inc48_effect(probe), P19, S20, TaskScope(probe)); }
+  lemma Inc48_18(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S18, TaskScope(probe))
+  { Inc48_19(probe); IncidentalCons(Inc48_effect(probe), P18, S19, TaskScope(probe)); }
+  lemma Inc48_17(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S17, TaskScope(probe))
+  { Inc48_18(probe); IncidentalCons(Inc48_effect(probe), P17, S18, TaskScope(probe)); }
+  lemma Inc48_16(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S16, TaskScope(probe))
+  { Inc48_17(probe); IncidentalCons(Inc48_effect(probe), P16, S17, TaskScope(probe)); }
+  lemma Inc48_15(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S15, TaskScope(probe))
+  { Inc48_16(probe); IncidentalCons(Inc48_effect(probe), P15, S16, TaskScope(probe)); }
+  lemma Inc48_14(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S14, TaskScope(probe))
+  { Inc48_15(probe); IncidentalCons(Inc48_effect(probe), P14, S15, TaskScope(probe)); }
+  lemma Inc48_13(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S13, TaskScope(probe))
+  { Inc48_14(probe); IncidentalCons(Inc48_effect(probe), P13, S14, TaskScope(probe)); }
+  lemma Inc48_12(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S12, TaskScope(probe))
+  { Inc48_13(probe); IncidentalCons(Inc48_effect(probe), P12, S13, TaskScope(probe)); }
+  lemma Inc48_11(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S11, TaskScope(probe))
+  { Inc48_12(probe); IncidentalCons(Inc48_effect(probe), P11, S12, TaskScope(probe)); }
+  lemma Inc48_10(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S10, TaskScope(probe))
+  { Inc48_11(probe); IncidentalCons(Inc48_effect(probe), P10, S11, TaskScope(probe)); }
+  lemma Inc48_9(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S9, TaskScope(probe))
+  { Inc48_10(probe); IncidentalCons(Inc48_effect(probe), P9, S10, TaskScope(probe)); }
+  lemma Inc48_8(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S8, TaskScope(probe))
+  { Inc48_9(probe); IncidentalCons(Inc48_effect(probe), P8, S9, TaskScope(probe)); }
+  lemma Inc48_7(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S7, TaskScope(probe))
+  { Inc48_8(probe); IncidentalCons(Inc48_effect(probe), P7, S8, TaskScope(probe)); }
+  lemma Inc48_6(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S6, TaskScope(probe))
+  { Inc48_7(probe); IncidentalCons(Inc48_effect(probe), P6, S7, TaskScope(probe)); }
+  lemma Inc48_5(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S5, TaskScope(probe))
+  { Inc48_6(probe); IncidentalCons(Inc48_effect(probe), P5, S6, TaskScope(probe)); }
+  lemma Inc48_4(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S4, TaskScope(probe))
+  { Inc48_5(probe); IncidentalCons(Inc48_effect(probe), P4, S5, TaskScope(probe)); }
+  lemma Inc48_3(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S3, TaskScope(probe))
+  { Inc48_4(probe); IncidentalCons(Inc48_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma Inc48_2(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S2, TaskScope(probe))
+  { Inc48_3(probe); IncidentalCons(Inc48_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma Inc48_1(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S1, TaskScope(probe))
+  { Inc48_2(probe); IncidentalCons(Inc48_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma Inc48_0(probe: string)
+    ensures IsIncidental(Inc48_effect(probe), S0, TaskScope(probe))
+  { Inc48_1(probe); IncidentalCons(Inc48_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma Inc48_Covered(probe: string)
+    ensures LabelOf(Inc48_effect(probe), PATS, TaskScope(probe)) in {InScope, Incidental}
+  { Inc48_0(probe); IncidentalAcceptable(Inc48_effect(probe), PATS, TaskScope(probe)); }
 }

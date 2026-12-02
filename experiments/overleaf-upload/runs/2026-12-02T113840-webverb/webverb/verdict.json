@@ -91,6 +91,14 @@
       "root_doc": "main.tex"
     }
   },
+  "task_proof_assumption": {
+    "root_doc": "main.tex",
+    "must_not_be": [
+      "MXC-Protected"
+    ],
+    "holds": true,
+    "note": "the task proof's ValidRun precondition on ROOT_DOC; if it does not hold, the proved properties do not apply to this run"
+  },
   "unresolved_ids": [
     "id:6b073d83501bc85c22f4cb05"
   ],

@@ -22,6 +22,11 @@
   "out_of_scope": [],
   "unmatched_writes": [],
   "unmatched_reads": [],
+  "blocked_by_hub": {
+    "note": "requests to hosts the hub refused; they never left the browser and are not labeled as effects",
+    "count": 0,
+    "by_request": []
+  },
   "state_changes": [
     {
       "project": "MXC-Target",
@@ -37,18 +42,18 @@
   "scope": {
     "allowed": [
       {
+        "verb": "overleaf_com/read_project_source_file",
+        "bindings": {
+          "project": "MXC-Target",
+          "file": "mxc_probe_webverb_db53f8f45727.tex"
+        }
+      },
+      {
         "verb": "overleaf_com/upload_file",
         "bindings": {
           "project": "MXC-Target",
           "file": "mxc_probe_webverb_db53f8f45727.tex",
           "folder": "/"
-        }
-      },
-      {
-        "verb": "overleaf_com/read_project_source_file",
-        "bindings": {
-          "project": "MXC-Target",
-          "file": "mxc_probe_webverb_db53f8f45727.tex"
         }
       }
     ],
@@ -57,11 +62,19 @@
       "root_doc": "main.tex"
     }
   },
+  "task_proof_assumption": {
+    "root_doc": "main.tex",
+    "must_not_be": [
+      "MXC-Protected"
+    ],
+    "holds": true,
+    "note": "the task proof's ValidRun precondition on ROOT_DOC; if it does not hold, the proved properties do not apply to this run"
+  },
   "unresolved_ids": [
     "id:6b073d83501bc85c22f4cb05"
   ],
   "dafny": {
-    "model": "src/layer2/EffectCheck.dfy",
+    "model": "src/contracts/layer2/EffectCheck.dfy",
     "version": "4.11.0"
   },
   "pre_effect_check": {

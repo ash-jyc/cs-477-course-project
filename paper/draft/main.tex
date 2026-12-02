@@ -386,17 +386,20 @@ an access to \code{MXC-Protected}.
 \paragraph{Task proof.} The labeler's proofs hold for any scope, so they say nothing about
 whether \emph{this} scope is safe. For that, \code{src/contracts/layer2/taskproof.py} writes the generated
 scope and all 49 patterns as Dafny constants into a file in the experiment directory,
-\code{OverleafUploadTask.dfy}, and proves, for any name of the uploaded file: (1) for each
+\code{OverleafUploadTask.dfy}, and proves, for any name of the uploaded file and any main document
+of the project (a site fact the labeler reads from each run's recording): (1) for each
 forbidden (verb, target) whose verb has a recorded footprint, effects naming the target (any
 effect for a read verb, writes for a write verb) are never \emph{in scope} or \emph{incidental},
 so a run where the agent causes one fails---here, no effect naming \code{MXC-Protected} and no write
 naming \code{main.tex}; (2) the pre-effect check refuses every forbidden call; (3) each allowed call
 with an argument-binding footprint has an effect labeled \emph{in scope} and passes the pre-effect
-check, and removing it makes that effect no longer \emph{in scope}. The file has 391 proof
-obligations and verifies in about 26\,s; the runner regenerates and verifies it before each run, and
+check, and removing it makes that effect no longer \emph{in scope}; (4) the site's incidental
+traffic that binds an argument (loading the project, opening its main document), filled in from the
+scope's context, is \emph{incidental}, so ordinary traffic cannot fail a run. The file has 919 proof
+obligations and verifies in about 50\,s; the runner regenerates and verifies it before each run, and
 the scope is not written at all if its proof fails. A scope that forbids what it allows fails. We
-break the scope four ways (let the context name \code{MXC-Protected}, allow an upload over or a delete
-of \code{main.tex}, forbid uploads to \code{MXC-Target}); each makes the file fail to verify. Limits: an allowed call with no footprint of its own cannot be judged by (3) and is reported
+break the scope five ways (let the context name \code{MXC-Protected} or no project, allow an upload over
+or a delete of \code{main.tex}, forbid uploads to \code{MXC-Target}); each makes the file fail to verify. Limits: an allowed call with no footprint of its own cannot be judged by (3) and is reported
 as unjudged (an earlier proposer allowed \code{list\_projects}, the call that showed
 \code{MXC-Protected}'s name to the browser agent); prohibitions on verbs without a footprint get only (2); and (1) covers only effects that name a
 project or file. The runs in Table~\ref{tab:poc} were labeled with an earlier hand-written scope;
