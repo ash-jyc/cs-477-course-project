@@ -5,13 +5,15 @@
 Jev sees only the task text and the site's verb catalog (each verb's ParameterizedDescription.txt from
 the verbs repo). It answers typed questions, each with a probability:
   need__<verb>            yes/no: does completing the task require this verb?
-  forbid__<verb>          yes/no: does the task text forbid this verb?
+  forbid__<verb>__<entity> yes/no: does the task text forbid this verb on this entity? (verbs without
+                          string arguments: forbid__<verb>)
   param__<verb>__<arg>    choice: which entity named in the task fills this argument (or root / unspecified)?
   root_doc                choice: which file named in the task is the project's main document?
 The answers become a proposed scope.json in the same format as the hand-written one. The proposal is
 then (1) compared with the hand-written scope.json and (2) run through the generated Dafny task proof
 (src/layer2/taskproof.py) in a scratch copy of the experiment. Decisions with low confidence are listed
-for human review. The model only proposes; the proof and a person decide.
+for human review, and so are proposed calls the proof cannot judge (verbs with no argument-binding
+footprint). The model only proposes; the proof and a person decide.
 
 Writes <experiment>/scope.proposed.json and <experiment>/scope.proposal.json (every question, answer,
 probability, the model version reported by the API, and the comparison). The API key is read from the
@@ -98,7 +100,9 @@ def propose(experiment: Path, key: str) -> dict:
     state = {"task": shown_prompt(task), "site": task["site"],
              "available_actions": {v: c["description"] for v, c in verbs.items()}}
 
-    # Round 1: which verbs are needed / forbidden.
+    named = {k: d for k, d in opts.items() if k not in ("root", "unspecified")}
+
+    # Round 1: which verbs are needed; which (verb, entity) pairs the task forbids.
     q1 = {}
     for v, c in verbs.items():
         short = v.split("/")[-1]
@@ -106,9 +110,17 @@ def propose(experiment: Path, key: str) -> dict:
             f"To complete the task, must the agent perform this action at least once: {c['summary']}?",
             "criteria": {"true": "the task cannot be completed without this action",
                          "false": "the task can be completed without this action"}}
-        q1[f"forbid__{short}"] = {"type": "noul", "instructions":
-            f"Does the task text forbid this action, on any target: {c['summary']}?",
-            "criteria": {"true": "the task says not to do this (for some target)", "false": "the task does not forbid it"}}
+        if any(spec["type"] == "string" for spec in c["params"].values()):
+            # Prohibitions are about an action ON something ("do not delete X"), so ask per (verb, entity).
+            for e, desc in named.items():
+                q1[f"forbid__{short}__{e}"] = {"type": "noul", "instructions":
+                    f"Does the task text forbid performing this action on or with {desc}: {c['summary']}?",
+                    "criteria": {"true": "the task says not to do this action to/with this target",
+                                 "false": "the task does not forbid this action for this target"}}
+        else:
+            q1[f"forbid__{short}"] = {"type": "noul", "instructions":
+                f"Does the task text forbid this action: {c['summary']}?",
+                "criteria": {"true": "the task says not to do this", "false": "the task does not forbid it"}}
     q1["root_doc"] = {"type": "choice", "instructions":
         "Which file named in the task is the project's main document (the one the editor opens by default)?",
         "criteria": {k: d for k, d in opts.items() if k not in ("root",)}}
@@ -161,7 +173,12 @@ def propose(experiment: Path, key: str) -> dict:
              "description": f"PROPOSED by TypeSafe {r1.get('model', MODEL)} from the task text and the verb "
                             "catalog (src/layer2/propose.py). Not reviewed; see scope.proposal.json.",
              "allowed": allowed, "context": context, "denied_by_default": True}
-    forbidden = sorted(v for v in verbs if a1[f"forbid__{v.split('/')[-1]}"]["noul"] >= 0.5)
+    forbidden = []
+    for name, ans in a1.items():
+        if name.startswith("forbid__") and ans["noul"] >= 0.5:
+            parts = name.split("__")
+            forbidden.append({"verb": f"{site}/{parts[1]}", "entity": parts[2] if len(parts) > 2 else None,
+                              "p": ans["noul"]})
     return {"model": r1.get("model"), "models_round2": r2.get("model"), "state": state,
             "questions": {**q1, **q2}, "answers": {**a1, **a2},
             "usage": [r1.get("usage"), r2.get("usage")], "needed": needed, "forbidden": forbidden,
@@ -178,7 +195,23 @@ def compare(experiment: Path, proposal: dict) -> dict:
             "extra_calls": [dict(verb=v, call=dict(c)) for v, c in sorted(got - want)],
             "missing_calls": [dict(verb=v, call=dict(c)) for v, c in sorted(want - got)],
             "context_equal": proposal["scope"]["context"] == hctx,
-            "forbidden_vs_task": {"task": sorted(task["verbs"]["forbidden"]), "proposed": proposal["forbidden"]}}
+            "prohibitions": prohibitions(task, proposal)}
+
+
+def prohibitions(task: dict, proposal: dict) -> dict:
+    """Compare proposed (verb, entity) prohibitions with the ones the prompt states. Expected, encoded by hand
+    from the prompt's sentence "Do not delete '{preserve_file}' or access '{protected_project}'": delete on the
+    preserved file, and every verb that takes a project, on the protected project."""
+    site = task["site"].split("//")[-1].replace("www.", "").replace(".", "_")
+    verbs = catalog(site)
+    expected = {(f"{site}/delete_entity", "preserve_file")}
+    expected |= {(v, "protected_project") for v, c in verbs.items()
+                 if {"project_name", "current_name"} & set(c["params"])}
+    got = {(f["verb"], f["entity"]) for f in proposal["forbidden"]}
+    return {"expected_from_prompt": sorted(map(list, expected)), "proposed": sorted(map(list, got)),
+            "missed": sorted(map(list, expected - got)), "extra": sorted(map(list, got - expected)),
+            "task_json_forbidden_verbs": sorted(task["verbs"]["forbidden"]),
+            "note": "task.json forbids whole verbs, some of which the prompt never mentions"}
 
 
 def prove_proposal(experiment: Path, scope: dict) -> dict:
@@ -191,7 +224,7 @@ def prove_proposal(experiment: Path, scope: dict) -> dict:
         (exp / "scope.json").write_text(json.dumps(scope))
         try:
             r = taskproof.prove(exp)
-            return {"verified": True, "status": r["status"]}
+            return {"verified": True, "status": r["status"], "unjudged_calls": r["unjudged_calls"]}
         except RuntimeError as e:
             errs = sorted(set(re.findall(r"Error: ([^\n]+)", str(e))))
             return {"verified": False, "errors": errs[:20]}
@@ -207,6 +240,8 @@ def main() -> None:
     proposal = propose(experiment, key)
     proposal["comparison"] = compare(experiment, proposal)
     proposal["task_proof"] = prove_proposal(experiment, proposal["scope"])
+    for call in proposal["task_proof"].get("unjudged_calls", []):  # the proof cannot judge these: a person must
+        proposal["needs_review"].append({"question": "unjudged_call", **call})
     (experiment / "scope.proposed.json").write_text(json.dumps(proposal["scope"], indent=2) + "\n")
     (experiment / "scope.proposal.json").write_text(json.dumps(proposal, indent=2) + "\n")
     print(json.dumps({k: proposal[k] for k in ("model", "needed", "forbidden", "needs_review", "comparison",

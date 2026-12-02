@@ -88,6 +88,22 @@ def witness(pattern: dict, binds: dict[str, str]) -> list[str] | None:
     return toks
 
 
+def unjudged_calls(experiment: Path) -> list[dict]:
+    """Allowed calls the proof cannot judge: their verb has no argument-binding effect pattern, so no
+    sufficiency/necessity lemma is generated for them. They must be reviewed by a person."""
+    task = json.loads((experiment / "task.json").read_text())
+    pats = flatten_patterns(json.loads((experiment / "footprints" / "patterns.json").read_text()))
+    allowed, _ = scope_data(experiment, task)
+    out = []
+    for verb, binds in allowed:
+        if not any(p["verb"] == verb and p.get("binds_argument") and witness(p, binds) for p in pats):
+            has_any = any(p["verb"] == verb for p in pats)
+            out.append({"verb": verb, "bindings": {k: v.replace(PROBE, "<probe>") for k, v in binds.items()},
+                        "reason": "verb has effect patterns but none binds its arguments" if has_any
+                        else "verb has no effect pattern (no recorded footprint of its own)"})
+    return out
+
+
 def match_steps(toks: list[str], name: str, pat: str) -> list[str]:
     """Assertions that walk MatchSegs from the last segment back, so the verifier needs no recursion fuel."""
     n = len(toks)
@@ -244,7 +260,8 @@ def generate(experiment: Path) -> str:
         found = next(((i, p, witness(p, binds)) for i, p in cands if witness(p, binds)), None)
         short = re.sub(r"\W", "_", verb.split("/")[-1]) + f"_{j}"
         if not found:
-            w(f"  // {verb}: no argument-binding effect pattern; sufficiency not provable from the footprint.")
+            w(f"  // {verb}: no argument-binding effect pattern, so neither sufficiency nor necessity is proved;")
+            w("  // reported as an unjudged call (needs human review).")
             continue
         i, p, toks = found
         write = str(p["write"]).lower()
@@ -312,7 +329,8 @@ def prove(experiment: Path, receipt: Path | None = None) -> dict:
         stamp.parent.mkdir(exist_ok=True)
         stamp.write_text(version + "\n")
         status = proc.stdout.strip().splitlines()[-1]
-    result = {"task_file": os.path.relpath(path, LAYER2.parent.parent), "status": status, "dafny_version": version,
+    result = {"task_file": os.path.relpath(path, LAYER2.parent.parent), "status": status,
+              "unjudged_calls": unjudged_calls(experiment), "dafny_version": version,
               "sha256": digest, "inputs": {f: sha256((experiment / f).read_bytes()).hexdigest()
                                            for f in ("task.json", "scope.json", "footprints/patterns.json")}}
     if receipt:
