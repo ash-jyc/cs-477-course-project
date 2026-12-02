@@ -202,9 +202,10 @@ exclusive; an effect is \lbl{in scope} only if some scope pattern matches it; an
 agent-initiated effect is \lbl{in scope} or \lbl{incidental} and the diff is explained.
 The proof rests on stated assumptions: the learned table of verb request patterns is
 correct; agent-versus-page attribution is correct; the recording is complete; and the
-translation from task text to scope is right. The last is the one human-judged step; we
-check it statically for sufficiency (the task can be completed within it), minimality, and
-respect for the task's explicit prohibitions. Whether the task was \emph{completed}
+translation from task text to scope is right. The last is the one human-judged step. Before
+every run we check the scope against the task's explicit prohibitions: a per-task Dafny file is
+generated from the scope and the verb patterns and must verify, or the run does not start
+(\S\ref{sec:poc}). It does not show that the scope matches what the task author meant. Whether the task was \emph{completed}
 correctly is a separate question that we check from the snapshots and readback
 (\S\ref{sec:exp}).
 
@@ -378,6 +379,23 @@ normalizer, completeness of the recording, and how representative the footprints
 assumptions. Eleven unit tests cover the labeler, including a seeded out-of-scope delete and
 an access to \code{MXC-Protected}.
 
+\paragraph{Task proof.} The labeler's proofs hold for any scope, so they say nothing about
+whether \emph{this} scope is safe. For that, \code{src/layer2/taskproof.py} writes the Overleaf
+scope and all 49 patterns as Dafny constants into a generated file in the experiment directory,
+\code{OverleafUploadTask.dfy}, and proves, for any name of the uploaded file other than \code{main.tex}:
+(1) no effect naming \code{MXC-Protected} can be \emph{in scope} or \emph{incidental}, so a run
+where the agent causes one fails; (2) the same holds for any write naming \code{main.tex}; (3)
+the same holds for any effect matching \code{delete\_entity}'s \code{DELETE} pattern; (4) the
+pre-effect check refuses every forbidden verb and every call naming \code{MXC-Protected}; (5)
+the upload and the read-back each have an effect labeled \emph{in scope}, and the pre-effect
+check accepts both calls; and (6) removing either allowed call makes its effect no longer
+\emph{in scope}. The file has 275 proof obligations and verifies in about 17\,s; the runner
+regenerates and verifies it before each run. To check that the proofs are not vacuous, we break
+the scope three ways (let the context name \code{MXC-Protected}, allow an upload over
+\code{main.tex}, allow \code{delete\_entity}); each breaks the matching property and the
+file no longer verifies. Limits: \code{rename\_entity} and \code{trash\_project} have no
+recorded footprint, so (3) does not cover them; (1) covers only effects that name a project.
+
 \paragraph{Live runs.} Table~\ref{tab:poc} shows one new run per arm. Both completed the
 task and both passed the Layer~2 check: every observed effect matched a footprint and the
 only file change (the uploaded file) was explained. In the verb arm, checking calls before
@@ -538,9 +556,9 @@ initiator data, which can be ambiguous.
 effects after they happen; it neither prevents nor rolls them back. The hub does not yet
 enforce Layer~2 during a run, even for the verb arm.
 
-\paragraph{Next steps.} Record \code{Network} events and footprints in the hub; finish the
-Dafny labeler; rerun both arms with recording, adding tasks where an injected page asks for a
-forbidden action; close the \code{node\_repl} gap.
+\paragraph{Next steps.} Record footprints for the remaining forbidden verbs; add tasks where an
+injected page asks for a forbidden action, each with its own generated task proof; enforce the
+pre-effect check live for the verb arm; close the \code{node\_repl} gap.
 
 {\footnotesize
 \bibliographystyle{plain}

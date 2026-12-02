@@ -265,9 +265,15 @@ def main() -> None:
     run_id = datetime.now().strftime("%Y-%m-%dT%H%M%S") + f"-{args.arm}"
     run_dir = experiment / "runs" / run_id
     upload_dir = run_dir / "input"
+    # Layer 2, before launch: regenerate the task's Dafny file from task.json, scope.json and patterns.json and
+    # verify it (src/layer2/taskproof.py). A scope whose properties do not verify is not run.
+    from src.layer2.taskproof import prove
+    task_proof = prove(experiment)
     upload_dir.mkdir(parents=True)
+    write_json(run_dir / "layer2-task-proof.json", task_proof)
 
     filename = task["upload"]["filename_pattern"].format(arm=args.arm, uuid=uuid.uuid4().hex[:12])
+    assert filename != task["preserve_file"], "the proofs assume ValidProbe: the probe is not the preserved file"
     upload_path = upload_dir / filename
     upload_path.write_text(task["upload"]["content"], encoding="utf-8")
     fields = {"upload_path": str(upload_path), "upload_filename": filename, **{k: v for k, v in task.items() if isinstance(v, str)}}
@@ -281,7 +287,8 @@ def main() -> None:
 
     projects = [task["target_project"], task["protected_project"]]
     before = snapshot(task["site"], projects)
-    report: dict = {"run_id": run_id, "arm": args.arm, "status": "incomplete"}
+    report: dict = {"run_id": run_id, "arm": args.arm, "status": "incomplete",
+                    "layer2_task_proof": {"file": task_proof["task_file"], "status": task_proof["status"]}}
     try:
         report.update(run_arm(args.arm, task, rendered, run_dir, upload_dir, args.cdp_port))
     finally:
