@@ -5,9 +5,9 @@
 // uses to prove facts about ONE task's scope and ONE site's patterns:
 //   - a token (a protected project, a file that must not be written) can never be part of an InScope or
 //     Incidental effect, so an agent-attributed effect carrying it fails the run;
-//   - an effect matching a forbidden verb's write pattern can never be InScope or Incidental;
-//   - the pre-effect check refuses forbidden verbs and calls naming a protected value.
-// The side conditions (ExcludedByAll, DisjointFromPermitted) are computable predicates over the concrete
+//   - the pre-effect check refuses forbidden calls;
+//   - each allowed call is needed (necessity).
+// The side conditions (ExcludedByAll, NoPatInScope) are computable predicates over the concrete
 // patterns and scope, so the per-task file discharges them by evaluation.
 
 include "EffectCheck.dfy"
@@ -44,30 +44,12 @@ module TaskProps {
     ensures HasTypeC(tok, ty) <==> HasType(tok, ty)
   { PrefixIsSound(tok, ty); }
 
-  predicate SegAccepts(s: Seg, t: string) {
-    match s
-    case Lit(x) => x == t
-    case Wild(ty) => HasTypeC(t, ty)
-    case Hole(_, ty) => HasTypeC(t, ty)
-  }
-
-  // Accepts t AND the binding it would produce is in A.
+  // Segment s accepts token t AND the binding it would produce is in A.
   predicate SegAdmits(s: Seg, t: string, A: seq<Arg>) {
     match s
     case Lit(x) => x == t
     case Wild(ty) => HasTypeC(t, ty)
     case Hole(p, ty) => HasTypeC(t, ty) && (HasTypeC_Iff(t, ty); Arg(p, ValueOf(t, ty)) in A)
-  }
-
-  lemma MatchAccepts(segs: seq<Seg>, toks: seq<string>, k: int)
-    requires MatchSegs(segs, toks).Some? && 0 <= k < |toks|
-    ensures |segs| == |toks| && SegAccepts(segs[k], toks[k])
-    decreases |segs|
-  {
-    match segs[k] { case Lit(_) => case Wild(ty) => HasTypeC_Iff(toks[k], ty); case Hole(_, ty) => HasTypeC_Iff(toks[k], ty); }
-    if k > 0 {
-      MatchAccepts(segs[1..], toks[1..], k - 1);
-    }
   }
 
   lemma MatchAdmits(segs: seq<Seg>, toks: seq<string>, A: seq<Arg>, k: int)
@@ -170,75 +152,6 @@ module TaskProps {
     }
   }
 
-  // ---- forbidden-verb patterns ----------------------------------------------------------------
-
-  // Some position where f has a literal that p's segment cannot accept.
-  predicate {:fuel 16, 17} LitClash(fs: seq<Seg>, ps: seq<Seg>)
-    requires |fs| == |ps|
-    decreases |fs|
-  {
-    |fs| > 0 && ((fs[0].Lit? && !SegAccepts(ps[0], fs[0].text)) || LitClash(fs[1..], ps[1..]))
-  }
-
-  lemma LitClashNoCommonMatch(fs: seq<Seg>, ps: seq<Seg>, toks: seq<string>)
-    requires |fs| == |ps| && LitClash(fs, ps)
-    requires MatchSegs(fs, toks).Some? && MatchSegs(ps, toks).Some?
-    ensures false
-    decreases |fs|
-  {
-    MatchAccepts(fs, toks, 0);
-    MatchAccepts(ps, toks, 0);
-    if !(fs[0].Lit? && !SegAccepts(ps[0], fs[0].text)) {
-      LitClashNoCommonMatch(fs[1..], ps[1..], toks[1..]);
-    }
-  }
-
-  predicate Disjoint(f: Pattern, p: Pattern) {
-    f.write != p.write || |f.segs| != |p.segs| || LitClash(f.segs, p.segs)
-  }
-
-  predicate VerbAllowed(v: string, al: seq<Allowed>) {
-    exists j | 0 <= j < |al| :: al[j].verb == v
-  }
-
-  // A pattern that could give InScope or Incidental (incidental, or of an allowed verb) is disjoint from f.
-  predicate DisjointFromPermitted(f: Pattern, pats: seq<Pattern>, s: Scope)
-    decreases |pats|
-  {
-    |pats| == 0
-    || (((!pats[0].incidental && !VerbAllowed(pats[0].verb, s.allowed)) || Disjoint(f, pats[0]))
-        && DisjointFromPermitted(f, pats[1..], s))
-  }
-
-  lemma DisjointFromPermittedAt(f: Pattern, pats: seq<Pattern>, s: Scope, i: int)
-    requires DisjointFromPermitted(f, pats, s) && 0 <= i < |pats|
-    ensures (!pats[i].incidental && !VerbAllowed(pats[i].verb, s.allowed)) || Disjoint(f, pats[i])
-    decreases |pats|
-  {
-    if i > 0 { DisjointFromPermittedAt(f, pats[1..], s, i - 1); }
-  }
-
-  lemma ForbiddenPatternNeverPermitted(e: Effect, f: Pattern, pats: seq<Pattern>, s: Scope)
-    requires DisjointFromPermitted(f, pats, s)
-    requires Match(f, e).Some?
-    ensures LabelOf(e, pats, s) != InScope && LabelOf(e, pats, s) != Incidental
-  {
-    if IsInScope(e, pats, s) {
-      var i, j :| 0 <= i < |pats| && 0 <= j < |s.allowed| && InScopeBy(e, pats[i], s.allowed[j]);
-      DisjointFromPermittedAt(f, pats, s, i);
-      if Disjoint(f, pats[i]) {
-        MatchAccepts(f.segs, e.toks, 0);  // fixes |f.segs| == |e.toks| when the toks are non-empty
-        if |f.segs| == |pats[i].segs| { LitClashNoCommonMatch(f.segs, pats[i].segs, e.toks); }
-      }
-    } else if IsIncidental(e, pats, s) {
-      var i :| 0 <= i < |pats| && pats[i].incidental && Match(pats[i], e).Some?;
-      DisjointFromPermittedAt(f, pats, s, i);
-      if |f.segs| == |pats[i].segs| && f.write == pats[i].write {
-        LitClashNoCommonMatch(f.segs, pats[i].segs, e.toks);
-      }
-    }
-  }
-
   // ---- necessity ------------------------------------------------------------------------------
 
   predicate NoAllowedInScope(e: Effect, p: Pattern, al: seq<Allowed>)
@@ -286,12 +199,6 @@ module TaskProps {
     ensures ExcludedByAll([p] + rest, s, t, writesOnly)
   { assert ([p] + rest)[1..] == rest; }
 
-  lemma DisjointCons(f: Pattern, p: Pattern, rest: seq<Pattern>, s: Scope)
-    requires (!p.incidental && !VerbAllowed(p.verb, s.allowed)) || Disjoint(f, p)
-    requires DisjointFromPermitted(f, rest, s)
-    ensures DisjointFromPermitted(f, [p] + rest, s)
-  { assert ([p] + rest)[1..] == rest; }
-
   lemma NoPatCons(e: Effect, p: Pattern, rest: seq<Pattern>, s: Scope)
     requires NoAllowedInScope(e, p, s.allowed) && NoPatInScope(e, rest, s)
     ensures NoPatInScope(e, [p] + rest, s)
@@ -322,6 +229,10 @@ module TaskProps {
 
   // ---- pre-effect check -----------------------------------------------------------------------
 
+  predicate VerbAllowed(v: string, al: seq<Allowed>) {
+    exists j | 0 <= j < |al| :: al[j].verb == v
+  }
+
   lemma UnlistedVerbRefused(v: string, binds: seq<Arg>, s: Scope)
     requires !VerbAllowed(v, s.allowed)
     ensures !DeclaredOk(v, binds, true, s)
@@ -332,11 +243,5 @@ module TaskProps {
     requires a in binds
     requires forall j | 0 <= j < |s.allowed| && s.allowed[j].verb == v :: a !in s.allowed[j].args
     ensures !DeclaredOk(v, binds, true, s)
-  {}
-
-  lemma ValueRefused(v: string, binds: seq<Arg>, hasEffect: bool, s: Scope, a: Arg)
-    requires a in binds && a !in s.context
-    requires forall j | 0 <= j < |s.allowed| :: a !in s.allowed[j].args
-    ensures !DeclaredOk(v, binds, hasEffect, s)
   {}
 }

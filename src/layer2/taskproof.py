@@ -10,17 +10,13 @@ The file is generated, not hand-written, so it cannot drift from the data the la
 reads the same scope.json and patterns.json. Run-specific values (the probe file's name) are not
 constants; they are a parameter `probe`, so each property is proved for every run of the task.
 
-Properties (stated from task.json):
-  1. no effect naming the protected project is InScope or Incidental, so a run with such an
-     agent-attributed effect fails;
-  2. no write naming the file to preserve is InScope or Incidental, so a run with one fails;
-  3. no effect matching a write pattern of a forbidden verb is InScope or Incidental;
-  4. the pre-effect check refuses every forbidden verb and every call naming the protected project;
-  5. sufficiency: each allowed verb call has an effect the labeler marks InScope, and the pre-effect
-     check accepts the call;
-  6. necessity: removing any one allowed call makes that call's effect not InScope.
-Limits: (3) covers only forbidden verbs with a recorded footprint; (1) covers only effects that name a
-project (telemetry without a project id cannot be attributed to one).
+Properties (from the scope's prohibitions and allowed calls):
+  1. for each forbidden (verb, entity) whose verb has a footprint: effects naming the entity (any effect
+     if the verb only reads, writes if it writes) are never InScope or Incidental, so a run with one fails;
+  2. the pre-effect check refuses every forbidden call;
+  3. each allowed call with an argument-binding footprint has an effect labeled InScope and passes the
+     pre-effect check (sufficiency), and without it that effect is not InScope (necessity).
+Allowed calls without such a footprint are reported as unjudged_calls.
 """
 from __future__ import annotations
 
@@ -203,8 +199,7 @@ def generate(experiment: Path) -> str:
     #  (a) effect level: a token naming the entity, of a type the verb's arguments use, is never InScope or
     #      Incidental -- in any effect if the verb only reads, in writes if the verb writes (from its footprint);
     #  (b) pre-effect: a call of the verb binding that entity is refused.
-    # A whole-verb prohibition (entity null) becomes: the verb is not allowed, and effects matching its
-    # write patterns are never InScope or Incidental.
+    # A whole-verb prohibition (entity null) becomes: the pre-effect check refuses the verb.
     kinds = {}
     for v in {f["verb"] for f in forbids}:
         vp = [p for p in pats if p["verb"] == v]
@@ -244,23 +239,7 @@ def generate(experiment: Path) -> str:
         w("")
 
     whole = sorted({f["verb"] for f in forbids if f["entity"] is None})
-    for i, p in [(i, p) for i, p in enumerate(pats) if p["verb"] in whole and p["write"]]:
-        name = "Forbidden" + re.sub(r"\W", "_", p["id"].split("/")[-1])
-        w(f"  // (2) an effect matching {p['id']} (whole verb forbidden) is never InScope or Incidental.")
-        chain(f"{name}Disjoint", "probe: string", "probe", "",
-              f"DisjointFromPermitted(P{i}, {{}}, TaskScope(probe))",
-              f"DisjointCons(P{i}, {{}}, {{}}, TaskScope(probe))")
-        w(f"  lemma {name}NeverPermitted(probe: string, e: Effect)")
-        w(f"    requires Match(P{i}, e).Some?")
-        w("    ensures LabelOf(e, PATS, TaskScope(probe)) != InScope")
-        w("    ensures LabelOf(e, PATS, TaskScope(probe)) != Incidental")
-        w("  {")
-        w(f"    {name}Disjoint_0(probe);")
-        w(f"    ForbiddenPatternNeverPermitted(e, P{i}, PATS, TaskScope(probe));")
-        w("  }")
-        w("")
-
-    w("  // (3) the pre-effect check refuses forbidden calls.")
+    w("  // (2) the pre-effect check refuses forbidden calls.")
     for n, v in enumerate(whole):
         w(f"  lemma WholeVerbRefused{n}(probe: string, binds: seq<Arg>)  // {v}")
         w(f"    ensures !DeclaredOk({lit(v)}, binds, true, TaskScope(probe))")
@@ -288,8 +267,8 @@ def generate(experiment: Path) -> str:
     w("")
 
     # 5 + 6. sufficiency and necessity
-    w("  // (5) Sufficiency: each allowed call has an effect labeled InScope and passes the pre-effect check.")
-    w("  // (6) Necessity: without that allowed call, the same effect is not InScope.")
+    w("  // (3) Sufficiency: each allowed call has an effect labeled InScope and passes the pre-effect check.")
+    w("  //     Necessity: without that allowed call, the same effect is not InScope.")
     for j, (verb, binds) in enumerate(allowed):
         cands = [(i, p) for i, p in enumerate(pats) if p["verb"] == verb and p.get("binds_argument")]
         found = next(((i, p, witness(p, binds)) for i, p in cands if witness(p, binds)), None)

@@ -30,11 +30,12 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from src.browser.launch import contained_browser
+from src.layer1.chrome import contained_browser
 from src.browser.session import DEFAULT_PROFILE
-from src.compiler import REPO_ROOT
-from src.verbs_container import VERBS_REPO, verbs_policy
-from src import browser_use, layer1
+from src.dafny import REPO_ROOT
+from src.layer1.verbs import VERBS_REPO, verbs_policy
+from src.browser import browser_use
+from src.layer1 import check as layer1
 
 NODE = shutil.which("node") or "/opt/homebrew/bin/node"
 # Codex login used for agent runs (a separate CODEX_HOME, not the personal ~/.codex). Override with EXPERIMENT_CODEX_HOME.
@@ -151,7 +152,7 @@ def codex_command(arm: str, out_dir: Path, verbs_policy_path: Path | None = None
     if arm == "webverb":
         # The unmodified verbs MCP server, launched inside its own MXC container; Codex speaks MCP over its stdio.
         server = {"command": NODE,
-                  "args": [str(REPO_ROOT / "src" / "mxc_spawn.mjs"), str(verbs_policy_path),
+                  "args": [str(REPO_ROOT / "src" / "layer1" / "mxc_spawn.mjs"), str(verbs_policy_path),
                            str(verbs_policy_path.with_name("verbs-mxc-receipt.json"))],
                   "env": {"PATH": "/usr/bin:/bin"},
                   "startup_timeout_sec": 120, "tool_timeout_sec": 300,

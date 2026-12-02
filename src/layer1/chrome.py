@@ -1,6 +1,6 @@
 """Start one contained browser: headless Chrome inside MXC Seatbelt, reachable only through the hub.
 
-    .venv/bin/python -m src.browser.launch --run-dir DIR [--cdp-port 9333] [--seed-session]
+    .venv/bin/python -m src.layer1.chrome --run-dir DIR [--cdp-port 9333] [--seed-session]
 
 Writes DIR/policy.json, DIR/mxc-receipt.json, DIR/proxy.log and DIR/network.jsonl (Chrome profile and tunnel token stay
 under .local/runs/), then serves CDP at
@@ -27,8 +27,8 @@ import time
 from pathlib import Path
 
 from src.browser.session import DEFAULT_PROFILE, export_session_cookies, seed_session_cookies
-from src import layer1
-from src.compiler import REPO_ROOT
+from src.layer1 import check as layer1
+from src.dafny import REPO_ROOT
 
 # Machine-specific; override with MXC_CHROME_HEADLESS_SHELL (the directory holding chrome-headless-shell)
 # and MXC_CONTAINED_PYTHON (a stdlib-only interpreter that runs relay.py inside MXC).
@@ -36,7 +36,7 @@ HEADLESS_SHELL = Path(os.environ.get(
     "MXC_CHROME_HEADLESS_SHELL",
     Path.home() / "Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64"))
 CONTAINED_PYTHON = Path(os.environ.get("MXC_CONTAINED_PYTHON", "/Users/ashle/anaconda3/bin/python3.12"))
-RELAY = Path(__file__).with_name("relay.py")
+RELAY = REPO_ROOT / "src" / "browser" / "relay.py"  # runs inside the Chrome container
 
 
 def _free_port() -> int:
@@ -109,7 +109,7 @@ def contained_browser(run_dir: Path, state_dir: Path, *, allowed_hosts: tuple[st
     mxc = None
     try:
         time.sleep(1)
-        mxc = subprocess.Popen(["node", str(REPO_ROOT / "src" / "mxc.mjs"), str(policy_path)], stdout=receipt, cwd=REPO_ROOT)
+        mxc = subprocess.Popen(["node", str(REPO_ROOT / "src" / "layer1" / "mxc.mjs"), str(policy_path)], stdout=receipt, cwd=REPO_ROOT)
         deadline = time.time() + 30
         while not (log.exists() and "CONNECT cdp-relay.invalid:1" in log.read_text()):
             if time.time() > deadline or mxc.poll() is not None:

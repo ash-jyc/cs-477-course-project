@@ -1193,7 +1193,7 @@ module OverleafUploadTask {
     if Pass(es, PATS, TaskScope(probe), cs) { PassExcludes(es, PATS, TaskScope(probe), cs, k); }
   }
 
-  // (3) the pre-effect check refuses forbidden calls.
+  // (2) the pre-effect check refuses forbidden calls.
   lemma PairRefused0(probe: string, binds: seq<Arg>)  // overleaf_com/create_blank_project (not allowed at all)
     ensures !DeclaredOk("overleaf_com/create_blank_project", binds, true, TaskScope(probe))
   { assert !VerbAllowed("overleaf_com/create_blank_project", AllowedCalls(probe)); UnlistedVerbRefused("overleaf_com/create_blank_project", binds, TaskScope(probe)); }
@@ -1244,8 +1244,8 @@ module OverleafUploadTask {
     ensures !DeclaredOk("overleaf_com/upload_file", binds, true, TaskScope(probe))
   { PairRefusedBy("overleaf_com/upload_file", binds, TaskScope(probe), Arg("project", "MXC-Protected")); }
 
-  // (5) Sufficiency: each allowed call has an effect labeled InScope and passes the pre-effect check.
-  // (6) Necessity: without that allowed call, the same effect is not InScope.
+  // (3) Sufficiency: each allowed call has an effect labeled InScope and passes the pre-effect check.
+  //     Necessity: without that allowed call, the same effect is not InScope.
   function read_project_source_file_0_effect(probe: string): Effect { Effect(["ws", "project:MXC-Target", "joinDoc", ("file:" + probe)], false, true) }
   function read_project_source_file_0_without(probe: string): Scope { Scope([AllowedCalls(probe)[1]], CONTEXT) }
   lemma read_project_source_file_0_Match(probe: string)

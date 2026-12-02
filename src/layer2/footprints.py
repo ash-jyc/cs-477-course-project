@@ -24,9 +24,9 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-from src.browser.launch import contained_browser
-from src.compiler import REPO_ROOT
-from src.verbs_container import VERBS_PYTHON, VERBS_REPO
+from src.layer1.chrome import contained_browser
+from src.dafny import REPO_ROOT
+from src.layer1.verbs import VERBS_PYTHON, VERBS_REPO
 
 SETTLE_SECONDS = 4  # let trailing requests of a call land in the log before cutting its segment
 

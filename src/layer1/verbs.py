@@ -2,7 +2,7 @@
 
 Its only network peer is the hub's CDP port (set as the container's proxy), so verb code can drive the
 contained browser and nothing else: no direct internet, no host files beyond its own code and the task input.
-Codex launches it over stdio with `node src/mxc_spawn.mjs <policy> <receipt>`.
+Codex launches it over stdio with `node src/layer1/mxc_spawn.mjs <policy> <receipt>`.
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import shlex
 import subprocess
 from pathlib import Path
 
-from src.compiler import REPO_ROOT
+from src.dafny import REPO_ROOT
 
 VERBS_REPO = REPO_ROOT / "verbs"
 VERBS_PYTHON = VERBS_REPO / ".venv" / "bin" / "python"

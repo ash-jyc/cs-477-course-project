@@ -146,14 +146,14 @@ Egress, ingress and host loopback are denied; the proxy, set to a hub port, is t
 network peer. UI, clipboard, input injection, keychain and nested PTYs are off; the timeout
 is 600\,s. The verbs server's policy is similar, with the hub's CDP port as its only peer.
 
-A Dafny model (\code{src/MxcPolicy.dfy}) encodes policies and a per-task resource contract
+A Dafny model (\code{src/layer1/MxcPolicy.dfy}) encodes policies and a per-task resource contract
 (allowed read and write roots, protected paths, the single broker port, allowed environment
 keys, maximum timeout). \code{ValidatePolicy} accepts exactly the policies that satisfy a
 conformance predicate; lemmas show that conforming policies deny protected paths, confine
 reads and writes to allowed roots, allow network only to the broker port, and keep the
-escape hatches above closed. \code{src/compiler.py} verifies the model and compiles it to
+escape hatches above closed. \code{src/dafny.py} verifies the model and compiles it to
 Python. Before launching Chrome or the verbs server, the runner passes the exact policy through
-\code{ValidatePolicy} and refuses to launch if it is rejected (\code{src/layer1.py}); the
+\code{ValidatePolicy} and refuses to launch if it is rejected (\code{src/layer1/check.py}); the
 verdict is saved with the run. The contract's protected paths, broker port, forbidden ports
 (the debugging ports), environment keys and timeout are stated separately from the policy; its
 read and write roots are taken from the policy itself, so for those the check confirms only

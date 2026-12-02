@@ -1,22 +1,23 @@
-"""Dafny compiler bridge and Layer 1 validator: checks an MXC policy.json against a ResourceContract via src/MxcPolicy.dfy."""
+"""Layer 1 check before launch: every MXC policy the runner starts is first validated by the
+Dafny model (src/layer1/MxcPolicy.dfy) against a resource contract.
+
+The contract states what the container may touch, independently of how the policy was written:
+its read and write roots, the host paths it must never see, its single network peer, ports it
+must not use, the environment keys it may receive, and a timeout bound. A policy that fails is
+not launched.
+"""
 from __future__ import annotations
 
-from functools import lru_cache
 from hashlib import sha256
-import importlib.util
 import json
-from pathlib import Path
 import re
-import shutil
-import subprocess
-import sys
-import tempfile
+from pathlib import Path
 from urllib.parse import urlsplit
 
-SRC_DIR = Path(__file__).resolve().parent
-REPO_ROOT = SRC_DIR.parent
-LAYER1_MODEL_PATH = SRC_DIR / "MxcPolicy.dfy"
-BUILD_ROOT = REPO_ROOT / ".dafny-build"
+from src.dafny import DafnyVerificationError, compile_dafny_source, from_dafny_str, to_dafny_str, to_dafny_strs
+
+LAYER1_MODEL_PATH = Path(__file__).with_name("MxcPolicy.dfy")
+PolicyValidationError = DafnyVerificationError
 
 _REQUEST_KEYS = frozenset({
     "containment",
@@ -53,112 +54,6 @@ _CONTRACT_KEYS = frozenset({
     "allowedEnvKeys",
     "maxTimeoutMs",
 })
-
-
-class DafnyVerificationError(ValueError):
-    """Raised when a Dafny module fails verification/compilation or a policy/action is rejected."""
-
-
-PolicyValidationError = DafnyVerificationError
-
-
-@lru_cache(maxsize=16)
-def compile_dafny_source(source_text: str, module_name: str, file_stem: str) -> tuple[object, object, str, str, Path]:
-    """Verify and compile Dafny source text to Python, caching in .dafny-build/ by SHA-256."""
-    dafny_bin = shutil.which("dafny")
-    if not dafny_bin:
-        raise DafnyVerificationError("Dafny compiler ('dafny') not found on PATH")
-    version_proc = subprocess.run([dafny_bin, "--version"], capture_output=True, text=True, check=True)
-    dafny_version = version_proc.stdout.strip()
-
-    model_sha256 = sha256(source_text.encode("utf-8")).hexdigest()
-    build_dir = BUILD_ROOT / f"{file_stem}-{model_sha256[:16]}"
-    py_dir = build_dir / f"{file_stem}-py"
-    dfy_path = build_dir / f"{file_stem}.dfy"
-    meta_path = build_dir / "meta.json"
-    verif_path = build_dir / "verification.txt"
-
-    cached = False
-    if (
-        meta_path.exists()
-        and verif_path.exists()
-        and dfy_path.exists()
-        and (py_dir / f"{module_name}.py").exists()
-        and (py_dir / "_dafny").exists()
-    ):
-        meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        cached = (
-            meta.get("model_sha256") == model_sha256
-            and meta.get("dafny_version") == dafny_version
-        )
-
-    if not cached:
-        BUILD_ROOT.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=BUILD_ROOT) as tmp:
-            tmp_dir = Path(tmp)
-            model_copy = tmp_dir / f"{file_stem}.dfy"
-            model_copy.write_text(source_text, encoding="utf-8")
-            proc = subprocess.run(
-                [
-                    dafny_bin,
-                    "translate",
-                    "py",
-                    "--include-runtime",
-                    "--output",
-                    str(tmp_dir / file_stem),
-                    str(model_copy),
-                ],
-                cwd=tmp_dir,
-                capture_output=True,
-                text=True,
-                timeout=120,
-            )
-            verification_output = (proc.stdout + proc.stderr).strip()
-            if proc.returncode != 0 or "0 errors" not in verification_output:
-                raise DafnyVerificationError(
-                    f"Dafny verification/translation failed for {file_stem}: {verification_output}"
-                )
-            if build_dir.exists():
-                shutil.rmtree(build_dir)
-            build_dir.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(model_copy, dfy_path)
-            shutil.copytree(tmp_dir / f"{file_stem}-py", py_dir)
-            verif_path.write_text(verification_output + "\n", encoding="utf-8")
-            meta_path.write_text(
-                json.dumps({"model_sha256": model_sha256, "dafny_version": dafny_version}, indent=2) + "\n",
-                encoding="utf-8",
-            )
-
-    verification_output = verif_path.read_text(encoding="utf-8").strip()
-    py_dir_str = str(py_dir)
-    if py_dir_str not in sys.path:
-        sys.path.insert(0, py_dir_str)
-    import _dafny as dafny_rt  # type: ignore
-
-    spec = importlib.util.spec_from_file_location(
-        f"{module_name}_{model_sha256[:8]}",
-        py_dir / f"{module_name}.py",
-    )
-    if spec is None or spec.loader is None:
-        raise DafnyVerificationError(f"Could not load compiled Dafny module {module_name} from {py_dir}")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = mod
-    spec.loader.exec_module(mod)
-    return mod, dafny_rt, dafny_version, verification_output, dfy_path
-
-
-def to_dafny_str(dafny_rt, value: str):
-    if not isinstance(value, str):
-        raise DafnyVerificationError(f"Expected string, got {type(value).__name__}")
-    return dafny_rt.SeqWithoutIsStrInference(map(dafny_rt.CodePoint, value))
-
-
-def to_dafny_strs(dafny_rt, values: list[str] | tuple[str, ...]):
-    return dafny_rt.SeqWithoutIsStrInference([to_dafny_str(dafny_rt, v) for v in values])
-
-
-def from_dafny_str(d_str) -> str:
-    return "".join(str(c) for c in d_str)
 
 
 def _require_bool(value: object, label: str) -> bool:
@@ -363,7 +258,7 @@ def parse_layer1_contract(contract: object) -> dict:
 
 
 def verify_layer1_policy(request: dict, contract: dict) -> dict:
-    """Verify a Layer 1 MXC policy.json against a ResourceContract using compiled src/MxcPolicy.dfy."""
+    """Verify an MXC policy.json against a ResourceContract using the compiled MxcPolicy.dfy."""
     parsed_req = parse_layer1_request(request)
     parsed_con = parse_layer1_contract(contract)
     source_text = LAYER1_MODEL_PATH.read_text(encoding="utf-8")
@@ -438,3 +333,27 @@ def verify_layer1_policy(request: dict, contract: dict) -> dict:
         "model_sha256": model_sha256,
         "verification_output": verification_output,
     }
+
+
+def contract(*, read_roots: list[str], write_roots: list[str], protected: list[Path], broker_port: int,
+             forbidden_ports: list[int], env_keys: list[str], max_timeout_ms: int) -> dict:
+    return {
+        "allowedReadRoots": sorted(set(read_roots) | set(write_roots)),  # a writable root is also readable
+        "allowedWriteRoots": sorted(write_roots),
+        "protectedPaths": sorted(str(p) for p in protected),
+        "brokerPort": broker_port,
+        "forbiddenPorts": sorted(set(forbidden_ports)),
+        "allowedEnvKeys": sorted(env_keys),
+        "maxTimeoutMs": max_timeout_ms,
+    }
+
+
+def validate(policy: dict, resource_contract: dict, receipt_path: Path, redact: dict[str, str] | None = None) -> None:
+    """Raise PolicyValidationError if the Dafny validator rejects `policy`; otherwise write a receipt
+    (contract + verdict, with `redact` substitutions applied) to `receipt_path`."""
+    verdict = verify_layer1_policy(policy, resource_contract)
+    text = json.dumps({"contract": resource_contract, "status": verdict["status"],
+                       "dafny_version": verdict["dafny_version"], "model_sha256": verdict["model_sha256"]}, indent=2)
+    for secret, label in (redact or {}).items():
+        text = text.replace(secret, label)
+    receipt_path.write_text(text + "\n", encoding="utf-8")

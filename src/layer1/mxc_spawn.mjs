@@ -1,5 +1,5 @@
 // Trusted launcher for a long-lived contained process whose stdio is the caller's (e.g. an MCP server over stdio).
-// usage: node src/mxc_spawn.mjs <policy.json> <receipt.json>
+// usage: node src/layer1/mxc_spawn.mjs <policy.json> <receipt.json>
 import fs from 'node:fs';
 import { getPlatformSupport, spawnWithExtendedOptions } from '@microsoft/mxc-sdk/v1';
 import metadata from '@microsoft/mxc-sdk/package.json' with { type: 'json' };

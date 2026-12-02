@@ -1,5 +1,5 @@
 // Layer 2 effect check: label each observed browser effect against verb footprint patterns and a task scope,
-// and compute the run verdict. Compiled to Python by src/compiler.py and called from src/layer2/label.py.
+// and compute the run verdict. Compiled to Python by src/dafny.py and called from src/layer2/label.py.
 //
 // An effect is a token sequence produced by the Python normalizer (src/layer2/effects.py), e.g.
 //   ["http", "POST", "www.overleaf.com", "project", "project:MXC-Target", "upload", "folder_id", "folder:/", "file:x.tex"]

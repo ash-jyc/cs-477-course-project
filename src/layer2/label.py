@@ -19,7 +19,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from src.compiler import compile_dafny_source, from_dafny_str, to_dafny_str
+from src.dafny import compile_dafny_source, from_dafny_str, to_dafny_str
 from src.layer2.effects import load_records, normalize
 from src.layer2.patterns import call_bindings
 

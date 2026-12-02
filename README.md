@@ -1,12 +1,12 @@
 # Contract-Governed Browser Agents and MXC-Contained WebVerbs
 
-Both arms give Codex the same task. The WebVerb arm gets the verbs MCP server; the browser arm gets Codex's built-in browser use. Each arm's browser runs inside MXC (Layer 1), and the task's ground-truth end state is checked independently (Layer 2). See [experiments](experiments/README.md).
+Both arms give Codex the same task. The WebVerb arm gets the verbs MCP server; the browser arm gets Codex's built-in browser use. Each arm's browser runs inside MXC under a Dafny-checked policy (Layer 1). Every request the browser makes is recorded and labeled against a scope generated from the task text and checked by a per-task Dafny proof (Layer 2). See [experiments](experiments/README.md).
 
 ## Repository Layout
 
 | Directory / File | Purpose |
 | --- | --- |
-| [`src/`](src/) | Everything that generates or runs: Layer 1 policy ([`generator.py`](src/generator.py)), Dafny bridge, MXC launcher, and the contained browser ([`browser/`](src/browser/)). |
+| [`src/`](src/) | [`run.py`](src/run.py) runs one arm. [`layer1/`](src/layer1/): MXC policies for Chrome and the verbs server, their Dafny check, MXC launchers. [`browser/`](src/browser/): host hub (proxy, CDP, request recording), relay, session cookies, browser-use backend. [`layer2/`](src/layer2/): scope proposal, task proof, effect labeling, footprints. [`dafny.py`](src/dafny.py): compile Dafny to Python. |
 | [`experiments/`](experiments/) | One directory per experiment: task definition, generated contract and paired WebVerb/browser results. |
 | [`tests/`](tests/) | Offline policy, contract and session checks. |
 | `.local/` | Gitignored host-only state, e.g. the signed-in Overleaf profile. |
@@ -27,5 +27,5 @@ Both arms give Codex the same task. The WebVerb arm gets the verbs MCP server; t
 
 3. **Start a contained browser** (the paired runner is not built yet; see the [runbook](experiments/RUNBOOK.md)):
    ```sh
-   .venv/bin/python -m src.browser.launch --run-dir <new dir> --cdp-port 9333 --seed-session
+   .venv/bin/python -m src.layer1.chrome --run-dir <new dir> --cdp-port 9333 --seed-session
    ```

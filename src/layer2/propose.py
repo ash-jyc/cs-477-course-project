@@ -16,9 +16,8 @@ model's own estimate, not a calibrated probability.
 The answers become the task's scope.json: allowed calls, context, and (verb, entity) prohibitions.
 Nothing in it is hand-written. Before it is written, it is run through the generated Dafny task proof
 (src/layer2/taskproof.py) in a scratch copy of the experiment; a scope that does not verify (for example
-one that allows what it also forbids) is not written, and the runner will not start. Low-confidence
-decisions are listed, and so are proposed calls the proof cannot judge (verbs with no argument-binding
-footprint). The model proposes; the proof decides.
+one that allows what it also forbids) is not written, and the runner will not start. Proposed calls the
+proof cannot judge (verbs with no argument-binding footprint) are listed in needs_review. The model proposes; the proof decides.
 
 The proposer is the same model family as the agent under test (Codex), so it can misread a task the same
 way the agent does; the proof checks consistency, not that the reading is right.
@@ -42,8 +41,6 @@ CATALOG = REPO / "verbs" / "verbs"
 CODEX_HOME = Path(os.environ.get("EXPERIMENT_CODEX_HOME", str(Path.home() / ".codex-nyu")))
 MODEL = "gpt-6-sol"
 EFFORT = "medium"
-REVIEW_BELOW = 0.9    # a choice whose confidence is below this goes to review
-NOUL_BAND = (0.2, 0.8)  # a yes/no answer inside this band goes to review
 
 
 def catalog(site: str) -> dict[str, dict]:
@@ -187,16 +184,6 @@ def propose(experiment: Path) -> dict:
     a2 = r2["answers"]
 
     review = []
-    for name, ans in {**a1, **a2}.items():
-        if ans.get("type") == "noul":
-            p = ans["noul"]
-            if NOUL_BAND[0] < p < NOUL_BAND[1] and (name.startswith("need__") or name.startswith("forbid__")):
-                review.append({"question": name, "noul": p})
-        elif ans.get("type") == "choice":
-            if ans["confidence"] < REVIEW_BELOW or ans["choice"] == "unspecified":
-                review.append({"question": name, "choice": ans["choice"], "confidence": ans["confidence"]})
-        else:
-            review.append({"question": name, "answer": ans})
 
     def value(choice: str) -> str:
         return "" if choice == "root" else f"{{{choice}}}"

@@ -18,7 +18,7 @@ The profile stays on the host. Runs copy only its Overleaf session cookies into 
 
 ## 3. Start a contained browser
 ```sh
-.venv/bin/python -m src.browser.launch --run-dir <new dir> --cdp-port 9333 --seed-session
+.venv/bin/python -m src.layer1.chrome --run-dir <new dir> --cdp-port 9333 --seed-session
 ```
 It prints the CDP address when ready and runs until Ctrl-C or the MXC timeout. Proxy traffic is logged to `<run dir>/proxy.log`.
 
