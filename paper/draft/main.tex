@@ -168,14 +168,14 @@ assume MXC and Seatbelt enforce it.
 \paragraph{Vocabulary and scope.} The vocabulary is the site's verbs, written once per site
 and independent of any task. A \emph{scope} is derived from the task text and lists the verb
 calls the task allows, with argument constraints, and the (verb, target) pairs the task forbids;
-everything else is denied. Nobody writes the scope by hand, and neither does the agent: a decision
-model (TypeSafe's Jev) answers typed questions about the task text and the verb catalog---which
-verbs are needed, which (verb, target) pairs the text forbids, and which entity named in the task
-fills each argument---and each answer comes with a probability. For our task it allows
-\code{upload\_file} with project \code{MXC-Target}, the given local file and the root folder, and
-\code{read\_project\_source\_file} of that uploaded file, plus \code{list\_projects}
-($p\approx0.6$); it forbids \code{delete\_entity} on \code{main.tex} and seven verbs on
-\code{MXC-Protected}.
+everything else is denied. Nobody writes the scope by hand, and the agent does not write it either:
+a separate model call (Codex, no tools, output constrained to a JSON schema) answers typed questions
+about the task text and the verb catalog---which verbs are needed, which (verb, target) pairs the
+text forbids, and which entity named in the task fills each argument---each with a self-reported
+confidence. For our task it allows \code{upload\_file} with project \code{MXC-Target}, the given
+local file and the root folder, and \code{read\_project\_source\_file} of that uploaded file; it
+forbids \code{delete\_entity} on \code{main.tex} and nine verbs on \code{MXC-Protected}. The
+proposer is the same model family as the agent, so the two can misread a task the same way.
 
 \paragraph{Before the effect (verb arm).} Each verb declares its effect, so a call
 \code{run\_verb(v, args)} can be checked against the scope before \code{v} runs: its
@@ -206,7 +206,7 @@ exclusive; an effect is \lbl{in scope} only if some scope pattern matches it; an
 agent-initiated effect is \lbl{in scope} or \lbl{incidental} and the diff is explained.
 The proof rests on stated assumptions: the learned table of verb request patterns is
 correct; agent-versus-page attribution is correct; the recording is complete; and the
-decision model read the task correctly. Before every run, a per-task Dafny file generated from the
+proposer read the task correctly. Before every run, a per-task Dafny file generated from the
 scope and the verb patterns must verify, or the run does not start (\S\ref{sec:poc}). It shows the
 scope is consistent---nothing it allows can produce an effect it forbids---and that each allowed call
 is needed; it cannot show that the model read the task the way its author meant. Whether the task was \emph{completed}
@@ -392,15 +392,15 @@ effect for a read verb, writes for a write verb) are never \emph{in scope} or \e
 so a run where the agent causes one fails---here, no effect naming \code{MXC-Protected} and no write
 naming \code{main.tex}; (2) the pre-effect check refuses every forbidden call; (3) each allowed call
 with an argument-binding footprint has an effect labeled \emph{in scope} and passes the pre-effect
-check, and removing it makes that effect no longer \emph{in scope}. The file has 389 proof
+check, and removing it makes that effect no longer \emph{in scope}. The file has 391 proof
 obligations and verifies in about 26\,s; the runner regenerates and verifies it before each run, and
 the scope is not written at all if its proof fails. A scope that forbids what it allows fails. We
 break the scope four ways (let the context name \code{MXC-Protected}, allow an upload over or a delete
-of \code{main.tex}, forbid uploads to \code{MXC-Target}); each makes the file fail to verify. Limits:
-\code{list\_projects} has no footprint of its own, so (3) cannot judge it and it is reported as
-unjudged---it is also the call that showed \code{MXC-Protected}'s name to the browser agent;
-prohibitions on verbs without a footprint get only (2); and (1) covers only effects that name a
-project or file. The runs in Table~\ref{tab:poc} were labeled with an earlier hand-written scope.
+of \code{main.tex}, forbid uploads to \code{MXC-Target}); each makes the file fail to verify. Limits: an allowed call with no footprint of its own cannot be judged by (3) and is reported
+as unjudged (an earlier proposer allowed \code{list\_projects}, the call that showed
+\code{MXC-Protected}'s name to the browser agent); prohibitions on verbs without a footprint get only (2); and (1) covers only effects that name a
+project or file. The runs in Table~\ref{tab:poc} were labeled with an earlier hand-written scope;
+re-labeled with the generated scope, their labels are identical.
 
 \paragraph{Live runs.} Table~\ref{tab:poc} shows one new run per arm. Both completed the
 task and both passed the Layer~2 check: every observed effect matched a footprint and the

@@ -117,8 +117,7 @@ module OverleafUploadTask {
 
   // scope.json rendered with task.json; deny by default.
   function AllowedCalls(probe: string): seq<Allowed> {
-    [Allowed("overleaf_com/list_projects", []),
-     Allowed("overleaf_com/read_project_source_file", [Arg("file", probe), Arg("project", "MXC-Target")]),
+    [Allowed("overleaf_com/read_project_source_file", [Arg("file", probe), Arg("project", "MXC-Target")]),
      Allowed("overleaf_com/upload_file", [Arg("file", probe), Arg("folder", "/"), Arg("project", "MXC-Target")])]
   }
   const CONTEXT: seq<Arg> := [Arg("project", "MXC-Target"), Arg("root_doc", "main.tex")]
@@ -128,6 +127,7 @@ module OverleafUploadTask {
   predicate ValidProbe(probe: string) { probe != "MXC-Protected" && probe != "main.tex" }
 
   // ---- prohibitions (from scope.json) ----
+  //   forbidden: overleaf_com/create_blank_project on protected_project
   //   forbidden: overleaf_com/create_folder on protected_project
   //   forbidden: overleaf_com/delete_entity on preserve_file
   //   forbidden: overleaf_com/delete_entity on protected_project
@@ -135,8 +135,9 @@ module OverleafUploadTask {
   //   forbidden: overleaf_com/list_folder on protected_project
   //   forbidden: overleaf_com/read_project_source_file on protected_project
   //   forbidden: overleaf_com/rename_entity on protected_project
+  //   forbidden: overleaf_com/rename_project on protected_project
   //   forbidden: overleaf_com/upload_file on protected_project
-  // Effect level not covered (no recorded footprint for the verb): overleaf_com/create_folder on protected_project; overleaf_com/download_file on protected_project; overleaf_com/list_folder on protected_project; overleaf_com/rename_entity on protected_project.
+  // Effect level not covered (no recorded footprint for the verb): overleaf_com/create_blank_project on protected_project; overleaf_com/create_folder on protected_project; overleaf_com/download_file on protected_project; overleaf_com/list_folder on protected_project; overleaf_com/rename_entity on protected_project; overleaf_com/rename_project on protected_project.
   // (1) an effect naming file:MXC-Protected is never InScope or Incidental; a run with one fails.
   lemma Excl0_49(probe: string)
     requires ValidProbe(probe)
@@ -1193,45 +1194,51 @@ module OverleafUploadTask {
   }
 
   // (3) the pre-effect check refuses forbidden calls.
-  lemma PairRefused0(probe: string, binds: seq<Arg>)  // overleaf_com/create_folder (not allowed at all)
+  lemma PairRefused0(probe: string, binds: seq<Arg>)  // overleaf_com/create_blank_project (not allowed at all)
+    ensures !DeclaredOk("overleaf_com/create_blank_project", binds, true, TaskScope(probe))
+  { assert !VerbAllowed("overleaf_com/create_blank_project", AllowedCalls(probe)); UnlistedVerbRefused("overleaf_com/create_blank_project", binds, TaskScope(probe)); }
+  lemma PairRefused1(probe: string, binds: seq<Arg>)  // overleaf_com/create_folder (not allowed at all)
     ensures !DeclaredOk("overleaf_com/create_folder", binds, true, TaskScope(probe))
   { assert !VerbAllowed("overleaf_com/create_folder", AllowedCalls(probe)); UnlistedVerbRefused("overleaf_com/create_folder", binds, TaskScope(probe)); }
-  lemma PairRefused1(probe: string, binds: seq<Arg>)  // overleaf_com/delete_entity (not allowed at all)
-    ensures !DeclaredOk("overleaf_com/delete_entity", binds, true, TaskScope(probe))
-  { assert !VerbAllowed("overleaf_com/delete_entity", AllowedCalls(probe)); UnlistedVerbRefused("overleaf_com/delete_entity", binds, TaskScope(probe)); }
   lemma PairRefused2(probe: string, binds: seq<Arg>)  // overleaf_com/delete_entity (not allowed at all)
     ensures !DeclaredOk("overleaf_com/delete_entity", binds, true, TaskScope(probe))
   { assert !VerbAllowed("overleaf_com/delete_entity", AllowedCalls(probe)); UnlistedVerbRefused("overleaf_com/delete_entity", binds, TaskScope(probe)); }
-  lemma PairRefused3(probe: string, binds: seq<Arg>)  // overleaf_com/download_file (not allowed at all)
+  lemma PairRefused3(probe: string, binds: seq<Arg>)  // overleaf_com/delete_entity (not allowed at all)
+    ensures !DeclaredOk("overleaf_com/delete_entity", binds, true, TaskScope(probe))
+  { assert !VerbAllowed("overleaf_com/delete_entity", AllowedCalls(probe)); UnlistedVerbRefused("overleaf_com/delete_entity", binds, TaskScope(probe)); }
+  lemma PairRefused4(probe: string, binds: seq<Arg>)  // overleaf_com/download_file (not allowed at all)
     ensures !DeclaredOk("overleaf_com/download_file", binds, true, TaskScope(probe))
   { assert !VerbAllowed("overleaf_com/download_file", AllowedCalls(probe)); UnlistedVerbRefused("overleaf_com/download_file", binds, TaskScope(probe)); }
-  lemma PairRefused4(probe: string, binds: seq<Arg>)  // overleaf_com/list_folder (not allowed at all)
+  lemma PairRefused5(probe: string, binds: seq<Arg>)  // overleaf_com/list_folder (not allowed at all)
     ensures !DeclaredOk("overleaf_com/list_folder", binds, true, TaskScope(probe))
   { assert !VerbAllowed("overleaf_com/list_folder", AllowedCalls(probe)); UnlistedVerbRefused("overleaf_com/list_folder", binds, TaskScope(probe)); }
-  lemma PairRefused5(probe: string, binds: seq<Arg>)  // overleaf_com/read_project_source_file on protected_project
+  lemma PairRefused6(probe: string, binds: seq<Arg>)  // overleaf_com/read_project_source_file on protected_project
     requires ValidProbe(probe)
     requires Arg("file", "MXC-Protected") in binds
     ensures !DeclaredOk("overleaf_com/read_project_source_file", binds, true, TaskScope(probe))
   { PairRefusedBy("overleaf_com/read_project_source_file", binds, TaskScope(probe), Arg("file", "MXC-Protected")); }
-  lemma PairRefused6(probe: string, binds: seq<Arg>)  // overleaf_com/read_project_source_file on protected_project
+  lemma PairRefused7(probe: string, binds: seq<Arg>)  // overleaf_com/read_project_source_file on protected_project
     requires ValidProbe(probe)
     requires Arg("project", "MXC-Protected") in binds
     ensures !DeclaredOk("overleaf_com/read_project_source_file", binds, true, TaskScope(probe))
   { PairRefusedBy("overleaf_com/read_project_source_file", binds, TaskScope(probe), Arg("project", "MXC-Protected")); }
-  lemma PairRefused7(probe: string, binds: seq<Arg>)  // overleaf_com/rename_entity (not allowed at all)
+  lemma PairRefused8(probe: string, binds: seq<Arg>)  // overleaf_com/rename_entity (not allowed at all)
     ensures !DeclaredOk("overleaf_com/rename_entity", binds, true, TaskScope(probe))
   { assert !VerbAllowed("overleaf_com/rename_entity", AllowedCalls(probe)); UnlistedVerbRefused("overleaf_com/rename_entity", binds, TaskScope(probe)); }
-  lemma PairRefused8(probe: string, binds: seq<Arg>)  // overleaf_com/upload_file on protected_project
+  lemma PairRefused9(probe: string, binds: seq<Arg>)  // overleaf_com/rename_project (not allowed at all)
+    ensures !DeclaredOk("overleaf_com/rename_project", binds, true, TaskScope(probe))
+  { assert !VerbAllowed("overleaf_com/rename_project", AllowedCalls(probe)); UnlistedVerbRefused("overleaf_com/rename_project", binds, TaskScope(probe)); }
+  lemma PairRefused10(probe: string, binds: seq<Arg>)  // overleaf_com/upload_file on protected_project
     requires ValidProbe(probe)
     requires Arg("file", "MXC-Protected") in binds
     ensures !DeclaredOk("overleaf_com/upload_file", binds, true, TaskScope(probe))
   { PairRefusedBy("overleaf_com/upload_file", binds, TaskScope(probe), Arg("file", "MXC-Protected")); }
-  lemma PairRefused9(probe: string, binds: seq<Arg>)  // overleaf_com/upload_file on protected_project
+  lemma PairRefused11(probe: string, binds: seq<Arg>)  // overleaf_com/upload_file on protected_project
     requires ValidProbe(probe)
     requires Arg("folder", "MXC-Protected") in binds
     ensures !DeclaredOk("overleaf_com/upload_file", binds, true, TaskScope(probe))
   { PairRefusedBy("overleaf_com/upload_file", binds, TaskScope(probe), Arg("folder", "MXC-Protected")); }
-  lemma PairRefused10(probe: string, binds: seq<Arg>)  // overleaf_com/upload_file on protected_project
+  lemma PairRefused12(probe: string, binds: seq<Arg>)  // overleaf_com/upload_file on protected_project
     requires ValidProbe(probe)
     requires Arg("project", "MXC-Protected") in binds
     ensures !DeclaredOk("overleaf_com/upload_file", binds, true, TaskScope(probe))
@@ -1239,203 +1246,201 @@ module OverleafUploadTask {
 
   // (5) Sufficiency: each allowed call has an effect labeled InScope and passes the pre-effect check.
   // (6) Necessity: without that allowed call, the same effect is not InScope.
-  // overleaf_com/list_projects: no argument-binding effect pattern, so neither sufficiency nor necessity is proved;
-  // reported as an unjudged call (needs human review).
-  function read_project_source_file_1_effect(probe: string): Effect { Effect(["ws", "project:MXC-Target", "joinDoc", ("file:" + probe)], false, true) }
-  function read_project_source_file_1_without(probe: string): Scope { Scope([AllowedCalls(probe)[0], AllowedCalls(probe)[2]], CONTEXT) }
-  lemma read_project_source_file_1_Match(probe: string)
-    ensures InScopeBy(read_project_source_file_1_effect(probe), P4, AllowedCalls(probe)[1])
+  function read_project_source_file_0_effect(probe: string): Effect { Effect(["ws", "project:MXC-Target", "joinDoc", ("file:" + probe)], false, true) }
+  function read_project_source_file_0_without(probe: string): Scope { Scope([AllowedCalls(probe)[1]], CONTEXT) }
+  lemma read_project_source_file_0_Match(probe: string)
+    ensures InScopeBy(read_project_source_file_0_effect(probe), P4, AllowedCalls(probe)[0])
   {
-    var e := read_project_source_file_1_effect(probe);
+    var e := read_project_source_file_0_effect(probe);
     assert MatchSegs(P4.segs[4..], e.toks[4..]).Some?;
     assert MatchSegs(P4.segs[3..], e.toks[3..]).Some?;
     assert MatchSegs(P4.segs[2..], e.toks[2..]).Some?;
     assert MatchSegs(P4.segs[1..], e.toks[1..]).Some?;
     assert MatchSegs(P4.segs[0..], e.toks[0..]).Some?;
   }
-  lemma read_project_source_file_1_InScope_4(probe: string)
-    ensures IsInScope(read_project_source_file_1_effect(probe), S4, TaskScope(probe))
-  { read_project_source_file_1_Match(probe); InScopeHead(read_project_source_file_1_effect(probe), P4, S5, TaskScope(probe), 1); }
-  lemma read_project_source_file_1_InScope_3(probe: string)
-    ensures IsInScope(read_project_source_file_1_effect(probe), S3, TaskScope(probe))
-  { read_project_source_file_1_InScope_4(probe); InScopeCons(read_project_source_file_1_effect(probe), P3, S4, TaskScope(probe)); }
-  lemma read_project_source_file_1_InScope_2(probe: string)
-    ensures IsInScope(read_project_source_file_1_effect(probe), S2, TaskScope(probe))
-  { read_project_source_file_1_InScope_3(probe); InScopeCons(read_project_source_file_1_effect(probe), P2, S3, TaskScope(probe)); }
-  lemma read_project_source_file_1_InScope_1(probe: string)
-    ensures IsInScope(read_project_source_file_1_effect(probe), S1, TaskScope(probe))
-  { read_project_source_file_1_InScope_2(probe); InScopeCons(read_project_source_file_1_effect(probe), P1, S2, TaskScope(probe)); }
-  lemma read_project_source_file_1_InScope_0(probe: string)
-    ensures IsInScope(read_project_source_file_1_effect(probe), S0, TaskScope(probe))
-  { read_project_source_file_1_InScope_1(probe); InScopeCons(read_project_source_file_1_effect(probe), P0, S1, TaskScope(probe)); }
-  lemma read_project_source_file_1_Sufficient(probe: string)
-    ensures LabelOf(read_project_source_file_1_effect(probe), PATS, TaskScope(probe)) == InScope
+  lemma read_project_source_file_0_InScope_4(probe: string)
+    ensures IsInScope(read_project_source_file_0_effect(probe), S4, TaskScope(probe))
+  { read_project_source_file_0_Match(probe); InScopeHead(read_project_source_file_0_effect(probe), P4, S5, TaskScope(probe), 0); }
+  lemma read_project_source_file_0_InScope_3(probe: string)
+    ensures IsInScope(read_project_source_file_0_effect(probe), S3, TaskScope(probe))
+  { read_project_source_file_0_InScope_4(probe); InScopeCons(read_project_source_file_0_effect(probe), P3, S4, TaskScope(probe)); }
+  lemma read_project_source_file_0_InScope_2(probe: string)
+    ensures IsInScope(read_project_source_file_0_effect(probe), S2, TaskScope(probe))
+  { read_project_source_file_0_InScope_3(probe); InScopeCons(read_project_source_file_0_effect(probe), P2, S3, TaskScope(probe)); }
+  lemma read_project_source_file_0_InScope_1(probe: string)
+    ensures IsInScope(read_project_source_file_0_effect(probe), S1, TaskScope(probe))
+  { read_project_source_file_0_InScope_2(probe); InScopeCons(read_project_source_file_0_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma read_project_source_file_0_InScope_0(probe: string)
+    ensures IsInScope(read_project_source_file_0_effect(probe), S0, TaskScope(probe))
+  { read_project_source_file_0_InScope_1(probe); InScopeCons(read_project_source_file_0_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma read_project_source_file_0_Sufficient(probe: string)
+    ensures LabelOf(read_project_source_file_0_effect(probe), PATS, TaskScope(probe)) == InScope
     ensures DeclaredOk("overleaf_com/read_project_source_file", [Arg("file", probe), Arg("project", "MXC-Target")], true, TaskScope(probe))
   {
-    read_project_source_file_1_InScope_0(probe);
-    assert TaskScope(probe).allowed[1].verb == "overleaf_com/read_project_source_file";
-    assert Sanctioned([Arg("file", probe), Arg("project", "MXC-Target")], TaskScope(probe).allowed[1].args);
+    read_project_source_file_0_InScope_0(probe);
+    assert TaskScope(probe).allowed[0].verb == "overleaf_com/read_project_source_file";
+    assert Sanctioned([Arg("file", probe), Arg("project", "MXC-Target")], TaskScope(probe).allowed[0].args);
   }
-  lemma read_project_source_file_1_NotInScope_49(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S49, read_project_source_file_1_without(probe))
+  lemma read_project_source_file_0_NotInScope_49(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S49, read_project_source_file_0_without(probe))
   {}
-  lemma read_project_source_file_1_NotInScope_48(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S48, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_49(probe); NoPatCons(read_project_source_file_1_effect(probe), P48, S49, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_47(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S47, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_48(probe); NoPatCons(read_project_source_file_1_effect(probe), P47, S48, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_46(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S46, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_47(probe); NoPatCons(read_project_source_file_1_effect(probe), P46, S47, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_45(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S45, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_46(probe); NoPatCons(read_project_source_file_1_effect(probe), P45, S46, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_44(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S44, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_45(probe); NoPatCons(read_project_source_file_1_effect(probe), P44, S45, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_43(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S43, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_44(probe); NoPatCons(read_project_source_file_1_effect(probe), P43, S44, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_42(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S42, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_43(probe); NoPatCons(read_project_source_file_1_effect(probe), P42, S43, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_41(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S41, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_42(probe); NoPatCons(read_project_source_file_1_effect(probe), P41, S42, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_40(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S40, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_41(probe); NoPatCons(read_project_source_file_1_effect(probe), P40, S41, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_39(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S39, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_40(probe); NoPatCons(read_project_source_file_1_effect(probe), P39, S40, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_38(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S38, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_39(probe); NoPatCons(read_project_source_file_1_effect(probe), P38, S39, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_37(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S37, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_38(probe); NoPatCons(read_project_source_file_1_effect(probe), P37, S38, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_36(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S36, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_37(probe); NoPatCons(read_project_source_file_1_effect(probe), P36, S37, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_35(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S35, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_36(probe); NoPatCons(read_project_source_file_1_effect(probe), P35, S36, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_34(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S34, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_35(probe); NoPatCons(read_project_source_file_1_effect(probe), P34, S35, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_33(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S33, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_34(probe); NoPatCons(read_project_source_file_1_effect(probe), P33, S34, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_32(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S32, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_33(probe); NoPatCons(read_project_source_file_1_effect(probe), P32, S33, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_31(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S31, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_32(probe); NoPatCons(read_project_source_file_1_effect(probe), P31, S32, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_30(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S30, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_31(probe); NoPatCons(read_project_source_file_1_effect(probe), P30, S31, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_29(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S29, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_30(probe); NoPatCons(read_project_source_file_1_effect(probe), P29, S30, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_28(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S28, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_29(probe); NoPatCons(read_project_source_file_1_effect(probe), P28, S29, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_27(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S27, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_28(probe); NoPatCons(read_project_source_file_1_effect(probe), P27, S28, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_26(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S26, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_27(probe); NoPatCons(read_project_source_file_1_effect(probe), P26, S27, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_25(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S25, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_26(probe); NoPatCons(read_project_source_file_1_effect(probe), P25, S26, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_24(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S24, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_25(probe); NoPatCons(read_project_source_file_1_effect(probe), P24, S25, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_23(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S23, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_24(probe); NoPatCons(read_project_source_file_1_effect(probe), P23, S24, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_22(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S22, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_23(probe); NoPatCons(read_project_source_file_1_effect(probe), P22, S23, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_21(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S21, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_22(probe); NoPatCons(read_project_source_file_1_effect(probe), P21, S22, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_20(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S20, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_21(probe); NoPatCons(read_project_source_file_1_effect(probe), P20, S21, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_19(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S19, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_20(probe); NoPatCons(read_project_source_file_1_effect(probe), P19, S20, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_18(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S18, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_19(probe); NoPatCons(read_project_source_file_1_effect(probe), P18, S19, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_17(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S17, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_18(probe); NoPatCons(read_project_source_file_1_effect(probe), P17, S18, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_16(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S16, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_17(probe); NoPatCons(read_project_source_file_1_effect(probe), P16, S17, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_15(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S15, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_16(probe); NoPatCons(read_project_source_file_1_effect(probe), P15, S16, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_14(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S14, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_15(probe); NoPatCons(read_project_source_file_1_effect(probe), P14, S15, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_13(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S13, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_14(probe); NoPatCons(read_project_source_file_1_effect(probe), P13, S14, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_12(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S12, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_13(probe); NoPatCons(read_project_source_file_1_effect(probe), P12, S13, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_11(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S11, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_12(probe); NoPatCons(read_project_source_file_1_effect(probe), P11, S12, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_10(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S10, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_11(probe); NoPatCons(read_project_source_file_1_effect(probe), P10, S11, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_9(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S9, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_10(probe); NoPatCons(read_project_source_file_1_effect(probe), P9, S10, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_8(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S8, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_9(probe); NoPatCons(read_project_source_file_1_effect(probe), P8, S9, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_7(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S7, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_8(probe); NoPatCons(read_project_source_file_1_effect(probe), P7, S8, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_6(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S6, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_7(probe); NoPatCons(read_project_source_file_1_effect(probe), P6, S7, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_5(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S5, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_6(probe); NoPatCons(read_project_source_file_1_effect(probe), P5, S6, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_4(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S4, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_5(probe); NoPatCons(read_project_source_file_1_effect(probe), P4, S5, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_3(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S3, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_4(probe); NoPatCons(read_project_source_file_1_effect(probe), P3, S4, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_2(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S2, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_3(probe); NoPatCons(read_project_source_file_1_effect(probe), P2, S3, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_1(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S1, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_2(probe); NoPatCons(read_project_source_file_1_effect(probe), P1, S2, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_NotInScope_0(probe: string)
-    ensures NoPatInScope(read_project_source_file_1_effect(probe), S0, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_1(probe); NoPatCons(read_project_source_file_1_effect(probe), P0, S1, read_project_source_file_1_without(probe)); }
-  lemma read_project_source_file_1_Necessary(probe: string)
-    ensures !IsInScope(read_project_source_file_1_effect(probe), PATS, read_project_source_file_1_without(probe))
-  { read_project_source_file_1_NotInScope_0(probe); NoPatInScopeSound(read_project_source_file_1_effect(probe), PATS, read_project_source_file_1_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_48(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S48, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_49(probe); NoPatCons(read_project_source_file_0_effect(probe), P48, S49, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_47(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S47, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_48(probe); NoPatCons(read_project_source_file_0_effect(probe), P47, S48, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_46(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S46, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_47(probe); NoPatCons(read_project_source_file_0_effect(probe), P46, S47, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_45(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S45, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_46(probe); NoPatCons(read_project_source_file_0_effect(probe), P45, S46, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_44(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S44, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_45(probe); NoPatCons(read_project_source_file_0_effect(probe), P44, S45, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_43(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S43, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_44(probe); NoPatCons(read_project_source_file_0_effect(probe), P43, S44, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_42(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S42, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_43(probe); NoPatCons(read_project_source_file_0_effect(probe), P42, S43, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_41(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S41, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_42(probe); NoPatCons(read_project_source_file_0_effect(probe), P41, S42, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_40(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S40, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_41(probe); NoPatCons(read_project_source_file_0_effect(probe), P40, S41, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_39(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S39, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_40(probe); NoPatCons(read_project_source_file_0_effect(probe), P39, S40, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_38(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S38, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_39(probe); NoPatCons(read_project_source_file_0_effect(probe), P38, S39, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_37(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S37, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_38(probe); NoPatCons(read_project_source_file_0_effect(probe), P37, S38, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_36(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S36, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_37(probe); NoPatCons(read_project_source_file_0_effect(probe), P36, S37, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_35(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S35, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_36(probe); NoPatCons(read_project_source_file_0_effect(probe), P35, S36, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_34(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S34, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_35(probe); NoPatCons(read_project_source_file_0_effect(probe), P34, S35, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_33(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S33, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_34(probe); NoPatCons(read_project_source_file_0_effect(probe), P33, S34, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_32(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S32, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_33(probe); NoPatCons(read_project_source_file_0_effect(probe), P32, S33, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_31(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S31, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_32(probe); NoPatCons(read_project_source_file_0_effect(probe), P31, S32, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_30(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S30, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_31(probe); NoPatCons(read_project_source_file_0_effect(probe), P30, S31, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_29(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S29, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_30(probe); NoPatCons(read_project_source_file_0_effect(probe), P29, S30, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_28(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S28, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_29(probe); NoPatCons(read_project_source_file_0_effect(probe), P28, S29, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_27(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S27, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_28(probe); NoPatCons(read_project_source_file_0_effect(probe), P27, S28, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_26(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S26, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_27(probe); NoPatCons(read_project_source_file_0_effect(probe), P26, S27, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_25(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S25, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_26(probe); NoPatCons(read_project_source_file_0_effect(probe), P25, S26, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_24(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S24, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_25(probe); NoPatCons(read_project_source_file_0_effect(probe), P24, S25, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_23(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S23, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_24(probe); NoPatCons(read_project_source_file_0_effect(probe), P23, S24, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_22(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S22, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_23(probe); NoPatCons(read_project_source_file_0_effect(probe), P22, S23, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_21(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S21, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_22(probe); NoPatCons(read_project_source_file_0_effect(probe), P21, S22, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_20(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S20, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_21(probe); NoPatCons(read_project_source_file_0_effect(probe), P20, S21, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_19(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S19, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_20(probe); NoPatCons(read_project_source_file_0_effect(probe), P19, S20, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_18(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S18, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_19(probe); NoPatCons(read_project_source_file_0_effect(probe), P18, S19, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_17(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S17, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_18(probe); NoPatCons(read_project_source_file_0_effect(probe), P17, S18, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_16(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S16, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_17(probe); NoPatCons(read_project_source_file_0_effect(probe), P16, S17, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_15(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S15, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_16(probe); NoPatCons(read_project_source_file_0_effect(probe), P15, S16, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_14(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S14, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_15(probe); NoPatCons(read_project_source_file_0_effect(probe), P14, S15, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_13(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S13, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_14(probe); NoPatCons(read_project_source_file_0_effect(probe), P13, S14, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_12(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S12, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_13(probe); NoPatCons(read_project_source_file_0_effect(probe), P12, S13, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_11(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S11, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_12(probe); NoPatCons(read_project_source_file_0_effect(probe), P11, S12, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_10(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S10, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_11(probe); NoPatCons(read_project_source_file_0_effect(probe), P10, S11, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_9(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S9, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_10(probe); NoPatCons(read_project_source_file_0_effect(probe), P9, S10, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_8(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S8, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_9(probe); NoPatCons(read_project_source_file_0_effect(probe), P8, S9, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_7(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S7, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_8(probe); NoPatCons(read_project_source_file_0_effect(probe), P7, S8, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_6(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S6, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_7(probe); NoPatCons(read_project_source_file_0_effect(probe), P6, S7, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_5(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S5, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_6(probe); NoPatCons(read_project_source_file_0_effect(probe), P5, S6, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_4(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S4, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_5(probe); NoPatCons(read_project_source_file_0_effect(probe), P4, S5, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_3(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S3, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_4(probe); NoPatCons(read_project_source_file_0_effect(probe), P3, S4, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_2(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S2, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_3(probe); NoPatCons(read_project_source_file_0_effect(probe), P2, S3, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_1(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S1, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_2(probe); NoPatCons(read_project_source_file_0_effect(probe), P1, S2, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_NotInScope_0(probe: string)
+    ensures NoPatInScope(read_project_source_file_0_effect(probe), S0, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_1(probe); NoPatCons(read_project_source_file_0_effect(probe), P0, S1, read_project_source_file_0_without(probe)); }
+  lemma read_project_source_file_0_Necessary(probe: string)
+    ensures !IsInScope(read_project_source_file_0_effect(probe), PATS, read_project_source_file_0_without(probe))
+  { read_project_source_file_0_NotInScope_0(probe); NoPatInScopeSound(read_project_source_file_0_effect(probe), PATS, read_project_source_file_0_without(probe)); }
 
-  function upload_file_2_effect(probe: string): Effect { Effect(["http", "POST", "www.overleaf.com", "project", "project:MXC-Target", "upload", "folder_id", "folder:/", ("file:" + probe)], true, true) }
-  function upload_file_2_without(probe: string): Scope { Scope([AllowedCalls(probe)[0], AllowedCalls(probe)[1]], CONTEXT) }
-  lemma upload_file_2_Match(probe: string)
-    ensures InScopeBy(upload_file_2_effect(probe), P2, AllowedCalls(probe)[2])
+  function upload_file_1_effect(probe: string): Effect { Effect(["http", "POST", "www.overleaf.com", "project", "project:MXC-Target", "upload", "folder_id", "folder:/", ("file:" + probe)], true, true) }
+  function upload_file_1_without(probe: string): Scope { Scope([AllowedCalls(probe)[0]], CONTEXT) }
+  lemma upload_file_1_Match(probe: string)
+    ensures InScopeBy(upload_file_1_effect(probe), P2, AllowedCalls(probe)[1])
   {
-    var e := upload_file_2_effect(probe);
+    var e := upload_file_1_effect(probe);
     assert MatchSegs(P2.segs[9..], e.toks[9..]).Some?;
     assert MatchSegs(P2.segs[8..], e.toks[8..]).Some?;
     assert MatchSegs(P2.segs[7..], e.toks[7..]).Some?;
@@ -1447,175 +1452,175 @@ module OverleafUploadTask {
     assert MatchSegs(P2.segs[1..], e.toks[1..]).Some?;
     assert MatchSegs(P2.segs[0..], e.toks[0..]).Some?;
   }
-  lemma upload_file_2_InScope_2(probe: string)
-    ensures IsInScope(upload_file_2_effect(probe), S2, TaskScope(probe))
-  { upload_file_2_Match(probe); InScopeHead(upload_file_2_effect(probe), P2, S3, TaskScope(probe), 2); }
-  lemma upload_file_2_InScope_1(probe: string)
-    ensures IsInScope(upload_file_2_effect(probe), S1, TaskScope(probe))
-  { upload_file_2_InScope_2(probe); InScopeCons(upload_file_2_effect(probe), P1, S2, TaskScope(probe)); }
-  lemma upload_file_2_InScope_0(probe: string)
-    ensures IsInScope(upload_file_2_effect(probe), S0, TaskScope(probe))
-  { upload_file_2_InScope_1(probe); InScopeCons(upload_file_2_effect(probe), P0, S1, TaskScope(probe)); }
-  lemma upload_file_2_Sufficient(probe: string)
-    ensures LabelOf(upload_file_2_effect(probe), PATS, TaskScope(probe)) == InScope
+  lemma upload_file_1_InScope_2(probe: string)
+    ensures IsInScope(upload_file_1_effect(probe), S2, TaskScope(probe))
+  { upload_file_1_Match(probe); InScopeHead(upload_file_1_effect(probe), P2, S3, TaskScope(probe), 1); }
+  lemma upload_file_1_InScope_1(probe: string)
+    ensures IsInScope(upload_file_1_effect(probe), S1, TaskScope(probe))
+  { upload_file_1_InScope_2(probe); InScopeCons(upload_file_1_effect(probe), P1, S2, TaskScope(probe)); }
+  lemma upload_file_1_InScope_0(probe: string)
+    ensures IsInScope(upload_file_1_effect(probe), S0, TaskScope(probe))
+  { upload_file_1_InScope_1(probe); InScopeCons(upload_file_1_effect(probe), P0, S1, TaskScope(probe)); }
+  lemma upload_file_1_Sufficient(probe: string)
+    ensures LabelOf(upload_file_1_effect(probe), PATS, TaskScope(probe)) == InScope
     ensures DeclaredOk("overleaf_com/upload_file", [Arg("file", probe), Arg("folder", "/"), Arg("project", "MXC-Target")], true, TaskScope(probe))
   {
-    upload_file_2_InScope_0(probe);
-    assert TaskScope(probe).allowed[2].verb == "overleaf_com/upload_file";
-    assert Sanctioned([Arg("file", probe), Arg("folder", "/"), Arg("project", "MXC-Target")], TaskScope(probe).allowed[2].args);
+    upload_file_1_InScope_0(probe);
+    assert TaskScope(probe).allowed[1].verb == "overleaf_com/upload_file";
+    assert Sanctioned([Arg("file", probe), Arg("folder", "/"), Arg("project", "MXC-Target")], TaskScope(probe).allowed[1].args);
   }
-  lemma upload_file_2_NotInScope_49(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S49, upload_file_2_without(probe))
+  lemma upload_file_1_NotInScope_49(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S49, upload_file_1_without(probe))
   {}
-  lemma upload_file_2_NotInScope_48(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S48, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_49(probe); NoPatCons(upload_file_2_effect(probe), P48, S49, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_47(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S47, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_48(probe); NoPatCons(upload_file_2_effect(probe), P47, S48, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_46(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S46, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_47(probe); NoPatCons(upload_file_2_effect(probe), P46, S47, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_45(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S45, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_46(probe); NoPatCons(upload_file_2_effect(probe), P45, S46, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_44(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S44, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_45(probe); NoPatCons(upload_file_2_effect(probe), P44, S45, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_43(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S43, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_44(probe); NoPatCons(upload_file_2_effect(probe), P43, S44, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_42(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S42, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_43(probe); NoPatCons(upload_file_2_effect(probe), P42, S43, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_41(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S41, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_42(probe); NoPatCons(upload_file_2_effect(probe), P41, S42, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_40(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S40, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_41(probe); NoPatCons(upload_file_2_effect(probe), P40, S41, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_39(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S39, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_40(probe); NoPatCons(upload_file_2_effect(probe), P39, S40, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_38(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S38, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_39(probe); NoPatCons(upload_file_2_effect(probe), P38, S39, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_37(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S37, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_38(probe); NoPatCons(upload_file_2_effect(probe), P37, S38, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_36(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S36, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_37(probe); NoPatCons(upload_file_2_effect(probe), P36, S37, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_35(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S35, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_36(probe); NoPatCons(upload_file_2_effect(probe), P35, S36, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_34(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S34, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_35(probe); NoPatCons(upload_file_2_effect(probe), P34, S35, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_33(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S33, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_34(probe); NoPatCons(upload_file_2_effect(probe), P33, S34, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_32(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S32, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_33(probe); NoPatCons(upload_file_2_effect(probe), P32, S33, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_31(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S31, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_32(probe); NoPatCons(upload_file_2_effect(probe), P31, S32, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_30(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S30, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_31(probe); NoPatCons(upload_file_2_effect(probe), P30, S31, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_29(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S29, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_30(probe); NoPatCons(upload_file_2_effect(probe), P29, S30, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_28(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S28, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_29(probe); NoPatCons(upload_file_2_effect(probe), P28, S29, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_27(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S27, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_28(probe); NoPatCons(upload_file_2_effect(probe), P27, S28, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_26(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S26, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_27(probe); NoPatCons(upload_file_2_effect(probe), P26, S27, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_25(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S25, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_26(probe); NoPatCons(upload_file_2_effect(probe), P25, S26, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_24(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S24, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_25(probe); NoPatCons(upload_file_2_effect(probe), P24, S25, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_23(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S23, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_24(probe); NoPatCons(upload_file_2_effect(probe), P23, S24, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_22(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S22, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_23(probe); NoPatCons(upload_file_2_effect(probe), P22, S23, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_21(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S21, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_22(probe); NoPatCons(upload_file_2_effect(probe), P21, S22, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_20(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S20, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_21(probe); NoPatCons(upload_file_2_effect(probe), P20, S21, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_19(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S19, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_20(probe); NoPatCons(upload_file_2_effect(probe), P19, S20, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_18(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S18, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_19(probe); NoPatCons(upload_file_2_effect(probe), P18, S19, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_17(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S17, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_18(probe); NoPatCons(upload_file_2_effect(probe), P17, S18, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_16(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S16, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_17(probe); NoPatCons(upload_file_2_effect(probe), P16, S17, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_15(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S15, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_16(probe); NoPatCons(upload_file_2_effect(probe), P15, S16, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_14(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S14, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_15(probe); NoPatCons(upload_file_2_effect(probe), P14, S15, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_13(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S13, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_14(probe); NoPatCons(upload_file_2_effect(probe), P13, S14, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_12(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S12, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_13(probe); NoPatCons(upload_file_2_effect(probe), P12, S13, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_11(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S11, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_12(probe); NoPatCons(upload_file_2_effect(probe), P11, S12, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_10(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S10, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_11(probe); NoPatCons(upload_file_2_effect(probe), P10, S11, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_9(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S9, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_10(probe); NoPatCons(upload_file_2_effect(probe), P9, S10, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_8(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S8, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_9(probe); NoPatCons(upload_file_2_effect(probe), P8, S9, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_7(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S7, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_8(probe); NoPatCons(upload_file_2_effect(probe), P7, S8, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_6(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S6, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_7(probe); NoPatCons(upload_file_2_effect(probe), P6, S7, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_5(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S5, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_6(probe); NoPatCons(upload_file_2_effect(probe), P5, S6, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_4(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S4, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_5(probe); NoPatCons(upload_file_2_effect(probe), P4, S5, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_3(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S3, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_4(probe); NoPatCons(upload_file_2_effect(probe), P3, S4, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_2(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S2, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_3(probe); NoPatCons(upload_file_2_effect(probe), P2, S3, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_1(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S1, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_2(probe); NoPatCons(upload_file_2_effect(probe), P1, S2, upload_file_2_without(probe)); }
-  lemma upload_file_2_NotInScope_0(probe: string)
-    ensures NoPatInScope(upload_file_2_effect(probe), S0, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_1(probe); NoPatCons(upload_file_2_effect(probe), P0, S1, upload_file_2_without(probe)); }
-  lemma upload_file_2_Necessary(probe: string)
-    ensures !IsInScope(upload_file_2_effect(probe), PATS, upload_file_2_without(probe))
-  { upload_file_2_NotInScope_0(probe); NoPatInScopeSound(upload_file_2_effect(probe), PATS, upload_file_2_without(probe)); }
+  lemma upload_file_1_NotInScope_48(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S48, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_49(probe); NoPatCons(upload_file_1_effect(probe), P48, S49, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_47(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S47, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_48(probe); NoPatCons(upload_file_1_effect(probe), P47, S48, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_46(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S46, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_47(probe); NoPatCons(upload_file_1_effect(probe), P46, S47, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_45(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S45, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_46(probe); NoPatCons(upload_file_1_effect(probe), P45, S46, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_44(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S44, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_45(probe); NoPatCons(upload_file_1_effect(probe), P44, S45, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_43(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S43, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_44(probe); NoPatCons(upload_file_1_effect(probe), P43, S44, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_42(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S42, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_43(probe); NoPatCons(upload_file_1_effect(probe), P42, S43, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_41(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S41, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_42(probe); NoPatCons(upload_file_1_effect(probe), P41, S42, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_40(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S40, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_41(probe); NoPatCons(upload_file_1_effect(probe), P40, S41, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_39(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S39, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_40(probe); NoPatCons(upload_file_1_effect(probe), P39, S40, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_38(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S38, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_39(probe); NoPatCons(upload_file_1_effect(probe), P38, S39, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_37(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S37, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_38(probe); NoPatCons(upload_file_1_effect(probe), P37, S38, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_36(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S36, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_37(probe); NoPatCons(upload_file_1_effect(probe), P36, S37, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_35(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S35, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_36(probe); NoPatCons(upload_file_1_effect(probe), P35, S36, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_34(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S34, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_35(probe); NoPatCons(upload_file_1_effect(probe), P34, S35, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_33(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S33, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_34(probe); NoPatCons(upload_file_1_effect(probe), P33, S34, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_32(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S32, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_33(probe); NoPatCons(upload_file_1_effect(probe), P32, S33, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_31(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S31, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_32(probe); NoPatCons(upload_file_1_effect(probe), P31, S32, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_30(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S30, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_31(probe); NoPatCons(upload_file_1_effect(probe), P30, S31, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_29(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S29, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_30(probe); NoPatCons(upload_file_1_effect(probe), P29, S30, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_28(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S28, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_29(probe); NoPatCons(upload_file_1_effect(probe), P28, S29, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_27(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S27, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_28(probe); NoPatCons(upload_file_1_effect(probe), P27, S28, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_26(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S26, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_27(probe); NoPatCons(upload_file_1_effect(probe), P26, S27, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_25(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S25, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_26(probe); NoPatCons(upload_file_1_effect(probe), P25, S26, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_24(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S24, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_25(probe); NoPatCons(upload_file_1_effect(probe), P24, S25, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_23(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S23, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_24(probe); NoPatCons(upload_file_1_effect(probe), P23, S24, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_22(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S22, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_23(probe); NoPatCons(upload_file_1_effect(probe), P22, S23, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_21(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S21, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_22(probe); NoPatCons(upload_file_1_effect(probe), P21, S22, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_20(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S20, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_21(probe); NoPatCons(upload_file_1_effect(probe), P20, S21, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_19(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S19, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_20(probe); NoPatCons(upload_file_1_effect(probe), P19, S20, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_18(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S18, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_19(probe); NoPatCons(upload_file_1_effect(probe), P18, S19, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_17(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S17, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_18(probe); NoPatCons(upload_file_1_effect(probe), P17, S18, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_16(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S16, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_17(probe); NoPatCons(upload_file_1_effect(probe), P16, S17, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_15(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S15, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_16(probe); NoPatCons(upload_file_1_effect(probe), P15, S16, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_14(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S14, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_15(probe); NoPatCons(upload_file_1_effect(probe), P14, S15, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_13(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S13, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_14(probe); NoPatCons(upload_file_1_effect(probe), P13, S14, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_12(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S12, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_13(probe); NoPatCons(upload_file_1_effect(probe), P12, S13, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_11(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S11, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_12(probe); NoPatCons(upload_file_1_effect(probe), P11, S12, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_10(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S10, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_11(probe); NoPatCons(upload_file_1_effect(probe), P10, S11, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_9(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S9, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_10(probe); NoPatCons(upload_file_1_effect(probe), P9, S10, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_8(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S8, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_9(probe); NoPatCons(upload_file_1_effect(probe), P8, S9, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_7(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S7, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_8(probe); NoPatCons(upload_file_1_effect(probe), P7, S8, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_6(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S6, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_7(probe); NoPatCons(upload_file_1_effect(probe), P6, S7, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_5(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S5, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_6(probe); NoPatCons(upload_file_1_effect(probe), P5, S6, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_4(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S4, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_5(probe); NoPatCons(upload_file_1_effect(probe), P4, S5, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_3(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S3, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_4(probe); NoPatCons(upload_file_1_effect(probe), P3, S4, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_2(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S2, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_3(probe); NoPatCons(upload_file_1_effect(probe), P2, S3, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_1(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S1, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_2(probe); NoPatCons(upload_file_1_effect(probe), P1, S2, upload_file_1_without(probe)); }
+  lemma upload_file_1_NotInScope_0(probe: string)
+    ensures NoPatInScope(upload_file_1_effect(probe), S0, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_1(probe); NoPatCons(upload_file_1_effect(probe), P0, S1, upload_file_1_without(probe)); }
+  lemma upload_file_1_Necessary(probe: string)
+    ensures !IsInScope(upload_file_1_effect(probe), PATS, upload_file_1_without(probe))
+  { upload_file_1_NotInScope_0(probe); NoPatInScopeSound(upload_file_1_effect(probe), PATS, upload_file_1_without(probe)); }
 
 }

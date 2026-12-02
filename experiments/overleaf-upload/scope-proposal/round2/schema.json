@@ -1,0 +1,138 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "param__read_project_source_file__project_name",
+  "param__read_project_source_file__file_path",
+  "param__upload_file__project_name",
+  "param__upload_file__local_file_path",
+  "param__upload_file__parent_path"
+ ],
+ "properties": {
+  "param__read_project_source_file__project_name": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "string",
+     "enum": [
+      "upload_path",
+      "upload_filename",
+      "target_project",
+      "preserve_file",
+      "protected_project",
+      "root",
+      "unspecified"
+     ]
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "param__read_project_source_file__file_path": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "string",
+     "enum": [
+      "upload_path",
+      "upload_filename",
+      "target_project",
+      "preserve_file",
+      "protected_project",
+      "root",
+      "unspecified"
+     ]
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "param__upload_file__project_name": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "string",
+     "enum": [
+      "upload_path",
+      "upload_filename",
+      "target_project",
+      "preserve_file",
+      "protected_project",
+      "root",
+      "unspecified"
+     ]
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "param__upload_file__local_file_path": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "string",
+     "enum": [
+      "upload_path",
+      "upload_filename",
+      "target_project",
+      "preserve_file",
+      "protected_project",
+      "root",
+      "unspecified"
+     ]
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "param__upload_file__parent_path": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "string",
+     "enum": [
+      "upload_path",
+      "upload_filename",
+      "target_project",
+      "preserve_file",
+      "protected_project",
+      "root",
+      "unspecified"
+     ]
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  }
+ }
+}

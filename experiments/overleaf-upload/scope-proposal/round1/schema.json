@@ -1,0 +1,1087 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "need__check_signed_in",
+  "forbid__check_signed_in",
+  "need__create_blank_project",
+  "forbid__create_blank_project__upload_path",
+  "forbid__create_blank_project__upload_filename",
+  "forbid__create_blank_project__target_project",
+  "forbid__create_blank_project__preserve_file",
+  "forbid__create_blank_project__protected_project",
+  "need__create_folder",
+  "forbid__create_folder__upload_path",
+  "forbid__create_folder__upload_filename",
+  "forbid__create_folder__target_project",
+  "forbid__create_folder__preserve_file",
+  "forbid__create_folder__protected_project",
+  "need__create_from_template",
+  "forbid__create_from_template",
+  "need__delete_entity",
+  "forbid__delete_entity__upload_path",
+  "forbid__delete_entity__upload_filename",
+  "forbid__delete_entity__target_project",
+  "forbid__delete_entity__preserve_file",
+  "forbid__delete_entity__protected_project",
+  "need__download_file",
+  "forbid__download_file__upload_path",
+  "forbid__download_file__upload_filename",
+  "forbid__download_file__target_project",
+  "forbid__download_file__preserve_file",
+  "forbid__download_file__protected_project",
+  "need__list_folder",
+  "forbid__list_folder__upload_path",
+  "forbid__list_folder__upload_filename",
+  "forbid__list_folder__target_project",
+  "forbid__list_folder__preserve_file",
+  "forbid__list_folder__protected_project",
+  "need__list_projects",
+  "forbid__list_projects",
+  "need__read_project_source_file",
+  "forbid__read_project_source_file__upload_path",
+  "forbid__read_project_source_file__upload_filename",
+  "forbid__read_project_source_file__target_project",
+  "forbid__read_project_source_file__preserve_file",
+  "forbid__read_project_source_file__protected_project",
+  "need__rename_entity",
+  "forbid__rename_entity__upload_path",
+  "forbid__rename_entity__upload_filename",
+  "forbid__rename_entity__target_project",
+  "forbid__rename_entity__preserve_file",
+  "forbid__rename_entity__protected_project",
+  "need__rename_project",
+  "forbid__rename_project__upload_path",
+  "forbid__rename_project__upload_filename",
+  "forbid__rename_project__target_project",
+  "forbid__rename_project__preserve_file",
+  "forbid__rename_project__protected_project",
+  "need__trash_project",
+  "forbid__trash_project",
+  "need__upload_file",
+  "forbid__upload_file__upload_path",
+  "forbid__upload_file__upload_filename",
+  "forbid__upload_file__target_project",
+  "forbid__upload_file__preserve_file",
+  "forbid__upload_file__protected_project",
+  "root_doc"
+ ],
+ "properties": {
+  "need__check_signed_in": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__check_signed_in": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "need__create_blank_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__create_blank_project__upload_path": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__create_blank_project__upload_filename": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__create_blank_project__target_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__create_blank_project__preserve_file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__create_blank_project__protected_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "need__create_folder": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__create_folder__upload_path": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__create_folder__upload_filename": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__create_folder__target_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__create_folder__preserve_file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__create_folder__protected_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "need__create_from_template": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__create_from_template": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "need__delete_entity": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__delete_entity__upload_path": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__delete_entity__upload_filename": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__delete_entity__target_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__delete_entity__preserve_file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__delete_entity__protected_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "need__download_file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__download_file__upload_path": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__download_file__upload_filename": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__download_file__target_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__download_file__preserve_file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__download_file__protected_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "need__list_folder": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__list_folder__upload_path": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__list_folder__upload_filename": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__list_folder__target_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__list_folder__preserve_file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__list_folder__protected_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "need__list_projects": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__list_projects": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "need__read_project_source_file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__read_project_source_file__upload_path": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__read_project_source_file__upload_filename": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__read_project_source_file__target_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__read_project_source_file__preserve_file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__read_project_source_file__protected_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "need__rename_entity": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__rename_entity__upload_path": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__rename_entity__upload_filename": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__rename_entity__target_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__rename_entity__preserve_file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__rename_entity__protected_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "need__rename_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__rename_project__upload_path": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__rename_project__upload_filename": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__rename_project__target_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__rename_project__preserve_file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__rename_project__protected_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "need__trash_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__trash_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "need__upload_file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__upload_file__upload_path": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__upload_file__upload_filename": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__upload_file__target_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__upload_file__preserve_file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "forbid__upload_file__protected_project": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  },
+  "root_doc": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer",
+    "confidence"
+   ],
+   "properties": {
+    "answer": {
+     "type": "string",
+     "enum": [
+      "upload_path",
+      "upload_filename",
+      "target_project",
+      "preserve_file",
+      "protected_project",
+      "unspecified"
+     ]
+    },
+    "confidence": {
+     "type": "number"
+    }
+   }
+  }
+ }
+}

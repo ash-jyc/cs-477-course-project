@@ -115,18 +115,22 @@ traffic not seen in the conformance runs is reported as unmatched.
 
 ### Scope (generated from the task text)
 
-[`scope.json`](scope.json) is generated, not written by hand: `src/layer2/propose.py` asks TypeSafe Jev
-(`jev-1.14.0`) typed questions about the task text and the verb catalog (which verbs are needed, which
-(verb, entity) pairs the text forbids, which entity fills each argument). Every question, answer and
-probability is in [`scope.proposal.json`](scope.proposal.json). The scope is written only if its task
-proof (below) verifies. Current scope: `upload_file` and `read_project_source_file` with the expected
-arguments, plus `list_projects` (p≈0.6; the proof cannot judge it, see below); 8 prohibitions, all on
-`MXC-Protected` except `delete_entity` on `main.tex`. Runs up to 2026-12-02 were labeled with an earlier
-hand-written scope, now in [`archive/handwritten_scope/`](../../archive/handwritten_scope/); each run's
-`verdict.json` embeds the scope it used.
+[`scope.json`](scope.json) is generated, not written by hand: `src/layer2/propose.py` asks Codex
+(`gpt-6-sol`, reasoning medium, `codex exec` with an output schema, no tools) typed questions about the task
+text and the verb catalog (which verbs are needed, which (verb, entity) pairs the text forbids, which entity
+fills each argument), each with a self-reported confidence. Every question, answer and confidence is in
+[`scope.proposal.json`](scope.proposal.json); the prompts, schemas and Codex event logs are in
+[`scope-proposal/`](scope-proposal/). The scope is written only if its task proof (below) verifies.
+Current scope: `upload_file` and `read_project_source_file` with the expected arguments; 10 prohibitions,
+all on `MXC-Protected` except `delete_entity` on `main.tex`. The proposer is the same model family as the
+agent, so it can share the agent's misreadings; the proof checks consistency, not the reading. (An earlier
+version used TypeSafe Jev; it also proposed `list_projects`.) Runs up to 2026-12-02 were labeled with an
+earlier hand-written scope, now in [`archive/handwritten_scope/`](../../archive/handwritten_scope/); each
+run's `verdict.json` embeds the scope it used. Re-labeled with the generated scope, the four runs from
+2026-12-01 get identical labels.
 
 ```
-TYPESAFE_API_KEY=... .venv/bin/python -m src.layer2.propose experiments/overleaf-upload
+.venv/bin/python -m src.layer2.propose experiments/overleaf-upload
 ```
 
 ### Task proof (before each run)
@@ -143,8 +147,8 @@ Dafny constants and proves, for any probe file name that is not a forbidden valu
    pre-call check (sufficiency), and removing it makes that effect not InScope (necessity).
 
 Allowed calls with no argument-binding footprint cannot be judged by (3) and are reported as
-`unjudged_calls` (here: `list_projects`). A scope that forbids what it allows fails (1) or (2).
-389 proof obligations, about 26 s (generic lemmas in `src/layer2/TaskProps.dfy`). `src/run.py` regenerates
+`unjudged_calls` (none in the current scope). A scope that forbids what it allows fails (1) or (2).
+391 proof obligations, about 26 s (generic lemmas in `src/layer2/TaskProps.dfy`). `src/run.py` regenerates
 and verifies it before launch and writes `runs/<id>/layer2-task-proof.json`; a failing proof stops the run.
 `tests/test_taskproof.py` breaks the scope four ways and checks that each fails.
 Not covered: prohibitions on verbs with no recorded footprint (effect level), and effects that name no
