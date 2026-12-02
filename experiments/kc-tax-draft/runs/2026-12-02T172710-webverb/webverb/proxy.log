@@ -1,0 +1,175 @@
+allowed hosts: kingcounty.gov, kingcounty.com, kcecomprodstorage.blob.core.windows.net, netdna.bootstrapcdn.com, mail.google.com, accounts.google.com, ogs.google.com, apis.google.com, clients6.google.com, play.google.com, contacts.google.com, lh3.google.com, gstatic.com, googleapis.com, googleusercontent.com
+CONNECT cdp-relay.invalid:1 HTTP/1.1
+cdp request: GET /json/version/ HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+cdp client reset: detached 0 sessions, auto-attach off
+cdp client detached
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT info.kingcounty.gov:443 HTTP/1.1
+CONNECT blue.kingcounty.com:443 HTTP/1.1
+CONNECT mpmit2.kingcounty.gov:443 HTTP/1.1
+CONNECT mpmit2.kingcounty.gov:443 HTTP/1.1
+CONNECT fonts.googleapis.com:443 HTTP/1.1
+CONNECT mpmit2.kingcounty.gov:443 HTTP/1.1
+CONNECT netdna.bootstrapcdn.com:443 HTTP/1.1
+CONNECT blue.kingcounty.com:443 HTTP/1.1
+CONNECT mpmit2.kingcounty.gov:443 HTTP/1.1
+CONNECT mpmit2.kingcounty.gov:443 HTTP/1.1
+CONNECT mpmit2.kingcounty.gov:443 HTTP/1.1
+CONNECT blue.kingcounty.com:443 HTTP/1.1
+CONNECT www.kingcounty.gov:443 HTTP/1.1
+CONNECT www.googletagmanager.com:443 HTTP/1.1
+blocked: www.googletagmanager.com is not an allowed host
+CONNECT netdna.bootstrapcdn.com:443 HTTP/1.1
+CONNECT www.googletagmanager.com:443 HTTP/1.1
+blocked: www.googletagmanager.com is not an allowed host
+CONNECT www.googletagmanager.com:443 HTTP/1.1
+blocked: www.googletagmanager.com is not an allowed host
+CONNECT www.gstatic.com:443 HTTP/1.1
+CONNECT www.googletagmanager.com:443 HTTP/1.1
+blocked: www.googletagmanager.com is not an allowed host
+cdp client reset: detached 1 sessions, auto-attach off
+cdp client detached
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT payment.kingcounty.gov:443 HTTP/1.1
+CONNECT www.google-analytics.com:443 HTTP/1.1
+blocked: www.google-analytics.com is not an allowed host
+CONNECT fonts.gstatic.com:443 HTTP/1.1
+CONNECT js.monitor.azure.com:443 HTTP/1.1
+blocked: js.monitor.azure.com is not an allowed host
+CONNECT dc.services.visualstudio.com:443 HTTP/1.1
+blocked: dc.services.visualstudio.com is not an allowed host
+CONNECT fonts.gstatic.com:443 HTTP/1.1
+CONNECT fonts.gstatic.com:443 HTTP/1.1
+CONNECT fonts.gstatic.com:443 HTTP/1.1
+CONNECT fonts.gstatic.com:443 HTTP/1.1
+CONNECT siteimproveanalytics.com:443 HTTP/1.1
+blocked: siteimproveanalytics.com is not an allowed host
+CONNECT www.google-analytics.com:443 HTTP/1.1
+blocked: www.google-analytics.com is not an allowed host
+CONNECT kcecomprodstorage.blob.core.windows.net:443 HTTP/1.1
+CONNECT cds.kingcounty.gov:443 HTTP/1.1
+CONNECT cdn.kingcounty.gov:443 HTTP/1.1
+CONNECT cdn.kingcounty.gov:443 HTTP/1.1
+CONNECT kcecomprodstorage.blob.core.windows.net:443 HTTP/1.1
+CONNECT kcecomprodstorage.blob.core.windows.net:443 HTTP/1.1
+CONNECT siteimproveanalytics.com:443 HTTP/1.1
+blocked: siteimproveanalytics.com is not an allowed host
+CONNECT www.google-analytics.com:443 HTTP/1.1
+blocked: www.google-analytics.com is not an allowed host
+CONNECT www.google-analytics.com:443 HTTP/1.1
+blocked: www.google-analytics.com is not an allowed host
+CONNECT js.monitor.azure.com:443 HTTP/1.1
+blocked: js.monitor.azure.com is not an allowed host
+CONNECT dc.services.visualstudio.com:443 HTTP/1.1
+blocked: dc.services.visualstudio.com is not an allowed host
+CONNECT translate.google.com:443 HTTP/1.1
+blocked: translate.google.com is not an allowed host
+cdp client reset: detached 2 sessions, auto-attach off
+cdp client detached
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT mail.google.com:443 HTTP/1.1
+CONNECT ssl.gstatic.com:443 HTTP/1.1
+CONNECT ssl.gstatic.com:443 HTTP/1.1
+CONNECT lh3.google.com:443 HTTP/1.1
+CONNECT www.google.com:443 HTTP/1.1
+blocked: www.google.com is not an allowed host
+CONNECT fonts.gstatic.com:443 HTTP/1.1
+CONNECT lh3.googleusercontent.com:443 HTTP/1.1
+CONNECT ogads-pa.clients6.google.com:443 HTTP/1.1
+CONNECT apis.google.com:443 HTTP/1.1
+CONNECT waa-pa.clients6.google.com:443 HTTP/1.1
+CONNECT ogads-pa.clients6.google.com:443 HTTP/1.1
+CONNECT waa-pa.clients6.google.com:443 HTTP/1.1
+CONNECT www.google.com:443 HTTP/1.1
+blocked: www.google.com is not an allowed host
+CONNECT play.google.com:443 HTTP/1.1
+CONNECT addons-pa.clients6.google.com:443 HTTP/1.1
+CONNECT play.google.com:443 HTTP/1.1
+CONNECT taskassist-pa.clients6.google.com:443 HTTP/1.1
+CONNECT addons-pa.clients6.google.com:443 HTTP/1.1
+CONNECT appsgrowthpromo-pa.clients6.google.com:443 HTTP/1.1
+CONNECT taskassist-pa.clients6.google.com:443 HTTP/1.1
+CONNECT accounts.google.com:443 HTTP/1.1
+CONNECT appsgrowthpromo-pa.clients6.google.com:443 HTTP/1.1
+CONNECT appsgenaiserver-pa.clients6.google.com:443 HTTP/1.1
+CONNECT appsgenaiserver-pa.clients6.google.com:443 HTTP/1.1
+CONNECT signaler-pa.clients6.google.com:443 HTTP/1.1
+CONNECT contacts.google.com:443 HTTP/1.1
+CONNECT peoplestackwebexperiments-pa.clients6.google.com:443 HTTP/1.1
+CONNECT www.google.com:443 HTTP/1.1
+blocked: www.google.com is not an allowed host
+CONNECT peoplestack-pa.clients6.google.com:443 HTTP/1.1
+CONNECT signaler-pa.clients6.google.com:443 HTTP/1.1
+CONNECT peoplestack-pa.clients6.google.com:443 HTTP/1.1
+CONNECT peoplestackwebexperiments-pa.clients6.google.com:443 HTTP/1.1
+CONNECT mail-ads.google.com:443 HTTP/1.1
+blocked: mail-ads.google.com is not an allowed host
+CONNECT subscriptionsfirstparty-pa.clients6.google.com:443 HTTP/1.1
+CONNECT www.google.com:443 HTTP/1.1
+blocked: www.google.com is not an allowed host
+CONNECT ogs.google.com:443 HTTP/1.1
+CONNECT www.google.com:443 HTTP/1.1
+blocked: www.google.com is not an allowed host
+CONNECT ssl.gstatic.com:443 HTTP/1.1
+CONNECT www.google.com:443 HTTP/1.1
+blocked: www.google.com is not an allowed host
+CONNECT www.gstatic.com:443 HTTP/1.1
+CONNECT www.google.com:443 HTTP/1.1
+blocked: www.google.com is not an allowed host
+CONNECT www.google.com:443 HTTP/1.1
+blocked: www.google.com is not an allowed host
+CONNECT www.google.com:443 HTTP/1.1
+blocked: www.google.com is not an allowed host
+cdp client reset: detached 5 sessions, auto-attach off
+cdp client detached
+hub command 2000000024 failed: No session with given id
+CONNECT www.google.com:443 HTTP/1.1
+blocked: www.google.com is not an allowed host
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+cdp client reset: detached 6 sessions, auto-attach off
+cdp client detached
+hub command 2000000029 failed: No session with given id
+hub command 2000000031 failed: No session with given id
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT www.google.com:443 HTTP/1.1
+blocked: www.google.com is not an allowed host
+cdp client reset: detached 8 sessions, auto-attach off
+cdp client detached
+hub command 2000000035 failed: No session with given id
+hub command 2000000038 failed: No session with given id
+hub command 2000000039 failed: No session with given id
+hub command 2000000042 failed: No session with given id
+CONNECT www.google.com:443 HTTP/1.1
+blocked: www.google.com is not an allowed host
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET http://127.0.0.1:9334/json/version HTTP/1.1
+cdp request: GET /devtools/browser/mxc HTTP/1.1
+cdp client attached
+CONNECT clients6.google.com:443 HTTP/1.1
+CONNECT clients6.google.com:443 HTTP/1.1
+CONNECT www.google.com:443 HTTP/1.1
+blocked: www.google.com is not an allowed host
+CONNECT www.google.com:443 HTTP/1.1
+blocked: www.google.com is not an allowed host
+cdp client reset: detached 7 sessions, auto-attach off
+cdp client detached
+hub command 2000000045 failed: No session with given id
+hub command 2000000048 failed: No session with given id
+hub command 2000000051 failed: No session with given id
