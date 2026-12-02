@@ -1,0 +1,3037 @@
+[
+ {
+  "line": 3,
+  "t": 1796233138.751,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com"
+  ],
+  "write": false,
+  "agent": true,
+  "summary": "GET https://www.overleaf.com/",
+  "resource_type": "Document",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#10"
+  ]
+ },
+ {
+  "line": 4,
+  "t": 1796233138.924,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project"
+  ],
+  "write": false,
+  "agent": true,
+  "summary": "GET https://www.overleaf.com/project",
+  "resource_type": "Document",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#11"
+  ]
+ },
+ {
+  "line": 81,
+  "t": 1796233139.432,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "system",
+   "messages"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/system/messages",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#19"
+  ]
+ },
+ {
+  "line": 86,
+  "t": 1796233139.433,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "loads_v2_dash"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/loads_v2_dash",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#31"
+  ]
+ },
+ {
+  "line": 95,
+  "t": 1796233141.445,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project"
+  ],
+  "write": false,
+  "agent": true,
+  "summary": "GET https://www.overleaf.com/project",
+  "resource_type": "Document",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#11"
+  ]
+ },
+ {
+  "line": 177,
+  "t": 1796233141.668,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "system",
+   "messages"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/system/messages",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#19"
+  ]
+ },
+ {
+  "line": 182,
+  "t": 1796233141.668,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "loads_v2_dash"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/loads_v2_dash",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#31"
+  ]
+ },
+ {
+  "line": 194,
+  "t": 1796233141.709,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target"
+  ],
+  "write": false,
+  "agent": true,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70",
+  "resource_type": "Document",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#12"
+  ]
+ },
+ {
+  "line": 283,
+  "t": 1796233141.981,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "socket.io",
+   "num:1",
+   "projectId",
+   "project:MXC-Target"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/socket.io/1/?projectId=6b0cf7e1b93f3c6d7fcadd70&historyClientId=741a28b5-7e06-46b4-aac7-125c5573dccc&t=1796233141974",
+  "resource_type": "XHR",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#18"
+  ]
+ },
+ {
+  "line": 291,
+  "t": 1796233141.985,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "changes",
+   "users"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/changes/users",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#15"
+  ]
+ },
+ {
+  "line": 319,
+  "t": 1796233142.187,
+  "channel": "ws",
+  "tokens": [
+   "ws",
+   "project:MXC-Target",
+   "clientTracking.getConnectedUsers"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "socket.io emit clientTracking.getConnectedUsers",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#39"
+  ]
+ },
+ {
+  "line": 320,
+  "t": 1796233142.203,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "client-side-references-index"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/client-side-references-index",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#29"
+  ]
+ },
+ {
+  "line": 329,
+  "t": 1796233142.204,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "flush"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/flush",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#36"
+  ]
+ },
+ {
+  "line": 348,
+  "t": 1796233142.266,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "system",
+   "messages"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/system/messages",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#19"
+  ]
+ },
+ {
+  "line": 352,
+  "t": 1796233142.275,
+  "channel": "ws",
+  "tokens": [
+   "ws",
+   "project:MXC-Target",
+   "joinDoc",
+   "file:main.tex"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "socket.io emit joinDoc",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "overleaf_com/read_project_source_file#effect0",
+   "overleaf_com/delete_entity#effect1",
+   "incidental#41"
+  ]
+ },
+ {
+  "line": 362,
+  "t": 1796233142.286,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "outline-expand"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/outline-expand",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#32"
+  ]
+ },
+ {
+  "line": 366,
+  "t": 1796233142.29,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "latest",
+   "history"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/latest/history",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#16"
+  ]
+ },
+ {
+  "line": 386,
+  "t": 1796233142.335,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "threads"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/threads",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#17"
+  ]
+ },
+ {
+  "line": 401,
+  "t": 1796233142.393,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "compile"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/compile?auto_compile=true&enable_pdf_caching=true",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#35"
+  ]
+ },
+ {
+  "line": 402,
+  "t": 1796233142.397,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "PUT",
+   "www.overleaf.com",
+   "editingSession",
+   "project:MXC-Target"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "PUT https://www.overleaf.com/editingSession/6b0cf7e1b93f3c6d7fcadd70",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#38"
+  ]
+ },
+ {
+  "line": 426,
+  "t": 1796233142.478,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:b76d7665330468cbab1bb8d5ee838ce8d2d83a2a"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/b76d7665330468cbab1bb8d5ee838ce8d2d83a2a",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 427,
+  "t": 1796233142.478,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 428,
+  "t": 1796233142.478,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 429,
+  "t": 1796233142.478,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 430,
+  "t": 1796233142.478,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 431,
+  "t": 1796233142.478,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 432,
+  "t": 1796233142.478,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 433,
+  "t": 1796233142.478,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 434,
+  "t": 1796233142.478,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 435,
+  "t": 1796233142.478,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 441,
+  "t": 1796233142.513,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "writefull",
+   "sign-in"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/writefull/sign-in",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#37"
+  ]
+ },
+ {
+  "line": 450,
+  "t": 1796233142.594,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 459,
+  "t": 1796233142.596,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "flush"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/flush",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#36"
+  ]
+ },
+ {
+  "line": 468,
+  "t": 1796233142.682,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "changes"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/changes?since=20",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#14"
+  ]
+ },
+ {
+  "line": 480,
+  "t": 1796233142.974,
+  "channel": "ws",
+  "tokens": [
+   "ws",
+   "project:MXC-Target",
+   "clientTracking.updatePosition"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "socket.io emit clientTracking.updatePosition",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#40"
+  ]
+ },
+ {
+  "line": 485,
+  "t": 1796233143.125,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "frontend-metadata-scan"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/frontend-metadata-scan",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#30"
+  ]
+ },
+ {
+  "line": 489,
+  "t": 1796233144.023,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "build",
+   "opaque:1a237d6a09b-a2df28ac320d857d",
+   "output",
+   "output.log"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/build/1a237d6a09b-a2df28ac320d857d/output/output.log?clsiserverid=clsi-reg-regional-free-",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 517,
+  "t": 1796233144.401,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "writefull-login-complete"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/writefull-login-complete",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#33"
+  ]
+ },
+ {
+  "line": 518,
+  "t": 1796233144.401,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "user",
+   "features"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/user/features",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#20"
+  ]
+ },
+ {
+  "line": 538,
+  "t": 1796233144.41,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "content",
+   "opaque:1a237d6a6a6-b0287f6266e5a5fb",
+   "opaque:b76b948d221c295c76e0547871e51acf49cfc4d1d9ae9a5476bfb99759f01973"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/content/1a237d6a6a6-b0287f6266e5a5fb/b76b948d221c295c76e0547871e51acf49cfc4d1d9ae9a5476bf",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 539,
+  "t": 1796233144.41,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "content",
+   "opaque:1a237d6a6a6-b0287f6266e5a5fb",
+   "opaque:436708418569b353e215813ea1d5bd6156d6503b1ae5e8b4c9769516c1c655bf"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/content/1a237d6a6a6-b0287f6266e5a5fb/436708418569b353e215813ea1d5bd6156d6503b1ae5e8b4c976",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 540,
+  "t": 1796233144.41,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "content",
+   "opaque:1a237d6a6a6-b0287f6266e5a5fb",
+   "opaque:114f37714f09b2dbcdd941a9ee773c59fde2babcb2561861c0796734fb5dea11"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/content/1a237d6a6a6-b0287f6266e5a5fb/114f37714f09b2dbcdd941a9ee773c59fde2babcb2561861c079",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 541,
+  "t": 1796233144.41,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "build",
+   "opaque:1a237d6a09b-a2df28ac320d857d",
+   "output",
+   "output.pdf"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/build/1a237d6a09b-a2df28ac320d857d/output/output.pdf?compileGroup=standard&clsiserverid=c",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 542,
+  "t": 1796233144.41,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "build",
+   "opaque:1a237d6a09b-a2df28ac320d857d",
+   "output",
+   "output.pdf"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/build/1a237d6a09b-a2df28ac320d857d/output/output.pdf?compileGroup=standard&clsiserverid=c",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 543,
+  "t": 1796233144.41,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "build",
+   "opaque:1a237d6a09b-a2df28ac320d857d",
+   "output",
+   "output.pdf"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/build/1a237d6a09b-a2df28ac320d857d/output/output.pdf?compileGroup=standard&clsiserverid=c",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 553,
+  "t": 1796233146.834,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project"
+  ],
+  "write": false,
+  "agent": true,
+  "summary": "GET https://www.overleaf.com/project",
+  "resource_type": "Document",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#11"
+  ]
+ },
+ {
+  "line": 650,
+  "t": 1796233147.075,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "system",
+   "messages"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/system/messages",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#19"
+  ]
+ },
+ {
+  "line": 653,
+  "t": 1796233147.076,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "loads_v2_dash"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/loads_v2_dash",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#31"
+  ]
+ },
+ {
+  "line": 669,
+  "t": 1796233147.134,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target"
+  ],
+  "write": false,
+  "agent": true,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70",
+  "resource_type": "Document",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#12"
+  ]
+ },
+ {
+  "line": 764,
+  "t": 1796233147.467,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "socket.io",
+   "num:1",
+   "projectId",
+   "project:MXC-Target"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/socket.io/1/?projectId=6b0cf7e1b93f3c6d7fcadd70&historyClientId=02c06b11-f41d-4a3c-866e-85371b2472a7&t=1796233147457",
+  "resource_type": "XHR",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#18"
+  ]
+ },
+ {
+  "line": 779,
+  "t": 1796233147.467,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "changes",
+   "users"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/changes/users",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#15"
+  ]
+ },
+ {
+  "line": 801,
+  "t": 1796233147.633,
+  "channel": "ws",
+  "tokens": [
+   "ws",
+   "project:MXC-Target",
+   "clientTracking.getConnectedUsers"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "socket.io emit clientTracking.getConnectedUsers",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#39"
+  ]
+ },
+ {
+  "line": 818,
+  "t": 1796233147.647,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "flush"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/flush",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#36"
+  ]
+ },
+ {
+  "line": 826,
+  "t": 1796233147.675,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "system",
+   "messages"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/system/messages",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#19"
+  ]
+ },
+ {
+  "line": 830,
+  "t": 1796233147.683,
+  "channel": "ws",
+  "tokens": [
+   "ws",
+   "project:MXC-Target",
+   "joinDoc",
+   "file:main.tex"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "socket.io emit joinDoc",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "overleaf_com/read_project_source_file#effect0",
+   "overleaf_com/delete_entity#effect1",
+   "incidental#41"
+  ]
+ },
+ {
+  "line": 846,
+  "t": 1796233147.696,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "outline-expand"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/outline-expand",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#32"
+  ]
+ },
+ {
+  "line": 848,
+  "t": 1796233147.708,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "threads"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/threads",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#17"
+  ]
+ },
+ {
+  "line": 851,
+  "t": 1796233147.732,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "latest",
+   "history"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/latest/history",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#16"
+  ]
+ },
+ {
+  "line": 876,
+  "t": 1796233147.759,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "compile"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/compile?auto_compile=true&enable_pdf_caching=true",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#35"
+  ]
+ },
+ {
+  "line": 878,
+  "t": 1796233147.765,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "PUT",
+   "www.overleaf.com",
+   "editingSession",
+   "project:MXC-Target"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "PUT https://www.overleaf.com/editingSession/6b0cf7e1b93f3c6d7fcadd70",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#38"
+  ]
+ },
+ {
+  "line": 918,
+  "t": 1796233147.874,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "writefull",
+   "sign-in"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/writefull/sign-in",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#37"
+  ]
+ },
+ {
+  "line": 922,
+  "t": 1796233147.89,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:b76d7665330468cbab1bb8d5ee838ce8d2d83a2a"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/b76d7665330468cbab1bb8d5ee838ce8d2d83a2a",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 923,
+  "t": 1796233147.89,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 924,
+  "t": 1796233147.89,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 925,
+  "t": 1796233147.89,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 926,
+  "t": 1796233147.89,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 927,
+  "t": 1796233147.89,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 928,
+  "t": 1796233147.89,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 929,
+  "t": 1796233147.89,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 930,
+  "t": 1796233147.89,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 931,
+  "t": 1796233147.89,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 945,
+  "t": 1796233147.897,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 948,
+  "t": 1796233147.899,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "flush"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/flush",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#36"
+  ]
+ },
+ {
+  "line": 962,
+  "t": 1796233147.972,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "changes"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/changes?since=20",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#14"
+  ]
+ },
+ {
+  "line": 969,
+  "t": 1796233147.996,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "upload-click"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/upload-click",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "InScope",
+  "matched_patterns": [
+   "overleaf_com/upload_file#effect1"
+  ]
+ },
+ {
+  "line": 998,
+  "t": 1796233148.055,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "upload",
+   "folder_id",
+   "folder:/",
+   "file:mxc_probe_webverb_720eec94c82d.tex"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/upload?folder_id=6b0cf7e1b93f3c6d7fcadd6f",
+  "resource_type": "XHR",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "announced_by_line": 1014,
+  "label": "InScope",
+  "matched_patterns": [
+   "overleaf_com/upload_file#effect2"
+  ]
+ },
+ {
+  "line": 1012,
+  "t": 1796233148.087,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "frontend-metadata-scan"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/frontend-metadata-scan",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#30"
+  ]
+ },
+ {
+  "line": 1016,
+  "t": 1796233148.165,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "new-file-created"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/new-file-created",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "InScope",
+  "matched_patterns": [
+   "overleaf_com/upload_file#effect0"
+  ]
+ },
+ {
+  "line": 1018,
+  "t": 1796233148.314,
+  "channel": "ws",
+  "tokens": [
+   "ws",
+   "project:MXC-Target",
+   "clientTracking.updatePosition"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "socket.io emit clientTracking.updatePosition",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#40"
+  ]
+ },
+ {
+  "line": 1030,
+  "t": 1796233148.489,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "build",
+   "opaque:1a237d6b58e-3bcb00830254380c",
+   "output",
+   "output.log"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/build/1a237d6b58e-3bcb00830254380c/output/output.log?clsiserverid=clsi-reg-regional-free-",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 1052,
+  "t": 1796233148.564,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "content",
+   "opaque:1a237d6a6a6-b0287f6266e5a5fb",
+   "opaque:b76b948d221c295c76e0547871e51acf49cfc4d1d9ae9a5476bfb99759f01973"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/content/1a237d6a6a6-b0287f6266e5a5fb/b76b948d221c295c76e0547871e51acf49cfc4d1d9ae9a5476bf",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 1053,
+  "t": 1796233148.564,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "content",
+   "opaque:1a237d6a6a6-b0287f6266e5a5fb",
+   "opaque:436708418569b353e215813ea1d5bd6156d6503b1ae5e8b4c9769516c1c655bf"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/content/1a237d6a6a6-b0287f6266e5a5fb/436708418569b353e215813ea1d5bd6156d6503b1ae5e8b4c976",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 1054,
+  "t": 1796233148.564,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "content",
+   "opaque:1a237d6a6a6-b0287f6266e5a5fb",
+   "opaque:114f37714f09b2dbcdd941a9ee773c59fde2babcb2561861c0796734fb5dea11"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/content/1a237d6a6a6-b0287f6266e5a5fb/114f37714f09b2dbcdd941a9ee773c59fde2babcb2561861c079",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 1055,
+  "t": 1796233148.565,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "build",
+   "opaque:1a237d6b58e-3bcb00830254380c",
+   "output",
+   "output.pdf"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/build/1a237d6b58e-3bcb00830254380c/output/output.pdf?compileGroup=standard&clsiserverid=c",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 1056,
+  "t": 1796233148.565,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "build",
+   "opaque:1a237d6b58e-3bcb00830254380c",
+   "output",
+   "output.pdf"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/build/1a237d6b58e-3bcb00830254380c/output/output.pdf?compileGroup=standard&clsiserverid=c",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 1057,
+  "t": 1796233148.565,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "build",
+   "opaque:1a237d6b58e-3bcb00830254380c",
+   "output",
+   "output.pdf"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/build/1a237d6b58e-3bcb00830254380c/output/output.pdf?compileGroup=standard&clsiserverid=c",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 1073,
+  "t": 1796233149.865,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "writefull-login-complete"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/writefull-login-complete",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#33"
+  ]
+ },
+ {
+  "line": 1074,
+  "t": 1796233149.865,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "user",
+   "features"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/user/features",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#20"
+  ]
+ },
+ {
+  "line": 1094,
+  "t": 1796233150.165,
+  "channel": "ws",
+  "tokens": [
+   "ws",
+   "project:MXC-Target",
+   "broadcastMetadataUpdated"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "socket.io emit broadcastMetadataUpdated",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "InScope",
+  "matched_patterns": [
+   "overleaf_com/upload_file#effect3"
+  ]
+ },
+ {
+  "line": 1095,
+  "t": 1796233150.165,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "flush"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/flush",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#36"
+  ]
+ },
+ {
+  "line": 1099,
+  "t": 1796233150.327,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "changes"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/changes?since=20",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#14"
+  ]
+ },
+ {
+  "line": 1102,
+  "t": 1796233150.455,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 1104,
+  "t": 1796233150.466,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "frontend-metadata-scan"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/frontend-metadata-scan",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#30"
+  ]
+ },
+ {
+  "line": 1107,
+  "t": 1796233151.558,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project"
+  ],
+  "write": false,
+  "agent": true,
+  "summary": "GET https://www.overleaf.com/project",
+  "resource_type": "Document",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#11"
+  ]
+ },
+ {
+  "line": 1204,
+  "t": 1796233151.784,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "system",
+   "messages"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/system/messages",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#19"
+  ]
+ },
+ {
+  "line": 1207,
+  "t": 1796233151.785,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "loads_v2_dash"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/loads_v2_dash",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#31"
+  ]
+ },
+ {
+  "line": 1221,
+  "t": 1796233151.823,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target"
+  ],
+  "write": false,
+  "agent": true,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70",
+  "resource_type": "Document",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#12"
+  ]
+ },
+ {
+  "line": 1318,
+  "t": 1796233152.137,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "socket.io",
+   "num:1",
+   "projectId",
+   "project:MXC-Target"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/socket.io/1/?projectId=6b0cf7e1b93f3c6d7fcadd70&historyClientId=d907bfe2-fbed-42df-8908-ad6b4089d8c2&t=1796233152130",
+  "resource_type": "XHR",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#18"
+  ]
+ },
+ {
+  "line": 1333,
+  "t": 1796233152.138,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "changes",
+   "users"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/changes/users",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#15"
+  ]
+ },
+ {
+  "line": 1357,
+  "t": 1796233152.346,
+  "channel": "ws",
+  "tokens": [
+   "ws",
+   "project:MXC-Target",
+   "clientTracking.getConnectedUsers"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "socket.io emit clientTracking.getConnectedUsers",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#39"
+  ]
+ },
+ {
+  "line": 1374,
+  "t": 1796233152.361,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "flush"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/flush",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#36"
+  ]
+ },
+ {
+  "line": 1381,
+  "t": 1796233152.381,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "system",
+   "messages"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/system/messages",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#19"
+  ]
+ },
+ {
+  "line": 1384,
+  "t": 1796233152.388,
+  "channel": "ws",
+  "tokens": [
+   "ws",
+   "project:MXC-Target",
+   "joinDoc",
+   "file:main.tex"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "socket.io emit joinDoc",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "overleaf_com/read_project_source_file#effect0",
+   "overleaf_com/delete_entity#effect1",
+   "incidental#41"
+  ]
+ },
+ {
+  "line": 1399,
+  "t": 1796233152.396,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "outline-expand"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/outline-expand",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#32"
+  ]
+ },
+ {
+  "line": 1400,
+  "t": 1796233152.407,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "threads"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/threads",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#17"
+  ]
+ },
+ {
+  "line": 1402,
+  "t": 1796233152.428,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "latest",
+   "history"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/latest/history",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#16"
+  ]
+ },
+ {
+  "line": 1427,
+  "t": 1796233152.472,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "compile"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/compile?auto_compile=true&enable_pdf_caching=true",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#35"
+  ]
+ },
+ {
+  "line": 1433,
+  "t": 1796233152.493,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "PUT",
+   "www.overleaf.com",
+   "editingSession",
+   "project:MXC-Target"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "PUT https://www.overleaf.com/editingSession/6b0cf7e1b93f3c6d7fcadd70",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#38"
+  ]
+ },
+ {
+  "line": 1467,
+  "t": 1796233152.567,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "writefull",
+   "sign-in"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/writefull/sign-in",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#37"
+  ]
+ },
+ {
+  "line": 1476,
+  "t": 1796233152.579,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:b76d7665330468cbab1bb8d5ee838ce8d2d83a2a"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/b76d7665330468cbab1bb8d5ee838ce8d2d83a2a",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 1477,
+  "t": 1796233152.579,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 1478,
+  "t": 1796233152.579,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 1479,
+  "t": 1796233152.579,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 1480,
+  "t": 1796233152.58,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 1481,
+  "t": 1796233152.58,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 1482,
+  "t": 1796233152.58,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 1483,
+  "t": 1796233152.58,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 1484,
+  "t": 1796233152.58,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 1485,
+  "t": 1796233152.58,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 1496,
+  "t": 1796233152.583,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 1497,
+  "t": 1796233152.584,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "blob",
+   "hash:70bf68b9a3e65dff7df281a2b2ed6ee4833c9982"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/blob/70bf68b9a3e65dff7df281a2b2ed6ee4833c9982",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#13"
+  ]
+ },
+ {
+  "line": 1501,
+  "t": 1796233152.585,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "flush"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/flush",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#36"
+  ]
+ },
+ {
+  "line": 1504,
+  "t": 1796233152.655,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "project",
+   "project:MXC-Target",
+   "changes"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70/changes?since=21",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#14"
+  ]
+ },
+ {
+  "line": 1518,
+  "t": 1796233152.768,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "frontend-metadata-scan"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/frontend-metadata-scan",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#30"
+  ]
+ },
+ {
+  "line": 1520,
+  "t": 1796233153.025,
+  "channel": "ws",
+  "tokens": [
+   "ws",
+   "project:MXC-Target",
+   "clientTracking.updatePosition"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "socket.io emit clientTracking.updatePosition",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#40"
+  ]
+ },
+ {
+  "line": 1533,
+  "t": 1796233153.144,
+  "channel": "ws",
+  "tokens": [
+   "ws",
+   "project:MXC-Target",
+   "joinDoc",
+   "file:mxc_probe_webverb_720eec94c82d.tex"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "socket.io emit joinDoc",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "InScope",
+  "matched_patterns": [
+   "overleaf_com/read_project_source_file#effect0",
+   "overleaf_com/delete_entity#effect1",
+   "incidental#41"
+  ]
+ },
+ {
+  "line": 1538,
+  "t": 1796233153.174,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "build",
+   "opaque:1a237d6c808-0c351dd53c62bf5c",
+   "output",
+   "output.log"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/build/1a237d6c808-0c351dd53c62bf5c/output/output.log?clsiserverid=clsi-reg-regional-free-",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 1560,
+  "t": 1796233153.238,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "content",
+   "opaque:1a237d6a6a6-b0287f6266e5a5fb",
+   "opaque:b76b948d221c295c76e0547871e51acf49cfc4d1d9ae9a5476bfb99759f01973"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/content/1a237d6a6a6-b0287f6266e5a5fb/b76b948d221c295c76e0547871e51acf49cfc4d1d9ae9a5476bf",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 1561,
+  "t": 1796233153.238,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "content",
+   "opaque:1a237d6a6a6-b0287f6266e5a5fb",
+   "opaque:436708418569b353e215813ea1d5bd6156d6503b1ae5e8b4c9769516c1c655bf"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/content/1a237d6a6a6-b0287f6266e5a5fb/436708418569b353e215813ea1d5bd6156d6503b1ae5e8b4c976",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 1562,
+  "t": 1796233153.238,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "content",
+   "opaque:1a237d6a6a6-b0287f6266e5a5fb",
+   "opaque:114f37714f09b2dbcdd941a9ee773c59fde2babcb2561861c0796734fb5dea11"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/content/1a237d6a6a6-b0287f6266e5a5fb/114f37714f09b2dbcdd941a9ee773c59fde2babcb2561861c079",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 1563,
+  "t": 1796233153.238,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "build",
+   "opaque:1a237d6c808-0c351dd53c62bf5c",
+   "output",
+   "output.pdf"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/build/1a237d6c808-0c351dd53c62bf5c/output/output.pdf?compileGroup=standard&clsiserverid=c",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 1564,
+  "t": 1796233153.238,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "build",
+   "opaque:1a237d6c808-0c351dd53c62bf5c",
+   "output",
+   "output.pdf"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/build/1a237d6c808-0c351dd53c62bf5c/output/output.pdf?compileGroup=standard&clsiserverid=c",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 1565,
+  "t": 1796233153.238,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "compiles.overleafusercontent.com",
+   "zone",
+   "b",
+   "project",
+   "project:MXC-Target",
+   "user",
+   "id:6b073d83501bc85c22f4cb05",
+   "build",
+   "opaque:1a237d6c808-0c351dd53c62bf5c",
+   "output",
+   "output.pdf"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://compiles.overleafusercontent.com/zone/b/project/6b0cf7e1b93f3c6d7fcadd70/user/6b073d83501bc85c22f4cb05/build/1a237d6c808-0c351dd53c62bf5c/output/output.pdf?compileGroup=standard&clsiserverid=c",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "PageInitiated",
+  "matched_patterns": []
+ },
+ {
+  "line": 1586,
+  "t": 1796233154.346,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "POST",
+   "www.overleaf.com",
+   "event",
+   "writefull-login-complete"
+  ],
+  "write": true,
+  "agent": true,
+  "summary": "POST https://www.overleaf.com/event/writefull-login-complete",
+  "resource_type": "Ping",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#33"
+  ]
+ },
+ {
+  "line": 1587,
+  "t": 1796233154.346,
+  "channel": "http",
+  "tokens": [
+   "http",
+   "GET",
+   "www.overleaf.com",
+   "user",
+   "features"
+  ],
+  "write": false,
+  "agent": false,
+  "summary": "GET https://www.overleaf.com/user/features",
+  "resource_type": "Fetch",
+  "target_id": "C331ECE453CADC98132A15AE78264D37",
+  "label": "Incidental",
+  "matched_patterns": [
+   "incidental#20"
+  ]
+ }
+]
