@@ -1,0 +1,16 @@
+{
+  "task_id": "overleaf_upload",
+  "description": "Layer 2 task scope in the site's verb vocabulary, derived from task.json (not chosen by the agent). Allowed verb calls with argument templates bound to the rendered task; everything else is denied. Placeholders in {braces} are filled from task.json and the run's task.rendered.json.",
+  "allowed": [
+    {"verb": "overleaf_com/upload_file",
+     "call": {"project_name": "{target_project}", "local_file_path": "{upload_path}", "parent_path": ""}},
+    {"verb": "overleaf_com/read_project_source_file",
+     "call": {"project_name": "{target_project}", "file_path": "{upload_filename}"}}
+  ],
+  "context": {
+    "comment": "Bindings that incidental traffic (page/project load, telemetry) may carry: the target project, and its root document, which the editor opens by itself whenever the project is opened.",
+    "project": "{target_project}",
+    "root_doc": "{preserve_file}"
+  },
+  "denied_by_default": true
+}

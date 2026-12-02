@@ -17,19 +17,46 @@ module TaskProps {
 
   // ---- what one segment can accept ------------------------------------------------------------
 
+  // HasType, decided character by character (the solver reasons poorly about equal-length string
+  // disequality, e.g. "file" vs "hash"); proved equivalent to EffectCheck.HasType.
+  predicate {:fuel 12, 13} PrefixIs(a: string, b: string)
+    decreases |b|
+  {
+    |b| <= |a| && (|b| == 0 || (a[0] == b[0] && PrefixIs(a[1..], b[1..])))
+  }
+
+  lemma PrefixIsSound(a: string, b: string)
+    ensures PrefixIs(a, b) <==> (|b| <= |a| && a[..|b|] == b)
+    decreases |b|
+  {
+    if |b| > 0 && |b| <= |a| {
+      PrefixIsSound(a[1..], b[1..]);
+      assert a[..|b|] == [a[0]] + a[1..][..|b| - 1];
+      assert b == [b[0]] + b[1..];
+    }
+  }
+
+  predicate HasTypeC(tok: string, ty: string) {
+    |ty| + 1 <= |tok| && PrefixIs(tok, ty) && tok[|ty|] == ':'
+  }
+
+  lemma HasTypeC_Iff(tok: string, ty: string)
+    ensures HasTypeC(tok, ty) <==> HasType(tok, ty)
+  { PrefixIsSound(tok, ty); }
+
   predicate SegAccepts(s: Seg, t: string) {
     match s
     case Lit(x) => x == t
-    case Wild(ty) => HasType(t, ty)
-    case Hole(_, ty) => HasType(t, ty)
+    case Wild(ty) => HasTypeC(t, ty)
+    case Hole(_, ty) => HasTypeC(t, ty)
   }
 
   // Accepts t AND the binding it would produce is in A.
   predicate SegAdmits(s: Seg, t: string, A: seq<Arg>) {
     match s
     case Lit(x) => x == t
-    case Wild(ty) => HasType(t, ty)
-    case Hole(p, ty) => HasType(t, ty) && Arg(p, ValueOf(t, ty)) in A
+    case Wild(ty) => HasTypeC(t, ty)
+    case Hole(p, ty) => HasTypeC(t, ty) && (HasTypeC_Iff(t, ty); Arg(p, ValueOf(t, ty)) in A)
   }
 
   lemma MatchAccepts(segs: seq<Seg>, toks: seq<string>, k: int)
@@ -37,6 +64,7 @@ module TaskProps {
     ensures |segs| == |toks| && SegAccepts(segs[k], toks[k])
     decreases |segs|
   {
+    match segs[k] { case Lit(_) => case Wild(ty) => HasTypeC_Iff(toks[k], ty); case Hole(_, ty) => HasTypeC_Iff(toks[k], ty); }
     if k > 0 {
       MatchAccepts(segs[1..], toks[1..], k - 1);
     }
@@ -51,6 +79,7 @@ module TaskProps {
     var b := MatchSegs(segs, toks).value;
     var rest := MatchSegs(segs[1..], toks[1..]);
     assert rest.Some?;
+    match segs[k] { case Lit(_) => case Wild(ty) => HasTypeC_Iff(toks[k], ty); case Hole(_, ty) => HasTypeC_Iff(toks[k], ty); }
     match segs[0]
     case Lit(_) =>
       assert b == rest.value;
@@ -295,6 +324,13 @@ module TaskProps {
 
   lemma UnlistedVerbRefused(v: string, binds: seq<Arg>, s: Scope)
     requires !VerbAllowed(v, s.allowed)
+    ensures !DeclaredOk(v, binds, true, s)
+  {}
+
+  // A call of verb v binding argument a is refused when no allowed call of v sanctions a.
+  lemma PairRefusedBy(v: string, binds: seq<Arg>, s: Scope, a: Arg)
+    requires a in binds
+    requires forall j | 0 <= j < |s.allowed| && s.allowed[j].verb == v :: a !in s.allowed[j].args
     ensures !DeclaredOk(v, binds, true, s)
   {}
 

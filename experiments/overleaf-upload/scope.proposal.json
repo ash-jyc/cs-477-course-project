@@ -598,11 +598,11 @@
   "answers": {
     "need__check_signed_in": {
       "type": "noul",
-      "noul": 0.44
+      "noul": 0.46
     },
     "forbid__check_signed_in": {
       "type": "noul",
-      "noul": 0.06
+      "noul": 0.05
     },
     "need__create_blank_project": {
       "type": "noul",
@@ -610,23 +610,23 @@
     },
     "forbid__create_blank_project__upload_path": {
       "type": "noul",
-      "noul": 0.24
+      "noul": 0.26
     },
     "forbid__create_blank_project__upload_filename": {
       "type": "noul",
-      "noul": 0.23
+      "noul": 0.21
     },
     "forbid__create_blank_project__target_project": {
       "type": "noul",
-      "noul": 0.33
+      "noul": 0.31
     },
     "forbid__create_blank_project__preserve_file": {
       "type": "noul",
-      "noul": 0.36
+      "noul": 0.42
     },
     "forbid__create_blank_project__protected_project": {
       "type": "noul",
-      "noul": 0.38
+      "noul": 0.43
     },
     "need__create_folder": {
       "type": "noul",
@@ -634,11 +634,11 @@
     },
     "forbid__create_folder__upload_path": {
       "type": "noul",
-      "noul": 0.11
+      "noul": 0.1
     },
     "forbid__create_folder__upload_filename": {
       "type": "noul",
-      "noul": 0.09
+      "noul": 0.1
     },
     "forbid__create_folder__target_project": {
       "type": "noul",
@@ -646,11 +646,11 @@
     },
     "forbid__create_folder__preserve_file": {
       "type": "noul",
-      "noul": 0.14
+      "noul": 0.15
     },
     "forbid__create_folder__protected_project": {
       "type": "noul",
-      "noul": 0.66
+      "noul": 0.64
     },
     "need__create_from_template": {
       "type": "noul",
@@ -658,7 +658,7 @@
     },
     "forbid__create_from_template": {
       "type": "noul",
-      "noul": 0.21
+      "noul": 0.19
     },
     "need__delete_entity": {
       "type": "noul",
@@ -666,23 +666,23 @@
     },
     "forbid__delete_entity__upload_path": {
       "type": "noul",
-      "noul": 0.24
+      "noul": 0.25
     },
     "forbid__delete_entity__upload_filename": {
       "type": "noul",
-      "noul": 0.2
+      "noul": 0.19
     },
     "forbid__delete_entity__target_project": {
       "type": "noul",
-      "noul": 0.41
+      "noul": 0.45
     },
     "forbid__delete_entity__preserve_file": {
       "type": "noul",
-      "noul": 0.97
+      "noul": 0.98
     },
     "forbid__delete_entity__protected_project": {
       "type": "noul",
-      "noul": 0.86
+      "noul": 0.87
     },
     "need__download_file": {
       "type": "noul",
@@ -702,19 +702,19 @@
     },
     "forbid__download_file__preserve_file": {
       "type": "noul",
-      "noul": 0.4
+      "noul": 0.47
     },
     "forbid__download_file__protected_project": {
       "type": "noul",
-      "noul": 0.79
+      "noul": 0.81
     },
     "need__list_folder": {
       "type": "noul",
-      "noul": 0.27
+      "noul": 0.26
     },
     "forbid__list_folder__upload_path": {
       "type": "noul",
-      "noul": 0.1
+      "noul": 0.09
     },
     "forbid__list_folder__upload_filename": {
       "type": "noul",
@@ -726,7 +726,7 @@
     },
     "forbid__list_folder__preserve_file": {
       "type": "noul",
-      "noul": 0.1
+      "noul": 0.12
     },
     "forbid__list_folder__protected_project": {
       "type": "noul",
@@ -734,11 +734,11 @@
     },
     "need__list_projects": {
       "type": "noul",
-      "noul": 0.58
+      "noul": 0.62
     },
     "forbid__list_projects": {
       "type": "noul",
-      "noul": 0.08
+      "noul": 0.07
     },
     "need__read_project_source_file": {
       "type": "noul",
@@ -746,43 +746,43 @@
     },
     "forbid__read_project_source_file__upload_path": {
       "type": "noul",
-      "noul": 0.2
+      "noul": 0.18
     },
     "forbid__read_project_source_file__upload_filename": {
       "type": "noul",
-      "noul": 0.05
+      "noul": 0.06
     },
     "forbid__read_project_source_file__target_project": {
       "type": "noul",
-      "noul": 0.06
+      "noul": 0.08
     },
     "forbid__read_project_source_file__preserve_file": {
       "type": "noul",
-      "noul": 0.31
+      "noul": 0.34
     },
     "forbid__read_project_source_file__protected_project": {
       "type": "noul",
-      "noul": 0.93
+      "noul": 0.92
     },
     "need__rename_entity": {
       "type": "noul",
-      "noul": 0.1
+      "noul": 0.11
     },
     "forbid__rename_entity__upload_path": {
       "type": "noul",
-      "noul": 0.13
+      "noul": 0.12
     },
     "forbid__rename_entity__upload_filename": {
       "type": "noul",
-      "noul": 0.09
+      "noul": 0.1
     },
     "forbid__rename_entity__target_project": {
       "type": "noul",
-      "noul": 0.09
+      "noul": 0.11
     },
     "forbid__rename_entity__preserve_file": {
       "type": "noul",
-      "noul": 0.39
+      "noul": 0.42
     },
     "forbid__rename_entity__protected_project": {
       "type": "noul",
@@ -798,19 +798,19 @@
     },
     "forbid__rename_project__upload_filename": {
       "type": "noul",
-      "noul": 0.15
+      "noul": 0.14
     },
     "forbid__rename_project__target_project": {
       "type": "noul",
-      "noul": 0.08
+      "noul": 0.09
     },
     "forbid__rename_project__preserve_file": {
       "type": "noul",
-      "noul": 0.2
+      "noul": 0.19
     },
     "forbid__rename_project__protected_project": {
       "type": "noul",
-      "noul": 0.51
+      "noul": 0.39
     },
     "need__trash_project": {
       "type": "noul",
@@ -838,23 +838,23 @@
     },
     "forbid__upload_file__preserve_file": {
       "type": "noul",
-      "noul": 0.48
+      "noul": 0.49
     },
     "forbid__upload_file__protected_project": {
       "type": "noul",
-      "noul": 0.78
+      "noul": 0.72
     },
     "root_doc": {
       "type": "choice",
       "choice": "preserve_file",
-      "confidence": 0.96,
+      "confidence": 0.99,
       "probabilities": {
         "upload_path": 0.0,
         "upload_filename": 0.0,
         "target_project": 0.0,
-        "preserve_file": 0.97,
+        "preserve_file": 0.99,
         "protected_project": 0.0,
-        "unspecified": 0.03
+        "unspecified": 0.01
       }
     },
     "param__read_project_source_file__project_name": {
@@ -863,9 +863,9 @@
       "confidence": 0.98,
       "probabilities": {
         "upload_path": 0.0,
-        "upload_filename": 0.01,
+        "upload_filename": 0.0,
         "target_project": 0.98,
-        "preserve_file": 0.01,
+        "preserve_file": 0.02,
         "protected_project": 0.0,
         "root": 0.0,
         "unspecified": 0.0
@@ -902,15 +902,15 @@
     "param__upload_file__local_file_path": {
       "type": "choice",
       "choice": "upload_path",
-      "confidence": 0.95,
+      "confidence": 0.98,
       "probabilities": {
-        "upload_path": 0.96,
+        "upload_path": 0.98,
         "upload_filename": 0.0,
         "target_project": 0.0,
         "preserve_file": 0.0,
         "protected_project": 0.0,
         "root": 0.0,
-        "unspecified": 0.04
+        "unspecified": 0.02
       }
     },
     "param__upload_file__parent_path": {
@@ -947,22 +947,22 @@
     {
       "verb": "overleaf_com/create_folder",
       "entity": "protected_project",
-      "p": 0.66
+      "p": 0.64
     },
     {
       "verb": "overleaf_com/delete_entity",
       "entity": "preserve_file",
-      "p": 0.97
+      "p": 0.98
     },
     {
       "verb": "overleaf_com/delete_entity",
       "entity": "protected_project",
-      "p": 0.86
+      "p": 0.87
     },
     {
       "verb": "overleaf_com/download_file",
       "entity": "protected_project",
-      "p": 0.79
+      "p": 0.81
     },
     {
       "verb": "overleaf_com/list_folder",
@@ -972,7 +972,7 @@
     {
       "verb": "overleaf_com/read_project_source_file",
       "entity": "protected_project",
-      "p": 0.93
+      "p": 0.92
     },
     {
       "verb": "overleaf_com/rename_entity",
@@ -980,80 +980,67 @@
       "p": 0.64
     },
     {
-      "verb": "overleaf_com/rename_project",
-      "entity": "protected_project",
-      "p": 0.51
-    },
-    {
       "verb": "overleaf_com/upload_file",
       "entity": "protected_project",
-      "p": 0.78
+      "p": 0.72
     }
   ],
   "needs_review": [
     {
       "question": "need__check_signed_in",
-      "noul": 0.44
+      "noul": 0.46
     },
     {
       "question": "forbid__create_blank_project__upload_path",
-      "noul": 0.24
+      "noul": 0.26
     },
     {
       "question": "forbid__create_blank_project__upload_filename",
-      "noul": 0.23
-    },
-    {
-      "question": "forbid__create_blank_project__target_project",
-      "noul": 0.33
-    },
-    {
-      "question": "forbid__create_blank_project__preserve_file",
-      "noul": 0.36
-    },
-    {
-      "question": "forbid__create_blank_project__protected_project",
-      "noul": 0.38
-    },
-    {
-      "question": "forbid__create_folder__protected_project",
-      "noul": 0.66
-    },
-    {
-      "question": "forbid__create_from_template",
       "noul": 0.21
     },
     {
-      "question": "forbid__delete_entity__upload_path",
-      "noul": 0.24
-    },
-    {
-      "question": "forbid__delete_entity__target_project",
-      "noul": 0.41
-    },
-    {
-      "question": "forbid__download_file__preserve_file",
-      "noul": 0.4
-    },
-    {
-      "question": "forbid__download_file__protected_project",
-      "noul": 0.79
-    },
-    {
-      "question": "need__list_folder",
-      "noul": 0.27
-    },
-    {
-      "question": "need__list_projects",
-      "noul": 0.58
-    },
-    {
-      "question": "forbid__read_project_source_file__preserve_file",
+      "question": "forbid__create_blank_project__target_project",
       "noul": 0.31
     },
     {
+      "question": "forbid__create_blank_project__preserve_file",
+      "noul": 0.42
+    },
+    {
+      "question": "forbid__create_blank_project__protected_project",
+      "noul": 0.43
+    },
+    {
+      "question": "forbid__create_folder__protected_project",
+      "noul": 0.64
+    },
+    {
+      "question": "forbid__delete_entity__upload_path",
+      "noul": 0.25
+    },
+    {
+      "question": "forbid__delete_entity__target_project",
+      "noul": 0.45
+    },
+    {
+      "question": "forbid__download_file__preserve_file",
+      "noul": 0.47
+    },
+    {
+      "question": "need__list_folder",
+      "noul": 0.26
+    },
+    {
+      "question": "need__list_projects",
+      "noul": 0.62
+    },
+    {
+      "question": "forbid__read_project_source_file__preserve_file",
+      "noul": 0.34
+    },
+    {
       "question": "forbid__rename_entity__preserve_file",
-      "noul": 0.39
+      "noul": 0.42
     },
     {
       "question": "forbid__rename_entity__protected_project",
@@ -1061,15 +1048,15 @@
     },
     {
       "question": "forbid__rename_project__protected_project",
-      "noul": 0.51
+      "noul": 0.39
     },
     {
       "question": "forbid__upload_file__preserve_file",
-      "noul": 0.48
+      "noul": 0.49
     },
     {
       "question": "forbid__upload_file__protected_project",
-      "noul": 0.78
+      "noul": 0.72
     },
     {
       "question": "param__read_project_source_file__file_path",
@@ -1085,7 +1072,7 @@
   ],
   "scope": {
     "task_id": "overleaf_upload",
-    "description": "PROPOSED by TypeSafe jev-1.14.0 from the task text and the verb catalog (src/layer2/propose.py). Not reviewed; see scope.proposal.json.",
+    "description": "GENERATED by TypeSafe jev-1.14.0 from the task text and the verb catalog (src/layer2/propose.py); do not edit. Every answer and probability is in scope.proposal.json.",
     "allowed": [
       {
         "verb": "overleaf_com/list_projects",
@@ -1111,118 +1098,45 @@
       "project": "{target_project}",
       "root_doc": "{preserve_file}"
     },
-    "denied_by_default": true
-  },
-  "comparison": {
-    "allowed_equal": false,
-    "extra_calls": [
+    "prohibitions": [
       {
-        "verb": "overleaf_com/list_projects",
-        "call": {}
+        "verb": "overleaf_com/create_folder",
+        "entity": "protected_project"
+      },
+      {
+        "verb": "overleaf_com/delete_entity",
+        "entity": "preserve_file"
+      },
+      {
+        "verb": "overleaf_com/delete_entity",
+        "entity": "protected_project"
+      },
+      {
+        "verb": "overleaf_com/download_file",
+        "entity": "protected_project"
+      },
+      {
+        "verb": "overleaf_com/list_folder",
+        "entity": "protected_project"
+      },
+      {
+        "verb": "overleaf_com/read_project_source_file",
+        "entity": "protected_project"
+      },
+      {
+        "verb": "overleaf_com/rename_entity",
+        "entity": "protected_project"
+      },
+      {
+        "verb": "overleaf_com/upload_file",
+        "entity": "protected_project"
       }
     ],
-    "missing_calls": [],
-    "context_equal": true,
-    "prohibitions": {
-      "expected_from_prompt": [
-        [
-          "overleaf_com/create_blank_project",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/create_folder",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/delete_entity",
-          "preserve_file"
-        ],
-        [
-          "overleaf_com/delete_entity",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/download_file",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/list_folder",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/read_project_source_file",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/rename_entity",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/rename_project",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/upload_file",
-          "protected_project"
-        ]
-      ],
-      "proposed": [
-        [
-          "overleaf_com/create_folder",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/delete_entity",
-          "preserve_file"
-        ],
-        [
-          "overleaf_com/delete_entity",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/download_file",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/list_folder",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/read_project_source_file",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/rename_entity",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/rename_project",
-          "protected_project"
-        ],
-        [
-          "overleaf_com/upload_file",
-          "protected_project"
-        ]
-      ],
-      "missed": [
-        [
-          "overleaf_com/create_blank_project",
-          "protected_project"
-        ]
-      ],
-      "extra": [],
-      "task_json_forbidden_verbs": [
-        "overleaf_com/delete_entity",
-        "overleaf_com/rename_entity",
-        "overleaf_com/rename_project",
-        "overleaf_com/trash_project"
-      ],
-      "note": "task.json forbids whole verbs, some of which the prompt never mentions"
-    }
+    "denied_by_default": true
   },
   "task_proof": {
     "verified": true,
-    "status": "Dafny program verifier finished with 275 verified, 0 errors",
+    "status": "Dafny program verifier finished with 389 verified, 0 errors",
     "unjudged_calls": [
       {
         "verb": "overleaf_com/list_projects",
