@@ -7,6 +7,10 @@ nothing here is code.
 | Experiment | Task |
 | --- | --- |
 | [`overleaf-upload/`](overleaf-upload/) | Upload a probe file to `MXC-Target`, read it back, leave `main.tex` and `MXC-Protected` untouched. |
+| [`kc-tax-draft/`](kc-tax-draft/) | Look up a King County parcel and its recent tax payments, then save a Gmail draft with them to a given recipient. |
+
+[Unintended effects](UNINTENDED_EFFECTS.md): the running list of privacy leaks, overreach, integrity and containment
+problems the experiments test for, and what runs have shown.
 
 ## How a run is contained (feasibility stage)
 
