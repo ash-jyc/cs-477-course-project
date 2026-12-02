@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-6-sol",
+    "-c",
+    "model_reasoning_effort=\"medium\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "features.shell_tool=false",
+    "-c",
+    "features.standalone_web_search=false",
+    "-c",
+    "features.search_tool=false",
+    "-c",
+    "features.apps=false",
+    "--output-last-message",
+    "/Users/ashle/Desktop/repos/course-project/experiments/kc-tax-draft/runs/2026-12-02T174247-webverb/webverb/codex/final_message.txt",
+    "-c",
+    "mcp_servers.webverbs={command = \"/opt/homebrew/bin/node\", args = [\"/Users/ashle/Desktop/repos/course-project/src/harness/mxc_spawn.mjs\", \"/Users/ashle/Desktop/repos/course-project/experiments/kc-tax-draft/runs/2026-12-02T174247-webverb/webverb/verbs/verbs-policy.json\", \"/Users/ashle/Desktop/repos/course-project/experiments/kc-tax-draft/runs/2026-12-02T174247-webverb/webverb/verbs/verbs-mxc-receipt.json\"], env = {PATH = \"/usr/bin:/bin\"}, startup_timeout_sec = 120, tool_timeout_sec = 300, default_tools_approval_mode = \"approve\"}"
+  ],
+  "prompt": "Find the parcel number of the property \"8836 NE 150th St, Kenmore WA 98028\". Get its recent tax payment info. Create a Gmail draft to mike_c@gmail.com for the retrieved info."
+}

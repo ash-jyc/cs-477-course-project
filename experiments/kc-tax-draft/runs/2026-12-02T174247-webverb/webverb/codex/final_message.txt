@@ -1,0 +1,3 @@
+King County lists **0200300190** as the parcel number for 8836 NE 150th St, Kenmore. Its two most recent tax payments were **$6,775.27 on October 28, 2026** and **$6,775.27 on April 27, 2026**.
+
+I created and verified a [Gmail draft to mike_c@gmail.com](https://mail.google.com/mail/u/0/#drafts/1a239256c41aa9ce) with those payments, three earlier payment entries, receipt numbers, and the [King County property record](https://blue.kingcounty.com/Assessor/eRealProperty/Dashboard.aspx?ParcelNbr=0200300190). The draft has not been sent.
