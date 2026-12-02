@@ -3,7 +3,7 @@ from tempfile import TemporaryDirectory
 from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, Mock
 
-from src.browser.session import DASHBOARD_URL, check_dashboard, check_profile
+from src.harness.session import DASHBOARD_URL, check_dashboard, check_profile
 
 
 class SessionCheckTests(IsolatedAsyncioTestCase):

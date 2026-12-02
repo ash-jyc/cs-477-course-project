@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 BUILD_ROOT = REPO_ROOT / ".dafny-build"
 
 

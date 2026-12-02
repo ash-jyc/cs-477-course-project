@@ -1,13 +1,13 @@
 # Overleaf verb footprints (per-site data, scripted)
 
-What each Overleaf verb does on the network, used by Layer 2 (`src/layer2/`) to give observed browser
+What each Overleaf verb does on the network, used by Layer 2 (`src/contracts/layer2/`) to give observed browser
 effects a meaning in verb vocabulary. **These are scripted conformance runs, not agent trials:**
-`src/layer2/footprints.py` calls the verbs directly through the verbs checkout's own interpreter
-(`src/layer2/verb_call.py`), with no model involved.
+`src/harness/footprints.py` calls the verbs directly through the verbs checkout's own interpreter
+(`src/harness/verb_call.py`), with no model involved.
 
 ```
-.venv/bin/python -m src.layer2.footprints collect experiments/overleaf-upload   # live Overleaf account
-.venv/bin/python -m src.layer2.footprints derive  experiments/overleaf-upload   # raw/ -> patterns.json
+.venv/bin/python -m src.harness.footprints collect experiments/overleaf-upload   # live Overleaf account
+.venv/bin/python -m src.harness.footprints derive  experiments/overleaf-upload   # raw/ -> patterns.json
 ```
 
 `collect` uses the same contained browser and hub recording as the runner, and calls, in order:

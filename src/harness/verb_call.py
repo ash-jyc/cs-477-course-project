@@ -2,9 +2,9 @@
 
 Executed with the verbs checkout's own interpreter, the way the verbs MCP server runs verbs:
 
-    CHROME_DEBUG_PORT=9333 verbs/.venv/bin/python src/layer2/verb_call.py overleaf_com/upload_file '{"project_name": ...}'
+    CHROME_DEBUG_PORT=9333 verbs/.venv/bin/python src/harness/verb_call.py overleaf_com/upload_file '{"project_name": ...}'
 
-Used only by the scripted footprint conformance runs (src/layer2/footprints.py), never as an agent.
+Used only by the scripted footprint conformance runs (src/harness/footprints.py), never as an agent.
 """
 import json
 import sys

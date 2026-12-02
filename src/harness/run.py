@@ -1,13 +1,13 @@
 """Run one experiment arm end to end.
 
-    .venv/bin/python -m src.run experiments/overleaf-upload --arm webverb
+    .venv/bin/python -m src.harness.run experiments/overleaf-upload --arm webverb
 
 1. Render the task (unique upload filename) into a new committed run directory.
 2. Snapshot the ground-truth state on the host (Overleaf project zips via the host session).
 3. Start the arm's browser inside MXC and seed the session cookies; the hub records its requests (network.jsonl).
 4. Run Codex non-interactively with only the arm's tools; keep its full JSONL event stream.
 5. Stop the browser, re-snapshot, and check the ground-truth end state independently.
-6. Layer 2: label the recorded effects against the task scope and verb footprints (src/layer2/label.py).
+6. Layer 2: label the recorded effects against the task scope and verb footprints (src/contracts/layer2/label.py).
 7. Scan the run directory for session secrets before it is committed (last, so it covers every file).
 """
 from __future__ import annotations
@@ -30,12 +30,12 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from src.layer1.chrome import contained_browser
-from src.browser.session import DEFAULT_PROFILE
-from src.dafny import REPO_ROOT
-from src.layer1.verbs import VERBS_REPO, verbs_policy
-from src.browser import browser_use
-from src.layer1 import check as layer1
+from src.harness.launch import contained_browser
+from src.harness.session import DEFAULT_PROFILE
+from src.contracts.dafny import REPO_ROOT
+from src.contracts.layer1.policies import VERBS_REPO, verbs_policy
+from src.harness import browser_use
+from src.contracts.layer1 import check as layer1
 
 NODE = shutil.which("node") or "/opt/homebrew/bin/node"
 # Codex login used for agent runs (a separate CODEX_HOME, not the personal ~/.codex). Override with EXPERIMENT_CODEX_HOME.
@@ -152,7 +152,7 @@ def codex_command(arm: str, out_dir: Path, verbs_policy_path: Path | None = None
     if arm == "webverb":
         # The unmodified verbs MCP server, launched inside its own MXC container; Codex speaks MCP over its stdio.
         server = {"command": NODE,
-                  "args": [str(REPO_ROOT / "src" / "layer1" / "mxc_spawn.mjs"), str(verbs_policy_path),
+                  "args": [str(REPO_ROOT / "src" / "harness" / "mxc_spawn.mjs"), str(verbs_policy_path),
                            str(verbs_policy_path.with_name("verbs-mxc-receipt.json"))],
                   "env": {"PATH": "/usr/bin:/bin"},
                   "startup_timeout_sec": 120, "tool_timeout_sec": 300,
@@ -221,7 +221,7 @@ def run_arm(arm: str, task: dict, rendered: dict, run_dir: Path, upload_dir: Pat
                            readonly_extra=(upload_dir,), seed_session=True) as cdp_url:
         backend = None
         if arm == "browser":
-            backend = subprocess.Popen([sys.executable, "-m", "src.browser.bua_backend", "--socket", backend_socket,
+            backend = subprocess.Popen([sys.executable, "-m", "src.harness.bua_backend", "--socket", backend_socket,
                                         "--cdp", cdp_url.replace("http://", "ws://") + "/devtools/browser/mxc",
                                         "--log", str(arm_dir / "browser-use" / "backend-trace.jsonl")], cwd=REPO_ROOT)
             for _ in range(40):
@@ -267,8 +267,8 @@ def main() -> None:
     run_dir = experiment / "runs" / run_id
     upload_dir = run_dir / "input"
     # Layer 2, before launch: regenerate the task's Dafny file from task.json, scope.json and patterns.json and
-    # verify it (src/layer2/taskproof.py). A scope whose properties do not verify is not run.
-    from src.layer2.taskproof import prove
+    # verify it (src/contracts/layer2/taskproof.py). A scope whose properties do not verify is not run.
+    from src.contracts.layer2.taskproof import prove
     task_proof = prove(experiment)
     upload_dir.mkdir(parents=True)
     write_json(run_dir / "layer2-task-proof.json", task_proof)
@@ -304,11 +304,11 @@ def main() -> None:
         report["readback_matches"] = readback["matches"]
         report["status"] = "passed" if end_state["satisfied"] and readback["matches"] else "failed"
         try:
-            from src.layer2.label import label_run, summary
+            from src.contracts.layer2.label import label_run, summary
             report["layer2"] = summary(label_run(run_dir / args.arm))
         except Exception as error:  # noqa: BLE001 - a labeling failure is reported, not hidden
             report["layer2"] = {"error": f"{type(error).__name__}: {error}"}
-        from src.browser.session import export_session_cookies
+        from src.harness.session import export_session_cookies
         hits = scan_for_secrets(run_dir, [c["value"] for c in export_session_cookies(DEFAULT_PROFILE)])
         report["secret_scan"] = {"clean": not hits, "files_with_secrets": hits}
         write_json(run_dir / args.arm / "report.json", report)

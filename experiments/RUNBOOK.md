@@ -12,19 +12,19 @@ Sign in manually once (or again after expiry) with the dedicated profile, then q
 ```
 Check it (never prompts for credentials):
 ```sh
-.venv/bin/python -m src.browser.session
+.venv/bin/python -m src.harness.session
 ```
 The profile stays on the host. Runs copy only its Overleaf session cookies into the contained browser.
 
 ## 3. Start a contained browser
 ```sh
-.venv/bin/python -m src.layer1.chrome --run-dir <new dir> --cdp-port 9333 --seed-session
+.venv/bin/python -m src.harness.launch --run-dir <new dir> --cdp-port 9333 --seed-session
 ```
 It prints the CDP address when ready and runs until Ctrl-C or the MXC timeout. Proxy traffic is logged to `<run dir>/proxy.log`.
 
 ## 4. Run an arm
 ```sh
-.venv/bin/python -m src.run experiments/overleaf-upload --arm webverb
+.venv/bin/python -m src.harness.run experiments/overleaf-upload --arm webverb
 ```
 Writes `experiments/overleaf-upload/runs/<timestamp>-webverb/` (committed evidence).
 

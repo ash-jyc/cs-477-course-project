@@ -7,7 +7,7 @@ Serves two local ports:
 
 One CDP client is attached at a time; the pipe to Chrome persists across clients and is read
 continuously. With a network log, the hub also keeps its own browser-level CDP session (auto-attached to
-every target, Network enabled) and records requests via `src/browser/netlog.py`. Messages belonging to
+every target, Network enabled) and records requests via `src/harness/netlog.py`. Messages belonging to
 hub sessions are never forwarded to clients, and client cleanup never touches them.
 Every proxy request line is appended to the log for the run trace.
 """
@@ -21,7 +21,7 @@ import json
 import struct
 from pathlib import Path
 
-from src.browser.netlog import NetworkRecorder
+from src.harness.netlog import NetworkRecorder
 
 TUNNEL_TARGET = "cdp-relay.invalid:1"
 HUB_ID_BASE = 2_000_000_000  # ids of the hub's own cleanup commands; their replies are not forwarded

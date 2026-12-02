@@ -7,11 +7,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from src.layer1 import check as layer1
-from src.browser.hub import Hub
-from src.layer1.chrome import chrome_policy
-from src.layer1.check import PolicyValidationError
-from src.layer1.verbs import verbs_policy
+from src.contracts.layer1 import check as layer1
+from src.harness.hub import Hub
+from src.contracts.layer1.policies import chrome_policy
+from src.contracts.layer1.check import PolicyValidationError
+from src.contracts.layer1.policies import verbs_policy
 
 
 class LaunchedPolicyTests(unittest.TestCase):

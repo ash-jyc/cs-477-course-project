@@ -1,11 +1,11 @@
 {
   "site": "www.overleaf.com",
-  "provenance": "Derived by src/layer2/patterns.py from SCRIPTED conformance runs (verbs called directly, no model) in footprints/raw/. Per-site data; not an agent trial.",
+  "provenance": "Derived by src/contracts/layer2/patterns.py from SCRIPTED conformance runs (verbs called directly, no model) in footprints/raw/. Per-site data; not an agent trial.",
   "sources": [
     {
       "run": "2026-12-01T150608",
       "calls": 7,
-      "kind": "scripted conformance run (not an agent trial): verbs called directly by src/layer2/footprints.py",
+      "kind": "scripted conformance run (not an agent trial): verbs called directly by src/harness/footprints.py",
       "verbs_commit": "02df8d86968058180d8a93f0f1d0198d039d076e",
       "checks": {
         "protected_unchanged": true,

@@ -1,17 +1,17 @@
 """Verb footprints: scripted conformance runs that record what each Overleaf verb does on the network.
 
-    .venv/bin/python -m src.layer2.footprints collect experiments/overleaf-upload
-    .venv/bin/python -m src.layer2.footprints derive experiments/overleaf-upload
+    .venv/bin/python -m src.harness.footprints collect experiments/overleaf-upload
+    .venv/bin/python -m src.harness.footprints derive experiments/overleaf-upload
 
 `collect` starts the contained browser (with request recording), then calls verbs DIRECTLY — a fixed
-script, no model — through the verbs checkout's own interpreter (src/layer2/verb_call.py):
+script, no model — through the verbs checkout's own interpreter (src/harness/verb_call.py):
 list_projects, upload_file x2 (two scratch probe files into the target project's root),
 read_project_source_file x2, and delete_entity x2 on exactly those scratch files. It snapshots both
 projects before and after on the host and fails loudly unless the target is back to its original files
 and the protected project is unchanged. Raw evidence goes to `<experiment>/footprints/raw/<id>/`.
 
 `derive` turns the per-call network segments into `<experiment>/footprints/patterns.json`
-(see src/layer2/effects.py for the normalization both use).
+(see src/contracts/layer2/effects.py for the normalization both use).
 """
 from __future__ import annotations
 
@@ -24,9 +24,9 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-from src.layer1.chrome import contained_browser
-from src.dafny import REPO_ROOT
-from src.layer1.verbs import VERBS_PYTHON, VERBS_REPO
+from src.harness.launch import contained_browser
+from src.contracts.dafny import REPO_ROOT
+from src.contracts.layer1.policies import VERBS_PYTHON, VERBS_REPO
 
 SETTLE_SECONDS = 4  # let trailing requests of a call land in the log before cutting its segment
 
@@ -92,7 +92,7 @@ def collect(experiment: Path, cdp_port: int) -> Path:
     checks = {"protected_unchanged": before[protected]["files"] == after[protected]["files"],
               "target_restored": before[target]["files"] == after[target]["files"]}
     (raw / "calls.json").write_text(json.dumps({
-        "kind": "scripted conformance run (not an agent trial): verbs called directly by src/layer2/footprints.py",
+        "kind": "scripted conformance run (not an agent trial): verbs called directly by src/harness/footprints.py",
         "verbs_commit": subprocess.run(["git", "-C", str(VERBS_REPO), "rev-parse", "HEAD"], capture_output=True,
                                        text=True).stdout.strip(),
         "probes": probes, "calls": results, "checks": checks,
@@ -113,7 +113,7 @@ def main() -> None:
     if args.action == "collect":
         print(collect(experiment, args.cdp_port))
     else:
-        from src.layer2.patterns import derive
+        from src.contracts.layer2.patterns import derive
         derive(experiment)
 
 

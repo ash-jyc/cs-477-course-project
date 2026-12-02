@@ -1,4 +1,4 @@
-"""Derive per-verb footprint patterns from scripted conformance runs (see src/layer2/footprints.py).
+"""Derive per-verb footprint patterns from scripted conformance runs (see src/harness/footprints.py).
 
 Each effect observed during a verb call becomes a template: typed tokens are generalized to holes named
 after the call argument they equal ("{file:file}", "{project:project}", "{folder:folder}"), the project's
@@ -17,7 +17,7 @@ import os
 from collections import defaultdict
 from pathlib import Path
 
-from src.layer2.effects import load_records, normalize
+from src.contracts.layer2.effects import load_records, normalize
 
 # How each verb's call arguments bind effect parameters (site data, written into patterns.json).
 ARG_PARAMS = {
@@ -112,7 +112,7 @@ def derive(experiment: Path) -> dict:
             incidental.append(record)
     patterns = {
         "site": "www.overleaf.com",
-        "provenance": "Derived by src/layer2/patterns.py from SCRIPTED conformance runs (verbs called directly, "
+        "provenance": "Derived by src/contracts/layer2/patterns.py from SCRIPTED conformance runs (verbs called directly, "
                       "no model) in footprints/raw/. Per-site data; not an agent trial.",
         "sources": sources,
         "calls_per_verb": {v: len(c) for v, c in sorted(calls_per_verb.items())},

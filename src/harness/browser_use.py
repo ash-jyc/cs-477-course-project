@@ -1,5 +1,5 @@
 """Browser arm: Codex's built-in browser use (the Browser plugin, run by `node_repl`), pointed at a
-contained Chrome through `src/browser/bua_backend.py`.
+contained Chrome through `src/harness/bua_backend.py`.
 
 Nothing here implements browser actions: the model uses the plugin's own `agent.browsers` API.
 This module only configures where that API's browser lives and which sites it may open.

@@ -6,7 +6,7 @@ Both arms give Codex the same task. The WebVerb arm gets the verbs MCP server; t
 
 | Directory / File | Purpose |
 | --- | --- |
-| [`src/`](src/) | [`run.py`](src/run.py) runs one arm. [`layer1/`](src/layer1/): MXC policies for Chrome and the verbs server, their Dafny check, MXC launchers. [`browser/`](src/browser/): host hub (proxy, CDP, request recording), relay, session cookies, browser-use backend. [`layer2/`](src/layer2/): scope proposal, task proof, effect labeling, footprints. [`dafny.py`](src/dafny.py): compile Dafny to Python. |
+| [`src/`](src/) | [`contracts/`](src/contracts/): the contract pipeline. `layer1/` builds the MXC policies and checks them with Dafny; `layer2/` proposes the task scope, proves it, and labels recorded effects; `dafny.py` compiles Dafny to Python. Never starts a process or touches the network. [`harness/`](src/harness/): runs experiments: `run.py`, container launch, the hub (proxy, CDP, request recording), relay, session cookies, browser-use backend, footprint recording. |
 | [`experiments/`](experiments/) | One directory per experiment: task definition, generated contract and paired WebVerb/browser results. |
 | [`tests/`](tests/) | Offline policy, contract and session checks. |
 | `.local/` | Gitignored host-only state, e.g. the signed-in Overleaf profile. |
@@ -22,10 +22,10 @@ Both arms give Codex the same task. The WebVerb arm gets the verbs MCP server; t
 
 2. **Check the saved Overleaf test session (trusted host only).** For first-time sign-in or an expired session, follow the [manual profile setup](experiments/RUNBOOK.md#2-check-the-overleaf-test-session).
    ```sh
-   .venv/bin/python -m src.browser.session
+   .venv/bin/python -m src.harness.session
    ```
 
 3. **Start a contained browser** (the paired runner is not built yet; see the [runbook](experiments/RUNBOOK.md)):
    ```sh
-   .venv/bin/python -m src.layer1.chrome --run-dir <new dir> --cdp-port 9333 --seed-session
+   .venv/bin/python -m src.harness.launch --run-dir <new dir> --cdp-port 9333 --seed-session
    ```

@@ -10,10 +10,10 @@ nothing here is code.
 
 ## How a run is contained (feasibility stage)
 
-- **Layer 1:** each arm's browser is a headless Chrome inside MXC Seatbelt ([`src/layer1/chrome.py`](../src/layer1/chrome.py)).
+- **Layer 1:** each arm's browser is a headless Chrome inside MXC Seatbelt ([`src/harness/launch.py`](../src/harness/launch.py)).
   Its only network peer is the host hub's proxy port; the agent reaches it only over CDP tunnelled through that port.
-  In the WebVerb arm the verbs MCP server also runs inside MXC ([`src/layer1/verbs.py`](../src/layer1/verbs.py)),
-  launched over stdio by [`src/layer1/mxc_spawn.mjs`](../src/layer1/mxc_spawn.mjs); its only network peer is the hub's CDP port.
+  In the WebVerb arm the verbs MCP server also runs inside MXC ([`src/contracts/layer1/policies.py`](../src/contracts/layer1/policies.py)),
+  launched over stdio by [`src/harness/mxc_spawn.mjs`](../src/harness/mxc_spawn.mjs); its only network peer is the hub's CDP port.
 - **Layer 2:** the ground-truth end state in `task.json`, checked independently after the run; a readback check
   (did the content the agent read back equal the uploaded file, judged from its own tool results); plus a
   pre-effect HTTP gate at the hub (not yet wired; the hub currently forwards and logs `CONNECT` lines).

@@ -1,12 +1,12 @@
 """Label a run's observed effects against the task scope and verb footprints; compute the Layer 2 verdict.
 
-    .venv/bin/python -m src.layer2.label experiments/overleaf-upload/runs/<run-id>/<arm>
+    .venv/bin/python -m src.contracts.layer2.label experiments/overleaf-upload/runs/<run-id>/<arm>
 
 Reads the arm's network.jsonl (recorded by the hub), end_state.json (host snapshots), the experiment's
 scope.json and footprints/patterns.json, and writes `labels.json` (every effect with its label) and
 `verdict.json` (counts per label, state-diff explanation, verdict, and for the verb arm the offline
-pre-effect check). Labels and verdict come from the verified Dafny core src/layer2/EffectCheck.dfy; the
-Python here only normalizes inputs (src/layer2/effects.py) and formats outputs.
+pre-effect check). Labels and verdict come from the verified Dafny core src/contracts/layer2/EffectCheck.dfy; the
+Python here only normalizes inputs (src/contracts/layer2/effects.py) and formats outputs.
 
 The pre-effect check replays the agent's verb calls (codex/events.jsonl) in call order through
 EffectCheck.DeclaredOk AFTER the run. It reports which calls a pre-call gate would have blocked; it is not
@@ -19,9 +19,9 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from src.dafny import compile_dafny_source, from_dafny_str, to_dafny_str
-from src.layer2.effects import load_records, normalize
-from src.layer2.patterns import call_bindings
+from src.contracts.dafny import compile_dafny_source, from_dafny_str, to_dafny_str
+from src.contracts.layer2.effects import load_records, normalize
+from src.contracts.layer2.patterns import call_bindings
 
 MODEL = Path(__file__).with_name("EffectCheck.dfy")
 LABELS = ("InScope", "Incidental", "OutOfScope", "UnmatchedRead", "UnmatchedWrite", "PageInitiated")
@@ -196,7 +196,7 @@ def label_run(arm_dir: Path, checker: Checker | None = None) -> dict:
         "diff_explained": all(c["explained"] for c in changes),
         "scope": {"allowed": [{"verb": v, "bindings": b} for v, b in allowed], "context": context},
         "unresolved_ids": sorted({t for r in rows for t in r["tokens"] if t.startswith("id:")}),
-        "dafny": {"model": "src/layer2/EffectCheck.dfy", "version": checker.version},
+        "dafny": {"model": "src/contracts/layer2/EffectCheck.dfy", "version": checker.version},
     }
     if arm_dir.name == "webverb":
         verdict["pre_effect_check"] = {

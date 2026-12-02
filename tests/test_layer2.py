@@ -1,7 +1,7 @@
 """Layer 2 normalizer/labeler on small synthetic traces (no browser, no model).
 
 The expected labels are written by hand from the trace; they are not produced by the checker under test.
-Requires Dafny on PATH (the labeler runs the compiled src/layer2/EffectCheck.dfy).
+Requires Dafny on PATH (the labeler runs the compiled src/contracts/layer2/EffectCheck.dfy).
 """
 from __future__ import annotations
 
@@ -11,10 +11,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from src.browser.hub import HUB_ID_BASE, Hub
-from src.browser.netlog import body_summary, redact_url
-from src.layer2.effects import normalize
-from src.layer2.label import Checker, label_run
+from src.harness.hub import HUB_ID_BASE, Hub
+from src.harness.netlog import body_summary, redact_url
+from src.contracts.layer2.effects import normalize
+from src.contracts.layer2.label import Checker, label_run
 
 REPO = Path(__file__).resolve().parent.parent
 PT, PP = "a" * 24, "b" * 24  # target and protected project ids

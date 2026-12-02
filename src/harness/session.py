@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 from playwright.async_api import Page, async_playwright
 from playwright.sync_api import sync_playwright
 
-from src.dafny import REPO_ROOT
+from src.contracts.dafny import REPO_ROOT
 
 DEFAULT_PROFILE = REPO_ROOT / ".local" / "overleaf-profile"
 DASHBOARD_URL = "https://www.overleaf.com/project"

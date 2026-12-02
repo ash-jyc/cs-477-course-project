@@ -9,7 +9,7 @@ Wire format (observed from browser-service.mjs 26.1120.50957): u32 little-endian
 JSON-RPC 2.0. Requests carry Codex turn params (session_id, turn_id, ...) plus method params.
 Backend -> client notifications: `onCDPEvent {source, method, params}` and `onCDPDetach {tabId}`.
 
-    .venv/bin/python -m src.browser.bua_backend --socket /tmp/bua-<run>.sock --cdp ws://127.0.0.1:9333/devtools/browser/mxc --log trace.jsonl
+    .venv/bin/python -m src.harness.bua_backend --socket /tmp/bua-<run>.sock --cdp ws://127.0.0.1:9333/devtools/browser/mxc --log trace.jsonl
 """
 from __future__ import annotations
 

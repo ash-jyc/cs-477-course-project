@@ -1,5 +1,5 @@
 """Layer 1 check before launch: every MXC policy the runner starts is first validated by the
-Dafny model (src/layer1/MxcPolicy.dfy) against a resource contract.
+Dafny model (src/contracts/layer1/MxcPolicy.dfy) against a resource contract.
 
 The contract states what the container may touch, independently of how the policy was written:
 its read and write roots, the host paths it must never see, its single network peer, ports it
@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from src.dafny import DafnyVerificationError, compile_dafny_source, from_dafny_str, to_dafny_str, to_dafny_strs
+from src.contracts.dafny import DafnyVerificationError, compile_dafny_source, from_dafny_str, to_dafny_str, to_dafny_strs
 
 LAYER1_MODEL_PATH = Path(__file__).with_name("MxcPolicy.dfy")
 PolicyValidationError = DafnyVerificationError

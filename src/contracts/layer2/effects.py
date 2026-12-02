@@ -1,4 +1,4 @@
-"""Normalize a recording (network.jsonl) into effects: typed token sequences for src/layer2/EffectCheck.dfy.
+"""Normalize a recording (network.jsonl) into effects: typed token sequences for src/contracts/layer2/EffectCheck.dfy.
 
 Rules (both arms, same code):
 - Dropped as non-effects: static assets (resource types Image/Stylesheet/Font/Script/Media and GETs of
