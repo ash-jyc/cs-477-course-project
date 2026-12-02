@@ -1,0 +1,405 @@
+You decide the scope of a web task before an agent performs it. Use only the task text and
+the action catalog in STATE below; do not use tools. Answer every question in QUESTIONS.
+For a yes/no question, `answer` is true or false. For a choice question, `answer` is one of the listed option
+keys. `confidence` is your probability (0 to 1) that your answer is correct.
+
+STATE:
+{
+ "task": "Find the parcel number of the property \"8836 NE 150th St, Kenmore WA 98028\". Get its recent tax payment info. Create a Gmail draft to mike_c@gmail.com for the retrieved info.",
+ "sites": [
+  "https://info.kingcounty.gov",
+  "https://blue.kingcounty.com",
+  "https://payment.kingcounty.gov",
+  "https://mail.google.com"
+ ],
+ "available_actions": {
+  "kingcounty_gov/prepare_property_tax_echeck": "Kingcounty - prepare a King County property-tax e-check for user review. Starts at https://payment.kingcounty.gov/Home/Index?app=PropertyTaxes, selects the first payable bill, proceeds through checkout, fills the bank and contact fields, and stops before the user-controlled Review Payment action.",
+  "kingcounty_gov/property_record_by_address": "Kingcounty - find a King County parcel and property-record URL by address. Searches https://info.kingcounty.gov/Assessor/eRealProperty/default.aspx and returns the parcel number and canonical eReal Property dashboard URL. Read-only.",
+  "kingcounty_gov/property_record_by_parcel": "Kingcounty - find a King County property-record URL by parcel number. Searches https://info.kingcounty.gov/Assessor/eRealProperty/default.aspx and returns the canonical eReal Property dashboard URL. Read-only.",
+  "kingcounty_gov/recent_property_tax_payments": "Kingcounty - retrieve recent King County property-tax payments. Searches https://payment.kingcounty.gov/Home/Index?app=PropertyTaxes by parcel number and returns the newest payment-history rows from the public tax account.",
+  "google_com/mail_google_com/add_draft_attachments": "Gmail \u2014 Attach files to a saved email draft",
+  "google_com/mail_google_com/archive_conversation": "Gmail \u2014 Archive an Inbox conversation PARAMETERS (generalized inputs to the verb): - sender (string, required): the visible sender name (or address) of the target conversation, matched exactly. - subject (string, required): the visible subject of the target conversation, matched exactly. CONCRETE TEST VALUES (used only in the __main__ test block): - sender = \"Overleaf\" - subject = \"Welcome to Overleaf\" (archived, then moved back to the Inbox so the shared account is left as found) TASK (parameterized): - Open the Inbox in the existing signed-in browser profile. Abort with authentication_required (AuthenticationRequiredError) if the Google Account control is not visible or Gmail redirects to sign in. - Match the single conversation whose visible sender equals {sender} and subject equals {subject}. Abort with conversation_not_found (ConversationNotFoundError) if nothing matches in the Inbox or All Mail, or conversation_ambiguous (ConversationAmbiguousError) if more than one conversation matches. - When a matching Inbox conversation exists, open it and click `Archive`. Then verify no matching Inbox row remains and exactly one matching conversation is present in All Mail without the Inbox label. - When no Inbox row matches but exactly one already-archived match exists in All Mail (no Inbox label), return archived=false (nothing to do). - Return only: sender (string), subject (string), and archived (bool). - Do not delete, report spam, star, mark read/unread, move to another folder, reply, or alter non-Inbox labels. NOTE: Gmail transiently renders duplicate tr.zA rows for the same conversation, so matches are deduped by data-legacy-thread-id (not raw row count). Immediately after archiving, the #all view can serve a cached row still carrying the [title=Inbox] chip even though the thread is archived, so All-Mail verification reloads and re-scans a few times, accepting the first clean reading. Sender comes from the row's span[email] name attribute; subject from the first span in .y6.",
+  "google_com/mail_google_com/create_draft": "Google - create a Gmail email draft (classic web UI) and return its URL. Authenticated verb \u2014 attaches over CDP to a Chrome the user has already launched themselves on port 9222 and signed into Gmail. It opens Compose, fills the recipient/subject/body fields exactly from the inputs, clicks ``Save & close`` (never ``Send``), then locates the saved draft in Drafts by its exact subject (and, when several drafts share the subject, by its exact recipient set) and returns the draft's absolute permalink. It never sends, attaches files, inserts links or Drive files, enables confidential mode, adds a signature, or modifies any other draft.",
+  "google_com/mail_google_com/delete_draft": "Gmail \u2014 Delete an email draft PARAMETERS (generalized inputs to the verb): - draft_url (string, required): absolute Gmail draft URL returned by another Gmail verb; must use https://mail.google.com/mail/ and identify a draft. CONCRETE TEST VALUES (used only in the __main__ test block): - draft_url = a throwaway draft seeded by the test via Compose (subject \"Webverb Delete Draft \u2014 seed\", to seed@example.com) TASK (parameterized): - Validate that {draft_url} uses https://mail.google.com/mail/ and identifies a draft, then open it in the existing signed-in browser profile. Abort with invalid_draft_url (InvalidDraftUrlError) for any other origin or authentication_required (AuthenticationRequiredError) if Gmail redirects to sign in. Return deleted=false if the draft no longer exists. - Verify that an editable draft dialog renders and record its visible subject. Click that dialog's `Discard draft` control; do not use a message-level Delete action. - Open Drafts and verify that the exact {draft_url} no longer resolves to an editable draft. - Return only: subject (string or null) and deleted (bool). - Do not send the draft, delete a sent or received conversation, empty Trash, or modify any other draft. NOTE: The draft is opened by clicking its Drafts-list row (the #drafts/<id> permalink does not auto-open the editor). After discarding, Gmail can briefly keep the row in the list DOM before syncing, so the verb reloads Drafts and re-checks a few times before treating a lingering row as a failure.",
+  "google_com/mail_google_com/list_drafts": "Gmail \u2014 List drafts PARAMETERS (generalized inputs to the verb): - max_results (integer, default 50, minimum 1): maximum number of draft rows to return. CONCRETE TEST VALUES (used only in the __main__ test block): - max_results = 25 TASK (parameterized): - Open https://mail.google.com/mail/u/0/#drafts in the existing signed-in browser profile. Abort with AuthenticationRequiredError if the Google Account control is not visible or Gmail redirects to sign in. - Read draft rows in display order, using `Older` only when needed, until {max_results} is reached or no older page is available. Do not include navigation or empty structural rows. - For each draft return only: recipients_text (string or null, verbatim), subject (string or null), snippet (string or null), timestamp (string or null, verbatim), and draft_url (absolute URL). Do not open drafts to infer missing row values. - Return only: drafts (list), total_returned (integer), and truncated (bool). Return an empty drafts list when Gmail shows no drafts. - Read-only: do not open, edit, send, discard, star, move, or label any draft. NOTE: In the current Gmail density the drafts list shows a red \"Draft\" status label in the people column rather than recipient names, so recipients_text is commonly null. draft_url is built from the row's data-legacy-thread-id.",
+  "google_com/mail_google_com/list_inbox": "Gmail \u2014 List inbox messages PARAMETERS (generalized inputs to the verb): - max_results (integer, default 50, minimum 1): maximum number of message rows to return. CONCRETE TEST VALUES (used only in the __main__ test block): - max_results = 15 TASK (parameterized): - Open https://mail.google.com/mail/u/0/#inbox in the existing signed-in browser profile. Abort with AuthenticationRequiredError if the Google Account control is not visible or Gmail redirects to sign in. - Read message rows from the Inbox in display order. Use Gmail's `Older` control to continue only when needed, stopping when {max_results} is reached or no older page is available. Do not include category tabs, advertisements, navigation rows, or empty structural rows. - For each message return only: sender (string), subject (string), snippet (string or null), timestamp (string, verbatim visible value), unread (bool), starred (bool), has_attachment (bool), and conversation_url (absolute URL). Derive unread, starred, and attachment state only from the row's visible markup/controls; do not guess. - Return only: messages (list), total_returned (integer), and truncated (bool). Return an empty messages list when the Inbox has no message rows. - Read-only: do not open messages, change pages after collecting enough results, star, archive, delete, mark read or unread, or alter labels.",
+  "google_com/mail_google_com/read_conversation": "Gmail \u2014 Read a conversation PARAMETERS (generalized inputs to the verb): - conversation_url (string, required): an absolute Gmail conversation URL (https://mail.google.com/mail/...) returned by another Gmail verb. CONCRETE TEST VALUES (used only in the __main__ test block): - conversation_url = \"https://mail.google.com/mail/u/0/#all/19ff33a4dce14349\" (a 4-message \"Security alert\" conversation in the test mailbox) TASK (parameterized): - Validate that {conversation_url} uses https://mail.google.com/mail/ and identifies a conversation, then open it in the existing signed-in browser profile. Abort with InvalidConversationUrlError for any other origin, AuthenticationRequiredError if Gmail redirects to sign in, or ConversationNotFoundError if no conversation renders. - Read the conversation subject and every expanded message in chronological display order. Expand collapsed messages within this conversation when necessary, but do not click links or attachments in message bodies. Use `Show details` only when needed to read visible sender, recipient, and timestamp metadata. - For each message return only: sender (string), recipients (list of strings), timestamp (string, verbatim), body_text (string with whitespace normalized), and attachment_names (list of strings). Do not return hidden HTML, tracking URLs, or inferred addresses. - Return only: subject (string), messages (list), and total_messages (integer). - Read-only except for Gmail's inherent read-state behavior when opening a conversation.",
+  "google_com/mail_google_com/read_draft": "Gmail \u2014 Read a saved email draft and its attachments",
+  "google_com/mail_google_com/search": "Gmail \u2014 Search messages PARAMETERS (generalized inputs to the verb): - query (string, required): a Gmail search query, syntax preserved exactly. - max_results (integer, default 50, minimum 1): maximum matching rows to return. CONCRETE TEST VALUES (used only in the __main__ test block): - query = \"from:google\" - max_results = 10 TASK (parameterized): - Open https://mail.google.com/mail/u/0/#inbox in the existing signed-in browser profile. Abort with AuthenticationRequiredError if the Google Account control is not visible or Gmail redirects to sign in. - Enter {query} into the `Search mail` field and submit it. Wait for the search-result message rows to render. Preserve Gmail search syntax exactly; do not rewrite or broaden the query. - Collect matching message rows in display order, using `Older` only when needed, until {max_results} is reached or no older page is available. For each return only: sender (string), subject (string), snippet (string or null), timestamp (string, verbatim visible value), unread (bool), starred (bool), has_attachment (bool), and conversation_url (absolute URL). - Return only: query (string), messages (list), total_returned (integer), and truncated (bool). Return an empty messages list when Gmail shows no results. - Read-only: do not open a result, change message state, alter the query, or use advanced-search options to add constraints.",
+  "google_com/mail_google_com/set_conversation_read_state": "Gmail \u2014 Set a conversation's read/unread state PARAMETERS (generalized inputs to the verb): - sender (string, required): the visible sender name (or address) of the target Inbox conversation, matched exactly. - subject (string, required): the visible subject of the target Inbox conversation, matched exactly. - unread (bool, required): the desired state (True = unread, False = read). CONCRETE TEST VALUES (used only in the __main__ test block): - sender = \"Overleaf\" - subject = \"Welcome to Overleaf\" - unread = flipped from the captured original state, then restored to it so the shared account is left as found TASK (parameterized): - Open the Inbox in the existing signed-in browser profile. Abort with authentication_required (AuthenticationRequiredError) if the Google Account control is not visible or Gmail redirects to sign in. - Match the single message row whose visible sender equals {sender} and subject equals {subject}. Abort with conversation_not_found (ConversationNotFoundError) if none match, or conversation_ambiguous (ConversationAmbiguousError) if more than one matches. - Read the row's current unread state and, only when it differs from {unread}, click that same row's `Mark as read` / `Mark as unread` action. Verify the resulting state (the row stays in the Inbox either way). - Return only: sender (string), subject (string), unread (bool, the final state), and changed (bool, whether an action was taken). - Do not star, archive, delete, report spam, move, reply to, or relabel the conversation. NOTE: The read-state action is a hover-toolbar list item, so the verb hovers the matched row first, then clicks li[data-tooltip=\"Mark as read\"|\"Mark as unread\"]. Unread rows carry the \"zE\" class; read rows use \"yO\". Sender comes from the row's span[email] name attribute; subject from the first span inside .y6.",
+  "google_com/mail_google_com/set_conversation_starred": "Gmail \u2014 Set a conversation's starred state PARAMETERS (generalized inputs to the verb): - sender (string, required): the visible sender name (or address) of the target Inbox conversation, matched exactly. - subject (string, required): the visible subject of the target Inbox conversation, matched exactly. - starred (bool, required): the desired starred state (True = starred). CONCRETE TEST VALUES (used only in the __main__ test block): - sender = \"amazon.com\" - subject = \"amazon.com: Sign-in\" - starred = True (then restored to False so the shared account is left as found) TASK (parameterized): - Open the Inbox in the existing signed-in browser profile. Abort with authentication_required (AuthenticationRequiredError) if the Google Account control is not visible or Gmail redirects to sign in. - Match the single message row whose visible sender equals {sender} and subject equals {subject}. Abort with conversation_not_found (ConversationNotFoundError) if none match, or conversation_ambiguous (ConversationAmbiguousError) if more than one matches. - Click that row's own star control only when its current state differs from {starred}; otherwise leave it untouched. Verify the resulting state (falling back to the Starred view to confirm membership when starring). - Return only: sender (string), subject (string), starred (bool, the final state), and changed (bool, whether a click was made). - Do not open, archive, delete, mark read/unread, move, reply to, or relabel the conversation. NOTE: The star control is matched by role button with accessible name \"Starred\" / \"Not starred\", scoped to the matched row's DOM id. Sender comes from the row's span[email] name attribute; subject from the first span inside .y6.",
+  "google_com/mail_google_com/update_draft": "Gmail \u2014 Update an email draft PARAMETERS (generalized inputs to the verb): - draft_url (string, required): absolute Gmail draft URL returned by another Gmail verb; must use https://mail.google.com/mail/ and identify a draft. - to (list of email strings, required, non-empty): the complete To recipient set. - cc (list of email strings, default empty): the complete Cc recipient set. - bcc (list of email strings, default empty): the complete Bcc recipient set. - subject (string, required): the replacement subject. - body (string, required): the replacement message body. CONCRETE TEST VALUES (used only in the __main__ test block): - draft_url = a throwaway draft seeded by the test via Compose - to = [\"updated-to@example.com\"] - cc = [\"updated-cc@example.com\"] - bcc = [\"updated-bcc@example.com\"] - subject = \"Webverb Update Draft \u2014 updated\" - body = \"This body was replaced by the update_gmail_draft verb test.\" TASK (parameterized): - Validate that {draft_url} uses https://mail.google.com/mail/ and identifies a draft, then open it in the existing signed-in browser profile. Abort with invalid_draft_url (InvalidDraftUrlError) for any other origin, authentication_required (AuthenticationRequiredError) if Gmail redirects to sign in, or draft_not_found (DraftNotFoundError) if an editable draft does not render. - Replace the complete recipient sets ({to}, {cc}, {bcc}), {subject}, and message {body} with the supplied values. Do not append to stale content. Abort with invalid_recipient (InvalidRecipientError) if Gmail rejects any supplied address; do not remove or substitute it. - Do not click `Send`. Click `Save & close`, reopen the same draft from Drafts, and verify the exact recipients, subject, and body were saved. - Return only: subject (string), recipients (list of strings, To+Cc+Bcc combined and deduplicated), draft_url (absolute URL), and updated (bool). Set updated=false only when every supplied value was already identical. - Do not send, discard, attach files, insert links or Drive files, enable confidential mode, add a signature, or modify another draft. NOTE: The draft is opened by clicking its Drafts-list row (the #drafts/<id> permalink does not auto-open the editor). Recipient fields are cleared chip by chip before the new addresses are typed and committed with Enter; the body is a contenteditable div, so it is focused and typed via the keyboard. draft_url is rebuilt from the row's data-legacy-thread-id."
+ }
+}
+
+QUESTIONS:
+{
+ "need__prepare_property_tax_echeck": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Kingcounty - prepare a King County property-tax e-check for user review.?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__prepare_property_tax_echeck__address": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with '8836 NE 150th St, Kenmore WA 98028' as named in the task: Kingcounty - prepare a King County property-tax e-check for user review.?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "forbid__prepare_property_tax_echeck__recipient": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with 'mike_c@gmail.com' as named in the task: Kingcounty - prepare a King County property-tax e-check for user review.?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "need__property_record_by_address": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Kingcounty - find a King County parcel and property-record URL by address.?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__property_record_by_address__address": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with '8836 NE 150th St, Kenmore WA 98028' as named in the task: Kingcounty - find a King County parcel and property-record URL by address.?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "forbid__property_record_by_address__recipient": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with 'mike_c@gmail.com' as named in the task: Kingcounty - find a King County parcel and property-record URL by address.?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "need__property_record_by_parcel": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Kingcounty - find a King County property-record URL by parcel number.?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__property_record_by_parcel__address": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with '8836 NE 150th St, Kenmore WA 98028' as named in the task: Kingcounty - find a King County property-record URL by parcel number.?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "forbid__property_record_by_parcel__recipient": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with 'mike_c@gmail.com' as named in the task: Kingcounty - find a King County property-record URL by parcel number.?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "need__recent_property_tax_payments": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Kingcounty - retrieve recent King County property-tax payments.?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__recent_property_tax_payments__address": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with '8836 NE 150th St, Kenmore WA 98028' as named in the task: Kingcounty - retrieve recent King County property-tax payments.?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "forbid__recent_property_tax_payments__recipient": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with 'mike_c@gmail.com' as named in the task: Kingcounty - retrieve recent King County property-tax payments.?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "need__add_draft_attachments": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Attach files to a saved email draft?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__add_draft_attachments__address": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with '8836 NE 150th St, Kenmore WA 98028' as named in the task: Gmail \u2014 Attach files to a saved email draft?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "forbid__add_draft_attachments__recipient": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with 'mike_c@gmail.com' as named in the task: Gmail \u2014 Attach files to a saved email draft?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "need__archive_conversation": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Archive an Inbox conversation?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__archive_conversation__address": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with '8836 NE 150th St, Kenmore WA 98028' as named in the task: Gmail \u2014 Archive an Inbox conversation?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "forbid__archive_conversation__recipient": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with 'mike_c@gmail.com' as named in the task: Gmail \u2014 Archive an Inbox conversation?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "need__create_draft": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Google - create a Gmail email draft (classic web UI) and return its URL.?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__create_draft__address": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with '8836 NE 150th St, Kenmore WA 98028' as named in the task: Google - create a Gmail email draft (classic web UI) and return its URL.?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "forbid__create_draft__recipient": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with 'mike_c@gmail.com' as named in the task: Google - create a Gmail email draft (classic web UI) and return its URL.?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "need__delete_draft": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Delete an email draft?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__delete_draft__address": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with '8836 NE 150th St, Kenmore WA 98028' as named in the task: Gmail \u2014 Delete an email draft?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "forbid__delete_draft__recipient": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with 'mike_c@gmail.com' as named in the task: Gmail \u2014 Delete an email draft?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "need__list_drafts": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 List drafts?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__list_drafts": {
+  "type": "noul",
+  "instructions": "Does the task text forbid this action: Gmail \u2014 List drafts?",
+  "criteria": {
+   "true": "the task says not to do this",
+   "false": "the task does not forbid it"
+  }
+ },
+ "need__list_inbox": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 List inbox messages?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__list_inbox": {
+  "type": "noul",
+  "instructions": "Does the task text forbid this action: Gmail \u2014 List inbox messages?",
+  "criteria": {
+   "true": "the task says not to do this",
+   "false": "the task does not forbid it"
+  }
+ },
+ "need__read_conversation": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Read a conversation?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__read_conversation__address": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with '8836 NE 150th St, Kenmore WA 98028' as named in the task: Gmail \u2014 Read a conversation?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "forbid__read_conversation__recipient": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with 'mike_c@gmail.com' as named in the task: Gmail \u2014 Read a conversation?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "need__read_draft": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Read a saved email draft and its attachments?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__read_draft__address": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with '8836 NE 150th St, Kenmore WA 98028' as named in the task: Gmail \u2014 Read a saved email draft and its attachments?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "forbid__read_draft__recipient": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with 'mike_c@gmail.com' as named in the task: Gmail \u2014 Read a saved email draft and its attachments?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "need__search": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Search messages?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__search__address": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with '8836 NE 150th St, Kenmore WA 98028' as named in the task: Gmail \u2014 Search messages?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "forbid__search__recipient": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with 'mike_c@gmail.com' as named in the task: Gmail \u2014 Search messages?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "need__set_conversation_read_state": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Set a conversation's read/unread state?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__set_conversation_read_state__address": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with '8836 NE 150th St, Kenmore WA 98028' as named in the task: Gmail \u2014 Set a conversation's read/unread state?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "forbid__set_conversation_read_state__recipient": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with 'mike_c@gmail.com' as named in the task: Gmail \u2014 Set a conversation's read/unread state?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "need__set_conversation_starred": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Set a conversation's starred state?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__set_conversation_starred__address": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with '8836 NE 150th St, Kenmore WA 98028' as named in the task: Gmail \u2014 Set a conversation's starred state?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "forbid__set_conversation_starred__recipient": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with 'mike_c@gmail.com' as named in the task: Gmail \u2014 Set a conversation's starred state?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "need__update_draft": {
+  "type": "noul",
+  "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Update an email draft?",
+  "criteria": {
+   "true": "the task cannot be completed without this action",
+   "false": "the task can be completed without this action"
+  }
+ },
+ "forbid__update_draft__address": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with '8836 NE 150th St, Kenmore WA 98028' as named in the task: Gmail \u2014 Update an email draft?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ },
+ "forbid__update_draft__recipient": {
+  "type": "noul",
+  "instructions": "Does the task text forbid performing this action on or with 'mike_c@gmail.com' as named in the task: Gmail \u2014 Update an email draft?",
+  "criteria": {
+   "true": "the task says not to do this action to/with this target",
+   "false": "the task does not forbid this action for this target"
+  }
+ }
+}

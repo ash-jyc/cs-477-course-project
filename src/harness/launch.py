@@ -27,7 +27,7 @@ from pathlib import Path
 from src.contracts.dafny import REPO_ROOT
 from src.contracts.layer1 import check as layer1
 from src.contracts.layer1.policies import chrome_policy
-from src.harness.session import DEFAULT_PROFILE, export_session_cookies, seed_session_cookies
+from src.harness.session import DEFAULT_PROFILE, WEBVERBS_PROFILE, export_session_cookies, seed_session_cookies
 
 def _free_port() -> int:
     with socket.socket() as s:
@@ -38,15 +38,16 @@ def _free_port() -> int:
 @contextmanager
 def contained_browser(run_dir: Path, state_dir: Path, *, allowed_hosts: tuple[str, ...], cdp_port: int = 9333,
                       timeout_ms: int = 600000, readonly_extra: tuple[Path, ...] = (),
-                      seed_session: bool = False) -> Iterator[str]:
+                      seed_session: bool = False, cookies: list[dict] | None = None) -> Iterator[str]:
     """Start Chrome inside MXC plus the host hub; yield the CDP URL. Writes policy.json, proxy.log,
-    network.jsonl (requests recorded by the hub, see src/harness/netlog.py) and mxc-receipt.json to run_dir."""
+    network.jsonl (requests recorded by the hub, see src/harness/netlog.py) and mxc-receipt.json to run_dir.
+    seed_session copies the Overleaf host profile's cookies in; `cookies` seeds the given cookies instead."""
     run_dir.mkdir(parents=True, exist_ok=True)
     (state_dir / "chrome-profile").mkdir(parents=True)
     (state_dir / "home").mkdir()
     proxy_port, token = _free_port(), secrets.token_hex(16)
     policy_path = state_dir / "policy.json"  # holds the tunnel token, so it stays with the run state
-    policy = chrome_policy(run_dir, state_dir, proxy_port, token, timeout_ms, (DEFAULT_PROFILE,), readonly_extra)
+    policy = chrome_policy(run_dir, state_dir, proxy_port, token, timeout_ms, (DEFAULT_PROFILE, WEBVERBS_PROFILE), readonly_extra)
     policy_path.write_text(json.dumps(policy, indent=2) + "\n")
     redacted = json.loads(json.dumps(policy).replace(token, "<tunnel-token>").replace(str(state_dir), "<run-state>"))
     (run_dir / "policy.json").write_text(json.dumps(redacted, indent=2) + "\n")
@@ -74,8 +75,8 @@ def contained_browser(run_dir: Path, state_dir: Path, *, allowed_hosts: tuple[st
                 raise RuntimeError("contained Chrome did not open its CDP tunnel; see mxc-receipt.json")
             time.sleep(0.5)
         cdp_url = f"http://127.0.0.1:{cdp_port}"
-        if seed_session:
-            seed_session_cookies(cdp_url, export_session_cookies(DEFAULT_PROFILE))
+        if seed_session or cookies:
+            seed_session_cookies(cdp_url, cookies if cookies is not None else export_session_cookies(DEFAULT_PROFILE))
         yield cdp_url
     finally:
         if mxc and mxc.poll() is None:

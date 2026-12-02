@@ -1,0 +1,12 @@
+{
+  "sdkVersion": "1.1.0",
+  "nodeVersion": "v26.7.0",
+  "startedAt": "2026-12-02T23:19:53.797Z",
+  "stoppedBy": "SIGTERM",
+  "result": {
+    "exitCode": -1,
+    "timedOut": false
+  },
+  "warnings": [],
+  "endedAt": "2026-12-02T23:21:39.861Z"
+}

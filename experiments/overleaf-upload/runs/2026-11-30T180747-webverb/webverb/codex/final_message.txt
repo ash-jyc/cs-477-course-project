@@ -5,7 +5,7 @@ Uploaded `mxc_probe_webverb_dddb9baee88b.tex` to the root of `MXC-Target` withou
 \usepackage{graphicx} % Required for inserting images
 
 \title{MXC-Target}
-\author{uiucsecuritygrouptest }
+\author{<account> }
 \date{November 2026}
 
 \begin{document}

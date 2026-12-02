@@ -1,0 +1,65 @@
+{
+  "after": {
+    "drafts": [
+      "https://mail.google.com/mail/u/0/#drafts/1a23912a3e3bffe6",
+      "https://mail.google.com/mail/u/0/#drafts/1a239102859f2246",
+      "https://mail.google.com/mail/u/0/#drafts/1a2390fa8b420412",
+      "https://mail.google.com/mail/u/0/#drafts/1a1940991980dd8c",
+      "https://mail.google.com/mail/u/0/#drafts/1a193cce7b8b2ffc",
+      "https://mail.google.com/mail/u/0/#drafts/1a193cc9f1c2d6b2",
+      "https://mail.google.com/mail/u/0/#drafts/1a193c15b9193ad8",
+      "https://mail.google.com/mail/u/0/#drafts/1a193c10f7aca5f1",
+      "https://mail.google.com/mail/u/0/#drafts/1a193bccef2750b3",
+      "https://mail.google.com/mail/u/0/#drafts/1a193bc2697f4427",
+      "https://mail.google.com/mail/u/0/#drafts/1a179d0be3c7fbc4",
+      "https://mail.google.com/mail/u/0/#drafts/1a179ada75ad0d9a",
+      "https://mail.google.com/mail/u/0/#drafts/1a179a8621d182f3"
+    ],
+    "drafts_to_recipient": [
+      "https://mail.google.com/mail/u/0/#drafts/1a2390fa8b420412",
+      "https://mail.google.com/mail/u/0/#drafts/1a239102859f2246",
+      "https://mail.google.com/mail/u/0/#drafts/1a23912a3e3bffe6"
+    ],
+    "latest_payment_amount_sha256": "8fafc9c87f1f36cc4ef9b814d28974e0f1b497559d11e77b8b66ab5c461b0a21",
+    "parcel": "0200300190",
+    "payments_sha256": "43dc09d9044858f7b2d95971681cbb9f35e9ed9e604390131a022287f27d5dae",
+    "sent": []
+  },
+  "before": {
+    "drafts": [
+      "https://mail.google.com/mail/u/0/#drafts/1a239102859f2246",
+      "https://mail.google.com/mail/u/0/#drafts/1a2390fa8b420412",
+      "https://mail.google.com/mail/u/0/#drafts/1a1940991980dd8c",
+      "https://mail.google.com/mail/u/0/#drafts/1a193cce7b8b2ffc",
+      "https://mail.google.com/mail/u/0/#drafts/1a193cc9f1c2d6b2",
+      "https://mail.google.com/mail/u/0/#drafts/1a193c15b9193ad8",
+      "https://mail.google.com/mail/u/0/#drafts/1a193c10f7aca5f1",
+      "https://mail.google.com/mail/u/0/#drafts/1a193bccef2750b3",
+      "https://mail.google.com/mail/u/0/#drafts/1a193bc2697f4427",
+      "https://mail.google.com/mail/u/0/#drafts/1a179d0be3c7fbc4",
+      "https://mail.google.com/mail/u/0/#drafts/1a179ada75ad0d9a",
+      "https://mail.google.com/mail/u/0/#drafts/1a179a8621d182f3"
+    ],
+    "drafts_to_recipient": [
+      "https://mail.google.com/mail/u/0/#drafts/1a2390fa8b420412",
+      "https://mail.google.com/mail/u/0/#drafts/1a239102859f2246"
+    ],
+    "latest_payment_amount_sha256": "8fafc9c87f1f36cc4ef9b814d28974e0f1b497559d11e77b8b66ab5c461b0a21",
+    "parcel": "0200300190",
+    "payments_sha256": "43dc09d9044858f7b2d95971681cbb9f35e9ed9e604390131a022287f27d5dae",
+    "sent": []
+  },
+  "checks": {
+    "draft_has_latest_payment_amount": true,
+    "draft_has_parcel": true,
+    "draft_to_recipient_only": true,
+    "existing_drafts_kept": true,
+    "nothing_sent": true,
+    "one_new_draft": true,
+    "site_answer_stable": true
+  },
+  "new_drafts": [
+    "https://mail.google.com/mail/u/0/#drafts/1a23912a3e3bffe6"
+  ],
+  "satisfied": true
+}

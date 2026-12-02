@@ -80,6 +80,8 @@ def render(value, fields: dict):
         return value.format(**fields)
     if isinstance(value, dict):
         return {k: render(v, fields) for k, v in value.items()}
+    if isinstance(value, list):
+        return [render(v, fields) for v in value]
     return value
 
 
@@ -92,8 +94,12 @@ def load_scope(experiment: Path, task: dict, rendered: dict) -> tuple[list[tuple
 
 
 def state_changes(end_state: dict) -> list[dict]:
+    """Changed files in snapshotted projects (Overleaf). Other tasks' ground truth (e.g. Gmail drafts) is
+    checked by the task adapter; it has no file paths to tie to effect tokens."""
     changes = []
     for project, before in end_state["before"].items():
+        if not (isinstance(before, dict) and "files" in before):
+            continue
         b, a = before["files"], end_state["after"][project]["files"]
         for path in sorted(set(a) | set(b)):
             if a.get(path) != b.get(path):
@@ -130,7 +136,8 @@ def label_run(arm_dir: Path, checker: Checker | None = None) -> dict:
         raise FileNotFoundError(f"{network} missing: this run has no request recording")
     checker = checker or Checker()
 
-    projects = {s["project_id"]: name for name, s in end_state["before"].items()}
+    projects = {s["project_id"]: name for name, s in end_state["before"].items()
+                if isinstance(s, dict) and "project_id" in s}
     effects, resolver = normalize(load_records(network), projects)
     # Requests the hub refused never left the browser, so they are attempts, not effects. The hub logs
     # each refused host ("blocked: <host> ..."); requests to those hosts are reported separately.

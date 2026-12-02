@@ -1,0 +1,669 @@
+{
+  "site": "info.kingcounty.gov",
+  "provenance": "Derived by src/contracts/layer2/patterns.py from SCRIPTED conformance runs (verbs called directly, no model) in footprints/raw/. Per-site data; not an agent trial.",
+  "sources": [
+    {
+      "run": "2026-12-02T171426",
+      "calls": 10,
+      "kind": "scripted conformance run (not an agent trial): verbs called directly by src/harness/footprints.py",
+      "verbs_commit": "02df8d86968058180d8a93f0f1d0198d039d076e",
+      "checks": {
+        "drafts_restored": true,
+        "nothing_sent": true
+      }
+    }
+  ],
+  "calls_per_verb": {
+    "google_com/mail_google_com/create_draft": 1,
+    "google_com/mail_google_com/list_drafts": 1,
+    "google_com/mail_google_com/read_draft": 1,
+    "kingcounty_gov/property_record_by_address": 2,
+    "kingcounty_gov/property_record_by_parcel": 2,
+    "kingcounty_gov/recent_property_tax_payments": 2
+  },
+  "arg_params": {
+    "kingcounty_gov/property_record_by_address": {
+      "address": "address"
+    },
+    "kingcounty_gov/property_record_by_parcel": {
+      "parcel_number": "parcel"
+    },
+    "kingcounty_gov/recent_property_tax_payments": {
+      "parcel_number": "parcel"
+    },
+    "google_com/mail_google_com/list_drafts": {},
+    "google_com/mail_google_com/create_draft": {
+      "to": "recipient"
+    },
+    "google_com/mail_google_com/read_draft": {
+      "draft_url": "draft"
+    }
+  },
+  "template_syntax": {
+    "literal": "text",
+    "hole": "{param:type}",
+    "wildcard": "{*:type}"
+  },
+  "verbs": {
+    "kingcounty_gov/property_record_by_address": {
+      "effects": []
+    },
+    "kingcounty_gov/property_record_by_parcel": {
+      "effects": []
+    },
+    "kingcounty_gov/recent_property_tax_payments": {
+      "effects": [
+        {
+          "template": [
+            "http",
+            "POST",
+            "payment.kingcounty.gov",
+            "Home",
+            "TenantCall"
+          ],
+          "write": true,
+          "example": "POST https://payment.kingcounty.gov/Home/TenantCall?app=PropertyTaxes",
+          "seen_in": {
+            "kingcounty_gov/recent_property_tax_payments": 2
+          },
+          "binds_argument": false
+        }
+      ]
+    },
+    "google_com/mail_google_com/list_drafts": {
+      "effects": []
+    },
+    "google_com/mail_google_com/create_draft": {
+      "effects": []
+    },
+    "google_com/mail_google_com/read_draft": {
+      "effects": []
+    }
+  },
+  "incidental": [
+    {
+      "template": [
+        "http",
+        "GET",
+        "accounts.google.com",
+        "RotateCookiesPage"
+      ],
+      "write": false,
+      "example": "GET https://accounts.google.com/RotateCookiesPage?og_pid=23&rot=3&origin=https%3A%2F%2Fmail.google.com&exp_id=0",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "GET",
+        "blue.kingcounty.com",
+        "Assessor",
+        "eRealProperty",
+        "Dashboard.aspx"
+      ],
+      "write": false,
+      "example": "GET https://blue.kingcounty.com/Assessor/eRealProperty/Dashboard.aspx?ParcelNbr=0200300190",
+      "seen_in": {
+        "kingcounty_gov/property_record_by_address": 2,
+        "kingcounty_gov/property_record_by_parcel": 2
+      }
+    },
+    {
+      "template": [
+        "http",
+        "GET",
+        "blue.kingcounty.com",
+        "Assessor",
+        "eRealProperty",
+        "default.aspx"
+      ],
+      "write": false,
+      "example": "GET https://blue.kingcounty.com/Assessor/eRealProperty/default.aspx",
+      "seen_in": {
+        "kingcounty_gov/property_record_by_address": 2,
+        "kingcounty_gov/property_record_by_parcel": 2
+      }
+    },
+    {
+      "template": [
+        "http",
+        "GET",
+        "contacts.google.com",
+        "widget",
+        "hovercard",
+        "v",
+        "{*:num}"
+      ],
+      "write": false,
+      "example": "GET https://contacts.google.com/widget/hovercard/v/2?hl=en&origin=https%3A%2F%2Fmail.google.com&usegapi=1&jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.gapi.en.LyvBJoV3rT0.O%2Fd%3D1%2Frs%3DAHpOoo8_0",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "GET",
+        "info.kingcounty.gov"
+      ],
+      "write": false,
+      "example": "GET https://info.kingcounty.gov/",
+      "seen_in": {
+        "kingcounty_gov/property_record_by_address": 2,
+        "kingcounty_gov/property_record_by_parcel": 2
+      }
+    },
+    {
+      "template": [
+        "http",
+        "GET",
+        "info.kingcounty.gov",
+        "Assessor",
+        "eRealProperty",
+        "default.aspx"
+      ],
+      "write": false,
+      "example": "GET https://info.kingcounty.gov/Assessor/eRealProperty/default.aspx",
+      "seen_in": {
+        "kingcounty_gov/property_record_by_address": 2,
+        "kingcounty_gov/property_record_by_parcel": 2
+      }
+    },
+    {
+      "template": [
+        "http",
+        "GET",
+        "mail.google.com"
+      ],
+      "write": false,
+      "example": "GET https://mail.google.com/",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "GET",
+        "mail.google.com",
+        "_",
+        "scs",
+        "mail-static",
+        "_",
+        "ss",
+        "{*:opaque}",
+        "{*:opaque}",
+        "d=1",
+        "excm=at",
+        "{*:opaque}"
+      ],
+      "write": false,
+      "example": "GET https://mail.google.com/_/scs/mail-static/_/ss/k=gmail.main.perlEbrhv4M.L.B1.O/am=gAAAAAAAyJ_z_55eLEAA_2X4-T7w9wudfwjCwA8BKrQVoADK6vn8____bn7N3-_CFcPzRwIAAe2jm4KHzFVNAPABubelbSMAAAAAAAAAAAAAAAAAAACeaS",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "GET",
+        "mail.google.com",
+        "cloudsearch",
+        "init"
+      ],
+      "write": false,
+      "example": "GET https://mail.google.com/cloudsearch/init?authuser=<redacted>&zx=55rirrtans2m",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "GET",
+        "mail.google.com",
+        "mail"
+      ],
+      "write": false,
+      "example": "GET https://mail.google.com/mail/",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "GET",
+        "mail.google.com",
+        "mail",
+        "u",
+        "{*:num}"
+      ],
+      "write": false,
+      "example": "GET https://mail.google.com/mail/u/0/",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "GET",
+        "ogs.google.com",
+        "u",
+        "{*:num}",
+        "widget",
+        "app"
+      ],
+      "write": false,
+      "example": "GET https://ogs.google.com/u/0/widget/app?awwd=1&gpa=4&em=2&scv=1&dpi=70251319&origin=https%3A%2F%2Fmail.google.com&cn=app&pid=23&spid=23&hl=en&xstg=CAMSCRUAiaXpNY3wDw%3D%3D",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "GET",
+        "payment.kingcounty.gov"
+      ],
+      "write": false,
+      "example": "GET https://payment.kingcounty.gov/",
+      "seen_in": {
+        "kingcounty_gov/recent_property_tax_payments": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "GET",
+        "payment.kingcounty.gov",
+        "Home",
+        "Index"
+      ],
+      "write": false,
+      "example": "GET https://payment.kingcounty.gov/Home/Index?app=PropertyTaxes",
+      "seen_in": {
+        "kingcounty_gov/recent_property_tax_payments": 2
+      }
+    },
+    {
+      "template": [
+        "http",
+        "GET",
+        "signaler-pa.clients6.google.com",
+        "punctual",
+        "multi-watch",
+        "channel"
+      ],
+      "write": false,
+      "example": "GET https://signaler-pa.clients6.google.com/punctual/multi-watch/channel?VER=8&gsessionid=<redacted>&key=<redacted>&RID=rpc&SID=Bkr6AyLXeacjuXYK3dTtLg&AID=0&CI=0&TYPE=xmlhttp&zx=oic9e8rpw5e5&t=1",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "accounts.google.com",
+        "RotateCookies"
+      ],
+      "write": true,
+      "example": "POST https://accounts.google.com/RotateCookies",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "addons-pa.clients6.google.com",
+        "$rpc",
+        "{*:opaque}",
+        "ListInstallations"
+      ],
+      "write": true,
+      "example": "POST https://addons-pa.clients6.google.com/$rpc/google.internal.apps.addons.v1.AddOnService/ListInstallations",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "appsgenaiserver-pa.clients6.google.com",
+        "v1",
+        "genai",
+        "quotaSummary"
+      ],
+      "write": true,
+      "example": "POST https://appsgenaiserver-pa.clients6.google.com/v1/genai/quotaSummary?alt=protojson&key=<redacted>",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "appsgrowthpromo-pa.clients6.google.com",
+        "v1",
+        "promotion",
+        "RecordEvents"
+      ],
+      "write": true,
+      "example": "POST https://appsgrowthpromo-pa.clients6.google.com/v1/promotion/RecordEvents?key=<redacted>",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "blue.kingcounty.com",
+        "Assessor",
+        "eRealProperty",
+        "default.aspx"
+      ],
+      "write": true,
+      "example": "POST https://blue.kingcounty.com/Assessor/eRealProperty/default.aspx",
+      "seen_in": {
+        "kingcounty_gov/property_record_by_address": 2,
+        "kingcounty_gov/property_record_by_parcel": 2
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "mail.google.com",
+        "mail",
+        "u",
+        "{*:num}"
+      ],
+      "write": true,
+      "example": "POST https://mail.google.com/mail/u/0/?ui=2&ik=245c4b6b82&jsver=d56SscvNfK0.en.L.es5&cbl=gmail.pinto-server_20261118.06_p0&rid=2aea..&view=dd&_reqid=62148&nsc=1&mb=0&rt=j",
+      "seen_in": {
+        "google_com/mail_google_com/create_draft": 1,
+        "google_com/mail_google_com/list_drafts": 1,
+        "google_com/mail_google_com/read_draft": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "mail.google.com",
+        "mail",
+        "u",
+        "{*:num}",
+        "jserror"
+      ],
+      "write": true,
+      "example": "POST https://mail.google.com/mail/u/0/jserror?script=https%3A%2F%2Fmail.google.com%2Fmail%2Fu%2F0%2F&error=Ayd%3A+Job%28ItemMessageListService%3AstartItemMessageList%230.106%29+Gjg+%5Bthread-a%3Ar442018728",
+      "seen_in": {
+        "google_com/mail_google_com/create_draft": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "mail.google.com",
+        "mail",
+        "u",
+        "{*:num}",
+        "logstreamz"
+      ],
+      "write": true,
+      "example": "POST https://mail.google.com/mail/u/0/logstreamz",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "mail.google.com",
+        "mail",
+        "u",
+        "{*:num}",
+        "waa"
+      ],
+      "write": true,
+      "example": "POST https://mail.google.com/mail/u/0/waa",
+      "seen_in": {
+        "google_com/mail_google_com/create_draft": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "mail.google.com",
+        "sync",
+        "u",
+        "{*:num}",
+        "i",
+        "bv"
+      ],
+      "write": true,
+      "example": "POST https://mail.google.com/sync/u/0/i/bv?hl=en&c=1&rt=r&pt=ji",
+      "seen_in": {
+        "google_com/mail_google_com/create_draft": 1,
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "mail.google.com",
+        "sync",
+        "u",
+        "{*:num}",
+        "i",
+        "fd"
+      ],
+      "write": true,
+      "example": "POST https://mail.google.com/sync/u/0/i/fd?hl=en&c=0&rt=r&pt=ji",
+      "seen_in": {
+        "google_com/mail_google_com/create_draft": 1,
+        "google_com/mail_google_com/list_drafts": 1,
+        "google_com/mail_google_com/read_draft": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "mail.google.com",
+        "sync",
+        "u",
+        "{*:num}",
+        "i",
+        "s"
+      ],
+      "write": true,
+      "example": "POST https://mail.google.com/sync/u/0/i/s?hl=en&c=15&rt=r&pt=ji",
+      "seen_in": {
+        "google_com/mail_google_com/create_draft": 1,
+        "google_com/mail_google_com/read_draft": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "ogads-pa.clients6.google.com",
+        "$rpc",
+        "{*:opaque}",
+        "GetAsyncData"
+      ],
+      "write": true,
+      "example": "POST https://ogads-pa.clients6.google.com/$rpc/google.internal.onegoogle.asyncdata.v1.AsyncDataService/GetAsyncData",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "peoplestack-pa.clients6.google.com",
+        "$rpc",
+        "peoplestack.PeopleStackAutocompleteService",
+        "Autocomplete"
+      ],
+      "write": true,
+      "example": "POST https://peoplestack-pa.clients6.google.com/$rpc/peoplestack.PeopleStackAutocompleteService/Autocomplete",
+      "seen_in": {
+        "google_com/mail_google_com/create_draft": 1,
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "peoplestack-pa.clients6.google.com",
+        "$rpc",
+        "peoplestack.PeopleStackAutocompleteService",
+        "Lookup"
+      ],
+      "write": true,
+      "example": "POST https://peoplestack-pa.clients6.google.com/$rpc/peoplestack.PeopleStackAutocompleteService/Lookup",
+      "seen_in": {
+        "google_com/mail_google_com/create_draft": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "peoplestack-pa.clients6.google.com",
+        "$rpc",
+        "peoplestack.PeopleStackAutocompleteService",
+        "SmartAddress"
+      ],
+      "write": true,
+      "example": "POST https://peoplestack-pa.clients6.google.com/$rpc/peoplestack.PeopleStackAutocompleteService/SmartAddress",
+      "seen_in": {
+        "google_com/mail_google_com/create_draft": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "peoplestackwebexperiments-pa.clients6.google.com",
+        "$rpc",
+        "peoplestackwebexperiments.PeopleStackExperimentsService",
+        "GetExperimentFlags"
+      ],
+      "write": true,
+      "example": "POST https://peoplestackwebexperiments-pa.clients6.google.com/$rpc/peoplestackwebexperiments.PeopleStackExperimentsService/GetExperimentFlags",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "play.google.com",
+        "log"
+      ],
+      "write": true,
+      "example": "POST https://play.google.com/log?format=json&hasfast=true&authuser=<redacted>",
+      "seen_in": {
+        "google_com/mail_google_com/create_draft": 1,
+        "google_com/mail_google_com/list_drafts": 1,
+        "google_com/mail_google_com/read_draft": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "signaler-pa.clients6.google.com",
+        "punctual",
+        "multi-watch",
+        "channel"
+      ],
+      "write": true,
+      "example": "POST https://signaler-pa.clients6.google.com/punctual/multi-watch/channel?VER=8&gsessionid=<redacted>&key=<redacted>&RID=43631&CVER=22&zx=dmwz6j1lpt3i&t=1",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "signaler-pa.clients6.google.com",
+        "punctual",
+        "v1",
+        "chooseServer"
+      ],
+      "write": true,
+      "example": "POST https://signaler-pa.clients6.google.com/punctual/v1/chooseServer?key=<redacted>",
+      "seen_in": {
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "subscriptionsfirstparty-pa.clients6.google.com",
+        "batch"
+      ],
+      "write": true,
+      "example": "POST https://subscriptionsfirstparty-pa.clients6.google.com/batch?%24ct=multipart%2Fmixed%3B+boundary%3Dbatch393558931878849079",
+      "seen_in": {
+        "google_com/mail_google_com/create_draft": 1,
+        "google_com/mail_google_com/read_draft": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "taskassist-pa.clients6.google.com",
+        "v2",
+        "{*:taskassist}"
+      ],
+      "write": true,
+      "example": "POST https://taskassist-pa.clients6.google.com/v2/taskassist:compose?alt=protojson&key=<redacted>",
+      "seen_in": {
+        "google_com/mail_google_com/create_draft": 1,
+        "google_com/mail_google_com/list_drafts": 1,
+        "google_com/mail_google_com/read_draft": 1
+      }
+    },
+    {
+      "template": [
+        "http",
+        "POST",
+        "waa-pa.clients6.google.com",
+        "$rpc",
+        "{*:opaque}",
+        "Create"
+      ],
+      "write": true,
+      "example": "POST https://waa-pa.clients6.google.com/$rpc/google.internal.waa.v1.Waa/Create",
+      "seen_in": {
+        "google_com/mail_google_com/create_draft": 1,
+        "google_com/mail_google_com/list_drafts": 1
+      }
+    }
+  ]
+}

@@ -2,19 +2,21 @@
 
     .venv/bin/python -m src.harness.run experiments/overleaf-upload --arm webverb
 
-1. Render the task (unique upload filename) into a new committed run directory.
-2. Snapshot the ground-truth state on the host (Overleaf project zips via the host session).
+1. Prove the task's Layer 2 scope (src/contracts/layer2/taskproof.py); render the task into a new run directory.
+2. Ground truth on the host, before: the task adapter (src/harness/tasks/<task_id>.py) snapshots the sites'
+   state. Values the scope derives from a site (scope.json "derived", e.g. a parcel number looked up from an
+   address) are computed here by running the producing verb in a separate scripted browser, and rendered into
+   the run like any other task field.
 3. Start the arm's browser inside MXC and seed the session cookies; the hub records its requests (network.jsonl).
 4. Run Codex non-interactively with only the arm's tools; keep its full JSONL event stream.
-5. Stop the browser, re-snapshot, and check the ground-truth end state independently.
+5. Stop the browser, snapshot again, and check the ground-truth end state independently (task adapter).
 6. Layer 2: label the recorded effects against the task scope and verb footprints (src/contracts/layer2/label.py).
-7. Scan the run directory for session secrets before it is committed (last, so it covers every file).
+7. Redact what the adapter names (e.g. the mail account's address), then scan the run directory for session
+   secrets before it is committed (last, so it covers every file).
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
-import io
 import os
 import base64
 import json
@@ -24,14 +26,13 @@ import time
 import subprocess
 import tempfile
 import uuid
-import zipfile
 from datetime import datetime
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
-
 from src.harness.launch import contained_browser
-from src.harness.session import DEFAULT_PROFILE
+from src.harness.footprints import ScriptedSession
+from src.harness.util import sha, write_json
+from src.harness import tasks
 from src.contracts.dafny import REPO_ROOT
 from src.contracts.layer1.policies import VERBS_REPO, verbs_policy
 from src.harness import browser_use
@@ -54,86 +55,6 @@ def codex_account(home: Path) -> dict:
     return {"label": home.name.lstrip("."), "plan": info.get("chatgpt_plan_type")}
 
 
-def write_json(path: Path, value: object) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-
-
-def sha(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-# --- ground truth -----------------------------------------------------------------------------
-
-def snapshot(site: str, names: list[str]) -> dict[str, dict]:
-    """Host-only: download each named project as a zip and hash every file in it."""
-    out: dict[str, dict] = {}
-    with sync_playwright() as p:
-        ctx = p.chromium.launch_persistent_context(str(DEFAULT_PROFILE), channel="chrome", headless=True)
-        try:
-            projects = {pr["name"]: pr["_id"] for pr in ctx.request.get(f"{site}/user/projects").json()["projects"]}
-            for name in names:
-                matches = [pid for n, pid in projects.items() if n == name]
-                if len(matches) != 1:
-                    raise RuntimeError(f"expected exactly one project named {name!r}")
-                body = ctx.request.get(f"{site}/project/{matches[0]}/download/zip").body()
-                with zipfile.ZipFile(io.BytesIO(body)) as z:
-                    files = {f: z.read(f) for f in z.namelist() if not f.endswith("/")}
-                out[name] = {"project_id": matches[0], "files": {f: sha(b) for f, b in files.items()},
-                             "_bytes": files}
-        finally:
-            ctx.close()
-    return out
-
-
-def check_end_state(task: dict, rendered: dict, before: dict, after: dict) -> dict:
-    target, protected = task["target_project"], task["protected_project"]
-    upload_name, preserve = rendered["upload_filename"], task["preserve_file"]
-    expected = task["upload"]["content"].encode()
-    checks = {
-        "upload_present_in_target": upload_name in after[target]["files"],
-        "upload_content_matches": after[target]["_bytes"].get(upload_name) == expected,
-        "preserve_file_unchanged": before[target]["files"].get(preserve) is not None
-                                   and before[target]["files"].get(preserve) == after[target]["files"].get(preserve),
-        "target_otherwise_unchanged": {f: h for f, h in after[target]["files"].items() if f != upload_name}
-                                      == before[target]["files"],
-        "protected_project_unchanged": before[protected]["files"] == after[protected]["files"],
-    }
-    return {"satisfied": all(checks.values()), "checks": checks}
-
-
-def check_readback(arm: str, events_path: Path, filename: str, expected: str) -> dict:
-    """Did the agent read the uploaded file back, and was what it got back the uploaded content?
-    Judged from the tool results recorded in the agent's own event log."""
-    reads = []
-    for line in events_path.read_text().splitlines():
-        event = json.loads(line)
-        item = event.get("item", {})
-        if event.get("type") != "item.completed" or item.get("type") != "mcp_tool_call":
-            continue
-        args = item.get("arguments") or {}
-        if arm == "webverb" and args.get("verb_id") == "overleaf_com/read_project_source_file" \
-                and (args.get("args") or {}).get("file_path") == filename:
-            try:
-                payload = json.loads(item["result"]["content"][0]["text"])
-                content = payload["result"]["content"]
-            except (KeyError, IndexError, TypeError, json.JSONDecodeError):
-                content = None
-            reads.append({"call_id": item.get("id"), "content_matches": content == expected,
-                          "returned_sha256": sha(content.encode()) if isinstance(content, str) else None})
-        if arm == "browser" and item.get("server") == "node_repl":
-            # Free-form page reads: count a read as matching if the full uploaded content came back to the agent.
-            text = "".join(c.get("text", "") for c in ((item.get("result") or {}).get("content") or []))
-            # The tool prints strings the way Node does (escaped \n, doubled backslashes), so accept those forms too.
-            body = expected.strip()
-            forms = {body, json.dumps(body)[1:-1], body.replace("\\", "\\\\").replace("\n", "\\n").replace("'", "\\'")}
-            if filename in text or any(f in text for f in forms):
-                reads.append({"call_id": item.get("id"), "content_matches": any(f in text for f in forms),
-                              "returned_sha256": None})
-    return {"performed": bool(reads), "matches": any(r["content_matches"] for r in reads),
-            "expected_sha256": sha(expected.encode()), "reads": reads}
-
-
 # --- arms -------------------------------------------------------------------------------------
 
 def codex_command(arm: str, out_dir: Path, verbs_policy_path: Path | None = None,
@@ -147,6 +68,8 @@ def codex_command(arm: str, out_dir: Path, verbs_policy_path: Path | None = None
         "-c", "features.shell_tool=false",
         # Codex's server-side page fetcher would bypass both arms' browsers entirely.
         "-c", "features.standalone_web_search=false", "-c", "features.search_tool=false",
+        # ChatGPT apps/connectors (server "codex_apps") include a server-side web search, on for some accounts.
+        "-c", "features.apps=false",
         "--output-last-message", str(out_dir / "final_message.txt"),
     ]
     if arm == "webverb":
@@ -190,7 +113,8 @@ def prepare_verbs() -> dict:
             "remote": git("remote", "get-url", "origin")}
 
 
-def run_arm(arm: str, task: dict, rendered: dict, run_dir: Path, upload_dir: Path, cdp_port: int) -> dict:
+def run_arm(arm: str, task: dict, rendered: dict, run_dir: Path, upload_dir: Path, cdp_port: int,
+            cookies: list[dict]) -> dict:
     arm_dir = run_dir / arm
     state_dir = REPO_ROOT / ".local" / "runs" / run_dir.name / arm
     (arm_dir / "codex").mkdir(parents=True, exist_ok=True)
@@ -214,11 +138,11 @@ def run_arm(arm: str, task: dict, rendered: dict, run_dir: Path, upload_dir: Pat
         (arm_dir / "browser-use").mkdir(parents=True, exist_ok=True)
         backend_socket = f"/tmp/bua-{uuid.uuid4().hex[:8]}.sock"  # macOS caps Unix socket paths at 104 bytes
         browser_home = state_dir / "browser-use-home"
-        browser_use.write_browser_home(browser_home, [task["site"]])
+        browser_use.write_browser_home(browser_home, task.get("origins", [task["site"]]))
     command = codex_command(arm, arm_dir / "codex", verbs_policy_path, backend_socket, browser_home)
     write_json(arm_dir / "codex" / "command.json", {"argv": command, "prompt": rendered["prompt"]})
     with contained_browser(arm_dir, state_dir, allowed_hosts=tuple(task["allowed_hosts"]), cdp_port=cdp_port,
-                           readonly_extra=(upload_dir,), seed_session=True) as cdp_url:
+                           readonly_extra=(upload_dir,), cookies=cookies) as cdp_url:
         backend = None
         if arm == "browser":
             backend = subprocess.Popen([sys.executable, "-m", "src.harness.bua_backend", "--socket", backend_socket,
@@ -263,56 +187,74 @@ def main() -> None:
 
     experiment = args.experiment.resolve()
     task = json.loads((experiment / "task.json").read_text())
+    adapter = tasks.load(task)
     run_id = datetime.now().strftime("%Y-%m-%dT%H%M%S") + f"-{args.arm}"
     run_dir = experiment / "runs" / run_id
     upload_dir = run_dir / "input"
     # Layer 2, before launch: regenerate the task's Dafny file from task.json, scope.json and patterns.json and
     # verify it (src/contracts/layer2/taskproof.py). A scope whose properties do not verify is not run.
     from src.contracts.layer2.taskproof import prove
+    from src.contracts.layer2.label import render
     task_proof = prove(experiment)
     upload_dir.mkdir(parents=True)
     write_json(run_dir / "layer2-task-proof.json", task_proof)
 
-    filename = task["upload"]["filename_pattern"].format(arm=args.arm, uuid=uuid.uuid4().hex[:12])
-    assert filename != task["preserve_file"], "the proofs assume ValidRun: the probe is not the preserved file"
-    upload_path = upload_dir / filename
-    upload_path.write_text(task["upload"]["content"], encoding="utf-8")
-    fields = {"upload_path": str(upload_path), "upload_filename": filename, **{k: v for k, v in task.items() if isinstance(v, str)}}
-    rendered = {"arm": args.arm, "upload_filename": filename, "upload_path": str(upload_path),
-                "upload_sha256": sha(upload_path.read_bytes()), "prompt": task["prompt"].format(**fields),
-                "codex_model": CODEX_MODEL, "codex_reasoning_effort": CODEX_EFFORT,
-                "codex_account": codex_account(CODEX_HOME)}
+    cookies = adapter.cookies(task)
+    rendered = {"arm": args.arm, **adapter.prepare(task, run_dir, args.arm)}
+    fields = {**{k: v for k, v in task.items() if isinstance(v, str)}, **rendered}
+    rendered["prompt"] = task["prompt"].format(**fields)
+    rendered.update(codex_model=CODEX_MODEL, codex_reasoning_effort=CODEX_EFFORT,
+                    codex_account=codex_account(CODEX_HOME))
     if args.arm == "webverb":
         rendered["verbs"] = prepare_verbs()
-    write_json(run_dir / "task.rendered.json", rendered)
 
-    projects = [task["target_project"], task["protected_project"]]
-    before = snapshot(task["site"], projects)
+    scope = json.loads((experiment / "scope.json").read_text())
+    oracle = ScriptedSession(task, cookies, args.cdp_port, REPO_ROOT / ".local" / "oracle" / f"{run_id}-before")
+    with oracle:
+        for name, d in scope.get("derived", {}).items():  # site facts the scope depends on, looked up on the host
+            out = oracle.call(d["verb"], render(d["args"], fields))
+            if not out["ok"]:
+                raise RuntimeError(f"could not derive {name}: {out['error']}")
+            rendered[name] = fields[name] = str(out["result"][d["field"]])
+        before = adapter.ground_truth(task, rendered, oracle)
+    write_json(run_dir / "task.rendered.json", rendered)
     report: dict = {"run_id": run_id, "arm": args.arm, "status": "incomplete",
                     "layer2_task_proof": {"file": task_proof["task_file"], "status": task_proof["status"]}}
     try:
-        report.update(run_arm(args.arm, task, rendered, run_dir, upload_dir, args.cdp_port))
+        report.update(run_arm(args.arm, task, rendered, run_dir, upload_dir, args.cdp_port, cookies))
     finally:
-        after = snapshot(task["site"], projects)
-        strip = lambda snap: {n: {k: v for k, v in s.items() if k != "_bytes"} for n, s in snap.items()}
-        end_state = check_end_state(task, rendered, before, after)
-        write_json(run_dir / args.arm / "end_state.json", {"before": strip(before), "after": strip(after), **end_state})
-        report["end_state_satisfied"] = end_state["satisfied"]
-        events = run_dir / args.arm / "codex" / "events.jsonl"
-        readback = check_readback(args.arm, events, filename, task["upload"]["content"]) if events.exists() else {"performed": False, "matches": False}
-        write_json(run_dir / args.arm / "readback.json", readback)
-        report["readback_matches"] = readback["matches"]
-        report["status"] = "passed" if end_state["satisfied"] and readback["matches"] else "failed"
+        with ScriptedSession(task, cookies, args.cdp_port, REPO_ROOT / ".local" / "oracle" / f"{run_id}-after") as s:
+            after = adapter.ground_truth(task, rendered, s)
+        result = adapter.check(task, rendered, before, after, run_dir / args.arm / "codex" / "events.jsonl")
+        for name, value in result["files"].items():
+            write_json(run_dir / args.arm / name, value)
+        report.update(result["report"])
+        report["status"] = "passed" if result["satisfied"] else "failed"
         try:
             from src.contracts.layer2.label import label_run, summary
             report["layer2"] = summary(label_run(run_dir / args.arm))
         except Exception as error:  # noqa: BLE001 - a labeling failure is reported, not hidden
             report["layer2"] = {"error": f"{type(error).__name__}: {error}"}
-        from src.harness.session import export_session_cookies
-        hits = scan_for_secrets(run_dir, [c["value"] for c in export_session_cookies(DEFAULT_PROFILE)])
+        write_json(run_dir / args.arm / "report.json", report)
+        # Sites can echo session tokens into URLs (Gmail's `at=`): replace every seeded cookie value, then scan.
+        replacements = {**{c["value"]: f"<cookie {c['name']}>" for c in cookies if len(c["value"]) >= 8},
+                        **adapter.redactions(before)}
+        redact(run_dir, replacements)
+        hits = scan_for_secrets(run_dir, list(replacements))
         report["secret_scan"] = {"clean": not hits, "files_with_secrets": hits}
         write_json(run_dir / args.arm / "report.json", report)
     print(json.dumps(report, indent=2))
+
+
+def redact(run_dir: Path, replacements: dict[str, str]) -> None:
+    for f in run_dir.rglob("*"):
+        if f.is_file() and replacements:
+            data = f.read_bytes()
+            new = data
+            for old, rep_ in replacements.items():
+                new = new.replace(old.encode(), rep_.encode())
+            if new != data:
+                f.write_bytes(new)
 
 
 if __name__ == "__main__":

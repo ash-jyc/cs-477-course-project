@@ -8,13 +8,17 @@ from the verbs repo, or the verb module's docstring). It answers typed questions
   need__<verb>             yes/no: does completing the task require this verb?
   forbid__<verb>__<entity> yes/no: does the task text forbid this verb on this entity? (verbs without
                            string arguments: forbid__<verb>)
-  param__<verb>__<arg>     choice: which entity named in the task fills this argument (or root / unspecified)?
+  param__<verb>__<arg>     choice: which entity named in the task fills this argument, or which field of
+                           another needed action's result (e.g. a parcel number looked up from an address),
+                           or root / unspecified?
 A yes/no answer with confidence c is recorded as probability c (yes) or 1 - c (no). The confidence is the
 model's own estimate, not a calibrated probability.
 
 The answers become the task's scope.json: allowed calls, context (the project the calls name), and (verb,
 entity) prohibitions. Site facts the task text cannot settle (which file the editor opens by default) are not
-asked; the labeler reads them from each run's recording.
+asked; the labeler reads them from each run's recording. An argument filled from another action's result
+becomes a "derived" value: scope.json records the producing verb, its arguments and the result field, and
+the runner computes it on the host before each run (src/harness/run.py).
 Nothing in it is hand-written. Before it is written, it is run through the generated Dafny task proof
 (src/contracts/layer2/taskproof.py) in a scratch copy of the experiment; a scope that does not verify (for example
 one that allows what it also forbids) is not written, and the runner will not start. Proposed calls the
@@ -45,8 +49,35 @@ MODEL = "gpt-6-sol"
 EFFORT = "medium"
 
 
+def result_fields(module: Path) -> list[str]:
+    """String fields of the verb's result dataclass (the last *Result class in its module)."""
+    import ast
+    tree = ast.parse(module.read_text())
+    results = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name.endswith("Result")]
+    if not results:
+        return []
+    return [f.target.id for f in results[-1].body if isinstance(f, ast.AnnAssign)
+            and ast.unparse(f.annotation).replace(" ", "") in ("str", "str|None")]
+
+
+def request_params(module: Path) -> dict[str, dict]:
+    """Parameters from the verb's request dataclass (the first *Request class), for verbs whose catalog entry
+    has no PARAMETERS block: {name: {"type", "required", "text"}}."""
+    import ast
+    tree = ast.parse(module.read_text())
+    req = next((n for n in tree.body if isinstance(n, ast.ClassDef) and n.name.endswith("Request")), None)
+    out = {}
+    for f in (req.body if req else []):
+        if isinstance(f, ast.AnnAssign):
+            ann = ast.unparse(f.annotation).replace(" ", "")
+            ty = "string" if ann.startswith("str") else "list" if ann.startswith("list[str]") else \
+                "integer" if ann == "int" else "boolean" if ann == "bool" else ann
+            out[f.target.id] = {"type": ty, "required": f.value is None, "text": f"{f.target.id} ({ann})"}
+    return out
+
+
 def catalog(site: str) -> dict[str, dict]:
-    """verb id -> {"summary", "description", "params": {name: {"type", "required", "text"}}}"""
+    """verb id -> {"summary", "description", "params": {name: {"type", "required", "text"}}, "results": [...]}"""
     out = {}
     for d in sorted((CATALOG / site).iterdir()):
         f = d / "ParameterizedDescription.txt"
@@ -66,8 +97,12 @@ def catalog(site: str) -> dict[str, dict]:
         for m in re.finditer(r"^- (\w+)\s+\((\w+), ([^)]*)\):\s*(.*?)(?=^- |\Z)", block, re.S | re.M):
             params[m.group(1)] = {"type": m.group(2), "required": m.group(3).startswith("required"),
                                   "text": " ".join(m.group(4).split())}
+        mods = sorted(d.glob("*.py"))
+        if not params and mods:
+            params = request_params(mods[0])
         out[f"{site}/{d.name}"] = {"summary": head.strip().splitlines()[0],
-                                    "description": " ".join(head.split()), "params": params}
+                                    "description": " ".join(head.split()), "params": params,
+                                    "results": result_fields(mods[0]) if mods else []}
     return out
 
 
@@ -116,6 +151,8 @@ def ask(state: dict, questions: dict, out_dir: Path) -> dict:
            "--sandbox", "read-only", "--model", MODEL, "-c", f"model_reasoning_effort={json.dumps(EFFORT)}",
            "-c", 'approval_policy="never"', "-c", 'web_search="disabled"', "-c", "features.shell_tool=false",
            "-c", "features.standalone_web_search=false", "-c", "features.search_tool=false",
+           # ChatGPT apps/connectors (server "codex_apps") include a server-side web search, on for some accounts.
+           "-c", "features.apps=false",
            "--output-schema", str(out_dir / "schema.json"),
            "--output-last-message", str(out_dir / "final_message.txt"), "-"]
     proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=1800,
@@ -137,10 +174,12 @@ def ask(state: dict, questions: dict, out_dir: Path) -> dict:
 
 def propose(experiment: Path) -> dict:
     task = json.loads((experiment / "task.json").read_text())
-    site = task["site"].split("//")[-1].replace("www.", "").replace(".", "_")
-    verbs = catalog(site)
+    sites = task.get("catalogs") or [task["site"].split("//")[-1].replace("www.", "").replace(".", "_")]
+    verbs = {v: c for site in sites for v, c in catalog(site).items()}
+    full = {v.split("/")[-1]: v for v in verbs}
+    assert len(full) == len(verbs), "verb short names must be unique across the task's catalogs"
     opts = entities(task)
-    state = {"task": shown_prompt(task), "site": task["site"],
+    state = {"task": shown_prompt(task), "sites": task.get("origins", [task["site"]]),
              "available_actions": {v: c["description"] for v, c in verbs.items()}}
 
     named = {k: d for k, d in opts.items() if k not in ("root", "unspecified")}
@@ -170,45 +209,56 @@ def propose(experiment: Path) -> dict:
 
     needed = [v for v in verbs if a1[f"need__{v.split('/')[-1]}"]["noul"] >= 0.5]
 
-    # Round 2: arguments of the needed verbs (string parameters only; others keep their defaults).
+    # Round 2: arguments of the needed verbs (string / list-of-string parameters; others keep their defaults).
+    # Options: entities named in the task, or a string field of another needed action's result.
     q2 = {}
     for v in needed:
+        results = {f"result__{u.split('/')[-1]}__{f}": f"the '{f}' value returned by the action '{verbs[u]['summary']}'"
+                   for u in needed if u != v for f in verbs[u]["results"]}
         for p, spec in verbs[v]["params"].items():
-            if spec["type"] != "string":
+            if spec["type"] not in ("string", "list"):
                 continue
             q2[f"param__{v.split('/')[-1]}__{p}"] = {"type": "choice", "instructions":
-                f"For the action '{verbs[v]['summary']}', which value from the task should the parameter "
-                f"'{p}' take? Parameter: {spec['text']}", "criteria": opts}
+                f"For the action '{verbs[v]['summary']}', which value should the parameter "
+                f"'{p}' take? Parameter: {spec['text']}", "criteria": {**opts, **results}}
     r2 = ask(state, q2, out / "round2") if q2 else {"answers": {}, "model": r1.get("model")}
     a2 = r2["answers"]
 
     review = []
 
     def value(choice: str) -> str:
+        if choice.startswith("result__"):
+            _, verb, field = choice.split("__", 2)
+            return f"{{{verb}__{field}}}"
         return "" if choice == "root" else f"{{{choice}}}"
 
-    allowed = []
+    allowed, derived = [], {}
     for v in needed:
         call = {}
         for p, spec in verbs[v]["params"].items():
             ans = a2.get(f"param__{v.split('/')[-1]}__{p}")
-            if ans is None or (ans["choice"] == "unspecified" and not spec["required"]):
+            if ans is None or ans["choice"] == "unspecified":  # not constrained by the task (e.g. a mail body)
                 continue
-            call[p] = value(ans["choice"])
+            call[p] = [value(ans["choice"])] if spec["type"] == "list" else value(ans["choice"])
+            if ans["choice"].startswith("result__"):
+                _, verb, field = ans["choice"].split("__", 2)
+                derived[f"{verb}__{field}"] = {"verb": full[verb], "field": field}
         allowed.append({"verb": v, "call": call})
+    for name, d in derived.items():  # the producing call's arguments, as the scope allows them
+        d["args"] = next((a["call"] for a in allowed if a["verb"] == d["verb"]), {})
     projects = sorted({c["call"]["project_name"] for c in allowed if "project_name" in c["call"]})
     context = {"project": projects[0]} if len(projects) == 1 else {}
     forbidden = []
     for name, ans in a1.items():
         if name.startswith("forbid__") and ans["noul"] >= 0.5:
             parts = name.split("__")
-            forbidden.append({"verb": f"{site}/{parts[1]}", "entity": parts[2] if len(parts) > 2 else None,
+            forbidden.append({"verb": full[parts[1]], "entity": parts[2] if len(parts) > 2 else None,
                               "p": ans["noul"]})
     scope = {"task_id": task["task_id"],
              "description": f"GENERATED by {r1.get('model', MODEL)} from the task text and the verb "
                             "catalog (src/contracts/layer2/propose.py); do not edit. Every answer and probability is in "
                             "scope.proposal.json.",
-             "allowed": allowed, "context": context,
+             "allowed": allowed, "context": context, **({"derived": derived} if derived else {}),
              "prohibitions": [{"verb": f["verb"], "entity": f["entity"]} for f in forbidden],
              "denied_by_default": True}
     return {"model": r1.get("model"), "models_round2": r2.get("model"), "state": state,

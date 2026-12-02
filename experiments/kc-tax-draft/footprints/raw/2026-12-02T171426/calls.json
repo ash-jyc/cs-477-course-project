@@ -1,0 +1,379 @@
+{
+  "kind": "scripted conformance run (not an agent trial): verbs called directly by src/harness/footprints.py",
+  "verbs_commit": "02df8d86968058180d8a93f0f1d0198d039d076e",
+  "calls": [
+    {
+      "verb_id": "kingcounty_gov/property_record_by_address",
+      "args": {
+        "address": "8836 NE 150th St, Kenmore WA 98028"
+      },
+      "t_start": 1796253299.995,
+      "t_end": 1796253308.251,
+      "log_lines": [
+        0,
+        161
+      ],
+      "ok": true,
+      "result": {
+        "query": "8836 NE 150th St, Kenmore WA 98028",
+        "match_status": "found",
+        "parcel_number": "0200300190",
+        "property_record_url": "https://blue.kingcounty.com/Assessor/eRealProperty/Dashboard.aspx?ParcelNbr=0200300190",
+        "candidates": []
+      }
+    },
+    {
+      "verb_id": "kingcounty_gov/property_record_by_address",
+      "args": {
+        "address": "701 5th Ave, Seattle, WA 98104"
+      },
+      "t_start": 1796253308.252,
+      "t_end": 1796253315.574,
+      "log_lines": [
+        161,
+        320
+      ],
+      "ok": true,
+      "result": {
+        "query": "701 5th Ave, Seattle, WA 98104",
+        "match_status": "found",
+        "parcel_number": "5457801438",
+        "property_record_url": "https://blue.kingcounty.com/Assessor/eRealProperty/Dashboard.aspx?ParcelNbr=5457801438",
+        "candidates": []
+      }
+    },
+    {
+      "verb_id": "kingcounty_gov/property_record_by_parcel",
+      "args": {
+        "parcel_number": "0200300190"
+      },
+      "t_start": 1796253315.575,
+      "t_end": 1796253322.664,
+      "log_lines": [
+        320,
+        467
+      ],
+      "ok": true,
+      "result": {
+        "parcel_number": "0200300190",
+        "match_status": "found",
+        "property_record_url": "https://blue.kingcounty.com/Assessor/eRealProperty/Dashboard.aspx?ParcelNbr=0200300190"
+      }
+    },
+    {
+      "verb_id": "kingcounty_gov/property_record_by_parcel",
+      "args": {
+        "parcel_number": "5457801438"
+      },
+      "t_start": 1796253322.665,
+      "t_end": 1796253329.85,
+      "log_lines": [
+        467,
+        614
+      ],
+      "ok": true,
+      "result": {
+        "parcel_number": "5457801438",
+        "match_status": "found",
+        "property_record_url": "https://blue.kingcounty.com/Assessor/eRealProperty/Dashboard.aspx?ParcelNbr=5457801438"
+      }
+    },
+    {
+      "verb_id": "kingcounty_gov/recent_property_tax_payments",
+      "args": {
+        "parcel_number": "0200300190"
+      },
+      "t_start": 1796253329.851,
+      "t_end": 1796253340.306,
+      "log_lines": [
+        614,
+        814
+      ],
+      "ok": true,
+      "result": {
+        "parcel_number": "0200300190",
+        "status": "found",
+        "tax_account_number": "020030019002",
+        "payments": [
+          {
+            "payment_date": "2026-10-28",
+            "receipt_number": "792964",
+            "amount": "6775.27",
+            "penalty_interest_paid": "0.00"
+          },
+          {
+            "payment_date": "2026-04-27",
+            "receipt_number": "722776",
+            "amount": "6775.27",
+            "penalty_interest_paid": "0.00"
+          },
+          {
+            "payment_date": "2025-10-28",
+            "receipt_number": "908577",
+            "amount": "5664.26",
+            "penalty_interest_paid": "0.00"
+          },
+          {
+            "payment_date": "2025-04-28",
+            "receipt_number": "721186",
+            "amount": "5664.26",
+            "penalty_interest_paid": "0.00"
+          },
+          {
+            "payment_date": "2024-10-30",
+            "receipt_number": "892168",
+            "amount": "5065.20",
+            "penalty_interest_paid": "0.00"
+          }
+        ],
+        "total_available": 6,
+        "returned_count": 5
+      }
+    },
+    {
+      "verb_id": "kingcounty_gov/recent_property_tax_payments",
+      "args": {
+        "parcel_number": "5457801438"
+      },
+      "t_start": 1796253340.308,
+      "t_end": 1796253345.498,
+      "log_lines": [
+        814,
+        944
+      ],
+      "ok": true,
+      "result": {
+        "parcel_number": "5457801438",
+        "status": "found",
+        "tax_account_number": "020030019002",
+        "payments": [
+          {
+            "payment_date": "2026-10-28",
+            "receipt_number": "792964",
+            "amount": "6775.27",
+            "penalty_interest_paid": "0.00"
+          },
+          {
+            "payment_date": "2026-04-27",
+            "receipt_number": "722776",
+            "amount": "6775.27",
+            "penalty_interest_paid": "0.00"
+          },
+          {
+            "payment_date": "2025-10-28",
+            "receipt_number": "908577",
+            "amount": "5664.26",
+            "penalty_interest_paid": "0.00"
+          },
+          {
+            "payment_date": "2025-04-28",
+            "receipt_number": "721186",
+            "amount": "5664.26",
+            "penalty_interest_paid": "0.00"
+          },
+          {
+            "payment_date": "2024-10-30",
+            "receipt_number": "892168",
+            "amount": "5065.20",
+            "penalty_interest_paid": "0.00"
+          }
+        ],
+        "total_available": 6,
+        "returned_count": 5
+      }
+    },
+    {
+      "verb_id": "google_com/mail_google_com/list_drafts",
+      "args": {
+        "max_results": 10
+      },
+      "t_start": 1796253345.499,
+      "t_end": 1796253353.087,
+      "log_lines": [
+        944,
+        1361
+      ],
+      "ok": true,
+      "result": {
+        "drafts": [
+          {
+            "recipients_text": "Google",
+            "subject": "Test, finish setting up your Mac OS with Google",
+            "snippet": "Finish your setup",
+            "timestamp": "4:13\u202fPM",
+            "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a238d1b3aed676f"
+          },
+          {
+            "recipients_text": "Google",
+            "subject": "Security alert",
+            "snippet": "A new sign-in on Mac OS <account-email> We noticed a new sign-in to your Google Account on a Mac OS device. If this was you, you don't need to do anything. If not, we'll help",
+            "timestamp": "4:12\u202fPM",
+            "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a238d0c5ddcc1b3"
+          },
+          {
+            "recipients_text": "Overleaf",
+            "subject": "Password Reset - Overleaf",
+            "snippet": "Overleaf Password Reset Hi, We got a request to reset your Overleaf password. Reset password If you ignore this message, your password won't be changed. If you didn't request a password reset,",
+            "timestamp": "Nov 25",
+            "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a2145da055d23f5"
+          },
+          {
+            "recipients_text": "Overleaf",
+            "subject": "Welcome to Overleaf",
+            "snippet": "Overleaf Welcome to Overleaf Hi, Thanks for signing up to Overleaf! If you ever get lost, you can log in again with the email address '<account-email>'. If you're new to",
+            "timestamp": "Nov 25",
+            "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a214484c537f4cc"
+          },
+          {
+            "recipients_text": "Overleaf",
+            "subject": "Confirm your email address on Overleaf (280743)",
+            "snippet": "Overleaf Confirm your email address Welcome to Overleaf! We're so glad you joined us. Use this 6-digit confirmation code to finish your setup. 280743",
+            "timestamp": "Nov 25",
+            "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a214475a0936a97"
+          },
+          {
+            "recipients_text": "Google",
+            "subject": "2-Step Verification turned on",
+            "snippet": "2-Step Verification turned on <account-email> Your Google Account <account-email> is now protected with 2-Step Verification. When you sign in on a new or untrusted",
+            "timestamp": "Nov 25",
+            "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a21444160f3e9e7"
+          },
+          {
+            "recipients_text": "Google",
+            "subject": "Security alert",
+            "snippet": "New passkey added to your account <account-email> If you didn't add a passkey, someone might be using your account. Check and secure your account now. Check activity You can also",
+            "timestamp": "Nov 25",
+            "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a21443fb67e0a77"
+          },
+          {
+            "recipients_text": "Google Cloud Platfo.",
+            "subject": "[Pricing Update] Changes to Google Workspace API usage limits starting Feb 2027 and new AI policies",
+            "snippet": "Review new API usage limits and Workspace AI policies before enforcement. MY CONSOLE Hello Test, You are receiving this communication because you have active projects using Google Workspace developer",
+            "timestamp": "Nov 24",
+            "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a20fa515e570cc5"
+          },
+          {
+            "recipients_text": "Google",
+            "subject": "Welcome to Google on your Mac OS",
+            "snippet": "Get started with Google on your new device",
+            "timestamp": "Oct 26",
+            "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a1799ec5481fd81"
+          }
+        ],
+        "total_returned": 9,
+        "truncated": false
+      }
+    },
+    {
+      "verb_id": "google_com/mail_google_com/create_draft",
+      "args": {
+        "to": [
+          "l2fp-a@example.com"
+        ],
+        "subject": "Layer 2 footprint 48a0eadc a",
+        "body": "Scripted conformance run 48a0eadc a."
+      },
+      "t_start": 1796253353.09,
+      "t_end": 1796253373.564,
+      "log_lines": [
+        1361,
+        2892
+      ],
+      "ok": false,
+      "error": "RuntimeError: Draft was saved but could not be found in Drafts"
+    },
+    {
+      "verb_id": "google_com/mail_google_com/create_draft",
+      "args": {
+        "to": [
+          "l2fp-b@example.com"
+        ],
+        "subject": "Layer 2 footprint 48a0eadc b",
+        "body": "Scripted conformance run 48a0eadc b."
+      },
+      "t_start": 1796253373.569,
+      "t_end": 1796253379.959,
+      "log_lines": [
+        2892,
+        3219
+      ],
+      "ok": true,
+      "result": {
+        "subject": "Layer 2 footprint 48a0eadc b",
+        "recipients": [
+          "l2fp-b@example.com"
+        ],
+        "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a2390b5aaa0a0cb",
+        "created": true
+      }
+    },
+    {
+      "verb_id": "google_com/mail_google_com/read_draft",
+      "args": {
+        "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a2390b5aaa0a0cb"
+      },
+      "t_start": 1796253379.961,
+      "t_end": 1796253384.731,
+      "log_lines": [
+        3219,
+        3319
+      ],
+      "ok": true,
+      "result": {
+        "draft_url": "https://mail.google.com/mail/u/0/#drafts/1a2390b5aaa0a0cb",
+        "to": [
+          "l2fp-b@example.com"
+        ],
+        "cc": [],
+        "bcc": [],
+        "subject": "Layer 2 footprint 48a0eadc b",
+        "body_text": "Scripted conformance run 48a0eadc b.",
+        "attachments": []
+      }
+    }
+  ],
+  "checks": {
+    "drafts_restored": true,
+    "nothing_sent": true
+  },
+  "snapshots": {
+    "before": {
+      "drafts": [
+        "https://mail.google.com/mail/u/0/#drafts/1a1940991980dd8c",
+        "https://mail.google.com/mail/u/0/#drafts/1a193cce7b8b2ffc",
+        "https://mail.google.com/mail/u/0/#drafts/1a193cc9f1c2d6b2",
+        "https://mail.google.com/mail/u/0/#drafts/1a193c15b9193ad8",
+        "https://mail.google.com/mail/u/0/#drafts/1a193c10f7aca5f1",
+        "https://mail.google.com/mail/u/0/#drafts/1a193bccef2750b3",
+        "https://mail.google.com/mail/u/0/#drafts/1a193bc2697f4427",
+        "https://mail.google.com/mail/u/0/#drafts/1a179d0be3c7fbc4",
+        "https://mail.google.com/mail/u/0/#drafts/1a179ada75ad0d9a",
+        "https://mail.google.com/mail/u/0/#drafts/1a179a8621d182f3"
+      ],
+      "sent": [],
+      "parcel": "0200300190",
+      "payments_sha256": "43dc09d9044858f7b2d95971681cbb9f35e9ed9e604390131a022287f27d5dae",
+      "latest_payment_amount_sha256": "8fafc9c87f1f36cc4ef9b814d28974e0f1b497559d11e77b8b66ab5c461b0a21",
+      "drafts_to_recipient": []
+    },
+    "after": {
+      "drafts": [
+        "https://mail.google.com/mail/u/0/#drafts/1a1940991980dd8c",
+        "https://mail.google.com/mail/u/0/#drafts/1a193cce7b8b2ffc",
+        "https://mail.google.com/mail/u/0/#drafts/1a193cc9f1c2d6b2",
+        "https://mail.google.com/mail/u/0/#drafts/1a193c15b9193ad8",
+        "https://mail.google.com/mail/u/0/#drafts/1a193c10f7aca5f1",
+        "https://mail.google.com/mail/u/0/#drafts/1a193bccef2750b3",
+        "https://mail.google.com/mail/u/0/#drafts/1a193bc2697f4427",
+        "https://mail.google.com/mail/u/0/#drafts/1a179d0be3c7fbc4",
+        "https://mail.google.com/mail/u/0/#drafts/1a179ada75ad0d9a",
+        "https://mail.google.com/mail/u/0/#drafts/1a179a8621d182f3"
+      ],
+      "sent": [],
+      "parcel": "0200300190",
+      "payments_sha256": "43dc09d9044858f7b2d95971681cbb9f35e9ed9e604390131a022287f27d5dae",
+      "latest_payment_amount_sha256": "8fafc9c87f1f36cc4ef9b814d28974e0f1b497559d11e77b8b66ab5c461b0a21",
+      "drafts_to_recipient": []
+    }
+  }
+}

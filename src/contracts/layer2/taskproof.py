@@ -70,15 +70,29 @@ def args(binds: dict[str, str]) -> str:
     return "[" + ", ".join(f"Arg({lit(k)}, {lit(v)})" for k, v in sorted(binds.items())) + "]"
 
 
-def fields_of(task: dict) -> dict:
+def derived_names(scope: dict) -> list[str]:
+    return sorted(scope.get("derived", {}))
+
+
+def derived_const(name: str) -> str:
+    return "D_" + name.upper()
+
+
+def fields_of(task: dict, scope: dict) -> dict:
+    """Task fields; run-specific values (the probe file, values derived from a site) become sentinels that
+    lit() writes as the Dafny parameter `probe` or an unconstrained constant D_<NAME>."""
     fields = {k: v for k, v in task.items() if isinstance(v, str)}
-    fields.update(upload_path="/" + PROBE, upload_filename=PROBE)  # run-specific
+    fields.update(upload_path="/" + PROBE, upload_filename=PROBE)
+    for name in derived_names(scope):
+        sentinel = f"\x00{name}\x00"
+        SYMBOLS[sentinel] = derived_const(name)
+        fields[name] = sentinel
     return fields
 
 
 def scope_data(experiment: Path, task: dict) -> tuple[list[tuple[str, dict]], dict]:
     raw = json.loads((experiment / "scope.json").read_text())
-    fields = fields_of(task)
+    fields = fields_of(task, raw)
     allowed = [(a["verb"], call_bindings(a["verb"], render(a["call"], fields))) for a in raw["allowed"]]
     context = {k: render(v, fields) for k, v in raw["context"].items() if k != "comment"}
     if "project" in context:  # as label.py does with the root document it reads from the run
@@ -89,7 +103,7 @@ def scope_data(experiment: Path, task: dict) -> tuple[list[tuple[str, dict]], di
 def prohibitions(experiment: Path, task: dict) -> list[dict]:
     """The scope's (verb, entity) prohibitions with the entity rendered: [{"verb", "entity", "value"}]."""
     raw = json.loads((experiment / "scope.json").read_text())
-    fields = fields_of(task)
+    fields = fields_of(task, raw)
     out = []
     for f in raw.get("prohibitions", []):
         e = f.get("entity")
@@ -215,6 +229,9 @@ def generate(experiment: Path) -> str:
     w("  // The context project's main document: a site fact the labeler reads from each run's recording.")
     w("  // Unconstrained, so every lemma holds whichever file it is.")
     w("  const ROOT_DOC: string")
+    for name in derived_names(json.loads((experiment / "scope.json").read_text())):
+        w(f"  // {name}: derived from a site before each run (scope.json \"derived\"); unconstrained here.")
+        w(f"  const {derived_const(name)}: string")
     w(f"  const CONTEXT: seq<Arg> := {args(context)}")
     w("  function TaskScope(probe: string): Scope { Scope(AllowedCalls(probe), CONTEXT) }")
     w("")

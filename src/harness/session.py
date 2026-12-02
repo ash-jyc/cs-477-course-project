@@ -18,6 +18,9 @@ from playwright.sync_api import sync_playwright
 from src.contracts.dafny import REPO_ROOT
 
 DEFAULT_PROFILE = REPO_ROOT / ".local" / "overleaf-profile"
+# The user's own signed-in WebVerbs Chrome (Gmail, King County). Read over CDP on the host, never mounted.
+WEBVERBS_PROFILE = Path.home() / "Library" / "Application Support" / "WebVerbs" / "ChromeProfile"
+WEBVERBS_CDP = "http://127.0.0.1:9333"
 DASHBOARD_URL = "https://www.overleaf.com/project"
 SIGN_IN_HINT = "Sign in manually with the dedicated Chrome profile, then quit that Chrome instance."
 
@@ -59,6 +62,18 @@ def export_session_cookies(profile_dir: Path, domain: str = "overleaf.com") -> l
             return [c for c in context.cookies() if domain in c["domain"]]
         finally:
             context.close()
+
+
+def export_cookies_over_cdp(cdp_url: str, domains: tuple[str, ...]) -> list[dict]:
+    """Read cookies for `domains` from a running, signed-in host Chrome over CDP (read-only; values are never
+    logged). Used for the user's WebVerbs Chrome, whose profile is locked while it runs."""
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.connect_over_cdp(cdp_url)
+        try:
+            return [c for c in browser.contexts[0].cookies()
+                    if any(c["domain"].lstrip(".") == d or c["domain"].endswith("." + d) for d in domains)]
+        finally:
+            browser.close()  # disconnects; a browser we attached to is not shut down
 
 
 def seed_session_cookies(cdp_url: str, cookies: list[dict]) -> int:

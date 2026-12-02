@@ -25,6 +25,12 @@ ARG_PARAMS = {
     "overleaf_com/read_project_source_file": {"project_name": "project", "file_path": "file"},
     "overleaf_com/delete_entity": {"project_name": "project", "entity_path": "file"},
     "overleaf_com/list_projects": {},
+    "kingcounty_gov/property_record_by_address": {"address": "address"},
+    "kingcounty_gov/property_record_by_parcel": {"parcel_number": "parcel"},
+    "kingcounty_gov/recent_property_tax_payments": {"parcel_number": "parcel"},
+    "google_com/mail_google_com/list_drafts": {},
+    "google_com/mail_google_com/create_draft": {"to": "recipient"},
+    "google_com/mail_google_com/read_draft": {"draft_url": "draft"},
 }
 TYPED_PARAMS = ("project", "file", "folder")
 
@@ -37,7 +43,12 @@ def call_bindings(verb_id: str, args: dict) -> dict[str, str]:
             if spec == "folder":
                 out["folder"] = "/"
             continue
-        value = str(args[arg])
+        value = args[arg]
+        if isinstance(value, list):  # e.g. a mail's `to`: binds only when it names exactly one value
+            if len(value) != 1:
+                continue
+            value = value[0]
+        value = str(value)
         param, _, how = spec.partition(":")
         if how == "basename":
             value = os.path.basename(value)
@@ -75,8 +86,14 @@ def derive(experiment: Path) -> dict:
     for raw in sorted(p for p in raw_root.iterdir() if (p / "calls.json").exists()):
         calls = json.loads((raw / "calls.json").read_text())
         records = load_records(raw / "network.jsonl")
-        projects = {s["project_id"]: name for name, s in calls["snapshots"]["before"].items()}
+        projects = {s["project_id"]: name for name, s in calls["snapshots"]["before"].items()
+                if isinstance(s, dict) and "project_id" in s}
         effects, resolver = normalize(records, projects)
+        # requests to hosts the hub refused never left the browser (as in label.py)
+        proxy_log = raw / "proxy.log"
+        refused = {l.split()[1] for l in proxy_log.read_text().splitlines() if l.startswith("blocked: ")} \
+            if proxy_log.exists() else set()
+        effects = [e for e in effects if not (e["channel"] == "http" and e["tokens"][2] in refused)]
         sources.append({"run": raw.name, "calls": len(calls["calls"]), "kind": calls["kind"],
                         "verbs_commit": calls["verbs_commit"], "checks": calls["checks"]})
         for n, call in enumerate(calls["calls"]):
@@ -95,7 +112,7 @@ def derive(experiment: Path) -> dict:
                     entry["verbs"][verb].add(call_id)
                     if bound:
                         entry["bound"][verb].add(call_id)
-    effects_by_verb: dict[str, list] = {v: [] for v in ARG_PARAMS}
+    effects_by_verb: dict[str, list] = {v: [] for v in ARG_PARAMS if v in calls_per_verb}
     incidental = []
     for tpl, entry in sorted(seen.items()):
         owners = []
@@ -111,14 +128,14 @@ def derive(experiment: Path) -> dict:
         if not owners:
             incidental.append(record)
     patterns = {
-        "site": "www.overleaf.com",
+        "site": json.loads((experiment / "task.json").read_text())["site"].split("//")[-1],
         "provenance": "Derived by src/contracts/layer2/patterns.py from SCRIPTED conformance runs (verbs called directly, "
                       "no model) in footprints/raw/. Per-site data; not an agent trial.",
         "sources": sources,
         "calls_per_verb": {v: len(c) for v, c in sorted(calls_per_verb.items())},
-        "arg_params": ARG_PARAMS,
+        "arg_params": {v: ARG_PARAMS[v] for v in effects_by_verb},
         "template_syntax": {"literal": "text", "hole": "{param:type}", "wildcard": "{*:type}"},
-        "verbs": {v: {"effects": effects_by_verb[v]} for v in ARG_PARAMS},
+        "verbs": {v: {"effects": effects_by_verb[v]} for v in effects_by_verb},
         "incidental": incidental,
     }
     out = experiment / "footprints" / "patterns.json"

@@ -24,7 +24,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 PAYLOAD_LIMIT = 300
 FILENAME_RE = re.compile(rb'filename="([^"\r\n]{0,255})"')
-SECRET_KEY_RE = re.compile(r"token|auth|session|secret|passw|csrf|key|sig|code", re.I)
+SECRET_KEY_RE = re.compile(r"token|auth|session|secret|passw|csrf|key|sig|code|^at$", re.I)  # at: Gmail's GMAIL_AT
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 SOCKET_SESSION_RE = re.compile(r"(/socket\.io/\d+/[a-z-]+/)[^/?]+")
 # Client commands that act on the page; recorded by method name only, as the agent/page attribution timeline.
@@ -46,7 +46,8 @@ def body_summary(entries: list[dict] | None, post_data: str | None) -> dict:
 
 def redact_url(url: str) -> str:
     parts = urlsplit(url)
-    query = urlencode([(k, "<redacted>" if SECRET_KEY_RE.search(k) else v)
+    # parse_qsl decodes %40, so percent-encoded addresses (Gmail's `em=`) are caught here too
+    query = urlencode([(k, "<redacted>" if SECRET_KEY_RE.search(k) else "<email>" if EMAIL_RE.search(v) else v)
                        for k, v in parse_qsl(parts.query, keep_blank_values=True)], safe="<>")
     path = SOCKET_SESSION_RE.sub(r"\1<redacted>", parts.path)
     return urlunsplit((parts.scheme, parts.netloc, path, query, parts.fragment))
