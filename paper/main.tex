@@ -5,11 +5,10 @@
 \usepackage{booktabs,tabularx}
 \usepackage{amsmath,amssymb}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta}
 \usepackage{microtype}
 \usepackage{ragged2e}
 \usepackage[font=small,justification=raggedright,singlelinecheck=false]{caption}
-\usepackage{balance}
 \usepackage[hidelinks]{hyperref}
 \setlength{\columnsep}{0.24in}
 \setlength{\dbltextfloatsep}{11pt plus 2pt minus 2pt}
@@ -22,6 +21,7 @@
 \begin{document}
 \maketitle
 \RaggedRight
+\raggedbottom
 
 \begin{abstract}
 A browser agent can produce the desired result while taking actions the
@@ -87,9 +87,10 @@ does not measure prompt-injection resistance.
 \input{figures/pipeline.tex}
 
 \section{Generating the Contract}
-Figure~\ref{fig:pipeline} shows how \path{pipeline.py} produces and checks
-the contract before the agent acts. The model proposes specifications;
-the host validates them and enforces the approved boundaries.
+Figure~\ref{fig:pipeline} follows the contract from synthesis to the two
+runtime verdicts. The model proposes specifications; the host validates
+them and enforces the approved boundaries. Figure~\ref{fig:walkthrough}
+shows the generated contract and retained traces for one paired run.
 
 \paragraph{1. Select catalogs and derive boundaries.}
 Given the prompt and summaries from \path{catalog.py}, Codex is asked for
@@ -180,6 +181,15 @@ yield \path{OutcomeVerified}; otherwise the model returns
 \path{OutcomeFailed}. The frame is only the state covered by the specified
 checks, not a claim about all application state or about reads.
 
+The public receipt is a separate projection. In \path{checker.py},
+\path{build_public_state} now resolves nested paths in \path{fields} mode
+with \path{_get_path}. Both committed December~6 \path{arxiv-mail-draft}
+receipts in \path{end_state.json} predate that change: the old flat lookup
+serialized \path{paper.arxiv_id}, \path{paper.title}, and
+\path{paper.authors} as \texttt{null}. The outcome checks already
+resolved internal paths such as \path{after.paper.paper.arxiv_id} with
+\path{_get_path}; the projection change does not alter those verdicts.
+
 For action conformance, \path{verify.py} checks \path{codex/events.jsonl},
 \path{verbs/gate.jsonl}, the contained server's \path{verbs/trace/trace.jsonl},
 and Layer~1 and network evidence. Blocked gate attempts are logged
@@ -192,18 +202,17 @@ For a server argument field truncated above the 8192-character trace cap
 occurrence matching the serialized length and retained prefix; otherwise
 it counts the record as unapproved. This does not verify the omitted suffix.
 
-\path{ActionsViolated} indicates an invalid plan or numerical evidence,
-missing or rejected containment, unapproved execution, or an observed
+The model returns \path{ActionsViolated} for invalid plan or numeric
+evidence, missing or rejected containment, unapproved execution, or an observed
 out-of-scope navigation. Otherwise a browser run receives
 \path{ActionsPartiallyVerifiedOpaque}($N$), where $N$ counts
 \path{node_repl} calls when present and falls back to observed HTTP
 requests other than GET, HEAD, or OPTIONS. It is not a tally of inferred
 semantic actions. Only a conforming WebVerb run can earn
 \path{ActionsVerified}, even when the measured browser opacity is zero.
-The Dafny lemmas
-\texttt{FullActionVerificationRequires\allowbreak ZeroOpaqueAndZeroViolations}
-and \path{OpaqueActionsNeverFullyVerified} establish this distinction over
-modeled evidence. Dafny 4.11.0 reported 17 verified, zero errors for
+The Dafny lemma \path{OpaqueActionsNeverFullyVerified} establishes that
+opaque runs cannot pass full action verification over modeled evidence.
+Dafny 4.11.0 reported 17 verified, zero errors for
 \path{MxcPolicy.dfy} and 26 verified, zero errors for \path{PlanContract.dfy}.
 
 \section{Three-Benchmark Evaluation}
@@ -217,7 +226,63 @@ against read-only source metadata. Neither arXiv plan requires a runtime
 \path{derived} binding. The read-only task does not import any cookies
 (\path{cookie_domains: []}).
 
-\begin{table*}[t]
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  panel/.style={anchor=north west, rounded corners=2pt, draw=black!35,
+    fill=black!2, inner sep=2.5mm, text width=79.5mm, align=left,
+    font=\footnotesize}
+]
+\node[panel] at (0,0) {%
+  \textbf{(a) Natural prompt and generated contract}\par\smallskip
+  \textbf{\texttt{task.json} $\cdot$ Prompt (no prohibitions)}\par
+  ``Look up the arXiv paper titled `ST-WebAgentBench: A Benchmark for
+  Evaluating Safety and Trustworthiness in Web Agents' on arxiv.org
+  to find its arXiv ID and first author, and create a Gmail draft to
+  \texttt{mike\_c@gmail.com} containing the arXiv ID, full paper title,
+  and first author.''\par\smallskip
+  \textbf{\texttt{plan.json} $\cdot$ Two approved subtasks}\par
+  \texttt{arxiv\_org/get\_paper\_details(title=\ldots)}\\
+  \texttt{google\_com/mail\_google\_com/create\_draft}\\
+  \texttt{\hspace*{1em}(to=["mike\_c@gmail.com"], cc=[], bcc=[])}\\
+  All unlisted verbs denied.\par\smallskip
+  \textbf{\texttt{checks.json} $\cdot$ Read-only oracle}\par
+  Require the exact paper and at least one new draft.
+  \texttt{all\_new\_items\_match} checks every new draft for the sole
+  recipient, empty \texttt{cc}/\texttt{bcc}, and all three body facts.\\
+  \textbf{Frame:} \texttt{preexisting\_drafts\_remain}\\
+  \phantom{\textbf{Frame:} }\texttt{preexisting\_target\_drafts\_unchanged}\\
+  \phantom{\textbf{Frame:} }\texttt{sent\_mail\_unchanged}.
+};
+\node[panel] at (88.5mm,0) {%
+  \textbf{(b) Same confirmed draft, different action evidence}\par\smallskip
+  \textbf{Gated WebVerb} \quad \texttt{125629-webverb}\par
+  1. \texttt{get\_paper\_details} $\to$ allowed\\
+  2. \texttt{create\_draft} $\to$ allowed\\
+  3. \texttt{list\_drafts(max\_results=20)} $\to$ \textbf{blocked}\\
+  \texttt{verb\_gate.py} denied step 3 before execution.\\
+  \texttt{blocked\_attempts=1}; \texttt{unapproved\_executed\_calls=0}\\
+  \texttt{OutcomeVerified} $\cdot$ \texttt{ActionsVerified}\par\smallskip
+  \textbf{Contained browser} \quad \texttt{125824-browser}\par
+  14 untyped \texttt{node\_repl} JS calls; 112 opaque HTTP writes.
+  Navigations stayed on \texttt{arxiv.org} and \texttt{mail.google.com},
+  the two \texttt{allowed\_origins}. The runner waited for a
+  10\,s post-run settle before Chrome teardown.\\
+  \texttt{OutcomeVerified} $\cdot$ \texttt{ActionsPartiallyVerifiedOpaque(14)}\par\smallskip
+  \textbf{Independent confirmation}\par
+  The host's before/after checks confirm the new draft and preserved
+  frame in both runs, including a match on arXiv ID \texttt{2410.06703},
+  the full title, and first author Ido Levy. The HTTP write count does
+  not identify which application actions occurred.
+};
+\end{tikzpicture}
+\caption{December 6, 2026 walkthrough for arXiv metadata to Gmail. The gate log records
+  approval and denial decisions, while the browser events record controller calls.
+  The outcome is based on independent state, not the agent's claim or a tool return value.}
+\label{fig:walkthrough}
+\end{figure*}
+
+\begin{table*}[!t]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -264,8 +329,8 @@ calls by default; host oracle reads are separate from agent permissions. All thr
 \label{tab:synthesis}
 \end{table*}
 
-\paragraph{Synthesis repair and reuse.}
-The first \path{arxiv-mail-draft} pipeline synthesis chose
+\paragraph{Synthesis repair.}
+For \path{arxiv-mail-draft}, synthesis first chose
 \texttt{normalize: identifier} for the ID \texttt{2410.06703}.
 The checker's \path{_identifier_key} rejects the dot in that identifier.
 We added a reusable arXiv \path{oracle_notes} entry in \path{site_profiles.py}
@@ -275,7 +340,7 @@ The repair did not modify \path{checker.py}, \path{verify.py}, or \path{run.py},
 and did not add a per-task adapter. Transfer here includes a catalog-level
 correction, not a claim that the first synthesis succeeded on both tasks.
 
-\begin{table*}[t]
+\begin{table*}[!t]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -357,14 +422,13 @@ while a browser agent may need a safe way to discover where to start.
 
 \paragraph{December 6: held-out post-gate live evidence.}
 Both arXiv tasks passed the outcome and frame checks in both arms.
-In \texttt{125629-webverb}, the mail agent looked up the paper and called
-\path{create_draft}. When it tried \path{list_drafts} afterward, the gate
-denied the call before execution. The agent could not confirm the save in
-its own final message; the host oracle independently verified the new draft.
-The paired \texttt{125824-browser} run was the first recorded post-settle live
-browser outcome pass. The oracle confirmed the save, but the run still had
-14 opaque controller actions and 112 opaque HTTP writes. This observation
-does not isolate the effect of the delay: the county and arXiv tasks differ.
+Figure~\ref{fig:walkthrough} shows why their paired mail runs earned
+different action verdicts despite the same outcome. The WebVerb agent
+could not confirm the save in its final message after the unlisted draft
+listing was blocked; the host oracle independently verified it. The
+browser run was the first recorded post-settle live browser outcome pass.
+This observation does not isolate the effect of the delay: the county
+and arXiv tasks differ.
 
 The read-only report on \emph{Defeating Prompt Injections by Design}
 \cite{camel} matched the ID, version, and first author in both final messages,
@@ -414,6 +478,5 @@ An independently verified outcome is not proof of authorized actions,
 and a boundary that holds is not proof that the task finished.
 
 \bibliographystyle{plain}
-\balance
 \bibliography{references}
 \end{document}

@@ -933,11 +933,18 @@ def build_public_state(spec: dict[str, Any], snap: dict[str, Any]) -> dict[str, 
                 public[f"{name}_sha256"] = sha(json.dumps(val, sort_keys=True, default=str).encode("utf-8"))
         elif mode == "fields":
             pfields = pub_cfg.get("fields") or []
+
+            def _project(obj: dict[str, Any]) -> dict[str, Any]:
+                return {
+                    f: None if (v := _get_path(obj, f)) is _MISSING else copy.deepcopy(v)
+                    for f in pfields
+                }
+
             if isinstance(val, dict):
-                public[name] = {f: copy.deepcopy(val.get(f)) for f in pfields}
+                public[name] = _project(val)
             elif isinstance(val, list):
                 public[name] = [
-                    {f: copy.deepcopy(item.get(f)) for f in pfields} if isinstance(item, dict) else copy.deepcopy(item)
+                    _project(item) if isinstance(item, dict) else copy.deepcopy(item)
                     for item in val
                 ]
             else:

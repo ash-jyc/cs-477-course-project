@@ -890,6 +890,50 @@ class DeclarativeOperatorsAndAdapterTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "NOT read-only"):
                 adapter.ground_truth(task, {"prompt": task["prompt"]}, Session())
 
+    def test_build_public_state_resolves_dotted_field_paths(self):
+        spec = {
+            "snapshots": [
+                {
+                    "name": "paper",
+                    "public": {
+                        "mode": "fields",
+                        "fields": ["match_status", "paper.arxiv_id", "paper.authors.0", "paper.missing"],
+                    },
+                },
+                {
+                    "name": "rows",
+                    "public": {"mode": "fields", "fields": ["meta.id", "missing.key"]},
+                },
+            ]
+        }
+        snap = {
+            "paper": {
+                "match_status": "exact",
+                "paper": {"arxiv_id": "2410.06703", "authors": ["Ido Levy", "Ben Wiesel"]},
+            },
+            "rows": [
+                {"meta": {"id": "r1"}, "secret": "drop"},
+                {"meta": {"id": "r2"}},
+            ],
+        }
+        pub = build_public_state(spec, snap)
+        self.assertEqual(
+            pub["paper"],
+            {
+                "match_status": "exact",
+                "paper.arxiv_id": "2410.06703",
+                "paper.authors.0": "Ido Levy",
+                "paper.missing": None,
+            },
+        )
+        self.assertEqual(
+            pub["rows"],
+            [
+                {"meta.id": "r1", "missing.key": None},
+                {"meta.id": "r2", "missing.key": None},
+            ],
+        )
+
 
 class ProposeHelperTests(unittest.TestCase):
     def test_order_subtasks_topological_read_only_tiebreak_and_errors(self):

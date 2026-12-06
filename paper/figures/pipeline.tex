@@ -1,27 +1,84 @@
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[
-  node distance=3.7mm and 5mm,
-  box/.style={draw=black!55, fill=black!3, rounded corners=2pt,
-    align=center, text width=33mm, minimum height=15mm, inner sep=2mm,
-    font=\small},
-  flow/.style={-{Stealth[length=2mm]}, semithick, draw=black!70}
+  x=1mm, y=1mm,
+  heading/.style={anchor=west, inner sep=0pt, font=\small, text=black!85},
+  card/.style={draw=black!35, fill=black!2, rounded corners=2pt,
+    align=center, text width=28mm, inner xsep=2mm, inner ysep=1.5mm,
+    font=\scriptsize},
+  synthesis/.style={card, minimum height=24mm, draw=blue!45!black!55, fill=blue!4},
+  control/.style={card, minimum height=17mm},
+  mxc/.style={draw=teal!50!black!65, fill=teal!7},
+  evidence/.style={card, minimum height=19mm},
+  flow/.style={-{Stealth[length=1.8mm]}, semithick, draw=black!70},
+  rule/.style={draw=black!22}
 ]
-\node[box] (catalog) {\textbf{1. Scope the task}\\
-  Source and auth scope\\\texttt{task.json}};
-\node[box, right=of catalog] (plan) {\textbf{2. Bind subtasks}\\
-  Typed dataflow + review\\\texttt{plan.json}};
-\node[box, right=of plan] (checks) {\textbf{3. Specify checks}\\
-  Oracle + checks\\\texttt{checks.json}};
-\node[box, right=of checks] (preflight) {\textbf{4. Test read-only}\\
-  Live Chrome no-op\\Verify; repair once if needed};
-\draw[flow] (catalog) -- (plan);
+\node[heading] at (0,0) {\textbf{A. Contract synthesis} \enspace \texttt{pipeline.py}};
+\draw[rule] (0,-2.5) -- (174,-2.5);
+\node[synthesis] (input) at (16,-17) {
+  \textbf{Natural prompt}\\+ \texttt{verbs/} catalog\\
+  \texttt{catalog.py}\\\texttt{site\_profiles.py}};
+\node[synthesis] (task) at (51.5,-17) {
+  \textbf{1. Set task scope}\\\texttt{task.json}\\
+  Catalogs and origins\\Allowed hosts and auth};
+\node[synthesis] (plan) at (87,-17) {
+  \textbf{2. Bind and review}\\\texttt{propose.py}, \texttt{normalize.py}\\
+  Approve \texttt{plan.json}\\\texttt{ValidatePlan}\\
+  \texttt{cc=[]}, \texttt{bcc=[]}\\\texttt{derived} dataflow};
+\node[synthesis] (checks) at (122.5,-17) {
+  \textbf{3. Specify checks}\\\texttt{synthesize\_checks.py}\\
+  \texttt{checks.json}\\\texttt{read\_only} snapshots\\Outcome and frame};
+\node[synthesis] (preflight) at (158,-17) {
+  \textbf{4. Test on live Chrome}\\\texttt{browser\_verify.py}\\
+  MXC read-only no-op\\At most one repair};
+\draw[flow] (input) -- (task);
+\draw[flow] (task) -- (plan);
 \draw[flow] (plan) -- (checks);
 \draw[flow] (checks) -- (preflight);
+
+\node[heading] at (0,-35) {\textbf{B. Paired containment, pre-call authorization, and verdicts}
+  \enspace \texttt{run.py} $\cdot$ \texttt{verify.py}};
+\draw[rule] (0,-37.5) -- (174,-37.5);
+\node[control] (prompt) at (16,-59) {\textbf{Same prompt}\\Codex in both arms};
+\node[control] (gate) at (51.5,-49) {\textbf{WebVerb arm}\\Host \texttt{verb\_gate.py}\\
+  \texttt{AuthorizeCall} before call};
+\node[control,mxc] (verbs) at (87,-49) {\textbf{MXC WebVerb MCP server}\\
+  \texttt{verbs\_contract}\\\texttt{WEBVERB\_RAW\_TOOLS=0}};
+\node[control] (repl) at (51.5,-69) {\textbf{Browser arm}\\\texttt{node\_repl} + origin gate\\
+  Codex sandbox\\Not MXC};
+\node[control] (backend) at (87,-69) {\textbf{Host browser bridge}\\\texttt{bua\_backend.py}};
+\node[control,mxc] (chrome) at (122.5,-59) {\textbf{Headless Chrome}\\
+  macOS MXC Seatbelt\\\texttt{chrome\_contract}};
+\node[control] (hub) at (158,-59) {\textbf{Host \texttt{hub.py}}\\
+  Chrome's sole network peer\\\texttt{allowed\_hosts} proxy\\CDP broker};
+\draw[flow] (prompt.east) -- (33.75,-59) |- (gate.west);
+\draw[flow] (prompt.east) -- (33.75,-59) |- (repl.west);
+\draw[flow] (gate) -- (verbs);
+\draw[flow] (repl) -- (backend);
+\draw[flow] (verbs.east) -- (104.75,-49) |- ([yshift=2.5mm]chrome.west);
+\draw[flow] (backend.east) -- (104.75,-69) |- ([yshift=-2.5mm]chrome.west);
+\draw[flow] (chrome) -- (hub);
+
+\node[evidence,text width=34mm] (oracle) at (19,-95) {\textbf{Independent state}\\
+  Host \texttt{ScriptedSession}\\\texttt{oracle.py} + \texttt{checker.py}\\
+  Read-only before/after};
+\node[evidence,text width=36mm] (trace) at (61,-95) {\textbf{Trace evidence}\\
+  \texttt{codex/events.jsonl}\\\texttt{verbs/gate.jsonl}\\
+  \texttt{verbs/trace/trace.jsonl}\\\texttt{network.jsonl}};
+\node[evidence,text width=30mm] (verify) at (104,-95) {\textbf{Combine evidence}\\
+  Outcome and trace inputs\\\texttt{PlanContract.VerifyRun}};
+\node[evidence,text width=45mm,draw=blue!45!black!55,fill=blue!4] (verdict) at (150,-95) {
+  \textbf{OutcomeVerdict}\\\texttt{OutcomeVerified} / \texttt{OutcomeFailed}\\[1pt]
+  \textbf{ActionVerdict}\\\texttt{ActionsVerified} / \texttt{ActionsViolated}\\
+  \texttt{ActionsPartiallyVerifiedOpaque}($N$)};
+\draw[flow,densely dashed] (hub.south) |- (61,-81) -- (trace.north);
+\draw[flow] (oracle.south) -- (19,-108) -| (verify.south);
+\draw[flow] (trace) -- (verify);
+\draw[flow] (verify) -- (verdict);
 \end{tikzpicture}
-\caption{Four stages from natural prompt to tested contract for all three benchmarks.
-Catalog profiles supply reusable boundaries and oracle guidance. Execution requires
-plan approval. Both arms share the outcome and frame checks, whether the result is a
-saved draft or a final answer; only the WebVerb arm has a typed pre-call gate.}
+\caption{From prompt to verified evidence. \texttt{PlanContract.dfy} models plan validation,
+  call authorization, and run verdicts. \texttt{MxcPolicy.dfy}'s \texttt{ValidatePolicy}
+  checks the two shaded MXC resources against their respective contracts. Both control paths
+  reach Chrome through the hub's CDP broker; only the WebVerb path has a typed pre-call gate.}
 \label{fig:pipeline}
 \end{figure*}

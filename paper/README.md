@@ -5,7 +5,9 @@
   December 5–6 post-gate live runs across [kc-tax-draft](../experiments/kc-tax-draft/README.md),
   [arxiv-mail-draft](../experiments/arxiv-mail-draft/README.md), and
   [arxiv-camel-report](../experiments/arxiv-camel-report/README.md).
-- [`figures/pipeline.tex`](figures/pipeline.tex) contains the four-stage pipeline figure.
+- [`figures/pipeline.tex`](figures/pipeline.tex) contains the synthesis and paired-runtime
+  architecture. The walkthrough in [`main.tex`](main.tex) compares the generated arXiv-to-Gmail
+  contract with the two retained action traces.
 - [`references.bib`](references.bib) contains the manuscript bibliography.
 - See the [design](../DESIGN.md) and [working notes](proposal/working-notes.md) for the active scope.
   The [earlier proposal](proposal/README.md) and [historical drafts](../archive/paper_historical/)
