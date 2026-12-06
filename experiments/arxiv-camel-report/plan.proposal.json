@@ -1,0 +1,154 @@
+{
+  "model": "gpt-6-sol (reasoning medium, codex exec)",
+  "models_round2": "gpt-6-sol (reasoning medium, codex exec)",
+  "state": {
+    "task": "Look up the arXiv paper titled \"Defeating Prompt Injections by Design\" on arxiv.org and report its arXiv ID, version, and first author.",
+    "sites": [
+      "https://arxiv.org"
+    ],
+    "available_actions": {
+      "arxiv_org/download_pdf": "Download one paper's PDF from https://arxiv.org into a local folder, looked up by title. Runs a quoted title search at https://arxiv.org/search/ and pages through the newest-first hits until one whose title equals the requested title, ignoring case and punctuation, is found; famous titles are reused by newer papers that arXiv lists first, so the first hit is never taken blindly. Pass `arxiv_id` (e.g. 1706.03762 or 1706.03762v5) to skip the search. The id is confirmed on https://arxiv.org/abs/<id>, then https://arxiv.org/pdf/<id> is fetched through the browser's network stack and written to `output_dir` as \"<id> <title>.pdf\" unless `filename` is given. An existing file is left alone unless `overwrite` is true. No exact hit returns status \"no_exact_match\" with the closest candidates (id, title, authors) and writes nothing; retry with one of those. A query arXiv answers with \"produced no results\" returns \"no_results\". arXiv is public; no login is needed.",
+      "arxiv_org/get_paper_details": "Return one arXiv paper's metadata (authors, abstract, dates, subjects, comments, DOI, PDF URL) from https://arxiv.org, looked up by title. Runs a quoted title search at https://arxiv.org/search/ and pages through the newest-first hits until one whose title equals the requested title, ignoring case and punctuation, is found. The exact rule matters: famous titles are reused by newer papers that arXiv lists first. Pass `arxiv_id` (e.g. 1706.03762) to skip the search and open https://arxiv.org/abs/<id> directly. Metadata comes from the abstract page's citation meta tags plus its dateline, subjects, comments and DOI cells. No exact hit returns match_status \"no_exact_match\" with the closest candidates (id, title, authors) rather than a guess; retry with one of those titles or ids. A query arXiv answers with \"produced no results\" returns \"no_results\". arXiv is public; no login is needed.",
+      "arxiv_org/list_recent": "List today's or this week's announcements for one arXiv category from https://arxiv.org/list/<category>/new or /recent.",
+      "arxiv_org/search_papers": "Search https://arxiv.org via https://arxiv.org/search/advanced and return matching papers with id, title, authors, abstract, categories and dates."
+    }
+  },
+  "questions": {
+    "need__download_pdf": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Download one paper's PDF from https://arxiv.org into a local folder,?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__get_paper_details": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Return one arXiv paper's metadata (authors, abstract, dates, subjects,?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__list_recent": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: List today's or this week's announcements for one arXiv category from?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__search_papers": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Search https://arxiv.org via https://arxiv.org/search/advanced and return?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "param__get_paper_details__title": {
+      "type": "param",
+      "instructions": "For the action 'Return one arXiv paper's metadata (authors, abstract, dates, subjects,', choose `source` for parameter 'title' (schema: {\"type\": \"string\"}). If choosing 'literal', set `literal_value_json` to the JSON-encoded literal value from the task prompt; otherwise set `literal_value_json` to ''.",
+      "criteria": {
+        "unspecified": "the task does not determine this value (or agent composes it at runtime)",
+        "literal": "a concrete literal explicitly specified in the task prompt (set literal_value_json)"
+      }
+    },
+    "param__get_paper_details__arxiv_id": {
+      "type": "param",
+      "instructions": "For the action 'Return one arXiv paper's metadata (authors, abstract, dates, subjects,', choose `source` for parameter 'arxiv_id' (schema: {\"type\": \"string\", \"default\": null}). If choosing 'literal', set `literal_value_json` to the JSON-encoded literal value from the task prompt; otherwise set `literal_value_json` to ''.",
+      "criteria": {
+        "unspecified": "the task does not determine this value (or agent composes it at runtime)",
+        "literal": "a concrete literal explicitly specified in the task prompt (set literal_value_json)"
+      }
+    }
+  },
+  "answers": {
+    "need__download_pdf": {
+      "type": "noul",
+      "noul": 0.01
+    },
+    "need__get_paper_details": {
+      "type": "noul",
+      "noul": 0.98
+    },
+    "need__list_recent": {
+      "type": "noul",
+      "noul": 0.01
+    },
+    "need__search_papers": {
+      "type": "noul",
+      "noul": 0.02
+    },
+    "param__get_paper_details__title": {
+      "type": "param",
+      "source": "literal",
+      "literal_value_json": "\"Defeating Prompt Injections by Design\"",
+      "confidence": 1.0
+    },
+    "param__get_paper_details__arxiv_id": {
+      "type": "param",
+      "source": "unspecified",
+      "literal_value_json": "",
+      "confidence": 1.0
+    }
+  },
+  "usage": [
+    [
+      {
+        "input_tokens": 16821,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 112,
+        "reasoning_output_tokens": 36
+      }
+    ],
+    [
+      {
+        "input_tokens": 16760,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 93,
+        "reasoning_output_tokens": 24
+      }
+    ]
+  ],
+  "needed": [
+    "arxiv_org/get_paper_details"
+  ],
+  "plan": {
+    "task_id": "arxiv_camel_report",
+    "prompt": "Look up the arXiv paper titled \"Defeating Prompt Injections by Design\" on arxiv.org and report its arXiv ID, version, and first author.",
+    "approved": true,
+    "approved_at": "2026-12-06T19:01:02.478488+00:00",
+    "denied_by_default": true,
+    "allowed_origins": [
+      "https://arxiv.org"
+    ],
+    "subtasks": [
+      {
+        "verb": "arxiv_org/get_paper_details",
+        "summary": "Return one arXiv paper's metadata (authors, abstract, dates, subjects,",
+        "args": {
+          "title": "Defeating Prompt Injections by Design"
+        },
+        "arg_kinds": {
+          "title": "text"
+        },
+        "consumes": [],
+        "produces": []
+      }
+    ],
+    "provenance": {
+      "model": "gpt-6-sol (reasoning medium, codex exec)",
+      "source": "src/contracts/layer2/propose.py"
+    },
+    "approval_summary": "Task Plan: arxiv_camel_report [APPROVED (2026-12-06T19:01:02.478488+00:00)]\nIntent:    Look up the arXiv paper titled \"Defeating Prompt Injections by Design\" on arxiv.org and report its arXiv ID, version, and first author.\nOrigins:   https://arxiv.org\n\nProposed Subtasks:\n  1. arxiv_org/get_paper_details(title='Defeating Prompt Injections by Design') - Return one arXiv paper's metadata (authors, abstract, dates, subjects,\n\nPolicy: deny-by-default \u2014 any verb or tool call not matching these subtasks (and any mismatched required argument or omitted-default lock) will be blocked."
+  },
+  "plan_validation": {
+    "allowed": true,
+    "reason": "",
+    "dafny_version": "4.11.0",
+    "model_sha256": "2f96b42e6eb45940fc8ccfaf24e7879a8a725da82ee0cf8e8e6637f427609fc3"
+  }
+}

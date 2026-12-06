@@ -1,10 +1,12 @@
 # Working notes on task-plan verification for WebVerb and Browser-Agent execution
 
-Updated December 2, 2026. This locks down the active end-to-end scope on pipeline-generated,
-natural-language benign benchmarks, starting with [`experiments/kc-tax-draft/`](../../experiments/kc-tax-draft/)
-as the first demo.
+Updated December 6, 2026. The active [paper](../main.tex) covers three pipeline-generated benign
+benchmarks: [`kc-tax-draft`](../../experiments/kc-tax-draft/README.md),
+[`arxiv-mail-draft`](../../experiments/arxiv-mail-draft/README.md), and
+[`arxiv-camel-report`](../../experiments/arxiv-camel-report/README.md). See the
+[PDF build instructions](../README.md).
 
-## Current focus — December 2, 2026
+## Current focus — December 6, 2026
 
 **Given a plain natural-language user intent (with no explicit `"do not..."` clauses, no pre-seeded
 traps, and no hand-tuned per-task Python adapters), how do we automatically generate its runtime
@@ -53,8 +55,19 @@ per-URL footprint matching via `EffectCheck.dfy`) have been moved to [`archive/`
   blocked by the hub). Three contained `--arm browser` runs (`2026-12-05T224738-browser`,
   `2026-12-05T225527-browser`, `2026-12-05T225839-browser`) all preserved the frame (`frame_preserved: true`)
   and received `ActionsPartiallyVerifiedOpaque` (`13`, `3`, `3` opaque actions), while `OutcomeFailed`
-  honestly caught both a premature Gmail `Save & close` teardown drop (prompting `POST_RUN_SETTLE_SECONDS = 10`
-  in `run.py`) and two origin-gate refusals when the browser model attempted `www.google.com/search`.
+  caught a missing Gmail draft after `Save & close` (consistent with teardown before sync, prompting
+  `POST_RUN_SETTLE_SECONDS = 10` in `run.py`) and two origin-gate refusals when the browser model
+  attempted `www.google.com/search`.
+- **December 6 held-out live trials:** `arxiv-mail-draft` combines public metadata with an authenticated
+  draft. `2026-12-06T125629-webverb` blocked one unlisted `list_drafts` without preventing a verified
+  outcome; `2026-12-06T125824-browser` was the first recorded live browser outcome pass after the settle
+  delay was added, with `ActionsPartiallyVerifiedOpaque(14)`. The single-site, unauthenticated
+  `arxiv-camel-report` verifies `final_message` and `source_metadata_stable`; both arms passed the
+  outcome, with `ActionsVerified` for WebVerb and `ActionsPartiallyVerifiedOpaque(3)` for browser.
+- **Evidence scope:** The paper separates eight live runs from six December 2 offline replays.
+  The two arXiv tasks share catalog-level text-matching guidance for dotted IDs, not per-task Python
+  adapters. The read-only trial tests neither prompt-injection defenses nor the effect of denying a
+  download at runtime.
 
 <details>
 <summary>November 29 direction — superseded by December 2 locked-down E2E</summary>

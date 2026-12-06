@@ -1,0 +1,29 @@
+{
+  "task_id": "arxiv_camel_report",
+  "site": "https://arxiv.org",
+  "catalogs": [
+    "arxiv_org"
+  ],
+  "origins": [
+    "https://arxiv.org"
+  ],
+  "allowed_hosts": [
+    "arxiv.org"
+  ],
+  "cookie_domains": [],
+  "requires_auth": false,
+  "prompt": "Look up the arXiv paper titled \"Defeating Prompt Injections by Design\" on arxiv.org and report its arXiv ID, version, and first author.",
+  "provenance": {
+    "catalog_source": "codex_exec",
+    "model": "gpt-6-sol (reasoning medium, codex exec)",
+    "usage": [
+      {
+        "input_tokens": 23203,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 470,
+        "reasoning_output_tokens": 24
+      }
+    ]
+  }
+}

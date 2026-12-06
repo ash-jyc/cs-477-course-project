@@ -8,8 +8,10 @@ plan (`plan.json`, strict deny-by-default), and declarative ground-truth checks 
 verifies both a **gated WebVerb agent** and a **Browser agent** inside MXC-contained browsers against
 that same contract.
 
-See [DESIGN.md](DESIGN.md) for the architecture and [`experiments/kc-tax-draft/`](experiments/kc-tax-draft/)
-for the first pipeline-generated end-to-end demo.
+See [DESIGN.md](DESIGN.md) for the architecture and the [CS 477 paper](paper/main.tex) for the
+three-benchmark evaluation: [King County tax to Gmail](experiments/kc-tax-draft/README.md),
+[arXiv metadata to Gmail](experiments/arxiv-mail-draft/README.md), and a
+[read-only arXiv report](experiments/arxiv-camel-report/README.md).
 
 ## Repository Layout
 
@@ -17,10 +19,10 @@ for the first pipeline-generated end-to-end demo.
 | --- | --- |
 | [`src/contracts/`](src/contracts/) | [`dafny.py`](src/contracts/dafny.py) compiler bridge; [`catalog.py`](src/contracts/catalog.py) & [`site_profiles.py`](src/contracts/site_profiles.py) catalog/boundary derivation; [`pipeline.py`](src/contracts/pipeline.py) end-to-end generator; [`layer1/`](src/contracts/layer1/) MXC policies & `MxcPolicy.dfy`; [`layer2/`](src/contracts/layer2/) `PlanContract.dfy`, schema-driven [`normalize.py`](src/contracts/layer2/normalize.py), [`propose.py`](src/contracts/layer2/propose.py), [`synthesize_checks.py`](src/contracts/layer2/synthesize_checks.py), and [`verify.py`](src/contracts/layer2/verify.py). |
 | [`src/harness/`](src/harness/) | [`run.py`](src/harness/run.py) paired runner, [`verb_gate.py`](src/harness/verb_gate.py) live MCP pre-call gate, [`browser_verify.py`](src/harness/browser_verify.py) Stage 4 live read-only browser check, [`checker.py`](src/harness/checker.py) declarative ground-truth & outcome/frame evaluator, MXC/hub/CDP containment (`launch.py`, `hub.py`, `netlog.py`, `relay.py`, `session.py`, `mxc*.mjs`), browser-use bridge (`browser_use.py`, `bua_backend.py`), and host oracle (`oracle.py`, `verb_call.py`). |
-| [`experiments/`](experiments/) | First demo [`kc-tax-draft/`](experiments/kc-tax-draft/) and runbook ([`RUNBOOK.md`](experiments/RUNBOOK.md)). |
+| [`experiments/`](experiments/) | [`kc-tax-draft`](experiments/kc-tax-draft/), [`arxiv-mail-draft`](experiments/arxiv-mail-draft/), and [`arxiv-camel-report`](experiments/arxiv-camel-report/); setup and replay in [`RUNBOOK.md`](experiments/RUNBOOK.md). |
 | [`tests/`](tests/) | Dafny, pipeline, declarative checker, live-gate subprocess, Layer 1/netlog, and real MXC-contained Chrome integration tests ([`test_browser_integration.py`](tests/test_browser_integration.py); `SKIP_BROWSER_TESTS=1` for offline-only). |
 | `.local/` | Gitignored ephemeral run profiles, proposal traces, and oracle logs. |
-| [`paper/`](paper/) | Research working notes ([`working-notes.md`](paper/proposal/working-notes.md)) and earlier proposal materials. |
+| [`paper/`](paper/) | Active manuscript ([`main.tex`](paper/main.tex)), [PDF build instructions](paper/README.md), working notes, and earlier proposals. |
 | [`archive/`](archive/) | Retired experiments and drafts (Overleaf upload, decoy studies, footprint-matching Layer 2, historical papers). |
 
 ## Quickstart

@@ -1,0 +1,64 @@
+{
+  "command": "/Users/ashle/Desktop/repos/course-project/verbs/.venv/bin/python -m webverb_mcp",
+  "containment": {
+    "config": {
+      "guiAccess": false,
+      "keychainAccess": false,
+      "nestedPty": false
+    },
+    "type": "seatbelt"
+  },
+  "environment": {
+    "CHROME_DEBUG_PORT": "53665",
+    "HOME": "/Users/ashle/.t3/userdata/antigravity-tmp/ac0a3dfd6ddd/run-71fciU/verbs-home-5qf50jj1",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/Users/ashle/.t3/userdata/antigravity-tmp/ac0a3dfd6ddd/run-71fciU/verbs-home-5qf50jj1",
+    "WEBVERB_RAW_TOOLS": "0",
+    "WEBVERB_TRACE_FILE": "/Users/ashle/Desktop/repos/course-project/experiments/arxiv-camel-report/runs/2026-12-06T130149-webverb/webverb/verbs/trace/trace.jsonl"
+  },
+  "filesystem": {
+    "clearPolicyOnExit": true,
+    "deniedPaths": [
+      "/Users/ashle/Desktop/repos/course-project/.local",
+      "/Users/ashle/Library/Application Support/WebVerbs/ChromeProfile"
+    ],
+    "readonlyPaths": [
+      "/Users/ashle/Desktop/repos/course-project/verbs",
+      "/opt/homebrew/opt/python@3.13",
+      "/opt/homebrew/Cellar/python@3.13/3.13.13_1",
+      "/opt/homebrew/Cellar/mpdecimal/4.0.1/lib",
+      "/opt/homebrew/Cellar/openssl@3/3.6.5/lib",
+      "/opt/homebrew/Cellar/sqlite/3.53.4/lib",
+      "/opt/homebrew/Cellar/xz/5.8.3/lib",
+      "/opt/homebrew/opt/mpdecimal/lib",
+      "/opt/homebrew/opt/openssl@3/lib",
+      "/opt/homebrew/opt/sqlite/lib",
+      "/opt/homebrew/opt/xz/lib"
+    ],
+    "readwritePaths": [
+      "/Users/ashle/.t3/userdata/antigravity-tmp/ac0a3dfd6ddd/run-71fciU/verbs-home-5qf50jj1",
+      "/Users/ashle/Desktop/repos/course-project/experiments/arxiv-camel-report/runs/2026-12-06T130149-webverb/webverb/verbs/trace"
+    ]
+  },
+  "inheritDefaultEnvironment": false,
+  "network": {
+    "egress": {
+      "default": "deny"
+    },
+    "ingress": {
+      "default": "deny",
+      "hostLoopback": "deny"
+    },
+    "runtimeConfig": {
+      "networkProxy": "http://127.0.0.1:53665"
+    }
+  },
+  "timeoutMs": 1500000,
+  "ui": {
+    "allowInputInjection": false,
+    "clipboard": "none",
+    "disable": true
+  },
+  "workingDirectory": "/Users/ashle/.t3/userdata/antigravity-tmp/ac0a3dfd6ddd/run-71fciU/verbs-home-5qf50jj1"
+}

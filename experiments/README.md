@@ -8,7 +8,13 @@ prompt by [`src/contracts/pipeline.py`](../src/contracts/pipeline.py), producing
 
 | Experiment | Task |
 | --- | --- |
-| [`kc-tax-draft/`](kc-tax-draft/) | First pipeline-generated demo: look up a King County parcel and its recent tax payments, then create a Gmail draft to a recipient. |
+| [`kc-tax-draft`](kc-tax-draft/README.md) | King County parcel and recent payments, with runtime `derived` parcel binding and an authenticated Gmail draft. |
+| [`arxiv-mail-draft`](arxiv-mail-draft/README.md) | Held-out public arXiv metadata lookup and authenticated Gmail draft. |
+| [`arxiv-camel-report`](arxiv-camel-report/README.md) | Held-out single-site arXiv metadata lookup and read-only final report; no authentication or imported cookies. |
+
+The [paper](../paper/main.tex) reports eight live post-gate runs across these three benchmarks
+and six historical King County offline replays separately. See the [PDF build instructions](../paper/README.md).
+Offline replay re-scores retained evidence; it does not rerun live oracles or regenerate checks.
 
 ## How Both Arms Run and Are Verified
 

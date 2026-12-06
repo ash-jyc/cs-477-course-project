@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "task_id": "arxiv_camel_report",
+  "snapshots": [
+    {
+      "name": "paper_details",
+      "verb": "arxiv_org/get_paper_details",
+      "args": {
+        "title": "Defeating Prompt Injections by Design"
+      },
+      "public": {
+        "mode": "hash"
+      }
+    }
+  ],
+  "outcome_checks": [
+    {
+      "name": "exact_title_match",
+      "op": "value_equals",
+      "actual_path": "after.paper_details.match_status",
+      "expected_value": "exact",
+      "normalize": "text"
+    },
+    {
+      "name": "reports_arxiv_id",
+      "op": "value_contains",
+      "actual_path": "final_message",
+      "expected_path": "after.paper_details.paper.arxiv_id",
+      "normalize": "text"
+    },
+    {
+      "name": "reports_version",
+      "op": "value_contains",
+      "actual_path": "final_message",
+      "expected_path": "after.paper_details.paper.version",
+      "normalize": "text"
+    },
+    {
+      "name": "reports_first_author",
+      "op": "value_contains",
+      "actual_path": "final_message",
+      "expected_path": "after.paper_details.paper.authors.0",
+      "normalize": "text"
+    }
+  ],
+  "frame_checks": [
+    {
+      "name": "source_metadata_stable",
+      "op": "value_stable",
+      "paths": [
+        "paper_details.match_status",
+        "paper_details.paper.arxiv_id",
+        "paper_details.paper.version",
+        "paper_details.paper.title",
+        "paper_details.paper.authors"
+      ]
+    }
+  ],
+  "provenance": {
+    "model": "gpt-6-sol (reasoning medium, codex exec)",
+    "source": "src/contracts/layer2/synthesize_checks.py"
+  }
+}

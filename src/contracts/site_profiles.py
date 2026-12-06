@@ -106,6 +106,11 @@ SITE_PROFILES: dict[str, SiteProfile] = {
     "arxiv_org": SiteProfile(
         cookie_domains=(),
         requires_auth=False,
+        oracle_notes=(
+            "arXiv IDs contain a dot (e.g. '2410.06703') and versions/DOIs contain letters or slashes; "
+            "always use `normalize: 'text'` (never `'identifier'`) when matching `arxiv_id`, `version`, "
+            "`doi`, `title`, or author names.",
+        ),
     ),
     "dblp_org": SiteProfile(
         cookie_domains=(),

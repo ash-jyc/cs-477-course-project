@@ -1,0 +1,10 @@
+{
+  "arm": "browser",
+  "codex_account": {
+    "label": "codex-nyu",
+    "plan": "plus"
+  },
+  "codex_model": "gpt-6-sol",
+  "codex_reasoning_effort": "medium",
+  "prompt": "Look up the arXiv paper titled \"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\" on arxiv.org to find its arXiv ID and first author, and create a Gmail draft to mike_c@gmail.com containing the arXiv ID, full paper title, and first author."
+}

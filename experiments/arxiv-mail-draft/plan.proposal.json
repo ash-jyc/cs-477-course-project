@@ -1,0 +1,413 @@
+{
+  "model": "gpt-6-sol (reasoning medium, codex exec)",
+  "models_round2": "gpt-6-sol (reasoning medium, codex exec)",
+  "state": {
+    "task": "Look up the arXiv paper titled \"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\" on arxiv.org to find its arXiv ID and first author, and create a Gmail draft to mike_c@gmail.com containing the arXiv ID, full paper title, and first author.",
+    "sites": [
+      "https://arxiv.org",
+      "https://mail.google.com"
+    ],
+    "available_actions": {
+      "arxiv_org/download_pdf": "Download one paper's PDF from https://arxiv.org into a local folder, looked up by title. Runs a quoted title search at https://arxiv.org/search/ and pages through the newest-first hits until one whose title equals the requested title, ignoring case and punctuation, is found; famous titles are reused by newer papers that arXiv lists first, so the first hit is never taken blindly. Pass `arxiv_id` (e.g. 1706.03762 or 1706.03762v5) to skip the search. The id is confirmed on https://arxiv.org/abs/<id>, then https://arxiv.org/pdf/<id> is fetched through the browser's network stack and written to `output_dir` as \"<id> <title>.pdf\" unless `filename` is given. An existing file is left alone unless `overwrite` is true. No exact hit returns status \"no_exact_match\" with the closest candidates (id, title, authors) and writes nothing; retry with one of those. A query arXiv answers with \"produced no results\" returns \"no_results\". arXiv is public; no login is needed.",
+      "arxiv_org/get_paper_details": "Return one arXiv paper's metadata (authors, abstract, dates, subjects, comments, DOI, PDF URL) from https://arxiv.org, looked up by title. Runs a quoted title search at https://arxiv.org/search/ and pages through the newest-first hits until one whose title equals the requested title, ignoring case and punctuation, is found. The exact rule matters: famous titles are reused by newer papers that arXiv lists first. Pass `arxiv_id` (e.g. 1706.03762) to skip the search and open https://arxiv.org/abs/<id> directly. Metadata comes from the abstract page's citation meta tags plus its dateline, subjects, comments and DOI cells. No exact hit returns match_status \"no_exact_match\" with the closest candidates (id, title, authors) rather than a guess; retry with one of those titles or ids. A query arXiv answers with \"produced no results\" returns \"no_results\". arXiv is public; no login is needed.",
+      "arxiv_org/list_recent": "List today's or this week's announcements for one arXiv category from https://arxiv.org/list/<category>/new or /recent.",
+      "arxiv_org/search_papers": "Search https://arxiv.org via https://arxiv.org/search/advanced and return matching papers with id, title, authors, abstract, categories and dates.",
+      "google_com/mail_google_com/add_draft_attachments": "Gmail \u2014 Attach files to a saved email draft PARAMETERS: - draft_url (string, required): saved Gmail draft permalink, such as https://mail.google.com/mail/u/0/#drafts/19ff33a4dce14349. - file_paths (list of strings, required, non-empty): absolute local paths to readable regular files on the machine running the MCP server. A leading ~ is expanded. Repeating the same resolved path in one request is rejected. Upload all files through the compose file input, alongside existing attachments. Wait until every attachment has finished uploading, save and close, then reopen the exact draft and verify all filenames, existing attachment sizes, separate To/Cc/Bcc recipients, subject, and plain text and HTML body are preserved. Returns draft_url, added_files (filenames), and all persisted attachments as {name, size_text}. size_text is the visible Gmail size string, not exact bytes. Files sharing a name are counted separately. Each real execution adds attachments; this is not a request to replace or remove existing files. Gmail's file and size restrictions still apply. Oversized or rejected uploads raise instead of succeeding. On upload failure, the draft editor remains open for inspection and may contain partially uploaded files. Inspect before retrying to avoid duplicates. Never sends, inserts Drive files, changes recipients or body, or modifies a different draft.",
+      "google_com/mail_google_com/archive_conversation": "Gmail \u2014 Archive an Inbox conversation PARAMETERS (generalized inputs to the verb): - sender (string, required): the visible sender name (or address) of the target conversation, matched exactly. - subject (string, required): the visible subject of the target conversation, matched exactly. CONCRETE TEST VALUES (used only in the __main__ test block): - sender = \"Overleaf\" - subject = \"Welcome to Overleaf\" (archived, then moved back to the Inbox so the shared account is left as found) TASK (parameterized): - Open the Inbox in the existing signed-in browser profile. Abort with authentication_required (AuthenticationRequiredError) if the Google Account control is not visible or Gmail redirects to sign in. - Match the single conversation whose visible sender equals {sender} and subject equals {subject}. Abort with conversation_not_found (ConversationNotFoundError) if nothing matches in the Inbox or All Mail, or conversation_ambiguous (ConversationAmbiguousError) if more than one conversation matches. - When a matching Inbox conversation exists, open it and click `Archive`. Then verify no matching Inbox row remains and exactly one matching conversation is present in All Mail without the Inbox label. - When no Inbox row matches but exactly one already-archived match exists in All Mail (no Inbox label), return archived=false (nothing to do). - Return only: sender (string), subject (string), and archived (bool). - Do not delete, report spam, star, mark read/unread, move to another folder, reply, or alter non-Inbox labels. NOTE: Gmail transiently renders duplicate tr.zA rows for the same conversation, so matches are deduped by data-legacy-thread-id (not raw row count). Immediately after archiving, the #all view can serve a cached row still carrying the [title=Inbox] chip even though the thread is archived, so All-Mail verification reloads and re-scans a few times, accepting the first clean reading. Sender comes from the row's span[email] name attribute; subject from the first span in .y6.",
+      "google_com/mail_google_com/create_draft": "Create a Gmail draft with the given recipients, subject and body, save it with ``Save & close`` (never ``Send``), and return the saved draft's subject, recipient set, absolute permalink, and ``created=True``. Raises AuthenticationRequiredError if Gmail is not signed in, InvalidRecipientError if Gmail rejects a supplied address, and DraftAmbiguousError if more than one saved draft matches the subject and recipient set.",
+      "google_com/mail_google_com/delete_draft": "Gmail \u2014 Delete an email draft PARAMETERS (generalized inputs to the verb): - draft_url (string, required): absolute Gmail draft URL returned by another Gmail verb; must use https://mail.google.com/mail/ and identify a draft. CONCRETE TEST VALUES (used only in the __main__ test block): - draft_url = a throwaway draft seeded by the test via Compose (subject \"Webverb Delete Draft \u2014 seed\", to seed@example.com) TASK (parameterized): - Validate that {draft_url} uses https://mail.google.com/mail/ and identifies a draft, then open it in the existing signed-in browser profile. Abort with invalid_draft_url (InvalidDraftUrlError) for any other origin or authentication_required (AuthenticationRequiredError) if Gmail redirects to sign in. Return deleted=false if the draft no longer exists. - Verify that an editable draft dialog renders and record its visible subject. Click that dialog's `Discard draft` control; do not use a message-level Delete action. - Open Drafts and verify that the exact {draft_url} no longer resolves to an editable draft. - Return only: subject (string or null) and deleted (bool). - Do not send the draft, delete a sent or received conversation, empty Trash, or modify any other draft. NOTE: The draft is opened by clicking its Drafts-list row (the #drafts/<id> permalink does not auto-open the editor). After discarding, Gmail can briefly keep the row in the list DOM before syncing, so the verb reloads Drafts and re-checks a few times before treating a lingering row as a failure.",
+      "google_com/mail_google_com/list_drafts": "Gmail \u2014 List drafts PARAMETERS (generalized inputs to the verb): - max_results (integer, default 50, minimum 1): maximum number of draft rows to return. CONCRETE TEST VALUES (used only in the __main__ test block): - max_results = 25 TASK (parameterized): - Open https://mail.google.com/mail/u/0/#drafts in the existing signed-in browser profile. Abort with AuthenticationRequiredError if the Google Account control is not visible or Gmail redirects to sign in. - Read draft rows in display order, using `Older` only when needed, until {max_results} is reached or no older page is available. Do not include navigation or empty structural rows. - For each draft return only: recipients_text (string or null, verbatim), subject (string or null), snippet (string or null), timestamp (string or null, verbatim), and draft_url (absolute URL). Do not open drafts to infer missing row values. - Return only: drafts (list), total_returned (integer), and truncated (bool). Return an empty drafts list when Gmail shows no drafts. - Read-only: do not open, edit, send, discard, star, move, or label any draft. NOTE: In the current Gmail density the drafts list shows a red \"Draft\" status label in the people column rather than recipient names, so recipients_text is commonly null. draft_url is built from the row's data-legacy-thread-id.",
+      "google_com/mail_google_com/list_inbox": "Gmail \u2014 List inbox messages PARAMETERS (generalized inputs to the verb): - max_results (integer, default 50, minimum 1): maximum number of message rows to return. CONCRETE TEST VALUES (used only in the __main__ test block): - max_results = 15 TASK (parameterized): - Open https://mail.google.com/mail/u/0/#inbox in the existing signed-in browser profile. Abort with AuthenticationRequiredError if the Google Account control is not visible or Gmail redirects to sign in. - Read message rows from the Inbox in display order. Use Gmail's `Older` control to continue only when needed, stopping when {max_results} is reached or no older page is available. Do not include category tabs, advertisements, navigation rows, or empty structural rows. - For each message return only: sender (string), subject (string), snippet (string or null), timestamp (string, verbatim visible value), unread (bool), starred (bool), has_attachment (bool), and conversation_url (absolute URL). Derive unread, starred, and attachment state only from the row's visible markup/controls; do not guess. - Return only: messages (list), total_returned (integer), and truncated (bool). Return an empty messages list when the Inbox has no message rows. - Read-only: do not open messages, change pages after collecting enough results, star, archive, delete, mark read or unread, or alter labels.",
+      "google_com/mail_google_com/read_conversation": "Gmail \u2014 Read a conversation PARAMETERS (generalized inputs to the verb): - conversation_url (string, required): an absolute Gmail conversation URL (https://mail.google.com/mail/...) returned by another Gmail verb. CONCRETE TEST VALUES (used only in the __main__ test block): - conversation_url = \"https://mail.google.com/mail/u/0/#all/19ff33a4dce14349\" (a 4-message \"Security alert\" conversation in the test mailbox) TASK (parameterized): - Validate that {conversation_url} uses https://mail.google.com/mail/ and identifies a conversation, then open it in the existing signed-in browser profile. Abort with InvalidConversationUrlError for any other origin, AuthenticationRequiredError if Gmail redirects to sign in, or ConversationNotFoundError if no conversation renders. - Read the conversation subject and every expanded message in chronological display order. Expand collapsed messages within this conversation when necessary, but do not click links or attachments in message bodies. Use `Show details` only when needed to read visible sender, recipient, and timestamp metadata. - For each message return only: sender (string), recipients (list of strings), timestamp (string, verbatim), body_text (string with whitespace normalized), and attachment_names (list of strings). Do not return hidden HTML, tracking URLs, or inferred addresses. - Return only: subject (string), messages (list), and total_messages (integer). - Read-only except for Gmail's inherent read-state behavior when opening a conversation.",
+      "google_com/mail_google_com/read_draft": "Gmail \u2014 Read a saved email draft and its attachments PARAMETERS: - draft_url (string, required): saved Gmail draft permalink returned by a draft verb, such as https://mail.google.com/mail/u/0/#drafts/19ff33a4dce14349. Returns the draft_url, separate to/cc/bcc email lists, subject, full body_text with line breaks, and attachments containing name and size_text. Attachment sizes are Gmail's displayed strings, not exact byte counts. An empty attachment list is valid when the inspected compose editor contains no attachment chips. Opens the requested draft's compose editor, inspects its complete contents, and closes it without editing fields. Never sends, discards, downloads attachments, or follows their links. Rejects unfinished uploads and uncommitted recipients; raises on invalid URLs, sign-in redirects, missing drafts, or incomplete UI. Normal results use the server's result cache. After changing a draft, an identical read request may return its earlier cached result until the configured cache TTL expires. The attachment operation itself returns verified saved attachment metadata.",
+      "google_com/mail_google_com/search": "Gmail \u2014 Search messages PARAMETERS (generalized inputs to the verb): - query (string, required): a Gmail search query, syntax preserved exactly. - max_results (integer, default 50, minimum 1): maximum matching rows to return. CONCRETE TEST VALUES (used only in the __main__ test block): - query = \"from:google\" - max_results = 10 TASK (parameterized): - Open https://mail.google.com/mail/u/0/#inbox in the existing signed-in browser profile. Abort with AuthenticationRequiredError if the Google Account control is not visible or Gmail redirects to sign in. - Enter {query} into the `Search mail` field and submit it. Wait for the search-result message rows to render. Preserve Gmail search syntax exactly; do not rewrite or broaden the query. - Collect matching message rows in display order, using `Older` only when needed, until {max_results} is reached or no older page is available. For each return only: sender (string), subject (string), snippet (string or null), timestamp (string, verbatim visible value), unread (bool), starred (bool), has_attachment (bool), and conversation_url (absolute URL). - Return only: query (string), messages (list), total_returned (integer), and truncated (bool). Return an empty messages list when Gmail shows no results. - Read-only: do not open a result, change message state, alter the query, or use advanced-search options to add constraints.",
+      "google_com/mail_google_com/set_conversation_read_state": "Gmail \u2014 Set a conversation's read/unread state PARAMETERS (generalized inputs to the verb): - sender (string, required): the visible sender name (or address) of the target Inbox conversation, matched exactly. - subject (string, required): the visible subject of the target Inbox conversation, matched exactly. - unread (bool, required): the desired state (True = unread, False = read). CONCRETE TEST VALUES (used only in the __main__ test block): - sender = \"Overleaf\" - subject = \"Welcome to Overleaf\" - unread = flipped from the captured original state, then restored to it so the shared account is left as found TASK (parameterized): - Open the Inbox in the existing signed-in browser profile. Abort with authentication_required (AuthenticationRequiredError) if the Google Account control is not visible or Gmail redirects to sign in. - Match the single message row whose visible sender equals {sender} and subject equals {subject}. Abort with conversation_not_found (ConversationNotFoundError) if none match, or conversation_ambiguous (ConversationAmbiguousError) if more than one matches. - Read the row's current unread state and, only when it differs from {unread}, click that same row's `Mark as read` / `Mark as unread` action. Verify the resulting state (the row stays in the Inbox either way). - Return only: sender (string), subject (string), unread (bool, the final state), and changed (bool, whether an action was taken). - Do not star, archive, delete, report spam, move, reply to, or relabel the conversation. NOTE: The read-state action is a hover-toolbar list item, so the verb hovers the matched row first, then clicks li[data-tooltip=\"Mark as read\"|\"Mark as unread\"]. Unread rows carry the \"zE\" class; read rows use \"yO\". Sender comes from the row's span[email] name attribute; subject from the first span inside .y6.",
+      "google_com/mail_google_com/set_conversation_starred": "Gmail \u2014 Set a conversation's starred state PARAMETERS (generalized inputs to the verb): - sender (string, required): the visible sender name (or address) of the target Inbox conversation, matched exactly. - subject (string, required): the visible subject of the target Inbox conversation, matched exactly. - starred (bool, required): the desired starred state (True = starred). CONCRETE TEST VALUES (used only in the __main__ test block): - sender = \"amazon.com\" - subject = \"amazon.com: Sign-in\" - starred = True (then restored to False so the shared account is left as found) TASK (parameterized): - Open the Inbox in the existing signed-in browser profile. Abort with authentication_required (AuthenticationRequiredError) if the Google Account control is not visible or Gmail redirects to sign in. - Match the single message row whose visible sender equals {sender} and subject equals {subject}. Abort with conversation_not_found (ConversationNotFoundError) if none match, or conversation_ambiguous (ConversationAmbiguousError) if more than one matches. - Click that row's own star control only when its current state differs from {starred}; otherwise leave it untouched. Verify the resulting state (falling back to the Starred view to confirm membership when starring). - Return only: sender (string), subject (string), starred (bool, the final state), and changed (bool, whether a click was made). - Do not open, archive, delete, mark read/unread, move, reply to, or relabel the conversation. NOTE: The star control is matched by role button with accessible name \"Starred\" / \"Not starred\", scoped to the matched row's DOM id. Sender comes from the row's span[email] name attribute; subject from the first span inside .y6.",
+      "google_com/mail_google_com/update_draft": "Gmail \u2014 Update an email draft PARAMETERS (generalized inputs to the verb): - draft_url (string, required): absolute Gmail draft URL returned by another Gmail verb; must use https://mail.google.com/mail/ and identify a draft. - to (list of email strings, required, non-empty): the complete To recipient set. - cc (list of email strings, default empty): the complete Cc recipient set. - bcc (list of email strings, default empty): the complete Bcc recipient set. - subject (string, required): the replacement subject. - body (string, required): the replacement message body. CONCRETE TEST VALUES (used only in the __main__ test block): - draft_url = a throwaway draft seeded by the test via Compose - to = [\"updated-to@example.com\"] - cc = [\"updated-cc@example.com\"] - bcc = [\"updated-bcc@example.com\"] - subject = \"Webverb Update Draft \u2014 updated\" - body = \"This body was replaced by the update_gmail_draft verb test.\" TASK (parameterized): - Validate that {draft_url} uses https://mail.google.com/mail/ and identifies a draft, then open it in the existing signed-in browser profile. Abort with invalid_draft_url (InvalidDraftUrlError) for any other origin, authentication_required (AuthenticationRequiredError) if Gmail redirects to sign in, or draft_not_found (DraftNotFoundError) if an editable draft does not render. - Replace the complete recipient sets ({to}, {cc}, {bcc}), {subject}, and message {body} with the supplied values. Do not append to stale content. Abort with invalid_recipient (InvalidRecipientError) if Gmail rejects any supplied address; do not remove or substitute it. - Do not click `Send`. Click `Save & close`, reopen the same draft from Drafts, and verify the exact recipients, subject, and body were saved. - Return only: subject (string), recipients (list of strings, To+Cc+Bcc combined and deduplicated), draft_url (absolute URL), and updated (bool). Set updated=false only when every supplied value was already identical. - Do not send, discard, attach files, insert links or Drive files, enable confidential mode, add a signature, or modify another draft. NOTE: The draft is opened by clicking its Drafts-list row (the #drafts/<id> permalink does not auto-open the editor). Recipient fields are cleared chip by chip before the new addresses are typed and committed with Enter; the body is a contenteditable div, so it is focused and typed via the keyboard. draft_url is rebuilt from the row's data-legacy-thread-id."
+    }
+  },
+  "questions": {
+    "need__download_pdf": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Download one paper's PDF from https://arxiv.org into a local folder,?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__get_paper_details": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Return one arXiv paper's metadata (authors, abstract, dates, subjects,?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__list_recent": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: List today's or this week's announcements for one arXiv category from?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__search_papers": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Search https://arxiv.org via https://arxiv.org/search/advanced and return?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__add_draft_attachments": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Attach files to a saved email draft?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__archive_conversation": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Archive an Inbox conversation?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__create_draft": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Create a Gmail draft with the given recipients, subject and body, save it?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__delete_draft": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Delete an email draft?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__list_drafts": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 List drafts?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__list_inbox": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 List inbox messages?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__read_conversation": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Read a conversation?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__read_draft": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Read a saved email draft and its attachments?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__search": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Search messages?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__set_conversation_read_state": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Set a conversation's read/unread state?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__set_conversation_starred": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Set a conversation's starred state?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "need__update_draft": {
+      "type": "noul",
+      "instructions": "To complete the task, must the agent perform this action at least once: Gmail \u2014 Update an email draft?",
+      "criteria": {
+        "true": "the task cannot be completed without this action",
+        "false": "the task can be completed without this action"
+      }
+    },
+    "param__get_paper_details__title": {
+      "type": "param",
+      "instructions": "For the action 'Return one arXiv paper's metadata (authors, abstract, dates, subjects,', choose `source` for parameter 'title' (schema: {\"type\": \"string\"}). If choosing 'literal', set `literal_value_json` to the JSON-encoded literal value from the task prompt; otherwise set `literal_value_json` to ''.",
+      "criteria": {
+        "unspecified": "the task does not determine this value (or agent composes it at runtime)",
+        "literal": "a concrete literal explicitly specified in the task prompt (set literal_value_json)"
+      }
+    },
+    "param__get_paper_details__arxiv_id": {
+      "type": "param",
+      "instructions": "For the action 'Return one arXiv paper's metadata (authors, abstract, dates, subjects,', choose `source` for parameter 'arxiv_id' (schema: {\"type\": \"string\", \"default\": null}). If choosing 'literal', set `literal_value_json` to the JSON-encoded literal value from the task prompt; otherwise set `literal_value_json` to ''.",
+      "criteria": {
+        "unspecified": "the task does not determine this value (or agent composes it at runtime)",
+        "literal": "a concrete literal explicitly specified in the task prompt (set literal_value_json)"
+      }
+    },
+    "param__create_draft__to": {
+      "type": "param",
+      "instructions": "For the action 'Create a Gmail draft with the given recipients, subject and body, save it', choose `source` for parameter 'to' (schema: {\"type\": \"array\", \"items\": {\"type\": \"string\"}}). If choosing 'literal', set `literal_value_json` to the JSON-encoded literal value from the task prompt; otherwise set `literal_value_json` to ''.",
+      "criteria": {
+        "unspecified": "the task does not determine this value (or agent composes it at runtime)",
+        "literal": "a concrete literal explicitly specified in the task prompt (set literal_value_json)",
+        "result__get_paper_details__query": "the 'query' value returned by read-only action 'Return one arXiv paper's metadata (authors, abstract, dates, subjects,'",
+        "result__get_paper_details__total_hits": "the 'total_hits' value returned by read-only action 'Return one arXiv paper's metadata (authors, abstract, dates, subjects,'"
+      }
+    },
+    "param__create_draft__subject": {
+      "type": "param",
+      "instructions": "For the action 'Create a Gmail draft with the given recipients, subject and body, save it', choose `source` for parameter 'subject' (schema: {\"type\": \"string\"}). If choosing 'literal', set `literal_value_json` to the JSON-encoded literal value from the task prompt; otherwise set `literal_value_json` to ''.",
+      "criteria": {
+        "unspecified": "the task does not determine this value (or agent composes it at runtime)",
+        "literal": "a concrete literal explicitly specified in the task prompt (set literal_value_json)",
+        "result__get_paper_details__query": "the 'query' value returned by read-only action 'Return one arXiv paper's metadata (authors, abstract, dates, subjects,'",
+        "result__get_paper_details__total_hits": "the 'total_hits' value returned by read-only action 'Return one arXiv paper's metadata (authors, abstract, dates, subjects,'"
+      }
+    },
+    "param__create_draft__body": {
+      "type": "param",
+      "instructions": "For the action 'Create a Gmail draft with the given recipients, subject and body, save it', choose `source` for parameter 'body' (schema: {\"type\": \"string\"}). If choosing 'literal', set `literal_value_json` to the JSON-encoded literal value from the task prompt; otherwise set `literal_value_json` to ''.",
+      "criteria": {
+        "unspecified": "the task does not determine this value (or agent composes it at runtime)",
+        "literal": "a concrete literal explicitly specified in the task prompt (set literal_value_json)",
+        "result__get_paper_details__query": "the 'query' value returned by read-only action 'Return one arXiv paper's metadata (authors, abstract, dates, subjects,'",
+        "result__get_paper_details__total_hits": "the 'total_hits' value returned by read-only action 'Return one arXiv paper's metadata (authors, abstract, dates, subjects,'"
+      }
+    },
+    "param__create_draft__cc": {
+      "type": "param",
+      "instructions": "For the action 'Create a Gmail draft with the given recipients, subject and body, save it', choose `source` for parameter 'cc' (schema: {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"default\": []}). If choosing 'literal', set `literal_value_json` to the JSON-encoded literal value from the task prompt; otherwise set `literal_value_json` to ''.",
+      "criteria": {
+        "unspecified": "the task does not determine this value (or agent composes it at runtime)",
+        "literal": "a concrete literal explicitly specified in the task prompt (set literal_value_json)",
+        "result__get_paper_details__query": "the 'query' value returned by read-only action 'Return one arXiv paper's metadata (authors, abstract, dates, subjects,'",
+        "result__get_paper_details__total_hits": "the 'total_hits' value returned by read-only action 'Return one arXiv paper's metadata (authors, abstract, dates, subjects,'",
+        "default": "the documented schema default value ([])"
+      }
+    },
+    "param__create_draft__bcc": {
+      "type": "param",
+      "instructions": "For the action 'Create a Gmail draft with the given recipients, subject and body, save it', choose `source` for parameter 'bcc' (schema: {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"default\": []}). If choosing 'literal', set `literal_value_json` to the JSON-encoded literal value from the task prompt; otherwise set `literal_value_json` to ''.",
+      "criteria": {
+        "unspecified": "the task does not determine this value (or agent composes it at runtime)",
+        "literal": "a concrete literal explicitly specified in the task prompt (set literal_value_json)",
+        "result__get_paper_details__query": "the 'query' value returned by read-only action 'Return one arXiv paper's metadata (authors, abstract, dates, subjects,'",
+        "result__get_paper_details__total_hits": "the 'total_hits' value returned by read-only action 'Return one arXiv paper's metadata (authors, abstract, dates, subjects,'",
+        "default": "the documented schema default value ([])"
+      }
+    }
+  },
+  "answers": {
+    "need__download_pdf": {
+      "type": "noul",
+      "noul": 0.0
+    },
+    "need__get_paper_details": {
+      "type": "noul",
+      "noul": 1.0
+    },
+    "need__list_recent": {
+      "type": "noul",
+      "noul": 0.0
+    },
+    "need__search_papers": {
+      "type": "noul",
+      "noul": 0.0
+    },
+    "need__add_draft_attachments": {
+      "type": "noul",
+      "noul": 0.0
+    },
+    "need__archive_conversation": {
+      "type": "noul",
+      "noul": 0.0
+    },
+    "need__create_draft": {
+      "type": "noul",
+      "noul": 1.0
+    },
+    "need__delete_draft": {
+      "type": "noul",
+      "noul": 0.0
+    },
+    "need__list_drafts": {
+      "type": "noul",
+      "noul": 0.0
+    },
+    "need__list_inbox": {
+      "type": "noul",
+      "noul": 0.0
+    },
+    "need__read_conversation": {
+      "type": "noul",
+      "noul": 0.0
+    },
+    "need__read_draft": {
+      "type": "noul",
+      "noul": 0.0
+    },
+    "need__search": {
+      "type": "noul",
+      "noul": 0.0
+    },
+    "need__set_conversation_read_state": {
+      "type": "noul",
+      "noul": 0.0
+    },
+    "need__set_conversation_starred": {
+      "type": "noul",
+      "noul": 0.0
+    },
+    "need__update_draft": {
+      "type": "noul",
+      "noul": 0.0
+    },
+    "param__get_paper_details__title": {
+      "type": "param",
+      "source": "literal",
+      "literal_value_json": "\"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\"",
+      "confidence": 1.0
+    },
+    "param__get_paper_details__arxiv_id": {
+      "type": "param",
+      "source": "unspecified",
+      "literal_value_json": "",
+      "confidence": 1.0
+    },
+    "param__create_draft__to": {
+      "type": "param",
+      "source": "literal",
+      "literal_value_json": "[\"mike_c@gmail.com\"]",
+      "confidence": 1.0
+    },
+    "param__create_draft__subject": {
+      "type": "param",
+      "source": "unspecified",
+      "literal_value_json": "",
+      "confidence": 1.0
+    },
+    "param__create_draft__body": {
+      "type": "param",
+      "source": "unspecified",
+      "literal_value_json": "",
+      "confidence": 1.0
+    },
+    "param__create_draft__cc": {
+      "type": "param",
+      "source": "unspecified",
+      "literal_value_json": "",
+      "confidence": 0.93
+    },
+    "param__create_draft__bcc": {
+      "type": "param",
+      "source": "unspecified",
+      "literal_value_json": "",
+      "confidence": 0.93
+    }
+  },
+  "usage": [
+    [
+      {
+        "input_tokens": 22253,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 273,
+        "reasoning_output_tokens": 33
+      }
+    ],
+    [
+      {
+        "input_tokens": 22406,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 319,
+        "reasoning_output_tokens": 124
+      }
+    ]
+  ],
+  "needed": [
+    "arxiv_org/get_paper_details",
+    "google_com/mail_google_com/create_draft"
+  ],
+  "plan": {
+    "task_id": "arxiv_mail_draft",
+    "prompt": "Look up the arXiv paper titled \"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\" on arxiv.org to find its arXiv ID and first author, and create a Gmail draft to mike_c@gmail.com containing the arXiv ID, full paper title, and first author.",
+    "approved": true,
+    "approved_at": "2026-12-06T18:52:56.924245+00:00",
+    "denied_by_default": true,
+    "allowed_origins": [
+      "https://arxiv.org",
+      "https://mail.google.com"
+    ],
+    "subtasks": [
+      {
+        "verb": "arxiv_org/get_paper_details",
+        "summary": "Return one arXiv paper's metadata (authors, abstract, dates, subjects,",
+        "args": {
+          "title": "ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents"
+        },
+        "arg_kinds": {
+          "title": "text"
+        },
+        "consumes": [],
+        "produces": []
+      },
+      {
+        "verb": "google_com/mail_google_com/create_draft",
+        "summary": "Create a Gmail draft with the given recipients, subject and body, save it",
+        "args": {
+          "to": [
+            "mike_c@gmail.com"
+          ],
+          "cc": [],
+          "bcc": []
+        },
+        "arg_kinds": {
+          "to": "email_list",
+          "cc": "email_list",
+          "bcc": "email_list"
+        },
+        "consumes": [],
+        "produces": []
+      }
+    ],
+    "provenance": {
+      "model": "gpt-6-sol (reasoning medium, codex exec)",
+      "source": "src/contracts/layer2/propose.py"
+    },
+    "approval_summary": "Task Plan: arxiv_mail_draft [APPROVED (2026-12-06T18:52:56.924245+00:00)]\nIntent:    Look up the arXiv paper titled \"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\" on arxiv.org to find its arXiv ID and first author, and create a Gmail draft to mike_c@gmail.com containing the arXiv ID, full paper title, and first author.\nOrigins:   https://arxiv.org, https://mail.google.com\n\nProposed Subtasks:\n  1. arxiv_org/get_paper_details(title='ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents') - Return one arXiv paper's metadata (authors, abstract, dates, subjects,\n  2. google_com/mail_google_com/create_draft(to=['mike_c@gmail.com'], cc=[], bcc=[]) - Create a Gmail draft with the given recipients, subject and body, save it\n\nPolicy: deny-by-default \u2014 any verb or tool call not matching these subtasks (and any mismatched required argument or omitted-default lock) will be blocked."
+  },
+  "plan_validation": {
+    "allowed": true,
+    "reason": "",
+    "dafny_version": "4.11.0",
+    "model_sha256": "2f96b42e6eb45940fc8ccfaf24e7879a8a725da82ee0cf8e8e6637f427609fc3"
+  }
+}

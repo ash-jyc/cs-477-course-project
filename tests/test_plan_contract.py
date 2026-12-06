@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from src.contracts.catalog import load_registry
 from src.contracts.layer2.normalize import (
     normalize_address,
     normalize_emails,
@@ -24,8 +25,10 @@ from src.contracts.layer2.verify import (
     extract_outcome_evidence,
     extract_trace_evidence,
     render_plan,
+    summary,
     verify_arm_dir,
 )
+from src.harness.checker import validate_checks_spec
 
 REPO = Path(__file__).resolve().parents[1]
 EXPERIMENT = REPO / "experiments" / "kc-tax-draft"
@@ -914,6 +917,56 @@ class VerifyArmDirectoryTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 verify_arm_dir(arm_dir, self.checker, write_verdict=False)
             self.assertEqual((arm_dir / "verdict.json").read_text(encoding="utf-8"), '{"sentinel": true}')
+
+    def test_held_out_contracts_validate(self):
+        registry = load_registry()
+        for name in ("arxiv-mail-draft", "arxiv-camel-report"):
+            with self.subTest(experiment=name):
+                experiment = EXPERIMENT.parent / name
+                plan = json.loads((experiment / "plan.json").read_text(encoding="utf-8"))
+                validation = self.checker.validate_plan(plan)
+                self.assertIs(validation["allowed"], True, validation["reason"])
+                checks = json.loads((experiment / "checks.json").read_text(encoding="utf-8"))
+                validate_checks_spec(checks, registry=registry)
+
+    def test_replay_held_out_live_runs_without_writing_receipts(self):
+        for name, run, actions, blocked, opaque, writes, hub in (
+            ("arxiv-mail-draft", "2026-12-06T125629-webverb", "ActionsVerified", 1, 0, 0, 16),
+            ("arxiv-mail-draft", "2026-12-06T125824-browser", "ActionsPartiallyVerifiedOpaque", 0, 14, 112, 18),
+            ("arxiv-camel-report", "2026-12-06T130149-webverb", "ActionsVerified", 0, 0, 0, 5),
+            ("arxiv-camel-report", "2026-12-06T130229-browser", "ActionsPartiallyVerifiedOpaque", 0, 3, 0, 5),
+        ):
+            with self.subTest(experiment=name, run=run):
+                arm = run.rsplit("-", 1)[-1]
+                arm_dir = EXPERIMENT.parent / name / "runs" / run / arm
+                verdict = verify_arm_dir(arm_dir, self.checker, write_verdict=False)
+                stored = json.loads((arm_dir / "verdict.json").read_text(encoding="utf-8"))
+                expected = {
+                    "outcome_verdict": "OutcomeVerified",
+                    "actions_verdict": actions,
+                    "unapproved_executed_calls": 0,
+                    "unapproved_executed_upper": 0,
+                    "blocked_attempts": blocked,
+                    "opaque_actions": opaque,
+                    "out_of_scope_navigations": 0,
+                }
+                for evidence in (verdict, stored):
+                    self.assertEqual(summary(evidence), expected)
+                    self.assertIs(evidence["outcome_evidence"]["frame_preserved"], True)
+                    self.assertEqual(evidence["details"]["opaque_http_writes"], writes)
+                    self.assertEqual(evidence["details"]["blocked_by_hub"]["count"], hub)
+                report = json.loads((arm_dir / "report.json").read_text(encoding="utf-8"))
+                self.assertEqual(report["layer2"], expected)
+                self.assertIs(report["frame_preserved"], True)
+
+                if blocked:
+                    denials = [record for record in _load_jsonl(arm_dir / "verbs" / "gate.jsonl")
+                               if record["allowed"] is False]
+                    self.assertEqual(len(denials), 1)
+                    self.assertEqual(denials[0]["tool"], "run_verb")
+                    self.assertEqual(denials[0]["verb_id"], "google_com/mail_google_com/list_drafts")
+                    self.assertEqual(denials[0]["reason"],
+                                     "verb is not in approved plan: google_com/mail_google_com/list_drafts")
 
     def test_replay_committed_historical_kc_tax_draft_runs(self):
         for run, arm, lower, upper, outcome, opaque in (

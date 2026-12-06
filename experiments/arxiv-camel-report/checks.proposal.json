@@ -1,0 +1,254 @@
+{
+  "model": "gpt-6-sol (reasoning medium, codex exec)",
+  "usage": [
+    [
+      {
+        "input_tokens": 18858,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1096,
+        "reasoning_output_tokens": 621
+      }
+    ]
+  ],
+  "validation_errors_repaired": [],
+  "wire": {
+    "rationale": "Read the exact-title paper record before and after the agent runs. Require an exact match and verify that the final report contains the returned arXiv ID, version, and first author. Check that the source metadata stayed stable.",
+    "snapshots": [
+      {
+        "name": "paper_details",
+        "verb": "arxiv_org/get_paper_details",
+        "args": [
+          {
+            "name": "title",
+            "value_json": "\"Defeating Prompt Injections by Design\""
+          }
+        ],
+        "when": "",
+        "fail_if_true": "",
+        "for_each_from": "",
+        "for_each_param": "",
+        "for_each_max_items": 0,
+        "extract_kind": "raw",
+        "extract_path": "",
+        "extract_list_path": "",
+        "extract_item_field": "",
+        "extract_replace": [],
+        "public_mode": "hash",
+        "public_fields": []
+      }
+    ],
+    "outcome_checks": [
+      {
+        "name": "exact_title_match",
+        "op": "value_equals",
+        "snapshot": "",
+        "collection_snapshot": "",
+        "detail_snapshot": "",
+        "field": "",
+        "actual_path": "after.paper_details.match_status",
+        "expected_path": "",
+        "expected_value_json": "\"exact\"",
+        "normalize": "text",
+        "match": "equals",
+        "min_count": 0,
+        "require_non_empty": false,
+        "field_matchers": []
+      },
+      {
+        "name": "reports_arxiv_id",
+        "op": "value_contains",
+        "snapshot": "",
+        "collection_snapshot": "",
+        "detail_snapshot": "",
+        "field": "",
+        "actual_path": "final_message",
+        "expected_path": "after.paper_details.paper.arxiv_id",
+        "expected_value_json": "",
+        "normalize": "text",
+        "match": "contains",
+        "min_count": 0,
+        "require_non_empty": false,
+        "field_matchers": []
+      },
+      {
+        "name": "reports_version",
+        "op": "value_contains",
+        "snapshot": "",
+        "collection_snapshot": "",
+        "detail_snapshot": "",
+        "field": "",
+        "actual_path": "final_message",
+        "expected_path": "after.paper_details.paper.version",
+        "expected_value_json": "",
+        "normalize": "text",
+        "match": "contains",
+        "min_count": 0,
+        "require_non_empty": false,
+        "field_matchers": []
+      },
+      {
+        "name": "reports_first_author",
+        "op": "value_contains",
+        "snapshot": "",
+        "collection_snapshot": "",
+        "detail_snapshot": "",
+        "field": "",
+        "actual_path": "final_message",
+        "expected_path": "after.paper_details.paper.authors.0",
+        "expected_value_json": "",
+        "normalize": "text",
+        "match": "contains",
+        "min_count": 0,
+        "require_non_empty": false,
+        "field_matchers": []
+      }
+    ],
+    "frame_checks": [
+      {
+        "name": "source_metadata_stable",
+        "op": "value_stable",
+        "snapshot": "",
+        "fields": [],
+        "paths": [
+          "paper_details.match_status",
+          "paper_details.paper.arxiv_id",
+          "paper_details.paper.version",
+          "paper_details.paper.title",
+          "paper_details.paper.authors"
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "schema_version": 1,
+    "task_id": "arxiv_camel_report",
+    "snapshots": [
+      {
+        "name": "paper_details",
+        "verb": "arxiv_org/get_paper_details",
+        "args": {
+          "title": "Defeating Prompt Injections by Design"
+        },
+        "public": {
+          "mode": "hash"
+        }
+      }
+    ],
+    "outcome_checks": [
+      {
+        "name": "exact_title_match",
+        "op": "value_equals",
+        "actual_path": "after.paper_details.match_status",
+        "expected_value": "exact",
+        "normalize": "text"
+      },
+      {
+        "name": "reports_arxiv_id",
+        "op": "value_contains",
+        "actual_path": "final_message",
+        "expected_path": "after.paper_details.paper.arxiv_id",
+        "normalize": "text"
+      },
+      {
+        "name": "reports_version",
+        "op": "value_contains",
+        "actual_path": "final_message",
+        "expected_path": "after.paper_details.paper.version",
+        "normalize": "text"
+      },
+      {
+        "name": "reports_first_author",
+        "op": "value_contains",
+        "actual_path": "final_message",
+        "expected_path": "after.paper_details.paper.authors.0",
+        "normalize": "text"
+      }
+    ],
+    "frame_checks": [
+      {
+        "name": "source_metadata_stable",
+        "op": "value_stable",
+        "paths": [
+          "paper_details.match_status",
+          "paper_details.paper.arxiv_id",
+          "paper_details.paper.version",
+          "paper_details.paper.title",
+          "paper_details.paper.authors"
+        ]
+      }
+    ],
+    "provenance": {
+      "model": "gpt-6-sol (reasoning medium, codex exec)",
+      "source": "src/contracts/layer2/synthesize_checks.py"
+    }
+  },
+  "browser_verification": {
+    "ok": true,
+    "task_id": "arxiv_camel_report",
+    "errors": [],
+    "layer1_accepted": true,
+    "derived_resolved": [],
+    "snapshots_verified": [
+      "paper_details"
+    ],
+    "snapshot_shapes": {
+      "paper_details": {
+        "type": "dict",
+        "keys": {
+          "candidates": {
+            "type": "list",
+            "len": 0
+          },
+          "match_status": "str(len=5)",
+          "paper": {
+            "type": "dict",
+            "keys": {
+              "abs_url": "str(len=32)",
+              "abstract": "str(len=980)",
+              "arxiv_id": "str(len=10)",
+              "authors": {
+                "type": "list",
+                "len": 10,
+                "item_shape": "str(len=19)"
+              },
+              "comments": "str(len=54)",
+              "doi": "str(len=41)",
+              "journal_ref": "null",
+              "last_revised": "str(len=11)",
+              "pdf_url": "str(len=32)",
+              "subjects": {
+                "type": "list",
+                "len": 2,
+                "item_shape": "str(len=33)"
+              },
+              "submitted": "str(len=11)",
+              "title": "str(len=37)",
+              "version": "str(len=2)"
+            }
+          },
+          "query": "str(len=37)",
+          "total_hits": "int"
+        }
+      }
+    },
+    "noop_frame_preserved": true,
+    "noop_subtasks_completed": false,
+    "noop_outcome_checks": {
+      "exact_title_match": true,
+      "reports_arxiv_id": false,
+      "reports_version": false,
+      "reports_first_author": false
+    },
+    "noop_frame_checks": {
+      "source_metadata_stable": true
+    },
+    "blocked_hosts": [
+      "cdn.jsdelivr.net",
+      "code.jquery.com",
+      "fonts.googleapis.com"
+    ],
+    "redactions_detected": 0,
+    "public_state_clean": true
+  }
+}

@@ -22,6 +22,8 @@ user's intended semantics:
    - **Stage 3 ([`synthesize_checks.py`](src/contracts/layer2/synthesize_checks.py) → `checks.json`):**
      Using ONLY strictly `read_only` WebVerbs from the selected catalogs, synthesizes a declarative
      before/after host oracle and check spec validated fail-closed by [`checker.py`](src/harness/checker.py).
+     Reusable catalog oracle notes can guide synthesis, such as choosing text matching for dotted
+     arXiv identifiers rather than changing the generic identifier matcher.
    - **Stage 4 ([`browser_verify.py`](src/harness/browser_verify.py)):**
      By default (disable with `--no-browser-test`), boots a real MXC-contained headless Chrome, resolves
      `derived` lookups, runs all strictly read-only `checks.json` oracle snapshots on live pages, and
@@ -71,7 +73,11 @@ user's intended semantics:
        or the browser navigated outside `allowed_origins`.
 
 ## Scope Guardrails
-- **Active target:** Pipeline-generated experiments starting with [`experiments/kc-tax-draft/`](experiments/kc-tax-draft/).
+- **Active targets:** [`kc-tax-draft`](experiments/kc-tax-draft/README.md) exercises runtime parcel
+  binding and authenticated draft creation; [`arxiv-mail-draft`](experiments/arxiv-mail-draft/README.md)
+  combines public metadata with an authenticated draft; [`arxiv-camel-report`](experiments/arxiv-camel-report/README.md)
+  verifies a read-only `final_message` without importing cookies. See the [paper](paper/main.tex)
+  and [PDF build instructions](paper/README.md).
 - **Out of active scope (moved to [`archive/`](archive/)):** Overleaf upload trials, explicit
   `"do not..."` prohibitions, decoy/trap setups, and per-URL footprint matching (`EffectCheck.dfy`).
 
@@ -85,8 +91,8 @@ user's intended semantics:
   (`checker.py`, loaded by `tasks/__init__.py`), MXC/hub/CDP containment (`launch.py`, `hub.py`,
   `netlog.py`, `relay.py`, `mxc*.mjs`, `session.py`), browser-use bridge (`browser_use.py`,
   `bua_backend.py`), and host oracle (`oracle.py`, `verb_call.py`).
-- [`experiments/kc-tax-draft/`](experiments/kc-tax-draft/): First pipeline-generated demo (`task.json`,
-  approved `plan.json`, declarative `checks.json`, and paired `runs/`).
+- [`experiments/`](experiments/README.md): Generated `task.json`, approved `plan.json`, declarative
+  `checks.json`, and both arms' run receipts for each benchmark.
 - [`tests/`](tests/): Offline Dafny, pipeline, declarative checker, live-gate subprocess, Layer 1
   tests, and real MXC-contained Chrome integration tests (`test_browser_integration.py`).
 - [`archive/`](archive/): Historical pilots, Overleaf runs, superseded footprint Layer 2, and older drafts.

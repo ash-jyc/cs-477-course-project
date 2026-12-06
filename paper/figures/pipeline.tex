@@ -1,0 +1,27 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=3.7mm and 5mm,
+  box/.style={draw=black!55, fill=black!3, rounded corners=2pt,
+    align=center, text width=33mm, minimum height=15mm, inner sep=2mm,
+    font=\small},
+  flow/.style={-{Stealth[length=2mm]}, semithick, draw=black!70}
+]
+\node[box] (catalog) {\textbf{1. Scope the task}\\
+  Source and auth scope\\\texttt{task.json}};
+\node[box, right=of catalog] (plan) {\textbf{2. Bind subtasks}\\
+  Typed dataflow + review\\\texttt{plan.json}};
+\node[box, right=of plan] (checks) {\textbf{3. Specify checks}\\
+  Oracle + checks\\\texttt{checks.json}};
+\node[box, right=of checks] (preflight) {\textbf{4. Test read-only}\\
+  Live Chrome no-op\\Verify; repair once if needed};
+\draw[flow] (catalog) -- (plan);
+\draw[flow] (plan) -- (checks);
+\draw[flow] (checks) -- (preflight);
+\end{tikzpicture}
+\caption{Four stages from natural prompt to tested contract for all three benchmarks.
+Catalog profiles supply reusable boundaries and oracle guidance. Execution requires
+plan approval. Both arms share the outcome and frame checks, whether the result is a
+saved draft or a final answer; only the WebVerb arm has a typed pre-call gate.}
+\label{fig:pipeline}
+\end{figure*}

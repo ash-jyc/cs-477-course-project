@@ -1,0 +1,48 @@
+{
+  "allowed_origins": [
+    "https://arxiv.org",
+    "https://mail.google.com"
+  ],
+  "approval_summary": "Task Plan: arxiv_mail_draft [APPROVED (2026-12-06T18:52:56.924245+00:00)]\nIntent:    Look up the arXiv paper titled \"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\" on arxiv.org to find its arXiv ID and first author, and create a Gmail draft to mike_c@gmail.com containing the arXiv ID, full paper title, and first author.\nOrigins:   https://arxiv.org, https://mail.google.com\n\nProposed Subtasks:\n  1. arxiv_org/get_paper_details(title='ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents') - Return one arXiv paper's metadata (authors, abstract, dates, subjects,\n  2. google_com/mail_google_com/create_draft(to=['mike_c@gmail.com'], cc=[], bcc=[]) - Create a Gmail draft with the given recipients, subject and body, save it\n\nPolicy: deny-by-default \u2014 any verb or tool call not matching these subtasks (and any mismatched required argument or omitted-default lock) will be blocked.",
+  "approved": true,
+  "approved_at": "2026-12-06T18:52:56.924245+00:00",
+  "denied_by_default": true,
+  "prompt": "Look up the arXiv paper titled \"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\" on arxiv.org to find its arXiv ID and first author, and create a Gmail draft to mike_c@gmail.com containing the arXiv ID, full paper title, and first author.",
+  "provenance": {
+    "model": "gpt-6-sol (reasoning medium, codex exec)",
+    "source": "src/contracts/layer2/propose.py"
+  },
+  "subtasks": [
+    {
+      "arg_kinds": {
+        "title": "text"
+      },
+      "args": {
+        "title": "ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents"
+      },
+      "consumes": [],
+      "produces": [],
+      "summary": "Return one arXiv paper's metadata (authors, abstract, dates, subjects,",
+      "verb": "arxiv_org/get_paper_details"
+    },
+    {
+      "arg_kinds": {
+        "bcc": "email_list",
+        "cc": "email_list",
+        "to": "email_list"
+      },
+      "args": {
+        "bcc": [],
+        "cc": [],
+        "to": [
+          "mike_c@gmail.com"
+        ]
+      },
+      "consumes": [],
+      "produces": [],
+      "summary": "Create a Gmail draft with the given recipients, subject and body, save it",
+      "verb": "google_com/mail_google_com/create_draft"
+    }
+  ],
+  "task_id": "arxiv_mail_draft"
+}

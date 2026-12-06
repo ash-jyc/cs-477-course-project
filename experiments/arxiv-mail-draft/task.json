@@ -1,0 +1,44 @@
+{
+  "task_id": "arxiv_mail_draft",
+  "site": "https://arxiv.org",
+  "catalogs": [
+    "arxiv_org",
+    "google_com/mail_google_com"
+  ],
+  "origins": [
+    "https://arxiv.org",
+    "https://mail.google.com"
+  ],
+  "allowed_hosts": [
+    "accounts.google.com",
+    "ogs.google.com",
+    "apis.google.com",
+    "clients6.google.com",
+    "play.google.com",
+    "contacts.google.com",
+    "lh3.google.com",
+    "gstatic.com",
+    "googleapis.com",
+    "googleusercontent.com",
+    "mail.google.com",
+    "arxiv.org"
+  ],
+  "cookie_domains": [
+    "google.com"
+  ],
+  "requires_auth": true,
+  "prompt": "Look up the arXiv paper titled \"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\" on arxiv.org to find its arXiv ID and first author, and create a Gmail draft to mike_c@gmail.com containing the arXiv ID, full paper title, and first author.",
+  "provenance": {
+    "catalog_source": "codex_exec",
+    "model": "gpt-6-sol (reasoning medium, codex exec)",
+    "usage": [
+      {
+        "input_tokens": 23234,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 473,
+        "reasoning_output_tokens": 27
+      }
+    ]
+  }
+}
