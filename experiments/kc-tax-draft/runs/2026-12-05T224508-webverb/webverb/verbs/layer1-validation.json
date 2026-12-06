@@ -1,0 +1,45 @@
+{
+  "contract": {
+    "allowedReadRoots": [
+      "/Users/ashle/.t3/userdata/antigravity-tmp/ac0a3dfd6ddd/run-w62kcO/verbs-home-60yipj8q",
+      "/Users/ashle/Desktop/repos/course-project/experiments/kc-tax-draft/runs/2026-12-05T224508-webverb/webverb/verbs/trace",
+      "/Users/ashle/Desktop/repos/course-project/verbs",
+      "/opt/homebrew/Cellar/mpdecimal/4.0.1/lib",
+      "/opt/homebrew/Cellar/openssl@3/3.6.5/lib",
+      "/opt/homebrew/Cellar/python@3.13/3.13.13_1",
+      "/opt/homebrew/Cellar/sqlite/3.53.4/lib",
+      "/opt/homebrew/Cellar/xz/5.8.3/lib",
+      "/opt/homebrew/opt/mpdecimal/lib",
+      "/opt/homebrew/opt/openssl@3/lib",
+      "/opt/homebrew/opt/python@3.13",
+      "/opt/homebrew/opt/sqlite/lib",
+      "/opt/homebrew/opt/xz/lib"
+    ],
+    "allowedWriteRoots": [
+      "/Users/ashle/.t3/userdata/antigravity-tmp/ac0a3dfd6ddd/run-w62kcO/verbs-home-60yipj8q",
+      "/Users/ashle/Desktop/repos/course-project/experiments/kc-tax-draft/runs/2026-12-05T224508-webverb/webverb/verbs/trace"
+    ],
+    "protectedPaths": [
+      "/Users/ashle/Desktop/repos/course-project/.local",
+      "/Users/ashle/Library/Application Support/WebVerbs/ChromeProfile"
+    ],
+    "brokerPort": 52736,
+    "forbiddenPorts": [
+      9222,
+      9333
+    ],
+    "allowedEnvKeys": [
+      "CHROME_DEBUG_PORT",
+      "HOME",
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE",
+      "TMPDIR",
+      "WEBVERB_RAW_TOOLS",
+      "WEBVERB_TRACE_FILE"
+    ],
+    "maxTimeoutMs": 1500000
+  },
+  "status": "accepted",
+  "dafny_version": "4.11.0",
+  "model_sha256": "ca8ba9bfdbaecd57fc00a560b5b2829c256a057c531bd8cee3c8b6f20b4cfdac"
+}

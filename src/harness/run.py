@@ -63,6 +63,7 @@ NODE = shutil.which("node") or "/opt/homebrew/bin/node"
 CODEX_HOME = Path(os.environ.get("EXPERIMENT_CODEX_HOME", str(Path.home() / ".codex-nyu")))
 CODEX_MODEL = os.environ.get("EXPERIMENT_CODEX_MODEL", "gpt-6-sol")
 CODEX_EFFORT = os.environ.get("EXPERIMENT_CODEX_EFFORT", "medium")
+POST_RUN_SETTLE_SECONDS = 10
 
 
 def codex_account(home: Path) -> dict:
@@ -278,6 +279,9 @@ def run_arm(
                     (arm_dir / "codex" / "events.jsonl").write_text(stdout_txt, encoding="utf-8")
                     (arm_dir / "codex" / "stderr.txt").write_text(stderr_txt, encoding="utf-8")
                     raise
+            if arm == "browser" and POST_RUN_SETTLE_SECONDS > 0:
+                # Let debounced SPA background writes (e.g., Gmail Save & close sync XHRs) flush before Chrome exits.
+                time.sleep(POST_RUN_SETTLE_SECONDS)
         (arm_dir / "codex" / "events.jsonl").write_text(result.stdout, encoding="utf-8")
         (arm_dir / "codex" / "stderr.txt").write_text(result.stderr, encoding="utf-8")
         return {"codex_exit_code": result.returncode}

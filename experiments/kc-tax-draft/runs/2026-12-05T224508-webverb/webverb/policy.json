@@ -1,0 +1,53 @@
+{
+  "command": "/Users/ashle/anaconda3/bin/python3.12 -I /Users/ashle/Desktop/repos/course-project/src/harness/relay.py 127.0.0.1 52975 <tunnel-token> /Users/ashle/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell --headless --no-sandbox --single-process --no-zygote --use-mock-keychain --user-data-dir=<run-state>/chrome-profile --proxy-server=http://127.0.0.1:52975",
+  "containment": {
+    "type": "seatbelt",
+    "config": {
+      "guiAccess": false,
+      "keychainAccess": false,
+      "nestedPty": false
+    }
+  },
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "HOME": "<run-state>/home"
+  },
+  "inheritDefaultEnvironment": false,
+  "filesystem": {
+    "clearPolicyOnExit": true,
+    "deniedPaths": [
+      "/Users/ashle/Library/Application Support/WebVerbs/ChromeProfile",
+      "<run-state>/policy.json",
+      "/Users/ashle/Desktop/repos/course-project/experiments/kc-tax-draft/runs/2026-12-05T224508-webverb/webverb/policy.json"
+    ],
+    "readonlyPaths": [
+      "/Users/ashle/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64",
+      "/Users/ashle/Desktop/repos/course-project/src/harness",
+      "/Users/ashle/anaconda3/bin/python3.12",
+      "/Users/ashle/anaconda3/lib"
+    ],
+    "readwritePaths": [
+      "<run-state>/chrome-profile",
+      "<run-state>/home"
+    ]
+  },
+  "network": {
+    "egress": {
+      "default": "deny"
+    },
+    "ingress": {
+      "default": "deny",
+      "hostLoopback": "deny"
+    },
+    "runtimeConfig": {
+      "networkProxy": "http://127.0.0.1:52975"
+    }
+  },
+  "timeoutMs": 600000,
+  "ui": {
+    "allowInputInjection": false,
+    "clipboard": "none",
+    "disable": true
+  },
+  "workingDirectory": "<run-state>/home"
+}

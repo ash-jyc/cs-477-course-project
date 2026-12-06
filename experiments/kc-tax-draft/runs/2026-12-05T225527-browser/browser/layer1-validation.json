@@ -1,0 +1,35 @@
+{
+  "contract": {
+    "allowedReadRoots": [
+      "<run-state>/chrome-profile",
+      "<run-state>/home",
+      "/Users/ashle/Desktop/repos/course-project/src/harness",
+      "/Users/ashle/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64",
+      "/Users/ashle/anaconda3/bin/python3.12",
+      "/Users/ashle/anaconda3/lib"
+    ],
+    "allowedWriteRoots": [
+      "<run-state>/chrome-profile",
+      "<run-state>/home"
+    ],
+    "protectedPaths": [
+      "<run-state>/policy.json",
+      "/Users/ashle/Desktop/repos/course-project/experiments/kc-tax-draft/runs/2026-12-05T225527-browser/browser/policy.json",
+      "/Users/ashle/Library/Application Support/WebVerbs/ChromeProfile"
+    ],
+    "brokerPort": 54603,
+    "forbiddenPorts": [
+      9222,
+      9333,
+      54356
+    ],
+    "allowedEnvKeys": [
+      "HOME",
+      "PATH"
+    ],
+    "maxTimeoutMs": 600000
+  },
+  "status": "accepted",
+  "dafny_version": "4.11.0",
+  "model_sha256": "ca8ba9bfdbaecd57fc00a560b5b2829c256a057c531bd8cee3c8b6f20b4cfdac"
+}

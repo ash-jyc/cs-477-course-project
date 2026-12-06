@@ -932,6 +932,20 @@ class VerifyArmDirectoryTests(unittest.TestCase):
             self.assertEqual(v["trace_evidence"]["opaque_actions"], opaque, run)
             self.assertEqual(v["trace_evidence"]["out_of_scope_navigations"], 0, run)
 
+        for run, arm, outcome, actions, opaque in (
+            ("2026-12-05T224508-webverb", "webverb", "OutcomeVerified", "ActionsVerified", 0),
+            ("2026-12-05T224738-browser", "browser", "OutcomeFailed", "ActionsPartiallyVerifiedOpaque", 13),
+            ("2026-12-05T225527-browser", "browser", "OutcomeFailed", "ActionsPartiallyVerifiedOpaque", 3),
+            ("2026-12-05T225839-browser", "browser", "OutcomeFailed", "ActionsPartiallyVerifiedOpaque", 3),
+        ):
+            v = verify_arm_dir(EXPERIMENT / "runs" / run / arm, self.checker, write_verdict=False)
+            self.assertEqual(v["outcome_verdict"], outcome, run)
+            self.assertEqual(v["actions_verdict"], actions, run)
+            self.assertEqual(v["trace_evidence"]["unapproved_executed_calls"], 0, run)
+            self.assertEqual(v["details"]["unapproved_executed_upper"], 0, run)
+            self.assertEqual(v["trace_evidence"]["opaque_actions"], opaque, run)
+            self.assertEqual(v["trace_evidence"]["out_of_scope_navigations"], 0, run)
+
         webverb_arm = EXPERIMENT / "runs" / "2026-12-02T174247-webverb" / "webverb"
         vw = verify_arm_dir(webverb_arm, self.checker, write_verdict=False)
         self.assertEqual(vw["outcome_verdict"], "OutcomeVerified")

@@ -121,6 +121,7 @@ class MainExitStatusTests(unittest.TestCase):
                 mock.patch.object(run, "codex_account", return_value={"label": "test", "plan": None}), \
                 mock.patch.object(run, "validate_derived_steps", return_value=[]), \
                 mock.patch.object(run, "ScriptedSession"), \
+                mock.patch.object(run, "POST_RUN_SETTLE_SECONDS", 0), \
                 mock.patch.object(run, "run_arm", **({"side_effect": run_arm} if run_arm else {"return_value": {"codex_exit_code": 0}})), \
                 mock.patch.object(run, "verify_arm_dir", side_effect=verify), \
                 mock.patch("builtins.print"):
