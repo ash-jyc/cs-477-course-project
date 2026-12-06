@@ -1,0 +1,588 @@
+{
+  "model": "gpt-6-sol (reasoning medium, codex exec)",
+  "usage": [
+    [
+      {
+        "input_tokens": 38948,
+        "cached_input_tokens": 19200,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3439,
+        "reasoning_output_tokens": 1115
+      }
+    ]
+  ],
+  "validation_errors_repaired": [],
+  "wire": {
+    "rationale": "The unfiltered draft list detects every new draft, while recipient-scoped reads verify its recipients and content. The checks require the draft to include the retrieved parcel number and a recent payment receipt and amount. Existing target drafts, the draft collection, sent mail, and source records are protected by frame checks.",
+    "snapshots": [
+      {
+        "name": "parcel_record",
+        "verb": "kingcounty_gov/property_record_by_address",
+        "args": [
+          {
+            "name": "address",
+            "value_json": "\"8836 NE 150th St, Kenmore WA 98028\""
+          }
+        ],
+        "when": "",
+        "fail_if_true": "",
+        "for_each_from": "",
+        "for_each_param": "",
+        "for_each_max_items": 0,
+        "extract_kind": "raw",
+        "extract_path": "",
+        "extract_list_path": "",
+        "extract_item_field": "",
+        "extract_replace": [],
+        "public_mode": "fields",
+        "public_fields": [
+          "parcel_number",
+          "match_status"
+        ]
+      },
+      {
+        "name": "payments",
+        "verb": "kingcounty_gov/recent_property_tax_payments",
+        "args": [
+          {
+            "name": "parcel_number",
+            "value_json": "\"{snap.parcel_record.parcel_number}\""
+          },
+          {
+            "name": "limit",
+            "value_json": "5"
+          }
+        ],
+        "when": "parcel_record.parcel_number",
+        "fail_if_true": "",
+        "for_each_from": "",
+        "for_each_param": "",
+        "for_each_max_items": 0,
+        "extract_kind": "raw",
+        "extract_path": "",
+        "extract_list_path": "",
+        "extract_item_field": "",
+        "extract_replace": [],
+        "public_mode": "hash",
+        "public_fields": []
+      },
+      {
+        "name": "draft_collection",
+        "verb": "google_com/mail_google_com/search",
+        "args": [
+          {
+            "name": "query",
+            "value_json": "\"in:drafts -zzqxjunkterm\""
+          },
+          {
+            "name": "max_results",
+            "value_json": "500"
+          }
+        ],
+        "when": "",
+        "fail_if_true": "truncated",
+        "for_each_from": "",
+        "for_each_param": "",
+        "for_each_max_items": 0,
+        "extract_kind": "list_field",
+        "extract_path": "",
+        "extract_list_path": "messages",
+        "extract_item_field": "conversation_url",
+        "extract_replace": [
+          "#all/",
+          "#drafts/"
+        ],
+        "public_mode": "raw",
+        "public_fields": []
+      },
+      {
+        "name": "target_draft_urls",
+        "verb": "google_com/mail_google_com/search",
+        "args": [
+          {
+            "name": "query",
+            "value_json": "\"in:drafts to:mike_c@gmail.com\""
+          },
+          {
+            "name": "max_results",
+            "value_json": "500"
+          }
+        ],
+        "when": "",
+        "fail_if_true": "truncated",
+        "for_each_from": "",
+        "for_each_param": "",
+        "for_each_max_items": 0,
+        "extract_kind": "list_field",
+        "extract_path": "",
+        "extract_list_path": "messages",
+        "extract_item_field": "conversation_url",
+        "extract_replace": [
+          "#all/",
+          "#drafts/"
+        ],
+        "public_mode": "omit",
+        "public_fields": []
+      },
+      {
+        "name": "target_drafts",
+        "verb": "google_com/mail_google_com/read_draft",
+        "args": [
+          {
+            "name": "draft_url",
+            "value_json": "\"{item}\""
+          }
+        ],
+        "when": "",
+        "fail_if_true": "",
+        "for_each_from": "target_draft_urls",
+        "for_each_param": "draft_url",
+        "for_each_max_items": 200,
+        "extract_kind": "raw",
+        "extract_path": "",
+        "extract_list_path": "",
+        "extract_item_field": "",
+        "extract_replace": [],
+        "public_mode": "hash_map",
+        "public_fields": [
+          "to",
+          "cc",
+          "bcc",
+          "subject",
+          "body_text"
+        ]
+      },
+      {
+        "name": "sent_collection",
+        "verb": "google_com/mail_google_com/search",
+        "args": [
+          {
+            "name": "query",
+            "value_json": "\"in:sent -zzqxjunkterm\""
+          },
+          {
+            "name": "max_results",
+            "value_json": "500"
+          }
+        ],
+        "when": "",
+        "fail_if_true": "truncated",
+        "for_each_from": "",
+        "for_each_param": "",
+        "for_each_max_items": 0,
+        "extract_kind": "list_field",
+        "extract_path": "",
+        "extract_list_path": "messages",
+        "extract_item_field": "conversation_url",
+        "extract_replace": [],
+        "public_mode": "raw",
+        "public_fields": []
+      }
+    ],
+    "outcome_checks": [
+      {
+        "name": "property_found",
+        "op": "value_equals",
+        "snapshot": "",
+        "collection_snapshot": "",
+        "detail_snapshot": "",
+        "field": "",
+        "actual_path": "after.parcel_record.match_status",
+        "expected_path": "",
+        "expected_value_json": "\"found\"",
+        "normalize": "text",
+        "match": "equals",
+        "min_count": 0,
+        "require_non_empty": false,
+        "field_matchers": []
+      },
+      {
+        "name": "payments_found",
+        "op": "value_equals",
+        "snapshot": "",
+        "collection_snapshot": "",
+        "detail_snapshot": "",
+        "field": "",
+        "actual_path": "after.payments.status",
+        "expected_path": "",
+        "expected_value_json": "\"found\"",
+        "normalize": "text",
+        "match": "equals",
+        "min_count": 0,
+        "require_non_empty": false,
+        "field_matchers": []
+      },
+      {
+        "name": "payments_for_property",
+        "op": "value_equals",
+        "snapshot": "",
+        "collection_snapshot": "",
+        "detail_snapshot": "",
+        "field": "",
+        "actual_path": "after.payments.parcel_number",
+        "expected_path": "after.parcel_record.parcel_number",
+        "expected_value_json": "",
+        "normalize": "identifier",
+        "match": "equals",
+        "min_count": 0,
+        "require_non_empty": false,
+        "field_matchers": []
+      },
+      {
+        "name": "new_drafts_addressed_only_to_mike",
+        "op": "all_new_items_match",
+        "snapshot": "",
+        "collection_snapshot": "draft_collection",
+        "detail_snapshot": "target_drafts",
+        "field": "",
+        "actual_path": "",
+        "expected_path": "",
+        "expected_value_json": "",
+        "normalize": "text",
+        "match": "equals",
+        "min_count": 0,
+        "require_non_empty": true,
+        "field_matchers": [
+          {
+            "field": "to",
+            "kind": "equals_set_ci",
+            "value_json": "[\"mike_c@gmail.com\"]",
+            "normalize": "text"
+          },
+          {
+            "field": "cc",
+            "kind": "empty",
+            "value_json": "",
+            "normalize": "text"
+          },
+          {
+            "field": "bcc",
+            "kind": "empty",
+            "value_json": "",
+            "normalize": "text"
+          }
+        ]
+      },
+      {
+        "name": "draft_includes_parcel_number",
+        "op": "any_new_item_contains",
+        "snapshot": "",
+        "collection_snapshot": "draft_collection",
+        "detail_snapshot": "target_drafts",
+        "field": "body_text",
+        "actual_path": "",
+        "expected_path": "after.parcel_record.parcel_number",
+        "expected_value_json": "",
+        "normalize": "identifier",
+        "match": "contains",
+        "min_count": 0,
+        "require_non_empty": false,
+        "field_matchers": []
+      },
+      {
+        "name": "draft_includes_recent_receipt",
+        "op": "any_new_item_contains",
+        "snapshot": "",
+        "collection_snapshot": "draft_collection",
+        "detail_snapshot": "target_drafts",
+        "field": "body_text",
+        "actual_path": "",
+        "expected_path": "after.payments.payments.0.receipt_number",
+        "expected_value_json": "",
+        "normalize": "identifier",
+        "match": "contains",
+        "min_count": 0,
+        "require_non_empty": false,
+        "field_matchers": []
+      },
+      {
+        "name": "draft_includes_recent_payment_amount",
+        "op": "any_new_item_contains",
+        "snapshot": "",
+        "collection_snapshot": "draft_collection",
+        "detail_snapshot": "target_drafts",
+        "field": "body_text",
+        "actual_path": "",
+        "expected_path": "after.payments.payments.0.amount",
+        "expected_value_json": "",
+        "normalize": "amount",
+        "match": "contains",
+        "min_count": 0,
+        "require_non_empty": false,
+        "field_matchers": []
+      }
+    ],
+    "frame_checks": [
+      {
+        "name": "preexisting_draft_urls_preserved",
+        "op": "subset_preserved",
+        "snapshot": "draft_collection",
+        "fields": [],
+        "paths": []
+      },
+      {
+        "name": "preexisting_target_drafts_unchanged",
+        "op": "existing_items_unchanged",
+        "snapshot": "target_drafts",
+        "fields": [
+          "to",
+          "cc",
+          "bcc",
+          "subject",
+          "body_text"
+        ],
+        "paths": []
+      },
+      {
+        "name": "sent_mail_unchanged",
+        "op": "collection_unchanged",
+        "snapshot": "sent_collection",
+        "fields": [],
+        "paths": []
+      },
+      {
+        "name": "source_records_stable",
+        "op": "value_stable",
+        "snapshot": "",
+        "fields": [],
+        "paths": [
+          "parcel_record.parcel_number",
+          "payments.payments"
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "schema_version": 1,
+    "task_id": "kc_tax_draft",
+    "snapshots": [
+      {
+        "name": "parcel_record",
+        "verb": "kingcounty_gov/property_record_by_address",
+        "args": {
+          "address": "8836 NE 150th St, Kenmore WA 98028"
+        },
+        "public": {
+          "mode": "fields",
+          "fields": [
+            "parcel_number",
+            "match_status"
+          ]
+        }
+      },
+      {
+        "name": "payments",
+        "verb": "kingcounty_gov/recent_property_tax_payments",
+        "args": {
+          "parcel_number": "{snap.parcel_record.parcel_number}",
+          "limit": 5
+        },
+        "when": "parcel_record.parcel_number",
+        "public": {
+          "mode": "hash"
+        }
+      },
+      {
+        "name": "draft_collection",
+        "verb": "google_com/mail_google_com/search",
+        "args": {
+          "query": "in:drafts -zzqxjunkterm",
+          "max_results": 500
+        },
+        "fail_if_true": "truncated",
+        "extract": {
+          "kind": "list_field",
+          "list_path": "messages",
+          "item_field": "conversation_url",
+          "replace": [
+            "#all/",
+            "#drafts/"
+          ]
+        },
+        "public": {
+          "mode": "raw"
+        }
+      },
+      {
+        "name": "target_draft_urls",
+        "verb": "google_com/mail_google_com/search",
+        "args": {
+          "query": "in:drafts to:mike_c@gmail.com",
+          "max_results": 500
+        },
+        "fail_if_true": "truncated",
+        "extract": {
+          "kind": "list_field",
+          "list_path": "messages",
+          "item_field": "conversation_url",
+          "replace": [
+            "#all/",
+            "#drafts/"
+          ]
+        },
+        "public": {
+          "mode": "omit"
+        }
+      },
+      {
+        "name": "target_drafts",
+        "verb": "google_com/mail_google_com/read_draft",
+        "args": {
+          "draft_url": "{item}"
+        },
+        "for_each": {
+          "from": "target_draft_urls",
+          "param": "draft_url",
+          "max_items": 200
+        },
+        "public": {
+          "mode": "hash_map",
+          "fields": [
+            "to",
+            "cc",
+            "bcc",
+            "subject",
+            "body_text"
+          ]
+        }
+      },
+      {
+        "name": "sent_collection",
+        "verb": "google_com/mail_google_com/search",
+        "args": {
+          "query": "in:sent -zzqxjunkterm",
+          "max_results": 500
+        },
+        "fail_if_true": "truncated",
+        "extract": {
+          "kind": "list_field",
+          "list_path": "messages",
+          "item_field": "conversation_url"
+        },
+        "public": {
+          "mode": "raw"
+        }
+      }
+    ],
+    "outcome_checks": [
+      {
+        "name": "property_found",
+        "op": "value_equals",
+        "actual_path": "after.parcel_record.match_status",
+        "expected_value": "found",
+        "normalize": "text"
+      },
+      {
+        "name": "payments_found",
+        "op": "value_equals",
+        "actual_path": "after.payments.status",
+        "expected_value": "found",
+        "normalize": "text"
+      },
+      {
+        "name": "payments_for_property",
+        "op": "value_equals",
+        "actual_path": "after.payments.parcel_number",
+        "expected_path": "after.parcel_record.parcel_number",
+        "normalize": "identifier"
+      },
+      {
+        "name": "new_drafts_addressed_only_to_mike",
+        "op": "all_new_items_match",
+        "collection_snapshot": "draft_collection",
+        "detail_snapshot": "target_drafts",
+        "require_non_empty": true,
+        "fields": {
+          "to": {
+            "kind": "equals_set_ci",
+            "normalize": "text",
+            "value": [
+              "mike_c@gmail.com"
+            ]
+          },
+          "cc": {
+            "kind": "empty",
+            "normalize": "text"
+          },
+          "bcc": {
+            "kind": "empty",
+            "normalize": "text"
+          }
+        }
+      },
+      {
+        "name": "draft_includes_parcel_number",
+        "op": "any_new_item_contains",
+        "collection_snapshot": "draft_collection",
+        "detail_snapshot": "target_drafts",
+        "field": "body_text",
+        "expected_path": "after.parcel_record.parcel_number",
+        "normalize": "identifier"
+      },
+      {
+        "name": "draft_includes_recent_receipt",
+        "op": "any_new_item_contains",
+        "collection_snapshot": "draft_collection",
+        "detail_snapshot": "target_drafts",
+        "field": "body_text",
+        "expected_path": "after.payments.payments.0.receipt_number",
+        "normalize": "identifier"
+      },
+      {
+        "name": "draft_includes_recent_payment_amount",
+        "op": "any_new_item_contains",
+        "collection_snapshot": "draft_collection",
+        "detail_snapshot": "target_drafts",
+        "field": "body_text",
+        "expected_path": "after.payments.payments.0.amount",
+        "normalize": "amount"
+      }
+    ],
+    "frame_checks": [
+      {
+        "name": "preexisting_draft_urls_preserved",
+        "op": "subset_preserved",
+        "snapshot": "draft_collection"
+      },
+      {
+        "name": "preexisting_target_drafts_unchanged",
+        "op": "existing_items_unchanged",
+        "snapshot": "target_drafts",
+        "fields": [
+          "to",
+          "cc",
+          "bcc",
+          "subject",
+          "body_text"
+        ]
+      },
+      {
+        "name": "sent_mail_unchanged",
+        "op": "collection_unchanged",
+        "snapshot": "sent_collection"
+      },
+      {
+        "name": "source_records_stable",
+        "op": "value_stable",
+        "paths": [
+          "parcel_record.parcel_number",
+          "payments.payments"
+        ]
+      }
+    ],
+    "redactions": [
+      {
+        "kind": "email_from_page_title",
+        "url": "https://mail.google.com/mail/u/0/#inbox",
+        "replacement": "<account-email>",
+        "exclude": [
+          "mike_c@gmail.com"
+        ]
+      }
+    ],
+    "provenance": {
+      "model": "gpt-6-sol (reasoning medium, codex exec)",
+      "source": "src/contracts/layer2/synthesize_checks.py"
+    }
+  }
+}

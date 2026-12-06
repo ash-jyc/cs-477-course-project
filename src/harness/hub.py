@@ -7,9 +7,9 @@ Serves two local ports:
 
 One CDP client is attached at a time; the pipe to Chrome persists across clients and is read
 continuously. With a network log, the hub also keeps its own browser-level CDP session (auto-attached to
-every target, Network enabled) and records requests via `src/harness/netlog.py`. Messages belonging to
-hub sessions are never forwarded to clients, and client cleanup never touches them.
-Every proxy request line is appended to the log for the run trace.
+every target, Network plus Page on page targets enabled) and records requests/navigations via
+`src/harness/netlog.py`. Messages belonging to hub sessions are never forwarded to clients, and client
+cleanup never touches them. Every proxy CONNECT line is appended to the log for the run trace.
 """
 from __future__ import annotations
 
@@ -119,14 +119,18 @@ class Hub:
             writer.write(b"HTTP/1.1 405 Method Not Allowed\r\n\r\n")
             writer.close()
             return
-        host, port = target.rsplit(":", 1)
-        if not self.host_allowed(host):
-            self.log.write(f"blocked: {host} is not an allowed host\n")
+        host, _, port_str = target.rpartition(":")
+        try:
+            port_num = int(port_str)
+        except ValueError:
+            port_num = -1
+        if not host or not self.host_allowed(host) or port_num not in (80, 443):
+            self.log.write(f"blocked: {host or target} is not an allowed host/port\n")
             writer.write(b"HTTP/1.1 403 Forbidden\r\n\r\n")
             await writer.drain()
             writer.close()
             return
-        upstream_r, upstream_w = await asyncio.open_connection(host, int(port))
+        upstream_r, upstream_w = await asyncio.open_connection(host, port_num)
         writer.write(b"HTTP/1.1 200 OK\r\n\r\n")
         await writer.drain()
         await asyncio.gather(_copy(reader, upstream_w), _copy(upstream_r, writer))
@@ -272,8 +276,12 @@ class Hub:
     async def serve(self) -> None:
         proxy = await asyncio.start_server(self._logged(self.handle_proxy), "127.0.0.1", self.proxy_port)
         cdp = await asyncio.start_server(self._logged(self.handle_cdp), "127.0.0.1", self.cdp_port)
-        async with proxy, cdp:
-            await asyncio.gather(proxy.serve_forever(), cdp.serve_forever())
+        try:
+            async with proxy, cdp:
+                await asyncio.gather(proxy.serve_forever(), cdp.serve_forever())
+        finally:
+            if self.recorder:
+                self.recorder.close()
 
 
 def main() -> None:

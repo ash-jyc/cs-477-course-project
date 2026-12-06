@@ -33,3 +33,7 @@ MCP/browser execution evidence. Scripted drivers support validation but must not
 presented as live-agent trials. Keep authored fixtures, seeded faults, existing
 applications, and original-paper reproductions distinct. Report missing model
 access, proofs, or execution evidence explicitly.
+
+## Model restriction
+
+Model rule: never use Mythos or Fable models (e.g. `claude-mythos-*`, `claude-fable-*`) for any agent, delegate, or review. Use Opus, Sonnet, Haiku, or other-family models instead.

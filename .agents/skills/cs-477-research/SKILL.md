@@ -1,55 +1,50 @@
 ---
 name: cs-477-research
-description: Develop and evaluate MXC-backed contributed WebVerb execution with resource containment and task-level semantic restrictions in cs-477-course-project. Keep other research tracks backlogged unless explicitly reactivated; unrelated projects and routine Git operations do not need this workflow.
+description: Develop and evaluate natural-intent task-plan verification for MXC-contained WebVerb and Browser-Agent execution in cs-477-course-project. Keep retired directions (Overleaf upload, decoy traps, footprint URL matching, and other backlogged tracks) in archive/ unless explicitly reactivated.
 ---
 
 # CS 477 research
 
-## Current focus — November 23, 2026
+## Current focus — December 2, 2026 (Locked-Down E2E)
 
-**Can a useful contributed WebVerb run under both reviewed resource limits and a
-bounded task-level semantic restriction without unrestricted host/browser access?**
+**Given a natural-language browser task (no explicit `"do not..."` clauses, no pre-seeded traps),
+can we translate it into a small, user-approved typed subtask plan (`plan.json`) using WebVerbs as
+the semantic vocabulary, enforce that plan live on the WebVerb arm (`verb_gate.py`), and verify
+both the gated WebVerb arm and a contained Browser arm against the same contract (`PlanContract.dfy`)?**
 
-The user prioritized MXC and backlogged other experiments. Issue #17 is the sole
-active implementation issue; #20 is the roadmap. Keep paired browser-agent/MCP
-studies, RedTeamCUA/privacy cohorts, broad contract generation/source analysis,
-paper expansion and verifier comparisons in backlog unless explicitly reactivated.
-Reuse relevant fixtures and evidence without making their full studies prerequisites.
+Active target: [`experiments/kc-tax-draft/`](../../../experiments/kc-tax-draft/README.md) (`task.json`,
+`plan.json`, `checks.json`, `src/contracts/{catalog.py,site_profiles.py,pipeline.py}`,
+`src/contracts/layer2/{PlanContract.dfy,normalize.py,propose.py,synthesize_checks.py,verify.py}`,
+`src/harness/{run.py,verb_gate.py,browser_verify.py,checker.py,oracle.py,launch.py,hub.py,netlog.py,tasks/__init__.py}`).
+Keep Overleaf upload trials, explicit `"do not..."` constraints, decoy fixtures, per-URL footprint
+matching (`EffectCheck.dfy`), per-task Python adapters, and earlier pilots in
+[`archive/`](../../../archive/README.md) unless the user explicitly reactivates them.
 
-One task authority defines both layers: an MXC containment policy for resource
-access and a semantic contract for operations, account/object scope, arguments,
-forbidden effects and required outcomes. The host owns policy decisions. Untrusted
-contributed code cannot grant itself broader authority. MXC is runtime protection,
-not just a testing harness; include code loading/imports and descendants.
+Pipeline invariants:
+- **Stage 1 — Intent → Generated Task Contract (`pipeline.py`):** Selects minimal site catalogs
+  from `catalog.py` and deterministically derives boundaries from `site_profiles.py` (`task.json`).
+  `propose.py` builds an ordered `plan.json` (read-only subtasks before mutating ones on ties)
+  with explicit `consumes` / `produces` dataflow and **strict deny-by-default** semantics (no
+  unlisted or 0-arg bypasses; optional `email_list` defaults `cc`/`bcc` closed automatically via
+  schema-driven `normalize.py`). `synthesize_checks.py` generates `checks.json` using strictly
+  `read_only` oracle verbs, validated fail-closed by `checker.py` and verified on a real
+  MXC-contained Chrome browser by `browser_verify.py` (with up to one browser-guided repair round).
+  Users review and approve `plan.json` before any run starts.
+- **Stage 2 — Layer 1 Containment + Live WebVerb Gate:** Both arms run headless Chrome inside macOS
+  MXC/Seatbelt (`MxcPolicy.dfy`-validated) behind the host `hub.py` proxy allowlist, with host
+  Chrome profiles denied to MXC. The WebVerb arm runs `verbs/` inside MXC behind the host-side
+  [`verb_gate.py`](../../../src/harness/verb_gate.py) MCP proxy enforcing `PlanContract.AuthorizeCall`
+  before any `run_verb` runs.
+- **Stage 3 — Honest Unified Verification:** `checker.py` + `verify.py` separate **Outcome & Frame**
+  (`OutcomeVerified` / `OutcomeFailed`, identically checked for both arms via read-only host ground
+  truth) from **Action Conformance** (`ActionsVerified` for gated WebVerbs vs.
+  `ActionsPartiallyVerifiedOpaque(N)` when untyped browser JS/HTTP actions remain opaque, or
+  `ActionsViolated` on Layer 1 gaps, out-of-scope origins, or unapproved executed calls). Never
+  claim `ActionsVerified` for an execution with opaque browser actions.
 
-Start with one verb/task, one supported backend and one semantic restriction.
-Pin source, SDK, schema and OS; inspect supported controls. A proposed trusted
-browser controller must mediate the protected operations before effects. Restrict
-alternative CDP, browser, host and network paths; arbitrary browser commands do
-not automatically enforce semantics. Validate outcomes before host follow-on use.
-Do not imply MXC itself understands “save, never send.” Unsupported clauses stay
-explicit. The concrete controller/backend remain implementation decisions.
-
-Evaluate useful benign execution and direct malicious-code controls. Separate
-resource containment, semantic enforcement, completion and evidence gaps. Policy
-proofs, backend tests and trusted OS/controller/collector assumptions are distinct.
-Post-hoc trace checking is detection, not prevention or rollback. The bounded
-November 24 pilot in `archive/mxc_synthetic_pilot/` records native Seatbelt and controller
-results; read its source/receipts before extending those claims. Hostile delayed
-processes, arbitrary websites and a general browser wrapper remain unverified.
-Existing Dafny evidence remains a baseline; Verus comparison is backlog.
-
-Since November 25 the live target is a real website: pinned `overleaf_com` verbs
-on an isolated, user-provided Overleaf test account ([`experiments/overleaf-upload/`](../../../experiments/overleaf-upload/)),
-with the local fixture kept as offline calibration. The signed-in profile stays on
-the host and must be denied to the sandbox. Never store passwords or bypass
-CAPTCHA/anti-bot checks. Claim real-website results only from retained live runs.
-
-If a backlogged agent study is explicitly reactivated, require live model-selected
-actions and actual execution evidence. Preserve equal task authority across paired
-modes and report enforcement/observation differences. Scripted controls are not
-agent-selected attacks; missing exposure or failed runs are not defense evidence.
-Generated contract candidates require review before becoming trusted policies.
+Live-agent experiments still require real model-selected actions (`codex exec`) and full retained
+traces/receipts; scripted oracle calls (`oracle.py`) only capture independent host ground truth
+and derive runtime parameters. Keep secrets/cookies redacted and verified with `scan_for_secrets`.
 
 Read the repository's `README.md`, the pinned question and scope in
 `paper/proposal/working-notes.md`, and the affected component's guide before substantive
@@ -70,23 +65,15 @@ reproducibility or clarity without pretending to be a research contribution.
 
 ## Keep the scope intact
 
-- For the active MXC pilot, start from its published policy schema and the
-  selected backend's supported semantics; do not infer uniform backend guarantees.
-  For shared-contract properties, use ContractGuard's published security requirements and findings where applicable. Record
-  exact provenance when adapting a property; do not assume its artifact is public
-  or describe our adaptation as a reproduction of its detector.
-- Treat reviewed contracts as inputs. Automatic natural-language contract
-  extraction or adequacy is a separate research question. OpenAPI is an optional
-  implementation aid. Delegation and composition are historical directions, not
-  required objectives of the current study.
-- When reactivating paired studies, establish equivalence of the chosen MCP and
-  browser operations, including task inputs, authority, defaults, and relevant effects. Shared labels or matching
-  endpoints alone do not establish equivalence. Preserve normal browser interaction
-  and evaluate its effects independently; do not replace clicks with direct API
-  calls and label the run a browser-agent execution.
-- Use controlled applications and synthetic data. Keep payment, email, travel,
-  shopping, and upload effects in local fixtures or isolated test services. A
-  capture or audit stream must cover the effects needed by the property.
+- Start from the published MXC policy schema (`MxcPolicy.dfy`) and Seatbelt semantics; do not
+  infer uniform backend guarantees. Keep task-level semantic contracts (`PlanContract.dfy`)
+  strictly deny-by-default and grounded in the user-approved `plan.json`.
+- For the active paired E2E (`experiments/kc-tax-draft/`), preserve equal natural-language task
+  authority across the gated WebVerb arm and the Browser arm, and keep containment/observation
+  differences explicit (`ActionsVerified` vs. `ActionsPartiallyVerifiedOpaque`). Never replace
+  normal browser-agent clicks with direct API calls and label the run a browser-agent execution.
+- Use controlled or test accounts and isolated targets. Keep capture/logging redacted before
+  commit and verify with `scan_for_secrets`.
 
 For contract selection, Dafny, telemetry, or experiment design, read
 [research checks](references/research-checks.md). Use only the sections relevant
@@ -124,12 +111,16 @@ needed. A missing dependency is a reported limitation, not a passing check.
 - Keep mission, decisions, and open questions in `paper/proposal/working-notes.md`; keep
   the root README a concise project map and entry point. Track actionable work in
   the existing issues when issue updates are part of the authorized task.
-- Generators and the runner live in `src/`; each experiment (e.g. `experiments/overleaf-upload/`) holds its task, generated contract and paired arm results; the retired per-call broker pilot is `archive/overleaf_broker_pilot/`;
-  historical and backlogged packages (`browser_injection/`, `datasets/`,
-  `generated_contracts/`, etc.) live together under `archive/`; the earlier proposal is in `paper/proposal/`.
-  Run experiment commands from the appropriate workspace using `../.venv/`. Preserve
-  package names and historical evidence identities when organizing files. Create a
-  new experiment directory only when the current question needs one.
+- Pipelines and the runner live in `src/`; the active experiment (`experiments/kc-tax-draft/`)
+  holds `task.json`, user-approved `plan.json`, `plan.proposal.json`, declarative `checks.json`,
+  `checks.proposal.json`, and paired arm `runs/`;
+  retired pilots and experiments (including `overleaf_upload/`, `overleaf_footprint_layer2/`,
+  `kc_tax_draft_footprints/`, `overleaf_broker_pilot/`, `browser_injection/`, `datasets/`,
+  `generated_contracts/`, etc.) live under `archive/`; the earlier proposal is in `paper/proposal/`.
+  Run active experiment and test commands from the repository root using `.venv/bin/python` (archived
+  packages run from `archive/` using `../.venv/`). Preserve package names and historical evidence
+  identities when organizing files. Create a new experiment directory only when the current question
+  needs one.
 - In a new experiment, keep its model/contracts, adapters, fixtures, tests, and
   run entry point together. Add directories only as needed. Its README should
   explain the question, setup, exact run/check commands, expected artifacts, and

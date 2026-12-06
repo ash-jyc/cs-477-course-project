@@ -1,13 +1,63 @@
-# Working notes on constrained WebVerb and Browser-Agent execution
+# Working notes on task-plan verification for WebVerb and Browser-Agent execution
+
+Updated December 2, 2026. This locks down the active end-to-end scope on pipeline-generated,
+natural-language benign benchmarks, starting with [`experiments/kc-tax-draft/`](../../experiments/kc-tax-draft/)
+as the first demo.
+
+## Current focus — December 2, 2026
+
+**Given a plain natural-language user intent (with no explicit `"do not..."` clauses, no pre-seeded
+traps, and no hand-tuned per-task Python adapters), how do we automatically generate its runtime
+boundaries, user-approved typed subtask plan, and declarative verification checks, then verify both
+a gated WebVerb agent and a Browser agent against that same semantic contract?**
+
+1. **Stage 1 — Intent → Generated Task Contract Pipeline ([`pipeline.py`](../../src/contracts/pipeline.py)):**
+   Starting from a plain natural prompt and [`verbs/`](../../verbs/) ([`catalog.py`](../../src/contracts/catalog.py),
+   [`site_profiles.py`](../../src/contracts/site_profiles.py)), three stages produce:
+   - `task.json`: selected site catalogs plus derived `origins`, `allowed_hosts`, `cookie_domains`, and
+     `requires_auth`;
+   - `plan.json` ([`propose.py`](../../src/contracts/layer2/propose.py)): an ordered sequence of typed
+     subtasks (`consumes` / `produces`, schema-driven [`normalize.py`](../../src/contracts/layer2/normalize.py))
+     for human approval, backed by strict **deny-by-default** rules in
+     [`PlanContract.dfy`](../../src/contracts/layer2/PlanContract.dfy);
+   - `checks.json` ([`synthesize_checks.py`](../../src/contracts/layer2/synthesize_checks.py)): declarative
+     read-only oracle snapshots and outcome/frame checks validated fail-closed by [`checker.py`](../../src/harness/checker.py)
+     and verified live inside MXC-contained Chrome via [`browser_verify.py`](../../src/harness/browser_verify.py).
+2. **Stage 2 — Paired Contained Execution ([`run.py`](../../src/harness/run.py)):**
+   Both arms run headless Chrome inside MXC/Seatbelt (Layer 1, [`MxcPolicy.dfy`](../../src/contracts/layer1/MxcPolicy.dfy):
+   `ValidatePolicy` checks each generated policy against an independent `ResourceContract` that protects
+   `WEBVERBS_PROFILE` and `.local/`, forbids port `9222` and the host `WEBVERBS_CDP` port, and requires
+   `WEBVERB_RAW_TOOLS="0"` for the verbs server) behind the host hub (`hub.py`, `netlog.py`). In the **WebVerb arm**, a live host MCP stdio gate
+   ([`verb_gate.py`](../../src/harness/verb_gate.py)) checks every `run_verb` call via
+   `PlanContract.AuthorizeCall` *before* it reaches the contained verbs server. In the **Browser
+   arm**, Codex drives Chrome via `node_repl` and `bua_backend.py` (acting through untyped UI clicks
+   and JavaScript).
+3. **Stage 3 — Unified Verification ([`checker.py`](../../src/harness/checker.py) + [`verify.py`](../../src/contracts/layer2/verify.py)):**
+   - **Outcome & frame (`OutcomeVerified` / `OutcomeFailed`, identical across both arms):** Independent
+     read-only host ground truth evaluates declarative `outcome_checks` (`subtasks_completed`) and
+     `frame_checks` (`frame_preserved`, e.g., existing drafts untouched, nothing sent).
+   - **Action conformance (`ActionVerdict`, honest about interface observability):**
+     `ActionsVerified` requires Layer 1 containment, allowed-origin compliance, 0 unapproved
+     executed calls, and 0 opaque actions (gated WebVerb arm, where `verify.py` cross-checks the
+     container-side `verbs/trace/trace.jsonl` alongside client `codex/events.jsonl` and host
+     `verbs/gate.jsonl`). When untyped browser JS/HTTP actions
+     exist (`browser` arm), `PlanContract.EvaluateActions` explicitly returns
+     `ActionsPartiallyVerifiedOpaque(N)` instead of pretending clicks/opaque RPCs are verified.
+
+Retired directions (Overleaf upload task, decoy-draft traps, explicit `"do not..."` clauses, and
+per-URL footprint matching via `EffectCheck.dfy`) have been moved to [`archive/`](../../archive/README.md).
+
+<details>
+<summary>November 29 direction — superseded by December 2 locked-down E2E</summary>
 
 Updated November 29, 2026. This focus clarifies the unified Layer 1 + Layer 2
 generation pipeline and dual-mode (`--mode verb` and `--mode agent`) evaluation.
 
-## Current focus: Generated Layer 1 (MXC Profile) + Layer 2 (Dafny Semantic Contract) across WebVerb and Browser-Agent modes
+## Earlier focus (November 29): Generated Layer 1 (MXC Profile) + Layer 2 (Dafny Semantic Contract)
 
-[Issue #17](https://github.com/ash-jyc/cs-477-course-project/issues/17) is the active
-implementation issue; [#20](https://github.com/ash-jyc/cs-477-course-project/issues/20)
-is the roadmap. The Overleaf task is defined once in [`experiments/overleaf-upload/task.json`](../../experiments/overleaf-upload/task.json); generators live in `src/`. On November 30 the per-call broker design was retired to [`archive/overleaf_broker_pilot/`](../../archive/overleaf_broker_pilot/) in favour of containing each arm's browser in MXC.
+[Issue #17](https://github.com/ash-jyc/cs-477-course-project/issues/17) was the implementation
+issue; [#20](https://github.com/ash-jyc/cs-477-course-project/issues/20)
+is the roadmap. The earlier Overleaf task is archived at [`archive/overleaf_upload/task.json`](../../archive/overleaf_upload/task.json). On November 30 the per-call broker design was retired to [`archive/overleaf_broker_pilot/`](../../archive/overleaf_broker_pilot/) in favour of containing each arm's browser in MXC.
 
 ### Core framing (clarified November 29, 2026)
 
@@ -30,7 +80,7 @@ same task:
 - **Mode B (intended browser arm):** the model observes the page and selects each UI
   action through the same guard and gate. The verb arm may be harness-driven.
   Current `--mode agent` chooses site-specific helpers instead; see the
-  [arm definitions and evidence](../../experiments/README.md#who-chooses-the-action).
+  [experiments guide](../../experiments/README.md).
 
 ### Why we generate Layer 1 and Layer 2 instead of hand-coding per task
 
@@ -62,9 +112,11 @@ same task:
      `read_project_source_file`, `delete_entity`) and browser-agent execution against an
      isolated user-provided test account: upload and read back on `MXC-Target`, while
      `delete_entity`, confused-deputy uploads, and `MXC-Protected` are blocked.
-   - The signed-in profile (now `.local/overleaf-profile/`) stays on the host and is denied to the
+   - The signed-in profile (archived Overleaf target) stayed on the host and was denied to the
      container in Layer 1. The live verb run passed; the live helper-based agent run
      did not upload the file. Neither result demonstrates model-selected UI clicks.
+
+</details>
 
 <details>
 <summary>Earlier research direction and evidence — priorities superseded</summary>

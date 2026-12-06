@@ -1,1 +1,1 @@
-"""Layer 2: task-scope verification of observed browser effects against verb footprints."""
+"""Layer 2: user-approved task-plan contracts, live pre-call authorization, and unified verification."""

@@ -193,6 +193,10 @@ def parse_layer1_request(request: object) -> dict:
             isinstance(k, str) and isinstance(v, str) for k, v in raw_env.items()
         ):
             raise PolicyValidationError("request.environment must be a string-to-string dict")
+        # The verbs server exposes raw click/type/eval tools when this flag is on; those bypass the
+        # verb-level plan gate, so any present value other than "0" fails closed.
+        if "WEBVERB_RAW_TOOLS" in raw_env and raw_env["WEBVERB_RAW_TOOLS"] != "0":
+            raise PolicyValidationError("WEBVERB_RAW_TOOLS must be '0' when present")
         env_provided = True
         env_keys = list(raw_env.keys())
 

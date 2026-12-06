@@ -49,3 +49,7 @@ and experiment claims. Other skills supplement it when available:
 These skills do not override repository instructions, user requirements, or the
 host's limits on tools, tests, and delegation. Prefer the project-specific workflow
 when guidance overlaps.
+
+## Model restriction
+
+Model rule: never use Mythos or Fable models (e.g. `claude-mythos-*`, `claude-fable-*`) for any agent, delegate, or review. Use Opus, Sonnet, Haiku, or other-family models instead.

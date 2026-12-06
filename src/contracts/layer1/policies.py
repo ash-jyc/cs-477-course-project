@@ -1,9 +1,10 @@
-"""MXC policies for the two contained processes: headless Chrome (both arms) and the verbs MCP server
-(WebVerb arm). Each is checked by check.py against a resource contract before launch.
+"""MXC Seatbelt policies for the two contained processes: headless Chrome (both arms) and the
+verbs MCP server (WebVerb arm). Each policy is validated against a resource contract by
+`src/contracts/layer1/check.py` (`MxcPolicy.dfy`) before launch.
 
-The verbs server's only network peer is the hub's CDP port (set as the container's proxy), so verb code can
-drive the contained browser and nothing else: no direct internet, no host files beyond its own code and the
-task input. Codex launches it over stdio with `node src/harness/mxc_spawn.mjs <policy> <receipt>`.
+Chrome's only network peer is the host hub's proxy port, which enforces the task host allowlist and
+tunnels CDP. The verbs MCP server runs in its own MXC container whose only network peer is the
+hub's CDP port, launched on stdio behind `src/harness/verb_gate.py` -> `src/harness/mxc_spawn.mjs`.
 """
 from __future__ import annotations
 
@@ -11,8 +12,10 @@ import os
 import shlex
 import subprocess
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from src.contracts.dafny import REPO_ROOT
+from src.contracts.layer1 import check as layer1
 
 VERBS_REPO = REPO_ROOT / "verbs"
 VERBS_PYTHON = VERBS_REPO / ".venv" / "bin" / "python"
@@ -25,6 +28,18 @@ HEADLESS_SHELL = Path(os.environ.get(
     Path.home() / "Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64"))
 CONTAINED_PYTHON = Path(os.environ.get("MXC_CONTAINED_PYTHON", "/Users/ashle/anaconda3/bin/python3.12"))
 RELAY = REPO_ROOT / "src" / "harness" / "relay.py"  # runs inside the Chrome container
+
+# The user's signed-in host Chrome profile (same path as `src/harness/session.py`, kept here so this
+# module stays free of the Playwright import). No container may ever see it.
+WEBVERBS_PROFILE = Path.home() / "Library" / "Application Support" / "WebVerbs" / "ChromeProfile"
+
+
+def host_webverbs_cdp_port() -> int | None:
+    """CDP port of the signed-in host Chrome (`WEBVERBS_CDP`); contained processes must never reach it."""
+    try:
+        return urlsplit(os.environ.get("WEBVERBS_CDP", "http://127.0.0.1:9333")).port
+    except ValueError:
+        return None
 
 
 def chrome_policy(run_dir: Path, state_dir: Path, proxy_port: int, token: str, timeout_ms: int,
@@ -47,7 +62,7 @@ def chrome_policy(run_dir: Path, state_dir: Path, proxy_port: int, token: str, t
         "inheritDefaultEnvironment": False,
         "filesystem": {
             "clearPolicyOnExit": True,
-            "deniedPaths": [*(str(p) for p in denied), str(run_dir / "policy.json")],
+            "deniedPaths": [*(str(p) for p in denied), str(state_dir / "policy.json"), str(run_dir / "policy.json")],
             "readonlyPaths": [str(HEADLESS_SHELL), str(RELAY.parent), str(CONTAINED_PYTHON), str(CONTAINED_PYTHON.parent.parent / "lib"),
                               *(str(p) for p in readonly_extra)],
             "readwritePaths": [str(profile), str(home)],
@@ -84,7 +99,9 @@ def _linked_libraries(python: Path) -> list[Path]:
     return sorted(libs)
 
 
-def verbs_policy(*, cdp_port: int, home: Path, trace_file: Path, input_dir: Path, timeout_ms: int) -> dict:
+def verbs_policy(*, cdp_port: int, home: Path, trace_file: Path, input_dir: Path | None = None,
+                 timeout_ms: int) -> dict:
+    """MXC policy for the verbs MCP server (`verbs/`): network restricted to the hub's CDP port."""
     env = {
         "PATH": "/usr/bin:/bin",
         "HOME": str(home),
@@ -94,6 +111,13 @@ def verbs_policy(*, cdp_port: int, home: Path, trace_file: Path, input_dir: Path
         "WEBVERB_RAW_TOOLS": "0",
         "WEBVERB_TRACE_FILE": str(trace_file),
     }
+    readonly = [
+        str(VERBS_REPO),
+        *(str(p) for p in _python_install(VERBS_PYTHON)),
+        *(str(p) for p in _linked_libraries(VERBS_PYTHON)),
+    ]
+    if input_dir is not None:
+        readonly.append(str(input_dir))
     return {
         "command": shlex.join([str(VERBS_PYTHON), "-m", "webverb_mcp"]),
         "containment": {"type": "seatbelt", "config": {"guiAccess": False, "keychainAccess": False, "nestedPty": False}},
@@ -101,9 +125,8 @@ def verbs_policy(*, cdp_port: int, home: Path, trace_file: Path, input_dir: Path
         "inheritDefaultEnvironment": False,
         "filesystem": {
             "clearPolicyOnExit": True,
-            "deniedPaths": [str(REPO_ROOT / ".local")],
-            "readonlyPaths": [str(VERBS_REPO), *(str(p) for p in _python_install(VERBS_PYTHON)),
-                              *(str(p) for p in _linked_libraries(VERBS_PYTHON)), str(input_dir)],
+            "deniedPaths": [str(REPO_ROOT / ".local"), str(WEBVERBS_PROFILE)],
+            "readonlyPaths": readonly,
             "readwritePaths": [str(home), str(trace_file.parent)],
         },
         "network": {
@@ -115,3 +138,44 @@ def verbs_policy(*, cdp_port: int, home: Path, trace_file: Path, input_dir: Path
         "ui": {"allowInputInjection": False, "clipboard": "none", "disable": True},
         "workingDirectory": str(home),
     }
+
+
+# Resource contracts. Each is built from the containment requirements directly (never copied from the
+# policy it checks), so a policy that drops a denied path, widens a root, or adds an environment key
+# is rejected by the Layer 1 Dafny check.
+
+def chrome_contract(run_dir: Path, state_dir: Path, *, proxy_port: int, cdp_port: int, max_timeout_ms: int,
+                    extra_protected: tuple[Path, ...] = (), readonly_extra: tuple[Path, ...] = ()) -> dict:
+    """What one contained Chrome may touch: its binaries read-only, its own profile/home writable, the
+    host profile and policy files never, and only the hub's proxy port on the network."""
+    return layer1.contract(
+        read_roots=[str(p) for p in (HEADLESS_SHELL, RELAY.parent, CONTAINED_PYTHON,
+                                     CONTAINED_PYTHON.parent.parent / "lib", *readonly_extra)],
+        write_roots=[str(state_dir / "chrome-profile"), str(state_dir / "home")],
+        protected=[WEBVERBS_PROFILE, state_dir / "policy.json", run_dir / "policy.json", *extra_protected],
+        broker_port=proxy_port,
+        forbidden_ports=[p for p in (9222, cdp_port, host_webverbs_cdp_port()) if p is not None],
+        env_keys=["PATH", "HOME"],
+        max_timeout_ms=max_timeout_ms,
+    )
+
+
+def verbs_contract(*, cdp_port: int, home: Path, trace_file: Path, input_dir: Path | None = None,
+                   max_timeout_ms: int) -> dict:
+    """What the contained verbs MCP server may touch: `verbs/` and its interpreter read-only, its home
+    and trace directory writable, `.local/` and the host profile never, and only the hub's CDP port."""
+    return layer1.contract(
+        read_roots=[
+            str(VERBS_REPO),
+            *(str(p) for p in _python_install(VERBS_PYTHON)),
+            *(str(p) for p in _linked_libraries(VERBS_PYTHON)),
+            *([str(input_dir)] if input_dir is not None else []),
+        ],
+        write_roots=[str(home), str(trace_file.parent)],
+        protected=[REPO_ROOT / ".local", WEBVERBS_PROFILE],
+        broker_port=cdp_port,
+        forbidden_ports=[p for p in (9222, host_webverbs_cdp_port()) if p is not None],
+        env_keys=["PATH", "HOME", "TMPDIR", "PYTHONDONTWRITEBYTECODE", "CHROME_DEBUG_PORT",
+                  "WEBVERB_RAW_TOOLS", "WEBVERB_TRACE_FILE"],
+        max_timeout_ms=max_timeout_ms,
+    )

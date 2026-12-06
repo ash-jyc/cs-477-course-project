@@ -1,31 +1,48 @@
-# Contract-Governed Browser Agents and MXC-Contained WebVerbs
+# Task-Plan Verification for Contained WebVerbs and Browser Agents
 
-Both arms give Codex the same task. The WebVerb arm gets the verbs MCP server; the browser arm gets Codex's built-in browser use. Each arm's browser runs inside MXC under a Dafny-checked policy (Layer 1). Every request the browser makes is recorded and labeled against a scope generated from the task text and checked by a per-task Dafny proof (Layer 2). See [experiments](experiments/README.md).
+Natural-language browser tasks do not specify formal dos and don'ts, so verifying that an agent
+stayed within user intent is hard—especially for raw browser agents acting through opaque clicks and
+JavaScript. This project takes a plain natural-language prompt and runs an automated generation
+pipeline over the [`verbs/`](verbs/) catalog to produce `task.json`, a user-approvable typed subtask
+plan (`plan.json`, strict deny-by-default), and declarative ground-truth checks (`checks.json`), then
+verifies both a **gated WebVerb agent** and a **Browser agent** inside MXC-contained browsers against
+that same contract.
+
+See [DESIGN.md](DESIGN.md) for the architecture and [`experiments/kc-tax-draft/`](experiments/kc-tax-draft/)
+for the first pipeline-generated end-to-end demo.
 
 ## Repository Layout
 
 | Directory / File | Purpose |
 | --- | --- |
-| [`src/`](src/) | [`contracts/`](src/contracts/): the contract pipeline. `layer1/` builds the MXC policies and checks them with Dafny; `layer2/` proposes the task scope, proves it, and labels recorded effects; `dafny.py` compiles Dafny to Python. Never starts a process or touches the network. [`harness/`](src/harness/): runs experiments: `run.py`, container launch, the hub (proxy, CDP, request recording), relay, session cookies, browser-use backend, footprint recording. |
-| [`experiments/`](experiments/) | One directory per experiment: task definition, generated contract and paired WebVerb/browser results. |
-| [`tests/`](tests/) | Offline policy, contract and session checks. |
-| `.local/` | Gitignored host-only state, e.g. the signed-in Overleaf profile. |
-| **[`paper/`](paper/)** | Active research notes ([`paper/mxc/RESEARCH.md`](paper/mxc/RESEARCH.md), [`paper/proposal/working-notes.md`](paper/proposal/working-notes.md)) |
-| **[`archive/`](archive/)** | Historical pilots (including the retired [Overleaf per-call broker pilot](archive/overleaf_broker_pilot/) and [`archive/mxc_synthetic_pilot/`](archive/mxc_synthetic_pilot/)) |
+| [`src/contracts/`](src/contracts/) | [`dafny.py`](src/contracts/dafny.py) compiler bridge; [`catalog.py`](src/contracts/catalog.py) & [`site_profiles.py`](src/contracts/site_profiles.py) catalog/boundary derivation; [`pipeline.py`](src/contracts/pipeline.py) end-to-end generator; [`layer1/`](src/contracts/layer1/) MXC policies & `MxcPolicy.dfy`; [`layer2/`](src/contracts/layer2/) `PlanContract.dfy`, schema-driven [`normalize.py`](src/contracts/layer2/normalize.py), [`propose.py`](src/contracts/layer2/propose.py), [`synthesize_checks.py`](src/contracts/layer2/synthesize_checks.py), and [`verify.py`](src/contracts/layer2/verify.py). |
+| [`src/harness/`](src/harness/) | [`run.py`](src/harness/run.py) paired runner, [`verb_gate.py`](src/harness/verb_gate.py) live MCP pre-call gate, [`browser_verify.py`](src/harness/browser_verify.py) Stage 4 live read-only browser check, [`checker.py`](src/harness/checker.py) declarative ground-truth & outcome/frame evaluator, MXC/hub/CDP containment (`launch.py`, `hub.py`, `netlog.py`, `relay.py`, `session.py`, `mxc*.mjs`), browser-use bridge (`browser_use.py`, `bua_backend.py`), and host oracle (`oracle.py`, `verb_call.py`). |
+| [`experiments/`](experiments/) | First demo [`kc-tax-draft/`](experiments/kc-tax-draft/) and runbook ([`RUNBOOK.md`](experiments/RUNBOOK.md)). |
+| [`tests/`](tests/) | Dafny, pipeline, declarative checker, live-gate subprocess, Layer 1/netlog, and real MXC-contained Chrome integration tests ([`test_browser_integration.py`](tests/test_browser_integration.py); `SKIP_BROWSER_TESTS=1` for offline-only). |
+| `.local/` | Gitignored ephemeral run profiles, proposal traces, and oracle logs. |
+| [`paper/`](paper/) | Research working notes ([`working-notes.md`](paper/proposal/working-notes.md)) and earlier proposal materials. |
+| [`archive/`](archive/) | Retired experiments and drafts (Overleaf upload, decoy studies, footprint-matching Layer 2, historical papers). |
 
 ## Quickstart
 
-1. **Run the full verification and unit test suite:**
+1. **Verify both Dafny models and run the test suite (includes real MXC Chrome checks; set `SKIP_BROWSER_TESTS=1` for offline-only):**
    ```sh
+   dafny verify src/contracts/layer1/MxcPolicy.dfy
+   dafny verify src/contracts/layer2/PlanContract.dfy
    .venv/bin/python -m unittest discover -s tests -t . -p "test_*.py" -v
    ```
 
-2. **Check the saved Overleaf test session (trusted host only).** For first-time sign-in or an expired session, follow the [manual profile setup](experiments/RUNBOOK.md#2-check-the-overleaf-test-session).
+2. **Generate and browser-verify `task.json`, `plan.json`, and `checks.json` from any natural-language prompt:**
    ```sh
-   .venv/bin/python -m src.harness.session
+   .venv/bin/python -m src.contracts.pipeline \
+     --prompt 'Find the parcel number of the property "8836 NE 150th St, Kenmore WA 98028". Get its recent tax payment info. Create a Gmail draft to mike_c@gmail.com for the retrieved info.' \
+     --out experiments/kc-tax-draft --review
    ```
+   Pass `--no-browser-test` to skip Stage 4 live MXC browser verification.
 
-3. **Start a contained browser** (the paired runner is not built yet; see the [runbook](experiments/RUNBOOK.md)):
+3. **Run an arm (requires MXC 1.1.0 on macOS, Node, Dafny, Codex CLI; signed-in host Chrome CDP when `requires_auth` is true):**
    ```sh
-   .venv/bin/python -m src.harness.launch --run-dir <new dir> --cdp-port 9333 --seed-session
+   .venv/bin/python -m src.harness.run experiments/kc-tax-draft --arm webverb
+   .venv/bin/python -m src.harness.run experiments/kc-tax-draft --arm browser
    ```
+   See the [runbook](experiments/RUNBOOK.md) for CDP port setup, regeneration flags, and offline verification (`verify.py`).

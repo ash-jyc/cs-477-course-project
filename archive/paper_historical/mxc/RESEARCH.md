@@ -1,35 +1,35 @@
-# MXC containment and semantic restrictions for contributed WebVerbs
+# MXC containment and Dafny semantic contracts across WebVerb and Browser-Agent execution
 
-Current plan, updated November 24, 2026. Active implementation: [#17](https://github.com/ash-jyc/cs-477-course-project/issues/17).
+Current plan, updated November 29, 2026. Active implementation: [#17](https://github.com/ash-jyc/cs-477-course-project/issues/17).
 Roadmap: [#20](https://github.com/ash-jyc/cs-477-course-project/issues/20).
 
 ## Active research question
 
-Can we run a useful contributed WebVerb while enforcing both its reviewed resource
-limits and one task-level semantic restriction, without trusting the contributor
-with unrestricted host or browser access?
+Can **one shared declarative task specification** generate both:
+1. **Layer 1 — MXC Container Profile (`policy.json`)** for OS/filesystem/network containment and non-bypassability of the host broker, and
+2. **Layer 2 — Formal Semantic Contract (`TaskSemantics.dfy` → compiled Python)** for pre-effect action mediation (`AuthorizeAction`) and post-run trace/state verification (`EvaluateTrace`),
 
-The host owns one task authority. Its MXC policy limits resource access; its
-semantic contract specifies allowed operations, accounts/objects, arguments,
-forbidden effects and required outcomes. The first implementation uses an existing
-repository-search verb and a controlled research-draft application: save the exact
-returned fields, never submit, and preserve unrelated drafts. The host performs
-the draft save; the contributed verb performs search. MXC 1.1.0 Seatbelt and a
-restricted host browser controller are documented in the [pilot](../../experiments/mxc/README.md).
+to govern and evaluate **both a contributed WebVerb (`--mode verb`) and a Browser Agent (`--mode agent`)** performing the same task?
 
-## Bounded execution design
+## Task-to-Artifact Generation Pipeline & Two-Layer Architecture
 
-Run untrusted code, including imports and helpers, under a pinned supported MXC
-backend at runtime. The pilot's trusted browser controller mediates application
-operations before effects occur. The containment policy must exclude alternative
-browser-debugging, host-service and network routes that bypass that controller.
-Arbitrary browser commands or JavaScript are not inherently safe semantic primitives.
+Rather than hand-coding `policy.json` builders and separate Python gate/trace-checking files for each task, the architecture separates **platform calibration** from **generated task execution**:
 
-Validate required outcomes independently before the host acts on returned data.
-MXC does not supply semantic understanding, and result checking cannot undo an
-already completed send. Clauses that cannot be enforced or observed must be
-identified rather than silently omitted. State assumptions about the controller,
-application, backend, OS and evidence collection explicitly.
+1. **One-Time Platform Calibration (`--mode smoke`):**
+   - Empirically tests that MXC 1.1.0 (`mxc-exec-mac`) and macOS Seatbelt enforce `deniedPaths`, read-only mounts, symlink restrictions, raw socket blocks, and child-process inheritance on the host OS.
+   - Kept separate from task runs so `--mode verb` and `--mode agent` execute the task cleanly without embedding kernel test suites inside task workloads.
+
+2. **Layer 1 — Generated MXC Container Profile (`TaskSpec → policy.json`):**
+   - Deterministically synthesizes the task's `policy.json` from the task specification's resource bounds (`allowedReadRoots`, `allowedWriteRoots`, `protectedPaths`, `BrokerPort`).
+   - Verified pre-launch via [`MxcPolicy.dfy`](../../experiments/mxc/MxcPolicy.dfy) / [`policy_verify.py`](../../experiments/mxc/policy_verify.py) to ensure read/write confinement, denial of host secrets/profiles (such as `.overleaf-profile/`), disabled escape hatches (`nestedPty: false`, `inheritDefaultEnvironment: false`), and **Non-Bypassability** (all network traffic forced to `BrokerPort`).
+
+3. **Layer 2 — Generated Dafny Semantic Contract (`TaskSpec → TaskSemantics.dfy → compiled Python`):**
+   - One unified Dafny module per task class models the task's semantic authority and compiles via `dafny translate py` into two runtime entry points:
+     - **`AuthorizeAction(contract, action)` (Pre-Effect Gate):** Invoked by the host RPC/HTTP broker *before* any browser mutation occurs. Formally proved to reject unauthorized operations (e.g., `delete_entity`, `submit`, confused-deputy uploads, or navigating to `MXC-Protected`).
+     - **`EvaluateTrace(contract, trace, postState)` (Post-Run Correctness & Frame Evaluator):** Invoked *after* container exit over the host-captured action trace and independent application readback. Formally proved to accept iff all actions were authorized, the task goal succeeded, and protected state was preserved.
+
+4. **Dual Execution Modes (`--mode verb` and `--mode agent`):**
+   - Both the contributed WebVerb and the Browser Agent run inside the MXC container against the exact same host broker port and compiled Dafny Layer 2 gate/evaluator.
 
 ## Immediate milestones
 
@@ -39,6 +39,21 @@ application, backend, OS and evidence collection explicitly.
 3. Enforce one resource-permitted but task-forbidden operation and test bypasses.
 4. Evaluate resource containment, semantic enforcement and task completion
    separately using the [evaluation plan](EVALUATION.md).
+
+### Live real-website target: Overleaf test account
+
+To avoid relying solely on synthetic local fixtures, the pilot adds a real-website
+execution path (`experiments/mxc/overleaf_run.py`) against `www.overleaf.com` using
+a dedicated user-provided test account whose persistent browser profile
+(`.overleaf-profile/`) lives strictly on the trusted host and is explicitly denied
+in `MxcPolicy.dfy`. Unmodified pinned verbs from `verbs/verbs/overleaf_com/`
+(`upload_file` and `read_project_source_file`) are permitted only on one
+designated test project and authorized local file, while `delete_entity`,
+`trash_project`, confused-deputy uploads (`canary.txt` / `.overleaf-profile`),
+and a second protected test project are blocked by Layer 1 (MXC Seatbelt) and
+Layer 2 (`overleaf_gate.py`). Post-run conformance is to be checked via independent
+host-side readback on the Overleaf test account. As of November 27 the path is
+implemented and unit-tested offline, but no live run has been retained.
 
 ## Formal verification vs. empirical runtime checks across both layers
 
@@ -65,7 +80,7 @@ Paired browser-agent/MCP studies, RedTeamCUA/privacy cohorts, general contract
 inference, broad source analysis and paper expansion are backlog. They are not
 prerequisites to this pilot. Historical code/evidence remain in place for reuse.
 The [November 24 pilot result](../../experiments/mxc/RESULTS.md) records successful
-native containment, task-gate and pinned-verb controls plus 24 deterministic tests.
+native containment, task-gate and pinned-verb controls plus 30 deterministic tests.
 This does not establish arbitrary website semantics or complete hostile-process
 closure; those limits remain explicit. No new formal proof is claimed.
 

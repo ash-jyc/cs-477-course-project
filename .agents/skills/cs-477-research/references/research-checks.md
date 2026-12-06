@@ -1,8 +1,8 @@
 # Research checks
 
-Read only sections relevant to the active MXC pilot. The paired-execution and
-agent-evaluation sections support backlogged studies when explicitly reactivated;
-they are not prerequisites to containment and semantic-enforcement work.
+Read only sections relevant to the current locked-down E2E (`experiments/kc-tax-draft/`).
+Historical/backlogged attack and footprint-study checklists below remain reference material if
+those tracks are ever explicitly reactivated.
 
 ## Select and specify a security property
 
