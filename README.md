@@ -27,6 +27,11 @@ three-benchmark evaluation: [King County tax to Gmail](experiments/kc-tax-draft/
 
 ## Quickstart
 
+The full `verbs/` submodule is private. A normal clone includes the
+[two pinned King County lookup verbs](artifacts/webverbs/README.md) without submodule access.
+They are source examples, not a replacement catalog. Generating contracts or running live
+arms requires an authorized checkout of the pinned submodule (`git submodule update --init verbs`).
+
 1. **Verify both Dafny models and run the test suite (includes real MXC Chrome checks; set `SKIP_BROWSER_TESTS=1` for offline-only):**
    ```sh
    dafny verify src/contracts/layer1/MxcPolicy.dfy

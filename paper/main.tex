@@ -88,7 +88,7 @@ distinguish operations within a site, not just sites.
 
 Typed WebVerbs expose named web operations with structured arguments and
 results, an alternative to issuing clicks and DOM operations directly
-\cite{webverbs}. We use the OpenVerbs implementation pinned as the
+\cite{webverbs}. We use the WebVerbs implementation pinned as the
 \path{verbs/} submodule \cite{openverbs}. A typed call exposes the operation
 before it runs, when the host can still refuse it. A click may implement the
 same operation, but its meaning depends on which page, account, and widget
@@ -680,9 +680,9 @@ and a boundary that holds is not proof that the task finished.
 \section{Research Artifact}
 The \href{https://github.com/ash-jyc/cs-477-course-project}{CS~477 project repository on GitHub}
 contains the contract generator, gate, verification code, and benchmark
-directories. The \href{https://github.com/OpenVerbs/VerbsCreation}{OpenVerbs catalog on GitHub}
-supplies the typed operations; the project pins the catalog revision as a
-submodule. Each benchmark in Table~\ref{tab:runs} includes the permitted
+directories. The two King County lookup verbs are included in \path{artifacts/webverbs/};
+the full catalog and server needed for live runs remain private.
+Each benchmark in Table~\ref{tab:runs} includes the permitted
 operations in \path{plan.json} and the state predicates in \path{checks.json}.
 
 To inspect the introductory example, open the WebVerb run under
