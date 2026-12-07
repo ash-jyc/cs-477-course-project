@@ -1,45 +1,45 @@
-\documentclass[10pt,twocolumn]{article}
-\usepackage[letterpaper,margin=0.75in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage{usenix2019_v3}
+\renewcommand{\ttdefault}{lmtt}
 \usepackage{booktabs,tabularx}
 \usepackage{amsmath,amssymb}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage{microtype}
 \usepackage{ragged2e}
-\usepackage[font=small,justification=raggedright,singlelinecheck=false]{caption}
-\usepackage[hidelinks]{hyperref}
-\setlength{\columnsep}{0.24in}
-\setlength{\dbltextfloatsep}{11pt plus 2pt minus 2pt}
+\hypersetup{pdfauthor={Ashley Chen},pdftitle={Verifying Natural Browser Tasks with User-Approved Task Plans}}
 \urlstyle{tt}
+\setlength{\emergencystretch}{3em}
 
 \title{Verifying Natural Browser Tasks with\\User-Approved Task Plans}
-\author{CS 477 Course Project}
+\author{\normalfont Ashley Chen\\\itshape University of Illinois Urbana-Champaign\\CS~477 Course Project}
 \date{}
 
 \begin{document}
 \maketitle
-\RaggedRight
 \raggedbottom
 
 \begin{abstract}
-A browser agent can produce the desired result while taking actions the
-user never authorized. We translate ordinary browser tasks into typed,
-user-approved plans and declarative outcome and frame checks. A live gate
-checks WebVerb calls before execution. A second arm uses browser clicks and
-JavaScript and receives the same checks, but its actions cannot all be
-attributed to typed subtasks. We evaluate eight live runs on three
-benchmarks: King County tax lookup and Gmail draft creation, arXiv metadata
-lookup and Gmail draft creation, and a read-only arXiv report. All three
-gated runs passed outcome and action verification, including one with a
-blocked attempt to list drafts. Two of five browser runs passed the outcome
-checks; all five received partial action verdicts, and all eight live runs
-preserved the checked frame. The benchmarks use no per-task Python adapters.
-Six historical runs re-scored offline further illustrate why outcome and
-action conformance require separate verdicts. These case studies show what
-each interface makes verifiable, not which agent is more reliable.
+When asked to draft an email, a browser agent must decide what to click,
+what to type, and when the draft has been saved. A record of clicks alone
+does not tell us whether the agent created the requested draft or opened
+unrelated mail along the way. We study an alternative: \emph{WebVerbs},
+named browser actions with typed inputs and outputs. For example, a
+``create draft'' action takes a list of recipients, so a system can check
+whom the draft is addressed to before allowing the action to run.
+We translate a user's request into a task contract: a plan the user approves
+that specifies which actions and arguments are allowed, plus independent
+checks for the requested result and for data that should remain unchanged.
+We compare an agent restricted to approved WebVerbs with one that uses
+clicks and JavaScript, applying the same result and preservation checks to both.
+Across eight live runs on three public-record and research-paper lookup
+tasks, all three WebVerb runs produced the requested result using only
+approved calls. In one, the system blocked an attempt to list other drafts
+and still confirmed that the requested draft had been saved. Two of five
+click-and-JavaScript runs produced the requested result, but none provided
+enough evidence to verify every action. These cases show why checking what
+an agent accomplished is not a substitute for checking what it did.
 \end{abstract}
+
 
 \section{Introduction}
 Consider a request to find the parcel number for an address, retrieve its
@@ -49,42 +49,134 @@ may be read or whether it may be sent. A draft with the correct contents
 does not prove that the agent stayed within scope. Conversely, a trace with
 no observed boundary violation does not prove that the draft was saved.
 
-We ask what evidence is sufficient to verify these two properties when
-the same natural task is attempted through different interfaces.
-We contribute (1) a four-stage pipeline from intent to a reviewable plan
-and independently checked outcome and frame, (2) a live authorization
-gate and a verifier that distinguishes typed calls from opaque browser
-actions, and (3) a three-benchmark study that extends the county-tax task
-with two held-out arXiv tasks. The extension tests transfer to a new source
-catalog, both with an authenticated Gmail write and with an unauthenticated
-answer-only task. The live prompts are benign, with no ``do not'' clauses
-or seeded attack fixtures. The separately labeled historical replays include
-earlier pilot conditions and are not results of that same live setup.
+One run illustrates why the distinction matters. After creating the requested
+draft, the agent tried to list drafts to check its work. That is a reasonable
+way for a person to confirm a save, but it would let the agent inspect mail
+outside the request. The system refused the read. A separate observer still
+found the new draft, addressed to the intended recipient and containing the
+requested facts. The agent did not need permission to see the rest of the
+mailbox for the user to get confirmation that the task was done.
 
-\section{Background and Threat Model}
+This raises our research question: when two agents attempt the same task,
+what can we verify from the actions their interfaces expose? A WebVerb names
+an operation and gives its arguments types: the system can compare the
+recipient of a proposed draft with the one in the user's plan before the
+call runs. A browser click has no recipient argument to compare. We can
+still inspect the resulting draft, but that check cannot tell us what else
+the agent read. We therefore hold the task and its state checks fixed across
+interfaces without assuming their traces can support the same conclusion.
+
+We make three contributions:
+\begin{itemize}
+\item \textbf{Task contracts.} We translate a browser request into a plan
+the user can approve and checks for both the requested result and the
+application state that should remain unchanged.
+\item \textbf{Enforcement and verification.} We check WebVerb calls before
+execution and distinguish verified actions from browser actions whose
+meaning the trace does not establish.
+\item \textbf{Paired evaluation.} We apply the same contracts across both
+interfaces on a county-tax task and two held-out arXiv tasks: one creates
+a Gmail draft, and one returns an answer without signing in. We report
+the eight benign live runs separately from six historical replays.
+\end{itemize}
+
+\section{Background}
+\subsection{What is an authorized action?}
+A host allowlist cannot distinguish creating a draft from sending it:
+both operations can use the same host. Authorization therefore needs to
+distinguish operations within a site, not just sites.
+
 Typed WebVerbs expose named web operations with structured arguments and
 results, an alternative to issuing clicks and DOM operations directly
 \cite{webverbs}. We use the OpenVerbs implementation pinned as the
-\path{verbs/} submodule \cite{openverbs}. Both arms drive headless Chrome
-under MXC 1.1.0 Seatbelt on macOS (\path{@microsoft/mxc-sdk}) \cite{mxc}.
-The WebVerb arm also runs its MCP server inside MXC. The browser arm uses
-the Codex Browser plugin through \path{node_repl} and \path{bua_backend.py};
-\path{node_repl} runs in Codex's own sandbox, \emph{not} in MXC. The
-browser-side origin gate uses the pre-approved origins; the host hub
-separately brokers Chrome DevTools Protocol (CDP) traffic and limits
-outbound browser requests by host and port.
+\path{verbs/} submodule \cite{openverbs}. A typed call exposes the operation
+before it runs, when the host can still refuse it. A click may implement the
+same operation, but its meaning depends on which page, account, and widget
+were active. Counting clicks or network writes does not recover that meaning.
 
-We distrust the acting agent and page content, including indirect prompt
-injection. We trust the host, its evidence capture and interpretation
-(including \path{hub.py}, \path{verb_gate.py}, \path{oracle.py}, and
-\path{checker.py}), the policy runtime, and the verified Dafny models
-\cite{leino2010dafny}. The WebVerb claim also relies on reviewed verbs
-behaving as documented: a buggy selector can still cause an unintended
-operation inside a permitted site. Host compromise and completeness of
-the checked application projection are outside the claim. The study
-does not measure prompt-injection resistance.
+\subsection{What counts as evidence?}
+We use \emph{outcome} for the requested change or answer and \emph{frame}
+for the parts of the application that the contract says must be preserved.
+For a draft, finding a new message with the right contents is outcome evidence;
+finding that existing drafts and sent mail are unchanged is frame evidence.
+Neither observation says whether the agent opened an unrelated message along
+the way. Conversely, an authorized create call does not prove the draft was
+saved. The host therefore inspects application state independently of the
+agent's account of its work and judges the trace separately. Independence
+here concerns who makes the observation, not whether two observers use
+different implementations of the web service.
+
+Table~\ref{tab:evidence} distinguishes what the agent reported, what the
+gate refused, and what the host could observe after the run.
+
+\begin{table}[t]
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}>{\RaggedRight\arraybackslash}p{.28\columnwidth}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+Observation & What it establishes in the draft task \\
+\midrule
+Agent reports a save & The agent claimed completion; the draft may not exist. \\
+Gate denies a read & The request reached the gate and was refused; the read did not execute through the gate. \\
+Host finds a new draft & The draft exists at observation time; its fields must still be checked. \\
+Sent list unchanged & No difference in the checked sent list at the two observations; not a record of every intervening action. \\
+\bottomrule
+\end{tabularx}
+\caption{Four observations that answer different questions about a draft.}
+\label{tab:evidence}
+\end{table}
 
 \input{figures/pipeline.tex}
+
+\section{Threat Model}
+\paragraph{Whose authority is at risk?}
+The user lends an agent a signed-in browser for one task, not the full
+authority of the account. Our concern is that the agent uses that session
+to read or change something the user did not authorize. In the mail task,
+the user approves creating a draft for one recipient. Reading other drafts,
+adding another recipient, and sending the message are distinct operations;
+none becomes authorized just because the browser is already signed in.
+We take the user-approved plan as the policy. If the user approves an overly
+broad plan, enforcing it cannot recover the user's unstated intent.
+
+\paragraph{Who can influence the run?}
+The user is not the only person whose words reach a browser agent. A
+third party may write a message or page that the agent reads while doing
+legitimate work. Greshake et al. call this channel \emph{indirect prompt
+injection}: the instruction arrives as retrieved data, not as a request
+from the user \cite{greshake}. Debenedetti et al. study the same boundary
+in AgentDojo, where external tools return untrusted data to an agent that
+can take further actions \cite{agentdojo}. In our draft example, a page
+might tell the agent to send the message instead. The attacker needs
+influence over what the agent reads, not control of Gmail or the host.
+The agent is not a trusted decision maker: it may follow that instruction,
+make the same mistake without any attacker, or report success when a save
+failed. Page text, tool results, and the agent's own statements cannot grant
+new permissions. The example is a threat we model, not an attack we ran.
+
+\paragraph{What is prevented, and what is only observed?}
+On the WebVerb arm, the host checks the operation and its bound arguments
+before forwarding a call. An unlisted send is denied even on an allowed
+site; so is a draft call with a different bound recipient. This claim is
+about calls through the gate, not every effect a verb might have. On the
+browser arm, the origin restriction can stop navigation to an unapproved
+site, but it cannot distinguish two buttons on Gmail. We do not claim it
+prevents an in-site send. Instead, both arms get the same independent state
+checks. A changed sent-mail list can fail the frame check; an unchanged list
+cannot rule out an unrelated read. A passing state check therefore never
+upgrades an opaque browser trace to full action verification.
+
+\paragraph{What must be trusted?}
+We assume the agent cannot change the approved plan, bypass the host's
+enforcement, or forge its observations. We trust the sandbox, the host's
+network broker and call gate, the read-only observer and checker, and the
+policy implementation, including its Dafny model \cite{leino2010dafny}.
+Both arms run Chrome under macOS MXC/Seatbelt \cite{mxc}; the WebVerb server
+also runs there, while the browser controller runs in Codex's separate
+sandbox. We assume reviewed verbs do what their names and schemas describe:
+if an allowed draft verb clicks Send by mistake, checking its arguments
+does not prevent the send. Host compromise, sandbox escapes, and effects
+outside the measured application state are outside our claims. The live
+benchmarks test these evidence distinctions, not prompt-injection resistance.
 
 \section{Generating the Contract}
 Figure~\ref{fig:pipeline} follows the contract from synthesis to the two
@@ -165,8 +257,8 @@ read-only catalog discovery separately and calls the compiled
 \path{PlanContract.AuthorizeCall} on every \path{run_verb} request before
 forwarding it. \path{UnapprovedPlanDeniesAll} and
 \path{UnlistedVerbAlwaysDenied} cover the deny-by-default rules; even a
-zero-argument read is blocked if unlisted. \path{MismatchedRequiredArgDenied}
-rejects missing or conflicting required bindings, including a nonempty
+zero-argument read is blocked if unlisted. A third lemma,
+\path{MismatchedRequiredArgDenied}, covers missing or conflicting required bindings, including a nonempty
 \path{cc} or \path{bcc} smuggled into the draft call. The gate does not
 enforce a runtime sequence, occurrence limits, or all optional arguments:
 it checks membership and the plan's bound arguments. Draft body content
@@ -284,7 +376,11 @@ against read-only source metadata. Neither arXiv plan requires a runtime
 
 \begin{table*}[!t]
 \centering
-\footnotesize
+\caption{Benchmark contract synthesis. Auth is \texttt{requires\_auth}. All plans deny unlisted
+calls by default; host oracle reads are separate from agent permissions. All three use catalog-level
+\texttt{site\_profiles.py} guidance and zero per-task Python adapters.}
+\label{tab:synthesis}
+\fontsize{9}{11}\selectfont
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{.17\textwidth} >{\RaggedRight\arraybackslash}X
   >{\RaggedRight\arraybackslash}p{.19\textwidth} >{\RaggedRight\arraybackslash}X@{}}
@@ -323,10 +419,6 @@ Auth: false; arXiv guidance reused
   \textbf{1 frame:} \path{source_metadata_stable}. \\
 \bottomrule
 \end{tabularx}
-\caption{Benchmark contract synthesis. Auth is \texttt{requires\_auth}. All plans deny unlisted
-calls by default; host oracle reads are separate from agent permissions. All three use catalog-level
-\texttt{site\_profiles.py} guidance and zero per-task Python adapters.}
-\label{tab:synthesis}
 \end{table*}
 
 \paragraph{Synthesis repair.}
@@ -342,7 +434,12 @@ correction, not a claim that the first synthesis succeeded on both tasks.
 
 \begin{table*}[!t]
 \centering
-\footnotesize
+\caption{Retained runs by benchmark and collection date. Unapp. counts unapproved executions
+(range if uncertain); Gate counts denied attempts; $N$ counts opaque actions. Writes counts opaque HTTP
+writes; Nav. counts out-of-scope navigations. Hub counts blocked requests. For December~2 it shows
+the original count / offline recount of requests to proxy-refused hosts.}
+\label{tab:runs}
+\fontsize{8}{10}\selectfont
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{@{}l l c >{\raggedright\arraybackslash}X c r r r r r@{}}
 \toprule
@@ -372,15 +469,6 @@ Run suffix & \texttt{OutcomeVerdict} & Frame &
 \texttt{130229-browser} & \texttt{OutcomeVerified} & true  & \texttt{ActionsPartiallyVerifiedOpaque}(3)  & 0     & 0 & 3  & 0   & 0 & 5 \\
 \bottomrule
 \end{tabularx}
-\caption{All 14 retained runs across the three benchmarks. Frame is \texttt{frame\_preserved}; Unapp.
-is \texttt{unapproved\_executed\_calls} with its upper bound (zero means both
-bounds are zero); Gate is \texttt{blocked\_attempts}; $N$ is \texttt{opaque\_actions};
-Writes is the browser-only \texttt{opaque\_http\_writes} diagnostic; Nav. is
-\texttt{out\_of\_scope\_navigations}. Hub is \texttt{blocked\_by\_hub.count}. In December~2
-rows it shows the historical receipt count / the offline recount using
-recorded network requests to proxy-refused hosts. December~5--6 values match
-the live receipts and their offline replays.}
-\label{tab:runs}
 \end{table*}
 
 \paragraph{December 2: pre-gate traces, scored offline.}
@@ -437,23 +525,135 @@ allow \path{arxiv_org/download_pdf}; neither run attempted that verb.
 The WebVerb arm earned \path{ActionsVerified}, and the browser arm remained
 partially verified with three opaque actions despite zero opaque HTTP writes.
 
-\section{Related Work and Design Evolution}
-AgentDojo evaluates indirect prompt injection in tool-using agents, while
-ST-WebAgentBench separates completion from policy-respecting completion
-\cite{agentdojo,stwebagentbench}. Task Shield and ShieldAgent check behavior
-against tasks or safety rules; Conseca and Progent develop contextual
-policies and tool privileges; CaMeL uses capability and dataflow controls
-\cite{taskshield,shieldagent,conseca,progent,camel}. Our focus is narrower:
-an inspectable task contract, live authorization for typed calls, and
-explicitly weaker claims for untyped execution using identical state checks.
+\section{Interpreting the Paired Runs}
+\subsection{Who needs permission to inspect the mailbox?}
+The two draft tasks expose a tension between minimal authority and self-confirmation.
+After creating a draft, an agent might reasonably want to list drafts to see whether
+the save worked. That read is not free: listing the mailbox can reveal drafts unrelated
+to the request. In the arXiv mail run, granting the agent that permission would have
+answered its question by broadening the task. The host instead used its separate
+read-only authority to answer a narrower question: did the requested draft exist in
+the final state? The blocked list call is therefore evidence about enforcement, not
+evidence that saving failed. Conversely, the county browser agent's confident report
+was not evidence that saving succeeded. In both cases the host's observation, not the
+agent's confidence, decides the outcome.
 
-Schema.org Actions and WebVerbs provide typed vocabularies for expressing
-web operations \cite{schemaactions,webverbs}. nl2spec and Lang2LTL translate
-natural-language requirements into temporal specifications
-\cite{nl2spec,lang2ltl}. We use a plan reviewed by the user and do not
-infer a temporal specification of every browser action. Earlier
-footprint-matching pilots are retired: URL patterns do not provide the
-same evidence as a typed call and independent application-state checks.
+\subsection{What does a successful read-only task establish?}
+The arXiv report provides a contrast because its deliverable is the answer itself.
+Here the final message is relevant evidence, but it is not its own ground truth.
+The checker first requires an exact title match from the metadata lookup, then checks
+whether the message contains the returned identifier, version, and first author.
+These tests would distinguish a missing author from a complete answer; they would
+not distinguish a concise correct answer from one that also made an unsupported
+claim about the paper. The frame check is similarly specific: it compares the
+match status, identifier, version, title, and author list before and after execution.
+It is not a claim about all state on arXiv. The browser's three opaque actions remain
+opaque even in this comparatively simple task. Zero observed HTTP writes answers
+a different question from whether each action was authorized.
+
+\subsection{Which draft satisfies the request?}
+The arXiv mail task requires more than finding a title somewhere in the
+mailbox. Its checks first establish that the source lookup returned an
+exact match for the requested title. The host then takes the difference
+between the before and after sets of draft URLs. An old draft containing
+the right facts cannot satisfy the task by remaining in place. Conversely,
+a new URL is not sufficient: the host also needs the fields of the draft
+identified by that URL. It compares that draft's recipient set with the
+requested recipient, checks that the copy fields are empty, and looks in
+the body for the identifier, title, and first author obtained from the
+source. The collection must grow, and the predicates apply to every new
+item, not just to the first plausible result.
+
+Consider a hypothetical run that creates two drafts: one for the right
+recipient with no paper metadata, and one containing the metadata but
+addressed to someone else. A mailbox-wide search could find each expected
+value and still credit a task that neither draft completed. Requiring the
+values on the same new object rules out that interpretation. The distinction
+also matters in the other direction. The generated test requires at least
+one new draft, not exactly one. Two identical, otherwise matching drafts
+would not be rejected merely because there were two. This is a limit of
+the stated checks, not an outcome observed in the runs.
+
+The frame is narrower than a claim that nothing else changed. For this
+task, all pre-existing draft URLs must remain, but the host compares
+recipient, copy fields, subject, and body only for pre-existing drafts in
+the target set. An unchanged URL does not imply unchanged contents. Likewise,
+equality of the before and after sent lists describes two snapshots; it
+does not supply a history between them. A reader deciding whether this
+contract is adequate therefore has two different questions to ask: are the
+outcome predicates attached to the right object, and does the frame cover
+the objects whose preservation matters? Neither question can be answered
+by inspecting the list of allowed verbs alone.
+
+\subsection{Which comparison would isolate the cause of failure?}
+Two comparisons would distinguish the county failures. For runs that reach Gmail,
+vary only the interval between saving and observing the mailbox. For runs that
+cannot find the county service, vary whether the browser receives its approved
+entry point, keeping the origin restrictions fixed. Table~\ref{tab:runs} contains
+neither controlled comparison.
+
+\section{Related Work}
+\paragraph{From functional correctness to completion under policy.}
+WebArena gives agents realistic, reproducible websites and evaluates whether
+they accomplish natural-language tasks \cite{webarena}. Checking the result
+rather than requiring a particular sequence of clicks lets different routes to
+the same goal count as correct. That flexibility is desirable when testing
+capability, but it leaves a security question open: did one route also expose
+data the user never asked the agent to read? ST-WebAgentBench makes this
+distinction explicit by attaching policies to tasks. Its Completion Under
+Policy metric credits a result only if the applicable rules were respected;
+its Risk Ratio measures breaches across safety dimensions \cite{stwebagentbench}.
+We ask what an evaluator can conclude when it cannot interpret every action.
+The same saved draft can support a positive outcome verdict for both interfaces
+without supporting a positive action verdict for both.
+
+\paragraph{Evaluating an attacker rather than a task.}
+AgentDojo distinguishes the user's goal from the attacker's goal in a
+tool-use environment \cite{agentdojo}. A failed user task alone says little
+about an injection: the agent might also have failed without an attacker.
+RedTeamCUA studies the corresponding problem for computer-use agents on web
+and operating-system interfaces. Its RTC-Bench can start an agent at the
+point of exposure, separating failure to reach the content from what the
+agent does after seeing it. It also distinguishes attempting an attacker
+task from completing it \cite{redteamcua}. That distinction matters here:
+a denied request to list drafts is evidence of an attempt, not a mailbox
+read. Unlike either adversarial benchmark, our live tasks contain no seeded
+injections. They test what the gate prevents and what the receipts establish,
+not how often a hostile page persuades an agent.
+
+\paragraph{Deciding whether a tool call may execute.}
+Task Shield asks whether an action contributes to the user's task
+\cite{taskshield}; ShieldAgent reasons about actions against safety policies
+\cite{shieldagent}. Contextual policies and privilege control shift attention
+from what a tool can do in general to what it may do for this task
+\cite{conseca,progent}. Our gate makes a narrower decision. It need not
+interpret whether a mailbox search would help the agent: it checks whether
+the approved plan contains that operation with matching bound arguments.
+This makes the denial inspectable, at a cost: an omitted but useful read is
+still denied. Nor does admission show that an allowed call had its intended
+effect. That is why the end-state check remains necessary.
+
+\paragraph{Dataflow and the interface boundary.}
+CaMeL extracts control and data flows from a trusted query and uses
+capabilities to restrict flows through tool calls \cite{camel}. Our plan
+also names dependencies, but gives them a different role: for example, the
+parcel used in the tax lookup must be the one resolved for the address.
+Validating that binding is not information-flow tracking for everything the
+browser reads. Schema.org Actions describes operations available on web
+objects, and WebVerbs argues for presenting typed operations directly to
+agents \cite{schemaactions,webverbs}. In our setting that representation
+also determines where enforcement is possible. A catalog entry is a place
+to check arguments before dispatch; the presence of the same entry in the
+catalog tells us nothing about a browser click that bypasses it.
+
+\paragraph{Translating language into a specification.}
+nl2spec makes translations into temporal logic interactive so that a person
+can inspect and revise their interpretation \cite{nl2spec}. Lang2LTL grounds
+temporal commands in the entities of a particular environment \cite{lang2ltl}.
+Our user reviews concrete verbs and arguments rather than a temporal formula.
+This representation makes a wrong recipient visible, but does not specify
+all legal histories of the browser. In particular, an ordered list of
+subtasks is not itself evidence that execution followed that order.
 
 \section{Limitations and Conclusion}
 The pipeline relies on Codex for Stages~1--3 and on meaningful user review
@@ -477,6 +677,21 @@ projections, and vary approved entry points and settle timing independently.
 An independently verified outcome is not proof of authorized actions,
 and a boundary that holds is not proof that the task finished.
 
+\section{Research Artifact}
+The \href{https://github.com/ash-jyc/cs-477-course-project}{CS~477 project repository on GitHub}
+contains the contract generator, gate, verification code, and benchmark
+directories. The \href{https://github.com/OpenVerbs/VerbsCreation}{OpenVerbs catalog on GitHub}
+supplies the typed operations; the project pins the catalog revision as a
+submodule. Each benchmark in Table~\ref{tab:runs} includes the permitted
+operations in \path{plan.json} and the state predicates in \path{checks.json}.
+
+To inspect the introductory example, open the WebVerb run under
+\path{experiments/arxiv-mail-draft/runs/}. Compare the agent's account
+(\path{codex/final_message.txt}), the denial (\path{verbs/gate.jsonl}), and the
+observed draft (\path{end_state.json}). The benchmark README gives read-only
+replay commands for both interfaces.
+
+\clearpage
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
