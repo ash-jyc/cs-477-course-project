@@ -33,11 +33,6 @@ actions. Two of the three failed King County browser runs were stopped by the ga
 search outside the allowed origins. The first browser run reported a saved draft that the oracle
 did not find; the runner now waits 10 s before teardown.
 
-**Historical runs.** Six Dec 2 `kc-tax-draft` runs predate the gate and are re-scored offline
-against the current plan. Three WebVerb runs get `ActionsViolated`; for example
-`174247-webverb` passed the outcome check but executed unlisted `list_drafts`, `search`, and
-`read_draft` calls. These are retrospective, not live evidence for the current system.
-
 **Walkthrough: `arxiv-mail-draft`** ([run](experiments/arxiv-mail-draft/runs/2026-12-06T125629-webverb/webverb/verbs/gate.jsonl)).
 The approved plan allows `get_paper_details` and `create_draft` to one recipient. The gate allowed
 both, then denied `list_drafts` before it ran. The agent could not confirm its save, but the host
