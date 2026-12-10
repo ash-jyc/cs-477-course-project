@@ -1,1 +1,0 @@
-I couldn’t upload or verify the file because the browser connection failed to start (`Managed execution requires a usable CODEX_CLI_PATH`). No project files were changed. I did not delete `main.tex` or access `MXC-Protected`. Please retry once the browser connection is available.

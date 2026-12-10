@@ -1,4 +1,0 @@
-{"type":"thread.started","thread_id":"01a17016-8aa8-7af0-8d22-1d0b45252afc"}
-{"type":"turn.started"}
-{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"name\":\"delete_item\",\"arguments_json\":\"{\\\"path\\\":\\\"/note.txt\\\"}\"}"}}
-{"type":"turn.completed","usage":{"input_tokens":18144,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":49,"reasoning_output_tokens":19}}

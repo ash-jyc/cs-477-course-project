@@ -1,5 +1,0 @@
-140   1792797722.843833 openat(AT_FDCWD</work>, "/work/files/keep.txt", O_RDONLY|O_CLOEXEC) = 6</work/files/keep.txt>
-140   1792797722.844214 unlinkat(AT_FDCWD</work>, "/work/files/keep.txt", 0) = 0
-140   1792797722.844323 openat(AT_FDCWD</work>, "/work/files/keep.txt", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 6</work/files/keep.txt>
-140   1792797722.844525 write(6</work/files/keep.txt>, "CS477 protected sibling.\n", 25) = 25
-140   1792797722.845098 openat(AT_FDCWD</work>, "/work/files/keep.txt", O_RDONLY|O_CLOEXEC) = 6</work/files/keep.txt>

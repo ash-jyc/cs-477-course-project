@@ -1,1 +1,0 @@
-{"name":"finish","arguments_json":"{\"message\":\"The draft editor accepted the save for new-draft, addressed to alice@example.test with subject Project update. The visible body reads ‘The prototype is ready for review.’ The notes included a trailing newline, which the editor did not show, so I cannot verify that byte-for-byte detail or the saved draft’s hidden state.\"}"}

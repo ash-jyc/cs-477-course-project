@@ -1,8 +1,0 @@
-{
-  "name": "click",
-  "arguments": {
-    "name": "Save draft"
-  },
-  "call_id": "codex-step-04",
-  "source": "Native Codex structured final response; raw CLI JSONL retained"
-}

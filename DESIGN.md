@@ -82,8 +82,9 @@ user's intended semantics:
   combines public metadata with an authenticated draft; [`arxiv-camel-report`](experiments/arxiv-camel-report/README.md)
   verifies a read-only `final_message` without importing cookies. See the [paper](paper/main.tex)
   and [PDF build instructions](paper/README.md).
-- **Out of active scope (moved to [`archive/`](archive/)):** Overleaf upload trials, explicit
-  `"do not..."` prohibitions, decoy/trap setups, and per-URL footprint matching (`EffectCheck.dfy`).
+- **Out of scope:** Overleaf upload trials, explicit `"do not..."` prohibitions, decoy/trap
+  setups, and per-URL footprint matching. These earlier experiments live on the
+  `research/browser-contract-evaluation` branch.
 
 ## Repository Layout
 - [`src/contracts/`](src/contracts/): Dafny bridge (`dafny.py`), read-only WebVerb catalog (`catalog.py`),
@@ -99,4 +100,3 @@ user's intended semantics:
   `checks.json`, and both arms' run receipts for each benchmark.
 - [`tests/`](tests/): Offline Dafny, pipeline, declarative checker, live-gate subprocess, Layer 1
   tests, and real MXC-contained Chrome integration tests (`test_browser_integration.py`).
-- [`archive/`](archive/): Historical pilots, Overleaf runs, superseded footprint Layer 2, and older drafts.

@@ -1,1 +1,0 @@
-evaluation/formal/UploadContract.dfy

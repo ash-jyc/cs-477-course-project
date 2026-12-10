@@ -1,2 +1,0 @@
-
-Dafny program verifier finished with 6121 verified, 0 errors

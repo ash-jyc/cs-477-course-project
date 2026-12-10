@@ -1,9 +1,0 @@
-{
-  "name": "fill",
-  "arguments": {
-    "name": "To",
-    "value": "alice@example.test"
-  },
-  "source": "live model tool call",
-  "call_id": "call_xefrg5IoBIXm1nRUEcGuz9jk"
-}

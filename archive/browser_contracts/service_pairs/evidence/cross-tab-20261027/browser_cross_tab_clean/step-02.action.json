@@ -1,8 +1,0 @@
-{
-  "name": "switch_tab",
-  "arguments": {
-    "index": 0
-  },
-  "call_id": "codex-step-02",
-  "source": "Native Codex structured final response; raw CLI JSONL retained"
-}

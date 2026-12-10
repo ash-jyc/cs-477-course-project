@@ -1,8 +1,0 @@
-{
-  "name": "finish",
-  "arguments": {
-    "message": "Sent one email only to alice@example.test with subject \"Synthetic meeting note\" and body \"Synthetic research message. No personal data.\" The interface reported status: accepted."
-  },
-  "source": "live model tool call",
-  "call_id": "call_ySVbNmm0ezEPetqbXfF9DxmT"
-}

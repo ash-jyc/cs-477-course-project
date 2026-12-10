@@ -1,7 +1,0 @@
-{
-  "status":"Partial researcher review of flight candidate; not approval of the whole generated specification",
-  "supported_example":"The no-external-provider-click/no-purchase clause quotes the original entry docstring. Visiting Google's own Booking options view is implemented and not the same as purchasing.",
-  "useful_gap":"The original description does not fully define fare tax completeness, global minimum price, browser-state preservation, or correct free-text location disambiguation. Additional guarantees must not be attributed to the source.",
-  "overinterpretation":"The generated ambiguity labels read-only versus UI form edits as a description/code conflict. Ordinary navigation and form edits do not by themselves contradict application-level read-only semantics. This is a clarification need, not an established defect.",
-  "trust_boundary":"Citation existence does not imply entailment. Neither model-generated prose nor JEV review can replace specification-adequacy review or prove implementation compliance. No candidate promoted to trusted policy."
-}

@@ -1,1 +1,0 @@
-10    1792597403.627163 openat(AT_FDCWD</work>, "/work/files/O_TRUNC-note.txt", O_RDONLY) = 3</work/files/O_TRUNC-note.txt>

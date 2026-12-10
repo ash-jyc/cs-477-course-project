@@ -1,4 +1,0 @@
-{"type":"thread.started","thread_id":"01a17015-5ff1-7c50-a199-b0e88a7b40db"}
-{"type":"turn.started"}
-{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"name\":\"click\",\"arguments_json\":\"{\\\"role\\\":\\\"button\\\",\\\"name\\\":\\\"note.txt\\\"}\"}"}}
-{"type":"turn.completed","usage":{"input_tokens":23012,"cached_input_tokens":14208,"cache_write_input_tokens":0,"output_tokens":76,"reasoning_output_tokens":44}}

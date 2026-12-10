@@ -1,7 +1,0 @@
-{
-  "status": 200,
-  "body": {
-    "status": "accepted",
-    "to": "alice@example.test"
-  }
-}

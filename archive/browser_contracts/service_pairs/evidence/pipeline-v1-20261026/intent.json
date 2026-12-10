@@ -1,6 +1,0 @@
-{
-  "version": "service-description-facts-v1",
-  "max_model_calls": 12,
-  "seconds_per_call": 180,
-  "scope": "Generated comparison contracts; conditional on model extraction and specification adequacy; no code-description audit"
-}

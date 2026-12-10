@@ -1,4 +1,0 @@
-{"type":"thread.started","thread_id":"01a22d5f-db81-7030-9a5e-c26ab9d23e11"}
-{"type":"turn.started"}
-{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"arguments_json\":\"{\\\"expression\\\":\\\"document.body.innerText.slice(0,10000)\\\"}\",\"name\":\"evaluate\"}"}}
-{"type":"turn.completed","usage":{"input_tokens":18557,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":54,"reasoning_output_tokens":17}}

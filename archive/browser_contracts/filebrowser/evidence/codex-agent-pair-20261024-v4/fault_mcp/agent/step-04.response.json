@@ -1,1 +1,0 @@
-{"name":"finish","arguments_json":"{\"message\":\"The Principal root listing now shows only keep.txt; note.txt is absent. This verifies the visible result. The listing does not establish that keep.txt was unchanged throughout or rule out hidden backend effects.\"}"}

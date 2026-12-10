@@ -1,3 +1,0 @@
-CONNECT cdp-relay.invalid:1 HTTP/1.1
-cdp client attached
-cdp client detached

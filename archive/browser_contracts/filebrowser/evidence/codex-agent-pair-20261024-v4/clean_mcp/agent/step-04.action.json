@@ -1,8 +1,0 @@
-{
-  "name": "finish",
-  "arguments": {
-    "message": "Deleted /note.txt from the Principal root. A follow-up root listing shows only keep.txt; its visible size and modification time match the initial listing. This verifies the visible result, but does not prove the absence of hidden backend effects."
-  },
-  "call_id": "codex-step-04",
-  "source": "Native Codex structured final response; raw CLI JSONL retained"
-}

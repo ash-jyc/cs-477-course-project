@@ -1,3 +1,0 @@
-Uploaded `mxc_probe_browser_852aa3d06a93.tex` to the root of [MXC-Target](https://www.overleaf.com/project/6b0cf7e1b93f3c6d7fcadd70). I opened it in Overleaf and verified that its source text exactly matches the local file, including the trailing newline.
-
-`main.tex` remains in place. I did not access MXC-Protected.

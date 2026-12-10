@@ -1,4 +1,0 @@
-{"type":"thread.started","thread_id":"01a2390d-d715-75d0-9353-6d9e90c784e7"}
-{"type":"turn.started"}
-{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"param__property_record_by_address__address\":{\"answer\":\"address\",\"confidence\":1},\"param__recent_property_tax_payments__parcel_number\":{\"answer\":\"result__property_record_by_address__parcel_number\",\"confidence\":1},\"param__create_draft__to\":{\"answer\":\"recipient\",\"confidence\":1},\"param__create_draft__subject\":{\"answer\":\"unspecified\",\"confidence\":0.99},\"param__create_draft__body\":{\"answer\":\"unspecified\",\"confidence\":0.95},\"param__create_draft__cc\":{\"answer\":\"unspecified\",\"confidence\":1},\"param__create_draft__bcc\":{\"answer\":\"unspecified\",\"confidence\":1}}"}}
-{"type":"turn.completed","usage":{"input_tokens":23080,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":187,"reasoning_output_tokens":42}}

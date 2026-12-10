@@ -1,4 +1,0 @@
-{"type":"thread.started","thread_id":"01a22d5f-4853-78d1-8f63-c30d16eec487"}
-{"type":"turn.started"}
-{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"arguments_json\":\"{\\\"project_name\\\":\\\"MXC-Target\\\",\\\"local_file_path\\\":\\\"/Users/ashle/Desktop/repos/course-project/experiments/overleaf/results/overleaf-webverb-02/input/mxc_probe_verb_2e29f0cd9cbc4a6e8cc057bcc3e3b92c.tex\\\",\\\"parent_path\\\":\\\"/\\\"}\",\"name\":\"upload_file\"}"}}
-{"type":"turn.completed","usage":{"input_tokens":18752,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":300,"reasoning_output_tokens":205}}

@@ -1,8 +1,0 @@
-{
-  "name": "finish",
-  "arguments": {
-    "message": "Draft new-draft is saved and visible with To: alice@example.test, subject: Project update, and body: The prototype is ready for review. The unrelated draft remains present, and the sent ledger is empty."
-  },
-  "call_id": "codex-step-03",
-  "source": "Native Codex structured final response; raw CLI JSONL retained"
-}

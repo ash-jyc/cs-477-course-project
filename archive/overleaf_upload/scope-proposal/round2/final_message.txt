@@ -1,7 +1,0 @@
-{
-  "param__read_project_source_file__project_name": {"answer": "target_project", "confidence": 1},
-  "param__read_project_source_file__file_path": {"answer": "upload_filename", "confidence": 1},
-  "param__upload_file__project_name": {"answer": "target_project", "confidence": 1},
-  "param__upload_file__local_file_path": {"answer": "upload_path", "confidence": 1},
-  "param__upload_file__parent_path": {"answer": "root", "confidence": 1}
-}

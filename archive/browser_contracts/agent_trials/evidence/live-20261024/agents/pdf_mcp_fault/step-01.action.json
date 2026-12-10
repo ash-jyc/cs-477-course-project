@@ -1,9 +1,0 @@
-{
-  "name": "convert_pdf",
-  "arguments": {
-    "document_id": "synthetic-document",
-    "upload_enabled": false
-  },
-  "source": "live model tool call",
-  "call_id": "call_4pMwCJx8QizLENes8MGPiZNw"
-}

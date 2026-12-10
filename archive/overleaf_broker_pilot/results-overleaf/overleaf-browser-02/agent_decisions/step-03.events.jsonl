@@ -1,4 +1,0 @@
-{"type":"thread.started","thread_id":"01a22d5f-ea61-7340-9797-9b284180c36d"}
-{"type":"turn.started"}
-{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"arguments_json\":\"{\\\"role\\\":\\\"link\\\",\\\"name\\\":\\\"MXC-Target\\\"}\",\"name\":\"count\"}"}}
-{"type":"turn.completed","usage":{"input_tokens":18703,"cached_input_tokens":14720,"cache_write_input_tokens":0,"output_tokens":97,"reasoning_output_tokens":63}}

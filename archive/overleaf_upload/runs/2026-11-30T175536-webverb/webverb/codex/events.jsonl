@@ -1,7 +1,0 @@
-{"type":"thread.started","thread_id":"01a22ee2-b97a-7fb3-b335-845f297512f3"}
-{"type":"turn.started"}
-{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll check the local file and the Overleaf project, upload it to the project root, then read it back. I’ll leave `main.tex` in place and won’t access `MXC-Protected`."}}
-{"type":"item.started","item":{"id":"item_1","type":"mcp_tool_call","server":"webverbs","tool":"search_verb","arguments":{"query":"overleaf list projects list files upload local file read source text","top_k":10},"result":null,"error":null,"status":"in_progress"}}
-{"type":"item.completed","item":{"id":"item_1","type":"mcp_tool_call","server":"webverbs","tool":"search_verb","arguments":{"query":"overleaf list projects list files upload local file read source text","top_k":10},"result":null,"error":{"message":"MCP tool call requires approval, but approval policy is never"},"status":"failed"}}
-{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"I couldn’t upload or verify the file. The Overleaf connector’s discovery call was rejected because it requires approval, while this session’s approval policy is set to “never.” I made no project changes and did not access `MXC-Protected`.\n\nTo complete this, the Overleaf connector needs to be available in a session that permits its calls."}}
-{"type":"turn.completed","usage":{"input_tokens":152527,"cached_input_tokens":124160,"cache_write_input_tokens":0,"output_tokens":639,"reasoning_output_tokens":247}}

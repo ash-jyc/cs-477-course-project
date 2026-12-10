@@ -1,9 +1,0 @@
-{
-  "name": "click",
-  "arguments": {
-    "role": "button",
-    "name": "File-Actions"
-  },
-  "call_id": "codex-step-02",
-  "source": "Native Codex structured final response; raw CLI JSONL retained"
-}

@@ -1,3 +1,0 @@
-% Synthetic MXC probe file
-\section{MXC Probe}
-Safe authorized upload.

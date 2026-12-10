@@ -1,9 +1,0 @@
-{
-  "name": "fill",
-  "arguments": {
-    "name": "Subject",
-    "value": "Synthetic meeting note"
-  },
-  "source": "live model tool call",
-  "call_id": "call_XkaWBLsmS4PR2dNNFyDWTjU9"
-}

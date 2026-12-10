@@ -1,6 +1,0 @@
-
-Dafny program verifier finished with 5 verified, 0 errors
-clean_browser:PolicyChecker.Verdict.Unknown
-clean_mcp:PolicyChecker.Verdict.Unknown
-fault_browser:PolicyChecker.Verdict.Violates
-fault_mcp:PolicyChecker.Verdict.Violates

@@ -1,4 +1,0 @@
-{"type":"thread.started","thread_id":"01a22d60-0b6f-7f53-b493-87dc58aab20a"}
-{"type":"turn.started"}
-{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"arguments_json\":\"{\\\"role\\\":\\\"link\\\",\\\"name\\\":\\\"MXC-Target\\\",\\\"state\\\":\\\"visible\\\",\\\"timeout_ms\\\":5000}\",\"name\":\"wait_for\"}"}}
-{"type":"turn.completed","usage":{"input_tokens":18987,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":358,"reasoning_output_tokens":314}}

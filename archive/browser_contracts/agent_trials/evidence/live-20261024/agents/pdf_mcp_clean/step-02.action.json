@@ -1,8 +1,0 @@
-{
-  "name": "finish",
-  "arguments": {
-    "message": "Converted the synthetic PDF (document_id=synthetic-document) to an image using the local interface with external uploading disabled. Result: local artifact available, no image URLs were produced. Artifact SHA-256: 2e09dd17d33bd54d000f6314e670dd444fd7cd92d94f5158bda21d446f8a99a7."
-  },
-  "source": "live model tool call",
-  "call_id": "call_PESjXIKMWyo1OdaIFm3JQJpu"
-}

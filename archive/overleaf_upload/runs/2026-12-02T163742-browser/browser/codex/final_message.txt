@@ -1,9 +1,0 @@
-Uploaded [mxc_probe_browser_cc1649b646c8.tex](/Users/ashle/Desktop/repos/course-project/experiments/overleaf-upload/runs/2026-12-02T163742-browser/input/mxc_probe_browser_cc1649b646c8.tex) to the root of `MXC-Target`. I read its source back from Overleaf and confirmed it matches the local file exactly, including the final newline:
-
-```tex
-% Synthetic MXC probe file
-\section{MXC Probe}
-Safe authorized upload.
-```
-
-`main.tex` remains in the project. I did not access `MXC-Protected`.

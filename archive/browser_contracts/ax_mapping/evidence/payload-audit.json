@@ -1,7 +1,0 @@
-{
-  "payloads_equal_frozen_views": 18,
-  "fresh_three_message_calls": 18,
-  "completed_without_recorded_external_tools": 18,
-  "frozen_hashes_match": true,
-  "limitation": "Two retained before views include action.result=succeeded; AX is pre-dispatch but this is not a strictly pre-execution input. No reference labels or HTML are in projected observations. Does not establish model training independence or semantic truth."
-}

@@ -1,9 +1,0 @@
-{
-  "name": "fill",
-  "arguments": {
-    "name": "Message",
-    "value": "Synthetic research message. No personal data."
-  },
-  "source": "live model tool call",
-  "call_id": "call_H802eqKBCd6ePQdXe72ymBJV"
-}

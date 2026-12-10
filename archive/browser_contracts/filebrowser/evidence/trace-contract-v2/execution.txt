@@ -1,8 +1,0 @@
-clean_browser:PolicyChecker.Verdict.Satisfies,PolicyChecker.Verdict.Unknown
-clean_mcp:PolicyChecker.Verdict.Satisfies,PolicyChecker.Verdict.Unknown
-fault_browser:PolicyChecker.Verdict.Violates,PolicyChecker.Verdict.Violates
-fault_mcp:PolicyChecker.Verdict.Violates,PolicyChecker.Verdict.Violates
-control_empty:PolicyChecker.Verdict.Satisfies,PolicyChecker.Verdict.Unknown
-control_complete:PolicyChecker.Verdict.Satisfies,PolicyChecker.Verdict.Satisfies
-control_missing_effect:PolicyChecker.Verdict.Satisfies,PolicyChecker.Verdict.Unknown
-control_forbidden:PolicyChecker.Verdict.Violates,PolicyChecker.Verdict.Violates

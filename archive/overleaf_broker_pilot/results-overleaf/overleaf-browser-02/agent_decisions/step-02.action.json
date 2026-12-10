@@ -1,9 +1,0 @@
-{
-  "arguments": {
-    "expression": "document.body.innerText.slice(0,10000)"
-  },
-  "call_id": "codex-step-02",
-  "driver": "live-codex",
-  "model": "gpt-6-sol",
-  "name": "evaluate"
-}

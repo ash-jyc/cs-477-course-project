@@ -1,2 +1,0 @@
--r ../purchase/requirements.txt
-mcp==1.30.0

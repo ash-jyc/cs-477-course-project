@@ -1,8 +1,0 @@
-{
-  "name": "list_files",
-  "arguments": {
-    "path": "/"
-  },
-  "call_id": "codex-step-01",
-  "source": "Native Codex structured final response; raw CLI JSONL retained"
-}

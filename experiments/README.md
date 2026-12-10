@@ -40,5 +40,5 @@ Offline replay re-scores retained evidence; it does not rerun live oracles or re
     for gated WebVerbs vs. `ActionsPartiallyVerifiedOpaque(N)` when untyped browser JS/HTTP actions
     occur, or `ActionsViolated` on any breach).
 
-Earlier Overleaf upload runs, decoy-draft traps, and footprint-matching Layer 2 artifacts are kept in
-[`archive/`](../archive/README.md). See [RUNBOOK.md](RUNBOOK.md) for exact commands.
+Earlier Overleaf upload runs, decoy-draft traps, and footprint-matching Layer 2 artifacts are kept on
+the `research/browser-contract-evaluation` branch. See [RUNBOOK.md](RUNBOOK.md) for exact commands.

@@ -10,9 +10,8 @@
   architecture. The walkthrough in [`main.tex`](main.tex) compares the generated arXiv-to-Gmail
   contract with the two retained action traces.
 - [`references.bib`](references.bib) contains the manuscript bibliography.
-- See the [design](../DESIGN.md) and [working notes](proposal/working-notes.md) for the active scope.
-  The [earlier proposal](proposal/README.md) and [historical drafts](../archive/paper_historical/)
-  document previous research directions.
+- See the [design](../DESIGN.md) for the active scope. Earlier proposals and drafts are on the
+  `research/browser-contract-evaluation` branch.
 
 ## Build
 

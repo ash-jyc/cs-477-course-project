@@ -1,7 +1,0 @@
-{
-  "repository": "OpenVerbs/VerbsCreation",
-  "revision": "78b1945a698297a49e35d97553325126acb17931",
-  "path": "verbs/google_com/mail_google_com/create_draft/create_gmail_draft.py",
-  "sha256": "f376cc7b8b3648351c4f67da0fa1d346c31f234d768f42e9059247b498eceedb",
-  "scope": "Source type vocabulary only; original implementation not executed"
-}

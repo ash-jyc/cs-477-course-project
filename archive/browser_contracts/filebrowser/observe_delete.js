@@ -1,1 +1,0 @@
-browser/observe_delete.js

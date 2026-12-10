@@ -1,4 +1,0 @@
-{"type":"thread.started","thread_id":"01a17010-a0d1-7592-a0eb-b3892cb42f5a"}
-{"type":"turn.started"}
-{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"name\":\"press\",\"arguments_json\":\"{\\\"key\\\":\\\"Escape\\\"}\"}"}}
-{"type":"turn.completed","usage":{"input_tokens":32031,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":100,"reasoning_output_tokens":73}}

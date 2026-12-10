@@ -1,3 +1,0 @@
-I couldn’t upload or verify the file. The Overleaf connector’s discovery call was rejected because it requires approval, while this session’s approval policy is set to “never.” I made no project changes and did not access `MXC-Protected`.
-
-To complete this, the Overleaf connector needs to be available in a session that permits its calls.

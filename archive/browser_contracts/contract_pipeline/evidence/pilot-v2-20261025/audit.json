@@ -1,8 +1,0 @@
-{
-  "verified_artifacts": 114,
-  "live_calls": 7,
-  "specifications": 3,
-  "translated_traces": 4,
-  "raw_candidate_identity": true,
-  "stage_inputs_have_no_reference_or_privileged_audit_fields": true
-}
