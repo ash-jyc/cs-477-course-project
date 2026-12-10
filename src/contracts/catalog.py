@@ -5,7 +5,7 @@ into the host Python environment:
   - `catalog` grouping (`kingcounty_gov`, `google_com/mail_google_com`, ...)
   - `request_schema`, AST-parsed `result_fields` and `nested_types`
   - conservative fail-closed `read_only` classification for oracle verification (`checks.json`)
-  - schema-driven `arg_kinds` and closed defaults for uniform normalization (`normalize.py`)
+  - schema-driven `arg_kinds` for uniform value normalization (`normalize.py`)
 """
 from __future__ import annotations
 
@@ -221,20 +221,3 @@ def is_read_only(verb_id: str, registry: dict[str, VerbMeta] | None = None) -> b
     """Return True iff `verb_id` exists in `registry` and is classified strictly read-only."""
     meta = get_verb(verb_id, registry)
     return bool(meta and meta.read_only)
-
-
-def verb_closed_defaults(verb_id: str, registry: dict[str, VerbMeta] | None = None) -> dict[str, Any]:
-    """Return optional parameters whose defaults should close when omitted (e.g. `cc`/`bcc` []).
-
-    Any verb in the registry declaring an optional `email_list` field defaulting to `[]` automatically
-    gets empty-list normalization even when omitted at runtime, closing `cc`/`bcc` bypasses without
-    hardcoding verb names.
-    """
-    meta = get_verb(verb_id, registry)
-    if meta is None:
-        return {}
-    closed: dict[str, Any] = {}
-    for param, spec in meta.request_schema.items():
-        if meta.arg_kinds.get(param) == "email_list" and spec.get("default") == []:
-            closed[param] = []
-    return closed

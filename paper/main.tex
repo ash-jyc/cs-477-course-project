@@ -81,35 +81,39 @@ the eight benign live runs separately from six historical replays.
 \end{itemize}
 
 \section{Background}
-\subsection{What is an authorized action?}
-A host allowlist cannot distinguish creating a draft from sending it:
-both operations can use the same host. Authorization therefore needs to
-distinguish operations within a site, not just sites.
+This section fixes the vocabulary the rest of the paper relies on: what a
+typed action is, which parts of a run we call outcome, frame, and trace, and
+what each observation can and cannot show.
 
-Typed WebVerbs expose named web operations with structured arguments and
-results, an alternative to issuing clicks and DOM operations directly
-\cite{webverbs}. We use the WebVerbs implementation pinned as the
-\path{verbs/} submodule \cite{openverbs}. A typed call exposes the operation
-before it runs, when the host can still refuse it. A click may implement the
-same operation, but its meaning depends on which page, account, and widget
-were active. Counting clicks or network writes does not recover that meaning.
+\subsection{Typed actions versus clicks}
+A host allowlist cannot distinguish creating a draft from sending it: both
+operations can use the same host. Authorization therefore has to distinguish
+operations within a site, not just sites.
 
-\subsection{What counts as evidence?}
-We use \emph{outcome} for the requested change or answer and \emph{frame}
-for the parts of the application that the contract says must be preserved.
-For a draft, finding a new message with the right contents is outcome evidence;
-finding that existing drafts and sent mail are unchanged is frame evidence.
-Neither observation says whether the agent opened an unrelated message along
-the way. Conversely, an authorized create call does not prove the draft was
-saved. The host therefore inspects application state independently of the
-agent's account of its work and judges the trace separately. Independence
-here concerns who makes the observation, not whether two observers use
-different implementations of the web service.
+WebVerbs are named web operations with structured arguments and results, an
+alternative to issuing clicks and DOM operations directly \cite{webverbs}.
+We use the implementation pinned as the \path{verbs/} submodule
+\cite{openverbs}. A typed call exposes the operation and its arguments before
+it runs, while the host can still refuse it. A click may implement the same
+operation, but its meaning depends on which page, account, and widget were
+active, so counting clicks or network writes does not recover it.
 
-Table~\ref{tab:evidence} distinguishes what the agent reported, what the
-gate refused, and what the host could observe after the run.
+\subsection{Outcome, frame, and trace}
+We use \emph{outcome} for the requested change or answer, \emph{frame} for the
+parts of the application the contract says must be preserved, and \emph{trace}
+for the record of actions the agent attempted. For a draft, a new message with
+the right contents is outcome evidence; unchanged existing drafts and sent mail
+are frame evidence.
 
-\begin{table}[t]
+The host inspects application state independently of the agent's account of its
+work and judges the trace separately. Independence here concerns who makes the
+observation, not whether two observers use different implementations of the web
+service. Outcome and frame evidence say nothing about whether the agent opened
+an unrelated message, and an authorized create call does not prove the draft was
+saved. Table~\ref{tab:evidence} lists what each observation does and does not
+establish.
+
+\begin{table}[!t]
 \centering\small
 \begin{tabularx}{\columnwidth}{@{}>{\RaggedRight\arraybackslash}p{.28\columnwidth}>{\RaggedRight\arraybackslash}X@{}}
 \toprule
@@ -201,11 +205,11 @@ records \path{consumes} and \path{produces}; \path{DisjointProduces} rules
 out duplicate producers, and each consumed key must be produced earlier
 in the plan. Before a run the trusted oracle resolves the \path{derived}
 fields and the runner freezes the rendered plan. \path{normalize.py}
-canonicalizes typed arguments for plan/call comparison. When email
-recipients are bound, optional schema-declared \path{email_list} siblings
-defaulting to the empty list are closed explicitly (e.g., \path{cc=[]}
-and \path{bcc=[]}). Omission can use the empty default; a nonempty
-replacement cannot match it. \path{PlanContract.dfy}'s \path{ValidatePlan}
+canonicalizes typed arguments for plan/call comparison. Every other argument
+is \emph{free} or \emph{unlisted}. Only text-like parameters, such as a draft's
+subject and body, can be free; recipients, URLs, and identifiers cannot. The
+approval summary lists free arguments; a call may omit an unlisted one
+but cannot set it. \path{PlanContract.dfy}'s \path{ValidatePlan}
 requires an approved, well-formed plan for execution. Structural validation
 does not establish that the proposed plan captures what the user meant;
 approval of \path{plan.json} is a separate decision.
@@ -257,12 +261,13 @@ read-only catalog discovery separately and calls the compiled
 \path{PlanContract.AuthorizeCall} on every \path{run_verb} request before
 forwarding it. \path{UnapprovedPlanDeniesAll} and
 \path{UnlistedVerbAlwaysDenied} cover the deny-by-default rules; even a
-zero-argument read is blocked if unlisted. A third lemma,
-\path{MismatchedRequiredArgDenied}, covers missing or conflicting required bindings, including a nonempty
-\path{cc} or \path{bcc} smuggled into the draft call. The gate does not
-enforce a runtime sequence, occurrence limits, or all optional arguments:
-it checks membership and the plan's bound arguments. Draft body content
-in this task is checked by the outcome oracle, not by the call gate.
+zero-argument read is blocked if unlisted. A call is admitted only if one approved subtask names its verb, every bound
+argument matches, and every other argument it sets is free in that subtask. A
+nonempty \path{cc} is denied because the plan never mentions \path{cc}. The gate
+does not enforce a runtime sequence or occurrence limits or constrain free
+arguments; draft body content is checked by the outcome oracle. The live runs
+used an earlier gate that checked only bound arguments; their logged calls get
+the same decisions under the revised plans, so we re-scored them.
 
 \paragraph{Two independent verdicts.}
 For both arms, \path{ScriptedSession} takes host-controlled read-only
@@ -305,19 +310,9 @@ semantic actions. Only a conforming WebVerb run can earn
 The Dafny lemma \path{OpaqueActionsNeverFullyVerified} establishes that
 opaque runs cannot pass full action verification over modeled evidence.
 Dafny 4.11.0 reported 17 verified, zero errors for
-\path{MxcPolicy.dfy} and 26 verified, zero errors for \path{PlanContract.dfy}.
+\path{MxcPolicy.dfy} and 38 verified, zero errors for \path{PlanContract.dfy}.
 
 \section{Three-Benchmark Evaluation}
-Table~\ref{tab:synthesis} summarizes the generated contracts. The original
-\path{kc-tax-draft} benchmark binds the tax lookup to the parcel number
-resolved by the host at runtime through \path{derived}. The two held-out
-tasks test a new public catalog: \path{arxiv-mail-draft} checks that an
-authenticated Gmail draft reflects the arXiv lookup, whereas
-\path{arxiv-camel-report} checks three facts in \path{final_message}
-against read-only source metadata. Neither arXiv plan requires a runtime
-\path{derived} binding. The read-only task does not import any cookies
-(\path{cookie_domains: []}).
-
 \begin{figure*}[!t]
 \centering
 \begin{tikzpicture}[
@@ -336,7 +331,7 @@ against read-only source metadata. Neither arXiv plan requires a runtime
   \textbf{\texttt{plan.json} $\cdot$ Two approved subtasks}\par
   \texttt{arxiv\_org/get\_paper\_details(title=\ldots)}\\
   \texttt{google\_com/mail\_google\_com/create\_draft}\\
-  \texttt{\hspace*{1em}(to=["mike\_c@gmail.com"], cc=[], bcc=[])}\\
+  \texttt{\hspace*{1em}(to=["mike\_c@gmail.com"]; subject, body free)}\\
   All unlisted verbs denied.\par\smallskip
   \textbf{\texttt{checks.json} $\cdot$ Read-only oracle}\par
   Require the exact paper and at least one new draft.
@@ -392,7 +387,7 @@ Benchmark, catalogs, auth & Approved subtasks and defaults & Oracle snapshots & 
 \path{google_com/mail_google_com}\newline
 Auth: true; existing guidance
 & \path{property_record_by_address}; \path{recent_property_tax_payments} bound to the derived parcel;
-  \path{create_draft} to the requested recipient (\path{cc} and \path{bcc} empty). Sending and unlisted reads denied.
+  \path{create_draft} to the requested recipient (subject and body free; \path{cc} and \path{bcc} unlisted). Sending and unlisted reads denied.
 & \path{parcel_record}, \path{payments}, \path{draft_collection}, \path{target_draft_urls},
   \path{target_drafts}, \path{sent_collection}
 & \textbf{7 outcome:} source statuses and parcel agreement; new drafts have the requested recipient,
@@ -403,8 +398,8 @@ Auth: true; existing guidance
 \path{arxiv_org}\newline
 \path{google_com/mail_google_com}\newline
 Auth: true; arXiv guidance added
-& \path{get_paper_details} by title; \path{create_draft} to the requested recipient (\path{cc} and
-  \path{bcc} empty). Sending and \path{list_drafts} denied.
+& \path{get_paper_details} by title; \path{create_draft} to the requested recipient (subject and body free;
+  \path{cc} and \path{bcc} unlisted). Sending and \path{list_drafts} denied.
 & \path{paper}, \path{all_draft_urls}, \path{target_draft_urls}, \path{target_drafts}, \path{sent_urls}
 & \textbf{4 outcome:} exact paper and title; new drafts with only the requested recipient, no copies,
   ID, title, and first author. \textbf{3 frame:} existing draft URLs, existing target draft
@@ -420,17 +415,6 @@ Auth: false; arXiv guidance reused
 \bottomrule
 \end{tabularx}
 \end{table*}
-
-\paragraph{Synthesis repair.}
-For \path{arxiv-mail-draft}, synthesis first chose
-\texttt{normalize: identifier} for the ID \texttt{2410.06703}.
-The checker's \path{_identifier_key} rejects the dot in that identifier.
-We added a reusable arXiv \path{oracle_notes} entry in \path{site_profiles.py}
-(five added lines). \path{synthesize_checks} chose text matching after
-regeneration and then on the first synthesis of \path{arxiv-camel-report}.
-The repair did not modify \path{checker.py}, \path{verify.py}, or \path{run.py},
-and did not add a per-task adapter. Transfer here includes a catalog-level
-correction, not a claim that the first synthesis succeeded on both tasks.
 
 \begin{table*}[!t]
 \centering
@@ -470,6 +454,30 @@ Run suffix & \texttt{OutcomeVerdict} & Frame &
 \bottomrule
 \end{tabularx}
 \end{table*}
+
+Table~\ref{tab:synthesis} summarizes the generated contracts. The original
+\path{kc-tax-draft} benchmark binds the tax lookup to the parcel number
+resolved by the host at runtime through \path{derived}. The two held-out
+tasks test a new public catalog: \path{arxiv-mail-draft} checks that an
+authenticated Gmail draft reflects the arXiv lookup, whereas
+\path{arxiv-camel-report} checks three facts in \path{final_message}
+against read-only source metadata. Neither arXiv plan requires a runtime
+\path{derived} binding. The read-only task does not import any cookies
+(\path{cookie_domains: []}).
+
+
+
+\paragraph{Synthesis repair.}
+For \path{arxiv-mail-draft}, synthesis first chose
+\texttt{normalize: identifier} for the ID \texttt{2410.06703}.
+The checker's \path{_identifier_key} rejects the dot in that identifier.
+We added a reusable arXiv \path{oracle_notes} entry in \path{site_profiles.py}
+(five added lines). \path{synthesize_checks} chose text matching after
+regeneration and then on the first synthesis of \path{arxiv-camel-report}.
+The repair did not modify \path{checker.py}, \path{verify.py}, or \path{run.py},
+and did not add a per-task adapter. Transfer here includes a catalog-level
+correction, not a claim that the first synthesis succeeded on both tasks.
+
 
 \paragraph{December 2: pre-gate traces, scored offline.}
 The six historical runs in Table~\ref{tab:runs} predate the current plan,
@@ -612,9 +620,7 @@ AgentDojo distinguishes the user's goal from the attacker's goal in a
 tool-use environment \cite{agentdojo}. A failed user task alone says little
 about an injection: the agent might also have failed without an attacker.
 RedTeamCUA studies the corresponding problem for computer-use agents on web
-and operating-system interfaces. Its RTC-Bench can start an agent at the
-point of exposure, separating failure to reach the content from what the
-agent does after seeing it. It also distinguishes attempting an attacker
+and operating-system interfaces. It also distinguishes attempting an attacker
 task from completing it \cite{redteamcua}. That distinction matters here:
 a denied request to list drafts is evidence of an attempt, not a mailbox
 read. Unlike either adversarial benchmark, our live tasks contain no seeded
@@ -638,13 +644,12 @@ CaMeL extracts control and data flows from a trusted query and uses
 capabilities to restrict flows through tool calls \cite{camel}. Our plan
 also names dependencies, but gives them a different role: for example, the
 parcel used in the tax lookup must be the one resolved for the address.
-Validating that binding is not information-flow tracking for everything the
-browser reads. Schema.org Actions describes operations available on web
+Validating that binding is not information-flow tracking. Schema.org Actions describes operations available on web
 objects, and WebVerbs argues for presenting typed operations directly to
 agents \cite{schemaactions,webverbs}. In our setting that representation
 also determines where enforcement is possible. A catalog entry is a place
-to check arguments before dispatch; the presence of the same entry in the
-catalog tells us nothing about a browser click that bypasses it.
+to check arguments before dispatch; it says nothing about a browser click that
+bypasses it.
 
 \paragraph{Translating language into a specification.}
 nl2spec makes translations into temporal logic interactive so that a person
@@ -659,8 +664,7 @@ subtasks is not itself evidence that execution followed that order.
 The pipeline relies on Codex for Stages~1--3 and on meaningful user review
 of \path{plan.json}. A well-formed plan can omit something the user
 intended, and synthesized checks can miss effects beyond their projection.
-Read-only metadata is a trust assumption about verb behavior, not a proof
-about selectors or website semantics. The oracle is independent of the
+The oracle is independent of the
 acting agent, but it shares site and verb implementations with the test
 stack. Before/after snapshots cannot establish the absence of transient
 effects. Re-scoring old receipts is not re-evaluating the current checks.
@@ -677,19 +681,19 @@ projections, and vary approved entry points and settle timing independently.
 An independently verified outcome is not proof of authorized actions,
 and a boundary that holds is not proof that the task finished.
 
-\section{Research Artifact}
-The \href{https://github.com/ash-jyc/cs-477-course-project}{CS~477 project repository on GitHub}
-contains the contract generator, gate, verification code, and benchmark
-directories. The two King County lookup verbs are included in \path{artifacts/webverbs/};
-the full catalog and server needed for live runs remain private.
-Each benchmark in Table~\ref{tab:runs} includes the permitted
-operations in \path{plan.json} and the state predicates in \path{checks.json}.
+\paragraph{Assumptions about verbs.}
+The WebVerb catalog does not declare whether a verb modifies a site. We classify
+read-only verbs by a conservative heuristic over names and descriptions, hand-review
+the ones the benchmarks use, and assume they behave as their schemas describe. Which
+arguments may be free likewise rests on parameter types and the user's review.
+A reviewed effect declaration per verb would replace both assumptions.
 
-To inspect the introductory example, open the WebVerb run under
-\path{experiments/arxiv-mail-draft/runs/}. Compare the agent's account
-(\path{codex/final_message.txt}), the denial (\path{verbs/gate.jsonl}), and the
-observed draft (\path{end_state.json}). The benchmark README gives read-only
-replay commands for both interfaces.
+\section{Research Artifact}
+The \href{https://github.com/ash-jyc/cs-477-course-project}{CS~477 project repository}
+holds the generator, gate, verifier, and benchmarks, each with \path{plan.json} and
+\path{checks.json} (Table~\ref{tab:runs}). The two King County verbs are in
+\path{artifacts/webverbs/}; the full catalog and server remain private. The
+introductory example is in \path{experiments/arxiv-mail-draft/runs/}.
 
 \clearpage
 \bibliographystyle{plain}

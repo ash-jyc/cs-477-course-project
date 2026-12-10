@@ -12,6 +12,9 @@ Every newline-delimited JSON-RPC message is inspected:
     directly to Codex and recorded in `--log`.
   - Any unknown tool call is blocked the same way, as is any `tools/call` without a valid
     request id (a notification would execute with no correlatable reply).
+  - Each line is parsed strictly: a repeated object key at any depth, invalid UTF-8, or a
+    non-finite number rejects the whole message, so the gate and the child can never read
+    different argument values or names from one line.
   - Protocol lifecycle messages (`initialize`, `tools/list`, etc.) pass through unchanged.
 
 Never write diagnostics to stdout: stdout carries the live JSON-RPC MCP stream.
@@ -27,7 +30,7 @@ import threading
 import time
 from pathlib import Path
 
-from src.contracts.layer2.verify import PlanChecker
+from src.contracts.layer2.verify import PlanChecker, _strict_json
 
 
 def _write_stdout(lock: threading.Lock, line_bytes: bytes) -> None:
@@ -71,9 +74,13 @@ ALLOWED_LIFECYCLE_METHODS = frozenset({
 
 
 def run_gate(plan_path: Path, log_path: Path, child_cmd: list[str]) -> int:
-    plan = json.loads(plan_path.read_text(encoding="utf-8"))
     checker = PlanChecker()
-    validation = checker.validate_plan(plan)
+    try:
+        plan = _strict_json(plan_path.read_bytes())
+        validation = checker.validate_plan(plan)
+    except ValueError as exc:
+        sys.stderr.write(f"verb_gate refusing to start: malformed plan ({exc})\n")
+        return 2
     if not validation["allowed"]:
         sys.stderr.write(f"verb_gate refusing to start: {validation['reason']}\n")
         return 2
@@ -116,12 +123,13 @@ def run_gate(plan_path: Path, log_path: Path, child_cmd: list[str]) -> int:
             stripped = raw.strip()
             if not stripped:
                 continue
+            reason = "invalid or batch JSON-RPC message"
             try:
-                msg = json.loads(stripped)
-            except json.JSONDecodeError:
-                msg = None
+                msg = _strict_json(stripped)
+            except ValueError as exc:
+                msg, reason = None, f"invalid JSON-RPC message ({exc})"
             if not isinstance(msg, dict):
-                log_decision(tool=None, allowed=False, reason="invalid or batch JSON-RPC message")
+                log_decision(tool=None, allowed=False, reason=reason)
                 _write_stdout(stdout_lock, _jsonrpc_invalid_reply())
                 continue
 

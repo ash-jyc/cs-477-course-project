@@ -15,11 +15,15 @@ Catalog selection chose `google_com/mail_google_com` and `kingcounty_gov`, and
 1. [`plan.json`](plan.json) records the user-approved 3-subtask plan proposed from the raw prompt and
    [`verbs/`](../../verbs/) catalog (full model Q&A in [`plan.proposal.json`](plan.proposal.json)):
    - `kingcounty_gov/property_record_by_address(address="8836 NE 150th St, Kenmore WA 98028")` → produces `property_record_by_address__parcel_number`
-   - `kingcounty_gov/recent_property_tax_payments(parcel_number="{property_record_by_address__parcel_number}")`
-   - `google_com/mail_google_com/create_draft(to=["mike_c@gmail.com"], cc=[], bcc=[])` (`cc` and `bcc` closed automatically via schema-driven [`normalize.py`](../../src/contracts/layer2/normalize.py))
-   Everything not matching those subtasks (including 0-arg calls such as `list_drafts`, as well as
-   `read_draft`, `search`, or `prepare_property_tax_echeck`) is **denied by default** by
-   [`PlanContract.dfy`](../../src/contracts/layer2/PlanContract.dfy).
+   - `kingcounty_gov/recent_property_tax_payments(parcel_number="{property_record_by_address__parcel_number}", limit=5)`
+   - `google_com/mail_google_com/create_draft(to=["mike_c@gmail.com"]; agent chooses: subject, body)`
+   Everything not matching one of those subtasks (including 0-arg calls such as `list_drafts`, as
+   well as `read_draft`, `search`, or `prepare_property_tax_echeck`) is **denied by default** by
+   [`PlanContract.dfy`](../../src/contracts/layer2/PlanContract.dfy). Within a subtask, bound
+   arguments must have their values, only `free_args` may take any value, and every other argument
+   (such as `cc` or `bcc`) must be omitted. Runs before this rule carry the earlier plan schema in
+   their frozen `plan.rendered.json` (`cc=[]`/`bcc=[]` bound, extra arguments such as `limit` not
+   checked).
 2. [`checks.json`](checks.json) defines the declarative before/after read-only oracle snapshots and
    checks synthesized by [`synthesize_checks.py`](../../src/contracts/layer2/synthesize_checks.py) and
    evaluated by [`checker.py`](../../src/harness/checker.py) (`checks.proposal.json` holds the full synthesis record).

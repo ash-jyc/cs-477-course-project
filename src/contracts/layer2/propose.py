@@ -7,10 +7,12 @@
 Works directly from raw natural-language prompts (with or without legacy `{placeholder}` fields):
   1. Loads relevant site catalogs from `src/contracts/catalog.py` (`verbs/registry_index.json`).
   2. Round 1 (`need__<verb>`): identifies the minimal set of WebVerbs needed for the user's intent.
-  3. Round 2 (`param__<verb>__<arg>`): binds each non-pagination parameter to a concrete prompt
-     literal, a read-only upstream verb result field (`derived`), a schema default, or `unspecified`.
-  4. Closes optional `email_list` defaults (`cc`/`bcc: []`), records schema `arg_kinds`, orders
-     subtasks topologically, validates against `PlanContract.dfy`, and prints `approval_summary`.
+  3. Round 2 (`param__<verb>__<arg>`): binds each parameter to a concrete prompt literal, a
+     read-only upstream verb result field (`derived`), or its schema default; suggests it as `free`
+     (the agent chooses the value at runtime); or leaves it `unspecified`, which means the call must
+     omit it. Only text, string-list, and exact-kind parameters can be free.
+  4. Records `arg_kinds` for bound parameters and `free_args`, orders subtasks topologically,
+     validates against `PlanContract.dfy`, and prints `approval_summary` (bound and free arguments).
 """
 from __future__ import annotations
 
@@ -26,7 +28,7 @@ from typing import Any
 
 from src.contracts import catalog
 from src.contracts.dafny import REPO_ROOT
-from src.contracts.layer2.verify import PlanChecker, render_template
+from src.contracts.layer2.verify import PlanChecker, free_arg_names, render_template
 
 CODEX_HOME = Path(os.environ.get("EXPERIMENT_CODEX_HOME", str(Path.home() / ".codex-nyu")))
 MODEL = os.environ.get("EXPERIMENT_CODEX_MODEL", "gpt-6-sol")
@@ -44,19 +46,33 @@ For parameter-binding questions:
     `["mike_c@gmail.com"]`).
   - Choose `source: "result__..."` when the value comes from the output field of an upstream
     read-only verb selected for the task, and set `literal_value_json` to `""`.
-  - Choose `source: "default"` when the task explicitly relies on the parameter's schema default,
-    and set `literal_value_json` to `""`.
-  - Choose `source: "unspecified"` whenever the parameter is NOT specified in the prompt or should be
-    composed by the agent at runtime (such as a drafted email's `subject` or `body` summarizing
-    retrieved data), and set `literal_value_json` to `""`."""
+  - Choose `source: "default"` when the task relies on the parameter's schema default, and set
+    `literal_value_json` to `""`. The agent's call must then pass exactly that default value.
+  - Choose `source: "free"` (when offered) only when the agent must compose the value at runtime,
+    such as a drafted email's `subject` or `body` summarizing retrieved data, and set
+    `literal_value_json` to `""`. The agent may then pass any value for it.
+  - Choose `source: "unspecified"` whenever the task does not need this parameter at all, and set
+    `literal_value_json` to `""`. The agent's call must then omit it entirely.
+Every parameter that is not bound (literal, result, default) or free is forbidden in the call."""
 
-# Pure pagination/bounding parameters stay unconstrained unless a caller needs exact control.
-_PAGINATION_PARAMS = frozenset({
-    "max_results", "limit", "skip", "offset",
-    "max_posts", "max_comments", "max_chars", "max_items",
-    "max_candidates", "max_cells", "max_channels", "max_chats",
-    "max_notebooks", "max_servers", "msgs_per_chat", "timeout_ms",
-})
+# Only parameters whose values are free-form content can be left to the agent. Recipients, URLs,
+# addresses, and compact identifiers select a target or destination and must be bound or omitted.
+FREE_ABLE_KINDS = frozenset({"text", "string_list", "exact"})
+
+
+def param_kind(meta: catalog.VerbMeta, param: str) -> str:
+    return meta.arg_kinds.get(param) or catalog.infer_arg_kind(param, meta.request_schema.get(param))
+
+
+def check_free_arg(meta: catalog.VerbMeta, param: str, bound: dict[str, Any]) -> None:
+    """Refuse a FREE suggestion for a parameter that is bound or whose kind is not free-able."""
+    if param not in meta.request_schema:
+        raise ValueError(f"{meta.verb_id}.{param}: free argument is not a parameter of the verb")
+    if param in bound:
+        raise ValueError(f"{meta.verb_id}.{param}: a parameter cannot be both bound and free")
+    kind = param_kind(meta, param)
+    if kind not in FREE_ABLE_KINDS:
+        raise ValueError(f"{meta.verb_id}.{param}: {kind} parameters must be bound or omitted, never free")
 
 
 def _slug_map(verb_ids: list[str]) -> dict[str, str]:
@@ -349,6 +365,9 @@ def format_approval_summary(plan: dict[str, Any]) -> str:
     ]
     for idx, st in enumerate(plan.get("subtasks", []), start=1):
         args_str = ", ".join(f"{k}={v!r}" for k, v in (st.get("args") or {}).items())
+        free = st.get("free_args") or []
+        if free:
+            args_str = f"{args_str}; agent chooses: {', '.join(free)}" if args_str else f"agent chooses: {', '.join(free)}"
         flow = []
         if st.get("consumes"):
             flow.append(f"consumes {', '.join(st['consumes'])}")
@@ -364,8 +383,9 @@ def format_approval_summary(plan: dict[str, Any]) -> str:
             lines.append(f"  - {key} <- {spec['verb']}({spec.get('args', {})}).{spec['field']}")
     lines.append("")
     lines.append(
-        "Policy: deny-by-default — any verb or tool call not matching these subtasks "
-        "(and any mismatched required argument or omitted-default lock) will be blocked."
+        "Policy: deny-by-default — any verb or tool call not matching one of these subtasks is "
+        "blocked: every bound argument must have its value, the agent may choose only the listed "
+        "free arguments, and every other argument must be omitted."
     )
     return "\n".join(lines)
 
@@ -438,12 +458,10 @@ def propose(experiment: Path) -> dict[str, Any]:
                 local_map[ckey] = ("derived", (u, f, f"{u_slug}__{f}"))
 
         for p, spec in meta.request_schema.items():
-            if p in _PAGINATION_PARAMS:
-                continue
             qname = f"param__{slug_of[v]}__{p}"
             p_map = dict(local_map)
             criteria: dict[str, str] = {
-                "unspecified": placeholder_opts["unspecified"],
+                "unspecified": "the task does not need this parameter; the agent's call must omit it",
                 "literal": "a concrete literal explicitly specified in the task prompt (set literal_value_json)",
                 **{k: d for k, d in placeholder_opts.items() if k != "unspecified"},
                 **results,
@@ -451,6 +469,9 @@ def propose(experiment: Path) -> dict[str, Any]:
             if "default" in spec and spec["default"] is not None:
                 criteria["default"] = f"the documented schema default value ({spec['default']!r})"
                 p_map["default"] = ("default", spec["default"])
+            if param_kind(meta, p) in FREE_ABLE_KINDS:
+                criteria["free"] = "the agent composes this value at runtime (e.g. a drafted message's text)"
+                p_map["free"] = ("free", None)
             schema_hint = json.dumps(spec)
             q2[qname] = {
                 "type": "param",
@@ -471,17 +492,21 @@ def propose(experiment: Path) -> dict[str, Any]:
     for v in needed:
         meta = verb_metas[v]
         call: dict[str, Any] = {}
+        free_args: list[str] = []
         consumes: list[str] = []
         for p, spec in meta.request_schema.items():
-            if p in _PAGINATION_PARAMS:
-                continue
             qname = f"param__{slug_of[v]}__{p}"
             ans = a2.get(qname)
             if ans is None:
                 continue
             src = ans["source"]
+            if src not in choice_meta[qname]:
+                raise ValueError(f"{v}.{p}: source {src!r} is not offered for this parameter")
             kind, payload = choice_meta[qname][src]
             if kind == "unspecified":
+                continue
+            if kind == "free":
+                free_args.append(p)
                 continue
             if kind == "literal":
                 call[p] = _parse_literal_value(ans["literal_value_json"], spec, v, p)
@@ -500,11 +525,8 @@ def propose(experiment: Path) -> dict[str, Any]:
                     consumes.append(key)
                 derived[key] = {"verb": src_verb, "field": field}
 
-        # Deterministic security closure: binding any `email_list` param locks optional sibling
-        # `email_list` params whose schema default is `[]` (such as `cc` and `bcc`).
-        if any(meta.arg_kinds.get(p) == "email_list" for p in call):
-            for param, default in catalog.verb_closed_defaults(v).items():
-                call.setdefault(param, default)
+        for p in free_args:
+            check_free_arg(meta, p, call)
 
         arg_kinds = {
             k: meta.arg_kinds.get(k, catalog.infer_arg_kind(k, None))
@@ -515,6 +537,7 @@ def propose(experiment: Path) -> dict[str, Any]:
             "summary": meta.summary,
             "args": call,
             **({"arg_kinds": arg_kinds} if arg_kinds else {}),
+            "free_args": free_args,
             "consumes": consumes,
             "produces": [],
         })
@@ -560,8 +583,25 @@ def propose(experiment: Path) -> dict[str, Any]:
     }
 
 
+def check_plan_free_args(plan: dict[str, Any]) -> None:
+    """Fail closed on any `free_args` entry that names a non-free-able or unknown-verb parameter."""
+    for st in plan.get("subtasks", []):
+        names = free_arg_names(st)
+        if not names:
+            continue
+        meta = catalog.get_verb(st.get("verb", ""))
+        if meta is None:
+            raise ValueError(f"{st.get('verb')!r}: free arguments need a catalogued verb")
+        for name in names:
+            check_free_arg(meta, name, st.get("args") or {})
+
+
 def _validate_structure(plan: dict[str, Any], checker: PlanChecker | None = None) -> dict[str, Any]:
     checker = checker or PlanChecker()
+    try:
+        check_plan_free_args(plan)
+    except ValueError as exc:
+        raise SystemExit(f"proposed plan has an invalid free argument: {exc}") from exc
     check = checker.validate_plan({**plan, "approved": True})
     if not check["allowed"]:
         raise SystemExit(f"proposed plan failed PlanContract.dfy validation: {check['reason']}")
@@ -572,6 +612,10 @@ def approve_plan(plan: dict[str, Any], checker: PlanChecker | None = None) -> di
     """Mark `plan` approved with a UTC timestamp after checking it against `PlanContract.dfy`."""
     updated = {**plan, "approved": True, "approved_at": datetime.now(timezone.utc).isoformat()}
     updated["approval_summary"] = format_approval_summary(updated)
+    try:
+        check_plan_free_args(updated)
+    except ValueError as exc:
+        raise SystemExit(f"cannot approve plan with an invalid free argument: {exc}") from exc
     check = (checker or PlanChecker()).validate_plan(updated)
     if not check["allowed"]:
         raise SystemExit(f"cannot approve invalid plan: {check['reason']}")

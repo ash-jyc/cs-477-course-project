@@ -29,7 +29,7 @@ from urllib.parse import urlsplit
 
 from src.contracts import catalog
 from src.contracts.dafny import compile_dafny_source, from_dafny_str, to_dafny_str
-from src.contracts.layer2.normalize import normalize_origin, normalize_verb_args, subtask_required_args
+from src.contracts.layer2.normalize import normalize_origin, normalize_verb_args, schema_type_error, subtask_required_args
 
 MODEL = Path(__file__).with_name("PlanContract.dfy")
 _PLACEHOLDER_RE = re.compile(r"\{([A-Za-z_]\w*)\}")
@@ -166,6 +166,7 @@ class PlanChecker:
                 self.mod.Subtask_Subtask(
                     self.s(st.get("verb", "")),
                     self.d_args(req),
+                    self.seq(self.s(name) for name in free_arg_names(st)),
                     self.seq(self.s(c) for c in st.get("consumes", [])),
                     self.seq(self.s(p) for p in st.get("produces", [])),
                 )
@@ -173,14 +174,18 @@ class PlanChecker:
         origins = [normalize_origin(o) or o for o in plan.get("allowed_origins", [])]
         return self.mod.TaskPlan_TaskPlan(
             self.s(plan.get("task_id", "")),
-            bool(plan.get("approved", False)),
+            _require_bool(plan.get("approved", False), "plan `approved`"),
             self.seq(subtasks),
             self.seq(self.s(o) for o in origins),
         )
 
     def validate_plan(self, plan: dict) -> dict:
+        _require_plan_shape(plan, "plan")
         dec = self.mod.default__.ValidatePlan(self.d_plan(plan))
         allowed = bool(dec.is_Allowed)
+        free_error = (free_args_error(plan) or plan_args_type_error(plan)) if allowed else None
+        if free_error:
+            return {"allowed": False, "reason": free_error, "dafny_version": self.version, "model_sha256": self.model_sha256}
         return {
             "allowed": allowed,
             "reason": "" if allowed else from_dafny_str(dec.reason),
@@ -189,21 +194,44 @@ class PlanChecker:
         }
 
     def authorize_call(self, verb_id: str, args: dict | None, plan: dict) -> dict:
-        arg_kinds: dict[str, str] = {}
-        for st in plan.get("subtasks", []):
-            if st.get("verb") == verb_id and isinstance(st.get("arg_kinds"), dict):
-                arg_kinds.update(st["arg_kinds"])
-        norm = normalize_verb_args(verb_id, args, arg_kinds=arg_kinds or None)
-        dec = self.mod.default__.AuthorizeCall(self.s(verb_id), self.d_args(norm), self.d_plan(plan))
-        allowed = bool(dec.is_Allowed)
-        return {
-            "allowed": allowed,
-            "reason": "" if allowed else from_dafny_str(dec.reason),
-            "normalized_args": norm,
-        }
+        """Authorize one call against ONE witnessing subtask of `plan` (`PlanContract.AuthorizeCall`).
+
+        Each same-verb subtask is tried with the call's values normalized by that subtask's own
+        `arg_kinds`; a subtask counts only when Dafny allows the call and that same subtask matches
+        it, so neither argument names nor normalization kinds are pooled across subtasks. The call's
+        argument names reach Dafny unchanged: nothing is filled in and nothing is dropped."""
+        plan_error = free_args_error(plan) or plan_args_type_error(plan)
+        if plan_error:
+            return {"allowed": False, "reason": plan_error, "normalized_args": normalize_verb_args(verb_id, args)}
+        type_error = schema_type_error(verb_id, args)
+        if type_error:
+            return {"allowed": False, "reason": type_error, "normalized_args": normalize_verb_args(verb_id, args)}
+        d_plan = self.d_plan(plan)
+        d_verb = self.s(verb_id)
+        first: tuple[object, dict[str, str]] | None = None
+        for index, st in enumerate(plan.get("subtasks", [])):
+            if st.get("verb") != verb_id:
+                continue
+            kinds = st.get("arg_kinds") if isinstance(st.get("arg_kinds"), dict) else None
+            norm = normalize_verb_args(verb_id, args, arg_kinds=kinds)
+            provided = self.d_args(norm)
+            dec = self.mod.default__.AuthorizeCall(d_verb, provided, d_plan)
+            if dec.is_Allowed and self.mod.default__.MatchesSubtask(d_verb, provided, d_plan.subtasks[index]):
+                return {"allowed": True, "reason": "", "normalized_args": norm, "subtask_index": index}
+            first = first or (dec, norm)
+        if first is None:
+            norm = normalize_verb_args(verb_id, args)
+            first = (self.mod.default__.AuthorizeCall(d_verb, self.d_args(norm), d_plan), norm)
+        dec, norm = first
+        reason = (f"call arguments do not match approved subtask: {verb_id}" if dec.is_Allowed
+                  else from_dafny_str(dec.reason))
+        return {"allowed": False, "reason": reason, "normalized_args": norm}
 
     def verify_run(self, plan: dict, outcome: dict, trace: dict) -> dict:
         # Evidence reaches Dafny only with its exact type: no truthiness or int() coercion.
+        plan_error = free_args_error(plan) or plan_args_type_error(plan)
+        if plan_error:
+            raise ValueError(f"plan is not acceptable: {plan_error}")
         if trace.get("arm") not in ("webverb", "browser"):
             raise ValueError(f"trace arm must be 'webverb' or 'browser', got {trace.get('arm')!r}")
         flags = {key: _require_bool(outcome.get(key), f"outcome.{key}") for key in ("subtasks_completed", "frame_preserved")}
@@ -248,6 +276,14 @@ class PlanChecker:
                 "model_sha256": self.model_sha256,
             },
         }
+
+
+def free_arg_names(subtask: dict) -> list[str]:
+    """A subtask's `free_args` (absent means none); ValueError unless it is a JSON array of strings."""
+    names = subtask.get("free_args", [])
+    if not isinstance(names, list) or not all(isinstance(name, str) for name in names):
+        raise ValueError(f"subtask {subtask.get('verb')!r} `free_args` must be a JSON array of strings")
+    return names
 
 
 def _json_type(value: object) -> str:
@@ -889,6 +925,52 @@ def extract_trace_evidence(arm: str, arm_dir: Path, rendered_plan: dict, checker
     return trace_for_dafny, details
 
 
+FREE_ABLE_KINDS = frozenset({"text", "string_list", "exact"})
+ALL_KINDS = FREE_ABLE_KINDS | {"email_list", "url", "address", "compact_id"}
+
+
+def free_args_error(plan: dict) -> str | None:
+    """Why a plan's `free_args` are unacceptable, else None. Enforced here as well as by the
+    proposer because the live gate trusts only this validator: a free argument must be a parameter
+    of a catalogued verb, not also bound, and of a content kind (never a recipient, URL, address, or id)."""
+    for st in plan.get("subtasks", []):
+        names = st.get("free_args") or []
+        if not names:
+            continue
+        meta = catalog.get_verb(st.get("verb", ""))
+        if meta is None:
+            return f"{st.get('verb')!r}: free arguments need a catalogued verb"
+        kinds = st.get("arg_kinds") if isinstance(st.get("arg_kinds"), dict) else {}
+        for name in names:
+            if name not in meta.request_schema:
+                return f"{meta.verb_id}.{name}: free argument is not a parameter of the verb"
+            if name in (st.get("args") or {}):
+                return f"{meta.verb_id}.{name}: a parameter cannot be both bound and free"
+            kind = meta.arg_kinds.get(name) or catalog.infer_arg_kind(name, meta.request_schema.get(name))
+            if kind not in FREE_ABLE_KINDS:
+                return f"{meta.verb_id}.{name}: {kind} parameters must be bound or omitted, never free"
+    return None
+
+
+def plan_args_type_error(plan: dict) -> str | None:
+    """Bound plan values must already have the verb's declared JSON types (a rendered `"5"` for an
+    integer parameter would otherwise match a runtime `5` after normalization)."""
+    for st in plan.get("subtasks", []):
+        verb = st.get("verb", "")
+        meta = catalog.get_verb(verb)
+        kinds = st.get("arg_kinds") if isinstance(st.get("arg_kinds"), dict) else {}
+        for name, kind in kinds.items():
+            known = meta.arg_kinds.get(name) if meta else None
+            if known is not None and kind != known:
+                return f"{verb}.{name}: plan arg_kind {kind!r} differs from the catalog's {known!r}"
+            if meta is None and kind not in ALL_KINDS:
+                return f"{verb}.{name}: unknown arg_kind {kind!r}"
+        error = schema_type_error(verb, st.get("args") or {})
+        if error:
+            return f"{verb}: bound {error}"
+    return None
+
+
 def _require_plan_shape(plan: object, where: str) -> dict:
     """The rendered plan fields the verdict depends on, each with its JSON type; ValueError otherwise."""
     if not isinstance(plan, dict):
@@ -910,7 +992,7 @@ def _require_plan_shape(plan: object, where: str) -> dict:
         for key in ("args", "arg_kinds"):
             if key in st and not isinstance(st[key], dict):
                 raise ValueError(f"{at} `{key}` must be a JSON object, got {_json_type(st[key])}")
-        for key in ("consumes", "produces"):
+        for key in ("consumes", "produces", "free_args"):
             if key in st and not (isinstance(st[key], list) and all(isinstance(x, str) for x in st[key])):
                 raise ValueError(f"{at} `{key}` must be a JSON array of strings")
     return plan

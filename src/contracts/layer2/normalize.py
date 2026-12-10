@@ -2,9 +2,9 @@
 
 Both the live host pre-call gate (`src/harness/verb_gate.py`) and the post-run verifier
 (`src/contracts/layer2/verify.py`) share this module so benign formatting differences (such as
-`"Kenmore, WA"` vs `"Kenmore WA"` or hyphenated compact IDs) never trigger false blocks, while
-security-critical fields (such as optional empty email lists `cc`/`bcc` or locked defaults) are
-canonicalized uniformly from `src/contracts/catalog.py` metadata rather than per-task hacks.
+`"Kenmore, WA"` vs `"Kenmore WA"` or hyphenated compact IDs) never trigger false blocks when a call
+is compared with the values a plan binds. Normalization changes values only: it never adds,
+drops, or renames an argument, so authorization sees exactly the names the caller supplied.
 """
 from __future__ import annotations
 
@@ -64,10 +64,10 @@ def normalize_string_list(value: object) -> str:
         items = [value]
     elif isinstance(value, (list, tuple)):
         if not all(isinstance(item, str) for item in value):
-            return "<invalid-list-arg>"
+            return json.dumps(value, sort_keys=True)  # injective: distinct structures stay distinct
         items = list(value)
     else:
-        return "<invalid-list-arg>"
+        return json.dumps(value, sort_keys=True)
     normalized = {" ".join(item.split()).lower() for item in items if item.strip()}
     return ",".join(sorted(normalized))
 
@@ -99,6 +99,11 @@ def normalize_origin(url: str) -> str:
     return f"{scheme}://{parts.netloc.lower()}"
 
 
+# Canonical form of a JSON null under a scalar kind; distinct from every normalized string value a
+# caller can reach through text, address, id, or URL normalization except this exact control text.
+NULL_VALUE = "\x00null"
+
+
 def _scalar_to_str(val: object) -> str:
     if isinstance(val, str):
         return val
@@ -113,19 +118,12 @@ def normalize_verb_args(
     *,
     arg_kinds: dict[str, str] | None = None,
 ) -> dict[str, str]:
-    """Normalize a verb call's arguments into `{name: canonical_string}` pairs for PlanContract."""
+    """Normalize a verb call's arguments into `{name: canonical_string}` pairs for PlanContract.
+
+    The output has exactly the input's argument names: no schema default is inserted and no
+    argument is dropped, whatever its value (null, `[]`, and `""` all stay present)."""
     raw = dict(args or {})
     meta = catalog.get_verb(verb_id)
-
-    # Close optional security-sensitive defaults (e.g. `cc`/`bcc` []) and any schema defaults
-    # explicitly constrained by the plan's `arg_kinds`.
-    for param, default in catalog.verb_closed_defaults(verb_id).items():
-        raw.setdefault(param, default)
-    if meta and arg_kinds:
-        for param in arg_kinds:
-            spec = meta.request_schema.get(param)
-            if spec and spec.get("default") is not None:
-                raw.setdefault(param, spec["default"])
 
     out: dict[str, str] = {}
     for key, val in raw.items():
@@ -139,7 +137,7 @@ def normalize_verb_args(
         elif kind == "string_list":
             out[key] = normalize_string_list(val)
         elif val is None:
-            continue
+            out[key] = NULL_VALUE
         elif kind == "address":
             out[key] = normalize_address(_scalar_to_str(val))
         elif kind == "compact_id":
@@ -163,3 +161,82 @@ def subtask_required_args(
 ) -> dict[str, str]:
     """Normalize a plan subtask's required arguments identically to runtime verb calls."""
     return normalize_verb_args(verb_id, call_spec, arg_kinds=arg_kinds)
+
+
+_JSON_TYPES = {
+    "string": lambda v: isinstance(v, str),
+    "integer": lambda v: isinstance(v, int) and not isinstance(v, bool),
+    "number": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
+    "boolean": lambda v: isinstance(v, bool),
+    "object": lambda v: isinstance(v, dict),
+}
+
+
+def _same_json(a: object, b: object) -> bool:
+    """JSON equality that never equates booleans with numbers (`True == 1` in Python)."""
+    if isinstance(a, bool) or isinstance(b, bool):
+        return isinstance(a, bool) and isinstance(b, bool) and a == b
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_same_json(x, y) for x, y in zip(a, b))
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_same_json(a[k], b[k]) for k in a)
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return a == b
+    return type(a) is type(b) and a == b
+
+
+def _matches_schema(value: object, spec: dict[str, Any]) -> bool:
+    """Strict JSON-Schema subset check: type, enum, array items, and object properties/required/
+    additionalProperties. `null` is never valid. Coarse upstream schemas (nested dataclasses are
+    published as `string` items) accept a dict where `items` says `string`."""
+    if value is None:
+        return False
+    kind = spec.get("type")
+    if kind == "array":
+        if not isinstance(value, list):
+            return False
+        items = spec.get("items")
+        if not isinstance(items, dict):
+            return True
+        if items.get("type") == "string" and "enum" not in items:
+            return all(isinstance(item, (str, dict)) for item in value)
+        return all(_matches_schema(item, items) for item in value)
+    if kind == "object":
+        if not isinstance(value, dict):
+            return False
+        props = spec.get("properties") if isinstance(spec.get("properties"), dict) else {}
+        if any(name not in value for name in spec.get("required") or []):
+            return False
+        extra = spec.get("additionalProperties")
+        for name, item in value.items():
+            if name in props:
+                if not _matches_schema(item, props[name]):
+                    return False
+            elif extra is False or (isinstance(extra, dict) and not _matches_schema(item, extra)):
+                return False
+        return True
+    check = _JSON_TYPES.get(kind) if isinstance(kind, str) else None
+    if check is not None and not check(value):
+        return False
+    enum = spec.get("enum")
+    return not isinstance(enum, list) or any(_same_json(value, option) for option in enum)
+
+
+def schema_type_error(verb_id: str, args: dict[str, Any] | None) -> str | None:
+    """Reason when a supplied argument's JSON type (or enum value) differs from the verb's request
+    schema, else None. Normalization erases types (a string and a one-item list, `5` and `"5"`),
+    so the gate checks the raw value the verb server will actually receive. `null` is never valid:
+    omit the argument instead. Verbs outside the catalog and unknown names are left to the plan."""
+    meta = catalog.get_verb(verb_id)
+    if meta is None:
+        return None
+    for name, value in (args or {}).items():
+        spec = meta.request_schema.get(name)
+        if not isinstance(spec, dict):
+            continue
+        if not _matches_schema(value, spec):
+            return f"argument {name!r} does not match the verb's declared type"
+        # The verb server turns "" into None for Optional fields, which skips the field entirely.
+        if value == "" and "default" in spec and spec["default"] is None:
+            return f"argument {name!r}: an empty string is not allowed for an optional parameter; omit it"
+    return None

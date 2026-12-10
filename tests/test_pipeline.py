@@ -10,7 +10,7 @@ from unittest import mock
 
 from src.contracts import catalog, pipeline
 from src.contracts.layer2 import normalize, propose, synthesize_checks
-from src.contracts.layer2.verify import PlanChecker
+from src.contracts.layer2.verify import PlanChecker, render_plan
 from src.contracts.site_profiles import derive_task_boundaries
 from src.harness.checker import DeclarativeTaskAdapter, validate_checks_spec
 
@@ -41,7 +41,7 @@ class CatalogTests(unittest.TestCase):
         assert draft is not None
         self.assertFalse(draft.read_only)
         self.assertEqual(draft.arg_kinds["to"], "email_list")
-        self.assertEqual(catalog.verb_closed_defaults(draft.verb_id, reg), {"cc": [], "bcc": []})
+        self.assertFalse(hasattr(catalog, "verb_closed_defaults"))
 
         maps_search = catalog.get_verb("google_com/maps_google_com/search_places", reg)
         self.assertIsNotNone(maps_search)
@@ -188,8 +188,8 @@ class SchemaNormalizeTests(unittest.TestCase):
     def test_no_hardcoded_mail_draft_constant(self):
         self.assertFalse(hasattr(normalize, "MAIL_DRAFT_VERBS"))
 
-    def test_schema_driven_defaults_and_kinds(self):
-        # Auto-closes cc/bcc on draft verbs via registry_index metadata.
+    def test_schema_driven_kinds_without_inserted_defaults(self):
+        # Values are canonicalized by schema kind; no argument (such as cc/bcc) is ever added.
         norm_draft = normalize.normalize_verb_args(
             "google_com/mail_google_com/update_draft",
             {"draft_url": "https://Mail.Google.com/mail/u/0/#drafts/123", "to": ["Bob@example.com", "alice@example.com"]},
@@ -197,12 +197,17 @@ class SchemaNormalizeTests(unittest.TestCase):
         self.assertEqual(
             norm_draft,
             {
-                "bcc": "",
-                "cc": "",
                 "draft_url": "https://mail.google.com/mail/u/0/#drafts/123",
                 "to": "alice@example.com,bob@example.com",
             },
         )
+        # Null, empty list, and empty string all stay present under their supplied names.
+        for empty in (None, [], ""):
+            with self.subTest(empty=empty):
+                self.assertIn("cc", normalize.normalize_verb_args(
+                    "google_com/mail_google_com/create_draft", {"to": ["a@example.com"], "cc": empty}))
+                self.assertIn("arxiv_id", normalize.normalize_verb_args(
+                    "arxiv_org/get_paper_details", {"title": "t", "arxiv_id": empty}))
         self.assertEqual(
             normalize.normalize_emails(object()),
             "<invalid-email-arg>",
@@ -211,9 +216,10 @@ class SchemaNormalizeTests(unittest.TestCase):
             normalize.normalize_string_list(["  Wed ", "mon"]),
             "mon,wed",
         )
-        self.assertEqual(normalize.normalize_string_list([1, 2]), "<invalid-list-arg>")
+        self.assertNotEqual(normalize.normalize_string_list([1, 2]), normalize.normalize_string_list([1, 3]))
 
-        # Locking optional `role` via arg_kinds enforces Viewer when omitted or overridden.
+        # A plan's arg_kinds never fill in a schema default: an omitted `role` stays omitted, so
+        # a plan that binds role=Viewer denies the call instead of assuming the default.
         plan_subtask = {"document_title": "Project Plan", "role": "Viewer"}
         kinds = {"document_title": "text", "role": "text"}
         self.assertEqual(
@@ -222,7 +228,7 @@ class SchemaNormalizeTests(unittest.TestCase):
                 {"document_title": "project plan"},
                 arg_kinds=kinds,
             ),
-            {"document_title": "project plan", "role": "viewer"},
+            {"document_title": "project plan"},
         )
         self.assertNotEqual(
             normalize.normalize_verb_args(
@@ -236,6 +242,40 @@ class SchemaNormalizeTests(unittest.TestCase):
                 arg_kinds=kinds,
             ),
         )
+
+
+class ProposerFreeArgTests(unittest.TestCase):
+    def test_only_content_kinds_can_be_free(self):
+        draft = catalog.get_verb("google_com/mail_google_com/create_draft")
+        paper = catalog.get_verb("arxiv_org/get_paper_details")
+        update = catalog.get_verb("google_com/mail_google_com/update_draft")
+        record = catalog.get_verb("kingcounty_gov/property_record_by_address")
+        assert draft and paper and update and record
+        propose.check_free_arg(draft, "subject", {"to": ["a@example.com"]})
+        propose.check_free_arg(draft, "body", {})
+        for meta, param, bound in (
+            (draft, "to", {}),                    # email_list
+            (draft, "cc", {}),                    # email_list
+            (paper, "arxiv_id", {}),              # compact_id
+            (update, "draft_url", {}),            # url
+            (record, "address", {}),              # address
+            (draft, "subject", {"subject": "s"}), # bound and free at once
+            (draft, "attachments", {}),           # not a parameter of the verb
+        ):
+            with self.subTest(param=param):
+                with self.assertRaises(ValueError):
+                    propose.check_free_arg(meta, param, bound)
+
+    def test_hand_edited_free_destination_is_refused_at_approval(self):
+        plan = {
+            "task_id": "free-fixture", "prompt": "p", "approved": False, "allowed_origins": ["https://mail.google.com"],
+            "subtasks": [{"verb": "google_com/mail_google_com/create_draft", "args": {"subject": "s"},
+                          "free_args": ["to"], "consumes": [], "produces": []}],
+        }
+        with self.assertRaises(SystemExit):
+            propose.approve_plan(plan)
+        with self.assertRaises(SystemExit):
+            propose._validate_structure(plan)
 
 
 @unittest.skipUnless(shutil.which("dafny"), "dafny not on PATH")
@@ -303,8 +343,9 @@ class MockedPipelineTests(unittest.TestCase):
                 "literal_value_json": '["mike_c@gmail.com"]',
                 "confidence": 0.99,
             },
-            "param__create_draft__subject": {"source": "unspecified", "literal_value_json": "", "confidence": 0.9},
-            "param__create_draft__body": {"source": "unspecified", "literal_value_json": "", "confidence": 0.9},
+            "param__recent_property_tax_payments__limit": {"source": "default", "literal_value_json": "", "confidence": 0.9},
+            "param__create_draft__subject": {"source": "free", "literal_value_json": "", "confidence": 0.9},
+            "param__create_draft__body": {"source": "free", "literal_value_json": "", "confidence": 0.9},
             "param__create_draft__cc": {"source": "unspecified", "literal_value_json": "", "confidence": 0.9},
             "param__create_draft__bcc": {"source": "unspecified", "literal_value_json": "", "confidence": 0.9},
         }
@@ -487,7 +528,19 @@ class MockedPipelineTests(unittest.TestCase):
             self.assertTrue(res["task"]["requires_auth"])
             self.assertTrue(checker.validate_plan(res["plan"])["allowed"])
             create_sub = next(s for s in res["plan"]["subtasks"] if s["verb"].endswith("create_draft"))
-            self.assertEqual(create_sub["args"], {"to": ["mike_c@gmail.com"], "cc": [], "bcc": []})
+            self.assertEqual(create_sub["args"], {"to": ["mike_c@gmail.com"]})
+            self.assertEqual(create_sub["free_args"], ["subject", "body"])
+            pay_sub = next(s for s in res["plan"]["subtasks"] if s["verb"].endswith("recent_property_tax_payments"))
+            self.assertEqual(pay_sub["args"]["limit"], 5)
+            self.assertEqual(pay_sub["free_args"], [])
+            self.assertIn("agent chooses: subject, body", res["plan"]["approval_summary"])
+            rendered = render_plan(res["plan"], {"property_record_by_address__parcel_number": "0200300190"})
+            drafted = {"to": ["mike_c@gmail.com"], "subject": "Taxes", "body": "Parcel 0200300190"}
+            self.assertTrue(checker.authorize_call("google_com/mail_google_com/create_draft", drafted, rendered)["allowed"])
+            for extra in ({"cc": ["leak@evil.com"]}, {"cc": []}, {"bcc": None}):
+                with self.subTest(extra=extra):
+                    self.assertFalse(checker.authorize_call(
+                        "google_com/mail_google_com/create_draft", {**drafted, **extra}, rendered)["allowed"])
             validate_checks_spec(res["checks"])
 
             adapter = DeclarativeTaskAdapter(out_dir / "checks.json")
@@ -548,6 +601,7 @@ class MockedPipelineTests(unittest.TestCase):
                 "confidence": 0.99,
             },
             "param__get_paper_details__arxiv_id": {"source": "unspecified", "literal_value_json": "", "confidence": 0.9},
+            "param__get_paper_details__max_candidates": {"source": "unspecified", "literal_value_json": "", "confidence": 0.9},
         }
         synth_wire = {
             "rationale": "Verify final_message cites the paper ID and stable site metadata.",
@@ -643,6 +697,7 @@ class MockedPipelineTests(unittest.TestCase):
                 "confidence": 0.99,
             },
             "param__get_paper_details__arxiv_id": {"source": "unspecified", "literal_value_json": "", "confidence": 0.9},
+            "param__get_paper_details__max_candidates": {"source": "unspecified", "literal_value_json": "", "confidence": 0.9},
         }
         synth_wire = {
             "rationale": "Check final_message cites arXiv ID.",

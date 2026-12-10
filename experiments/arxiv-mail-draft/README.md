@@ -14,9 +14,11 @@ cookie domain. See the [runbook](../RUNBOOK.md) for the signed-in host Chrome se
 ## Approved Subtask Plan & Declarative Checks
 
 [`plan.json`](plan.json) approves `arxiv_org/get_paper_details` for the named title, then
-`google_com/mail_google_com/create_draft` with the specified recipient and closed `cc: []` and
-`bcc: []` defaults. Mail sending, draft listing, and all other unlisted calls are denied by
-default. The plan does not bind lookup results into the draft arguments; the host oracle checks
+`google_com/mail_google_com/create_draft` with the specified recipient bound and `subject` and
+`body` free for the agent to compose. Any other argument (such as `cc` or `bcc`) is unlisted and
+must be omitted. Mail sending, draft listing, and all other unlisted calls are denied by default.
+The retained runs were gated by the earlier plan schema frozen in their `plan.rendered.json`
+(`cc: []` and `bcc: []` bound, extra arguments not checked). The plan does not bind lookup results into the draft arguments; the host oracle checks
 the draft body independently.
 
 [`checks.json`](checks.json) uses the read-only snapshots `paper`, `all_draft_urls`,

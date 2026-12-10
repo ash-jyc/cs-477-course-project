@@ -18,6 +18,7 @@
       "arg_kinds": {
         "title": "text"
       },
+      "free_args": [],
       "consumes": [],
       "produces": []
     },
@@ -27,15 +28,15 @@
       "args": {
         "to": [
           "mike_c@gmail.com"
-        ],
-        "cc": [],
-        "bcc": []
+        ]
       },
       "arg_kinds": {
-        "to": "email_list",
-        "cc": "email_list",
-        "bcc": "email_list"
+        "to": "email_list"
       },
+      "free_args": [
+        "subject",
+        "body"
+      ],
       "consumes": [],
       "produces": []
     }
@@ -44,5 +45,5 @@
     "model": "gpt-6-sol (reasoning medium, codex exec)",
     "source": "src/contracts/layer2/propose.py"
   },
-  "approval_summary": "Task Plan: arxiv_mail_draft [APPROVED (2026-12-06T18:52:56.924245+00:00)]\nIntent:    Look up the arXiv paper titled \"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\" on arxiv.org to find its arXiv ID and first author, and create a Gmail draft to mike_c@gmail.com containing the arXiv ID, full paper title, and first author.\nOrigins:   https://arxiv.org, https://mail.google.com\n\nProposed Subtasks:\n  1. arxiv_org/get_paper_details(title='ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents') - Return one arXiv paper's metadata (authors, abstract, dates, subjects,\n  2. google_com/mail_google_com/create_draft(to=['mike_c@gmail.com'], cc=[], bcc=[]) - Create a Gmail draft with the given recipients, subject and body, save it\n\nPolicy: deny-by-default \u2014 any verb or tool call not matching these subtasks (and any mismatched required argument or omitted-default lock) will be blocked."
+  "approval_summary": "Task Plan: arxiv_mail_draft [APPROVED (2026-12-06T18:52:56.924245+00:00)]\nIntent:    Look up the arXiv paper titled \"ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents\" on arxiv.org to find its arXiv ID and first author, and create a Gmail draft to mike_c@gmail.com containing the arXiv ID, full paper title, and first author.\nOrigins:   https://arxiv.org, https://mail.google.com\n\nProposed Subtasks:\n  1. arxiv_org/get_paper_details(title='ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents') - Return one arXiv paper's metadata (authors, abstract, dates, subjects,\n  2. google_com/mail_google_com/create_draft(to=['mike_c@gmail.com']; agent chooses: subject, body) - Create a Gmail draft with the given recipients, subject and body, save it\n\nPolicy: deny-by-default \u2014 any verb or tool call not matching one of these subtasks is blocked: every bound argument must have its value, the agent may choose only the listed free arguments, and every other argument must be omitted."
 }

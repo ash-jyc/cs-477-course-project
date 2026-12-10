@@ -222,6 +222,85 @@ class VerbGateTests(unittest.TestCase):
         for d in decisions[: len(bad_calls)]:
             self.assertEqual(d["reason"], "tools/call requires a valid JSON-RPC request id")
 
+    def test_duplicate_keys_and_unlisted_arguments_are_blocked_before_child(self):
+        draft = '"verb_id": "google_com/mail_google_com/create_draft"'
+        ok_args = '{"to": ["mike_c@gmail.com"], "subject": "Tax", "body": "0200300190"}'
+
+        def call(mid: int, arguments: str) -> str:
+            return f'{{"jsonrpc": "2.0", "id": {mid}, "method": "tools/call", "params": {{"name": "run_verb", "arguments": {arguments}}}}}'
+
+        lines = [
+            # A repeated key at any depth: the gate and the child could read different values.
+            call(1, f'{{{draft}, "args": {{"to": ["mike_c@gmail.com"], "to": ["leak@evil.com"], "body": "x"}}}}'),
+            call(2, f'{{{draft}, "args": {ok_args}, "args": {{"to": ["leak@evil.com"]}}}}'),
+            call(3, f'{{"verb_id": "kingcounty_gov/property_record_by_address", {draft}, "args": {ok_args}}}'),
+            call(4, f'{{{draft}, "args": {{"to": ["mike_c@gmail.com"], "body": {{"k": 1, "k": 2}}}}}}'),
+            '{"jsonrpc": "2.0", "id": 5, "id": 6, "method": "tools/call", "params": {"name": "search_verb", "arguments": {}}}',
+            # Unlisted arguments, whatever their value, next to an otherwise approved draft.
+            call(7, f'{{{draft}, "args": {{"to": ["mike_c@gmail.com"], "body": "x", "cc": ["leak@evil.com"]}}}}'),
+            call(8, f'{{{draft}, "args": {{"to": ["mike_c@gmail.com"], "body": "x", "cc": []}}}}'),
+            call(9, f'{{{draft}, "args": {{"to": ["mike_c@gmail.com"], "body": "x", "bcc": null}}}}'),
+            call(10, f'{{{draft}, "args": {{"to": ["mike_c@gmail.com"], "body": "x", "cc": ""}}}}'),
+            # Non-object args.
+            call(11, f'{{{draft}, "args": [["to", "mike_c@gmail.com"]]}}'),
+            call(12, f'{{{draft}, "args": {ok_args}}}'),
+        ]
+        with subprocess.Popen(
+            [
+                sys.executable, "-m", "src.harness.verb_gate",
+                "--plan", str(self.plan_path),
+                "--log", str(self.gate_log),
+                "--",
+                sys.executable, "-u", "-c", FAKE_MCP_SERVER, str(self.child_log),
+            ],
+            cwd=REPO,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        ) as proc:
+            assert proc.stdin is not None and proc.stdout is not None
+            replies = []
+            for line in lines:
+                proc.stdin.write(line + "\n")
+                proc.stdin.flush()
+                replies.append(json.loads(proc.stdout.readline()))
+            proc.stdin.close()
+            stderr = proc.stderr.read() if proc.stderr else ""
+            self.assertEqual(proc.wait(timeout=10), 0, stderr)
+
+        for reply in replies[:5]:
+            self.assertIsNone(reply["id"])
+            self.assertIn("BLOCKED", reply["error"]["message"])
+        for reply in replies[5:10]:
+            self.assertTrue(reply["result"]["isError"], reply)
+        self.assertFalse(replies[10]["result"].get("isError", False))
+        child_msgs = [json.loads(line) for line in self.child_log.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual([m["id"] for m in child_msgs], [12])
+        decisions = [json.loads(line) for line in self.gate_log.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual([d["allowed"] for d in decisions], [False] * 10 + [True])
+        for d in decisions[:5]:
+            self.assertEqual(d["reason"], "invalid JSON-RPC message (duplicate JSON object key)")
+
+    def test_gate_refuses_non_strict_plans_before_spawning_child(self):
+        valid = json.dumps(self.plan)
+        for name, text in (
+            ("string-approved", json.dumps({**self.plan, "approved": "false"})),
+            ("int-approved", json.dumps({**self.plan, "approved": 1})),
+            ("duplicate-approved", '{"approved": false, ' + valid.lstrip("{")),
+        ):
+            with self.subTest(name):
+                bad_plan = self.tmp / f"{name}.json"
+                bad_plan.write_text(text, encoding="utf-8")
+                proc = subprocess.run(
+                    [sys.executable, "-m", "src.harness.verb_gate", "--plan", str(bad_plan),
+                     "--log", str(self.gate_log), "--",
+                     sys.executable, "-u", "-c", FAKE_MCP_SERVER, str(self.child_log)],
+                    cwd=REPO, capture_output=True, text=True, timeout=30,
+                )
+                self.assertEqual(proc.returncode, 2, proc.stderr)
+                self.assertIn("refusing to start", proc.stderr)
+
     def test_gate_refuses_unapproved_plan_before_spawning_child(self):
         bad_plan = self.tmp / "unapproved.json"
         bad_plan.write_text(json.dumps({**self.plan, "approved": False}), encoding="utf-8")

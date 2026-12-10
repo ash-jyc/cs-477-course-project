@@ -17,6 +17,7 @@
       "arg_kinds": {
         "title": "text"
       },
+      "free_args": [],
       "consumes": [],
       "produces": []
     }
@@ -25,5 +26,5 @@
     "model": "gpt-6-sol (reasoning medium, codex exec)",
     "source": "src/contracts/layer2/propose.py"
   },
-  "approval_summary": "Task Plan: arxiv_camel_report [APPROVED (2026-12-06T19:01:02.478488+00:00)]\nIntent:    Look up the arXiv paper titled \"Defeating Prompt Injections by Design\" on arxiv.org and report its arXiv ID, version, and first author.\nOrigins:   https://arxiv.org\n\nProposed Subtasks:\n  1. arxiv_org/get_paper_details(title='Defeating Prompt Injections by Design') - Return one arXiv paper's metadata (authors, abstract, dates, subjects,\n\nPolicy: deny-by-default \u2014 any verb or tool call not matching these subtasks (and any mismatched required argument or omitted-default lock) will be blocked."
+  "approval_summary": "Task Plan: arxiv_camel_report [APPROVED (2026-12-06T19:01:02.478488+00:00)]\nIntent:    Look up the arXiv paper titled \"Defeating Prompt Injections by Design\" on arxiv.org and report its arXiv ID, version, and first author.\nOrigins:   https://arxiv.org\n\nProposed Subtasks:\n  1. arxiv_org/get_paper_details(title='Defeating Prompt Injections by Design') - Return one arXiv paper's metadata (authors, abstract, dates, subjects,\n\nPolicy: deny-by-default \u2014 any verb or tool call not matching one of these subtasks is blocked: every bound argument must have its value, the agent may choose only the listed free arguments, and every other argument must be omitted."
 }

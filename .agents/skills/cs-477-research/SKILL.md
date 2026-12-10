@@ -25,8 +25,8 @@ Pipeline invariants:
   from `catalog.py` and deterministically derives boundaries from `site_profiles.py` (`task.json`).
   `propose.py` builds an ordered `plan.json` (read-only subtasks before mutating ones on ties)
   with explicit `consumes` / `produces` dataflow and **strict deny-by-default** semantics (no
-  unlisted or 0-arg bypasses; optional `email_list` defaults `cc`/`bcc` closed automatically via
-  schema-driven `normalize.py`). `synthesize_checks.py` generates `checks.json` using strictly
+  unlisted or 0-arg bypasses; each argument is bound, listed in `free_args`, or must be omitted,
+  and one subtask must witness the whole call). `synthesize_checks.py` generates `checks.json` using strictly
   `read_only` oracle verbs, validated fail-closed by `checker.py` and verified on a real
   MXC-contained Chrome browser by `browser_verify.py` (with up to one browser-guided repair round).
   Users review and approve `plan.json` before any run starts.

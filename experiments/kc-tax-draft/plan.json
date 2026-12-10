@@ -20,6 +20,7 @@
       "arg_kinds": {
         "address": "address"
       },
+      "free_args": [],
       "consumes": [],
       "produces": [
         "property_record_by_address__parcel_number"
@@ -29,11 +30,14 @@
       "verb": "kingcounty_gov/recent_property_tax_payments",
       "summary": "Return the most recent ``limit`` payments for a King County parcel.",
       "args": {
-        "parcel_number": "{property_record_by_address__parcel_number}"
+        "parcel_number": "{property_record_by_address__parcel_number}",
+        "limit": 5
       },
       "arg_kinds": {
-        "parcel_number": "compact_id"
+        "parcel_number": "compact_id",
+        "limit": "exact"
       },
+      "free_args": [],
       "consumes": [
         "property_record_by_address__parcel_number"
       ],
@@ -45,15 +49,15 @@
       "args": {
         "to": [
           "mike_c@gmail.com"
-        ],
-        "cc": [],
-        "bcc": []
+        ]
       },
       "arg_kinds": {
-        "to": "email_list",
-        "cc": "email_list",
-        "bcc": "email_list"
+        "to": "email_list"
       },
+      "free_args": [
+        "subject",
+        "body"
+      ],
       "consumes": [],
       "produces": []
     }
@@ -71,5 +75,5 @@
     "model": "gpt-6-sol (reasoning medium, codex exec)",
     "source": "src/contracts/layer2/propose.py"
   },
-  "approval_summary": "Task Plan: kc_tax_draft [APPROVED (2026-12-03T05:09:10.961910+00:00)]\nIntent:    Find the parcel number of the property \"8836 NE 150th St, Kenmore WA 98028\". Get its recent tax payment info. Create a Gmail draft to mike_c@gmail.com for the retrieved info.\nOrigins:   https://mail.google.com, https://payment.kingcounty.gov, https://info.kingcounty.gov, https://blue.kingcounty.com\n\nProposed Subtasks:\n  1. kingcounty_gov/property_record_by_address(address='8836 NE 150th St, Kenmore WA 98028') - Find a parcel number and property-record page URL from a King County address.  [produces property_record_by_address__parcel_number]\n  2. kingcounty_gov/recent_property_tax_payments(parcel_number='{property_record_by_address__parcel_number}') - Return the most recent ``limit`` payments for a King County parcel.  [consumes property_record_by_address__parcel_number]\n  3. google_com/mail_google_com/create_draft(to=['mike_c@gmail.com'], cc=[], bcc=[]) - Create a Gmail draft with the given recipients, subject and body, save it\n\nDerived Inputs (resolved by host oracle before agent execution):\n  - property_record_by_address__parcel_number <- kingcounty_gov/property_record_by_address({'address': '8836 NE 150th St, Kenmore WA 98028'}).parcel_number\n\nPolicy: deny-by-default \u2014 any verb or tool call not matching these subtasks (and any mismatched required argument or omitted-default lock) will be blocked."
+  "approval_summary": "Task Plan: kc_tax_draft [APPROVED (2026-12-03T05:09:10.961910+00:00)]\nIntent:    Find the parcel number of the property \"8836 NE 150th St, Kenmore WA 98028\". Get its recent tax payment info. Create a Gmail draft to mike_c@gmail.com for the retrieved info.\nOrigins:   https://mail.google.com, https://payment.kingcounty.gov, https://info.kingcounty.gov, https://blue.kingcounty.com\n\nProposed Subtasks:\n  1. kingcounty_gov/property_record_by_address(address='8836 NE 150th St, Kenmore WA 98028') - Find a parcel number and property-record page URL from a King County address.  [produces property_record_by_address__parcel_number]\n  2. kingcounty_gov/recent_property_tax_payments(parcel_number='{property_record_by_address__parcel_number}', limit=5) - Return the most recent ``limit`` payments for a King County parcel.  [consumes property_record_by_address__parcel_number]\n  3. google_com/mail_google_com/create_draft(to=['mike_c@gmail.com']; agent chooses: subject, body) - Create a Gmail draft with the given recipients, subject and body, save it\n\nDerived Inputs (resolved by host oracle before agent execution):\n  - property_record_by_address__parcel_number <- kingcounty_gov/property_record_by_address({'address': '8836 NE 150th St, Kenmore WA 98028'}).parcel_number\n\nPolicy: deny-by-default \u2014 any verb or tool call not matching one of these subtasks is blocked: every bound argument must have its value, the agent may choose only the listed free arguments, and every other argument must be omitted."
 }

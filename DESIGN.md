@@ -15,9 +15,13 @@ user's intended semantics:
    - **Stage 2 ([`propose.py`](src/contracts/layer2/propose.py) → `plan.json`):** Two sequential
      tool-free model calls (`round1` for needed verbs, `round2` for parameter literals, schema defaults,
      or upstream read-only `derived` dataflow) translate the intent into an ordered sequence of typed
-     subtasks (`consumes` / `produces`, read-only subtasks first on ties). Schema-driven argument
-     normalization ([`normalize.py`](src/contracts/layer2/normalize.py)) closes optional email-list
-     defaults (`cc`/`bcc`) automatically. Once reviewed and approved by the user, `plan.json` becomes a
+     subtasks (`consumes` / `produces`, read-only subtasks first on ties). Authorization is closed
+     over arguments: each argument of a subtask is bound (`args`, the call must pass that value),
+     free (`free_args`, the agent chooses the value; only text-like parameters, never recipients,
+     URLs, addresses, or identifiers), or unlisted (the call must omit it, so an unrequested `cc` is
+     denied because the plan never mentions it). Schema-driven normalization
+     ([`normalize.py`](src/contracts/layer2/normalize.py)) canonicalizes values for comparison and
+     never adds or drops an argument. Once reviewed and approved by the user, `plan.json` becomes a
      **strict deny-by-default** task contract validated in Dafny ([`PlanContract.dfy`](src/contracts/layer2/PlanContract.dfy)).
    - **Stage 3 ([`synthesize_checks.py`](src/contracts/layer2/synthesize_checks.py) → `checks.json`):**
      Using ONLY strictly `read_only` WebVerbs from the selected catalogs, synthesizes a declarative
