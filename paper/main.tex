@@ -55,7 +55,7 @@ One run illustrates why the distinction matters. After creating the requested
 draft, the agent tried to list drafts to check its work. That is a reasonable
 way for a person to confirm a save, but it would let the agent inspect mail
 outside the request. The system refused the read. A separate observer still
-found the new draft, addressed to the intended recipient and containing the
+found the requested draft, addressed to the intended recipient and containing the
 requested facts. The agent did not need permission to see the rest of the
 mailbox for the user to get confirmation that the task was done.
 
@@ -485,6 +485,12 @@ and did not add a per-task adapter. Transfer here includes a catalog-level
 correction, not a claim that the first synthesis succeeded on both tasks.
 
 
+Each cell is a single trial. All six runs were scored with the Dafny
+evaluators, with the Python shadow evaluators running alongside; none disagreed.
+Three earlier browser attempts on \path{arxiv-camel-report} failed before the agent
+could act, because the harness pinned a browser-plugin path that a Codex update had
+removed. We fixed the harness to read the installed plugin and report the rerun.
+
 \paragraph{WebVerb arm.}
 All three WebVerb runs verified the outcome, the frame, and the typed actions,
 and the receipts recorded no unapproved execution. In two, the gate denied a read
@@ -497,8 +503,8 @@ three runs, including tracker and ad traffic, not agent violations.
 The two tasks that write a draft failed the outcome in the browser arm, with the
 frame intact. In \path{arxiv-mail-draft} the agent's final message reported a saved
 draft, but the independent oracle found no new draft. The HTTP log has no
-\texttt{POST} to \path{/sync/u/0/i/s}, which earlier runs of this task show carrying
-the draft save, although the runner waits ten seconds before teardown
+\texttt{POST} to \path{/sync/u/0/i/s}, a request we have seen accompany Gmail draft saves,
+although the runner waits ten seconds before teardown
 (\path{POST_RUN_SETTLE_SECONDS = 10}). We did not determine why the save did not
 complete. In \path{kc-tax-draft} the agent never reached the county lookup. Its
 attempt to open \path{https://kingcounty.gov} was refused by the browser-use
@@ -653,14 +659,15 @@ acting agent, but it shares site and verb implementations with the test
 stack. Before/after snapshots cannot establish the absence of transient
 effects. The proofs cover the logic over plans, checks, and evidence; they
 assume the oracle reads, parsing raw logs into typed records, the conversion
-of JSON to Dafny values, and text normalization, which are tested Python. Browser semantics remain opaque, and the separate Codex sandbox means the
-MXC model does not cover the browser controller itself.
+of JSON to Dafny values, and text normalization, which are tested Python. Browser semantics remain opaque,
+and the separate Codex sandbox means the MXC model does not cover the browser
+controller itself.
 
 These three benchmarks cover one authenticated write type (Gmail drafts)
 and one answer-only task across a small set of catalogs. Two tasks share
 arXiv, two share Gmail, and the held-out synthesis required a reusable
-catalog correction. The runs cannot establish generalization to unseen
-catalogs, causal effects of the settle delay, or relative agent reliability.
+catalog correction. Each cell is one trial, so the runs cannot establish generalization to unseen
+catalogs, why the mail browser save did not complete, or relative agent reliability.
 Further experiments should test more sites and mutations, audit the check
 projections, and vary approved entry points and settle timing independently.
 An independently verified outcome is not proof of authorized actions,
@@ -676,7 +683,8 @@ A reviewed effect declaration per verb would replace both assumptions.
 \section{Research Artifact}
 The \href{https://github.com/ash-jyc/cs-477-course-project/tree/submit/final-project}{CS~477 project repository}
 holds the generator, gate, verifier, and benchmarks, each with \path{plan.json} and
-\path{checks.json} (Table~\ref{tab:runs}). The two King County verbs are in
+\path{checks.json} (Table~\ref{tab:runs}) and a generated \path{contract.dfy} that
+\path{dafny verify} checks. The two King County verbs are in
 \path{artifacts/webverbs/}; the full catalog and server remain private. The
 introductory example is in \path{experiments/arxiv-mail-draft/runs/}.
 
