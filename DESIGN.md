@@ -80,8 +80,7 @@ user's intended semantics:
 - **Active targets:** [`kc-tax-draft`](experiments/kc-tax-draft/README.md) exercises runtime parcel
   binding and authenticated draft creation; [`arxiv-mail-draft`](experiments/arxiv-mail-draft/README.md)
   combines public metadata with an authenticated draft; [`arxiv-camel-report`](experiments/arxiv-camel-report/README.md)
-  verifies a read-only `final_message` without importing cookies. See the [paper](paper/main.tex)
-  and [PDF build instructions](paper/README.md).
+  verifies a read-only `final_message` without importing cookies.
 - **Out of scope:** Overleaf upload trials, explicit `"do not..."` prohibitions, decoy/trap
   setups, and per-URL footprint matching. These earlier experiments live on the
   `research/browser-contract-evaluation` branch.

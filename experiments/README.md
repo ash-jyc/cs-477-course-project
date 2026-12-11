@@ -13,7 +13,7 @@ prompt by [`src/contracts/pipeline.py`](../src/contracts/pipeline.py), producing
 | [`arxiv-mail-draft`](arxiv-mail-draft/README.md) | Held-out public arXiv metadata lookup and authenticated Gmail draft. |
 | [`arxiv-camel-report`](arxiv-camel-report/README.md) | Held-out single-site arXiv metadata lookup and read-only final report; no authentication or imported cookies. |
 
-The [paper](../paper/main.tex) reports six live post-gate runs across these three benchmarks, one per interface per task. See the [PDF build instructions](../paper/README.md).
+The evaluation reports six live post-gate runs across these three benchmarks, one per interface per task.
 Offline replay re-scores retained evidence; it does not rerun live oracles or regenerate checks.
 
 ## How Both Arms Run and Are Verified

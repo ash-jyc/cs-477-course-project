@@ -8,8 +8,7 @@ plan (`plan.json`, strict deny-by-default), and declarative ground-truth checks 
 verifies both a **gated WebVerb agent** and a **Browser agent** inside MXC-contained browsers against
 that same contract.
 
-See [DESIGN.md](DESIGN.md) for the architecture and the [CS 477 paper](paper/main.tex) for the
-three-benchmark evaluation: [King County tax to Gmail](experiments/kc-tax-draft/README.md),
+See [DESIGN.md](DESIGN.md) for the architecture and the three-benchmark evaluation: [King County tax to Gmail](experiments/kc-tax-draft/README.md),
 [arXiv metadata to Gmail](experiments/arxiv-mail-draft/README.md), and a
 [read-only arXiv report](experiments/arxiv-camel-report/README.md).
 
@@ -59,13 +58,12 @@ Per-run evidence lives in each `runs/*/` folder (`verdict.json`, `report.json`,
 | [`experiments/`](experiments/) | [`kc-tax-draft`](experiments/kc-tax-draft/), [`arxiv-mail-draft`](experiments/arxiv-mail-draft/), and [`arxiv-camel-report`](experiments/arxiv-camel-report/); setup and replay in [`RUNBOOK.md`](experiments/RUNBOOK.md). |
 | [`tests/`](tests/) | Dafny, pipeline, declarative checker, live-gate subprocess, Layer 1/netlog, and real MXC-contained Chrome integration tests ([`test_browser_integration.py`](tests/test_browser_integration.py); `SKIP_BROWSER_TESTS=1` for offline-only). |
 | `.local/` | Gitignored ephemeral run profiles, proposal traces, and oracle logs. |
-| [`paper/`](paper/) | Manuscript ([`main.tex`](paper/main.tex)) and [PDF build instructions](paper/README.md). |
-| [`artifacts/`](artifacts/webverbs/README.md) | The two pinned King County WebVerbs. |
+| [`artifacts/`](artifacts/webverbs/README.md) | The five pinned WebVerbs the three plans use (King County, arXiv, Gmail draft). |
 
 ## Quickstart
 
 The full `verbs/` submodule is private. A normal clone includes the
-[two pinned King County lookup verbs](artifacts/webverbs/README.md) without submodule access.
+[five pinned WebVerbs the plans use](artifacts/webverbs/README.md) without submodule access.
 They are source examples, not a replacement catalog. Generating contracts or running live
 arms requires an authorized checkout of the pinned submodule (`git submodule update --init verbs`).
 
