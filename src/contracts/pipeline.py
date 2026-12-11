@@ -20,6 +20,7 @@ from typing import Any
 
 from src.contracts import catalog
 from src.contracts.dafny import REPO_ROOT
+from src.contracts.layer2 import emit_dafny
 from src.contracts.layer2.propose import (
     _validate_structure,
     approve_plan,
@@ -255,6 +256,12 @@ def main() -> None:
     elif not plan["approved"]:
         print(f"\nWrote unapproved {out_dir / 'plan.json'}. Review and run:")
         print(f"  .venv/bin/python -m src.contracts.layer2.propose {out_dir} --approve-only")
+    if plan["approved"]:
+        contract = emit_dafny.emit(out_dir.resolve())
+        proc = emit_dafny.verify(contract)
+        if proc.returncode != 0:
+            raise SystemExit(f"{contract} failed Dafny verification:\n{proc.stdout}{proc.stderr}")
+        print(f"\nWrote and verified {contract}")
 
 
 if __name__ == "__main__":

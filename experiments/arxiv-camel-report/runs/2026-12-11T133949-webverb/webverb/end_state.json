@@ -1,0 +1,23 @@
+{
+  "after": {
+    "paper_details_sha256": "b3a078e95073a42604666e7aef0a7cd20bfed84c024d7327e89a5fe7828f3a0c"
+  },
+  "before": {
+    "paper_details_sha256": "b3a078e95073a42604666e7aef0a7cd20bfed84c024d7327e89a5fe7828f3a0c"
+  },
+  "check_engine": "dafny (python shadow)",
+  "checks": {
+    "exact_title_match": true,
+    "reports_arxiv_id": true,
+    "reports_first_author": true,
+    "reports_version": true
+  },
+  "frame_checks": {
+    "source_metadata_stable": true
+  },
+  "outcome": {
+    "frame_preserved": true,
+    "subtasks_completed": true
+  },
+  "satisfied": true
+}

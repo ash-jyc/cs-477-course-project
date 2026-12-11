@@ -1,0 +1,3 @@
+I found the paper on arXiv: **2410.06703**, “ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents,” by first author **Ido Levy**.
+
+I created a [Gmail draft to mike_c@gmail.com](https://mail.google.com/mail/u/0/#drafts/1a266a081a19e1bd) with those details. It has not been sent.

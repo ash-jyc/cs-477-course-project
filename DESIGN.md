@@ -22,7 +22,7 @@ user's intended semantics:
      denied because the plan never mentions it). Schema-driven normalization
      ([`normalize.py`](src/contracts/layer2/normalize.py)) canonicalizes values for comparison and
      never adds or drops an argument. Once reviewed and approved by the user, `plan.json` becomes a
-     **strict deny-by-default** task contract validated in Dafny ([`PlanContract.dfy`](src/contracts/layer2/PlanContract.dfy)).
+     **strict deny-by-default** task contract validated in Dafny ([`PlanContract.dfy`](src/contracts/layer2/PlanContract.dfy)). The checks and trace counters are evaluated by compiled Dafny ([`CheckContract.dfy`](src/contracts/layer2/CheckContract.dfy) via `src/harness/dafny_checks.py`, [`TraceContract.dfy`](src/contracts/layer2/TraceContract.dfy) via `src/contracts/layer2/trace_eval.py`), with the original Python evaluators kept as shadows that stop the run on any disagreement. Each experiment also gets a generated `contract.dfy` that proves properties of its own plan and checks ([`CheckContract.dfy`](src/contracts/layer2/CheckContract.dfy), [`emit_dafny.py`](src/contracts/layer2/emit_dafny.py)).
    - **Stage 3 ([`synthesize_checks.py`](src/contracts/layer2/synthesize_checks.py) → `checks.json`):**
      Using ONLY strictly `read_only` WebVerbs from the selected catalogs, synthesizes a declarative
      before/after host oracle and check spec validated fail-closed by [`checker.py`](src/harness/checker.py).
@@ -82,8 +82,9 @@ user's intended semantics:
   combines public metadata with an authenticated draft; [`arxiv-camel-report`](experiments/arxiv-camel-report/README.md)
   verifies a read-only `final_message` without importing cookies. See the [paper](paper/main.tex)
   and [PDF build instructions](paper/README.md).
-- **Out of active scope (moved to [`archive/`](archive/)):** Overleaf upload trials, explicit
-  `"do not..."` prohibitions, decoy/trap setups, and per-URL footprint matching (`EffectCheck.dfy`).
+- **Out of scope:** Overleaf upload trials, explicit `"do not..."` prohibitions, decoy/trap
+  setups, and per-URL footprint matching. These earlier experiments live on the
+  `research/browser-contract-evaluation` branch.
 
 ## Repository Layout
 - [`src/contracts/`](src/contracts/): Dafny bridge (`dafny.py`), read-only WebVerb catalog (`catalog.py`),
@@ -99,4 +100,3 @@ user's intended semantics:
   `checks.json`, and both arms' run receipts for each benchmark.
 - [`tests/`](tests/): Offline Dafny, pipeline, declarative checker, live-gate subprocess, Layer 1
   tests, and real MXC-contained Chrome integration tests (`test_browser_integration.py`).
-- [`archive/`](archive/): Historical pilots, Overleaf runs, superseded footprint Layer 2, and older drafts.

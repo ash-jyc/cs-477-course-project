@@ -4,6 +4,9 @@
 ```sh
 dafny verify src/contracts/layer1/MxcPolicy.dfy
 dafny verify src/contracts/layer2/PlanContract.dfy
+dafny verify src/contracts/layer2/CheckContract.dfy
+dafny verify src/contracts/layer2/TraceContract.dfy
+for e in kc-tax-draft arxiv-mail-draft arxiv-camel-report; do dafny verify experiments/$e/contract.dfy; done
 .venv/bin/python -m unittest discover -s tests -t . -p "test_*.py" -v
 ```
 Set `SKIP_BROWSER_TESTS=1` to skip [`tests/test_browser_integration.py`](../tests/test_browser_integration.py)

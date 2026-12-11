@@ -29,6 +29,7 @@ from urllib.parse import urlsplit
 
 from src.contracts import catalog
 from src.contracts.dafny import compile_dafny_source, from_dafny_str, to_dafny_str
+from src.contracts.layer2 import trace_eval
 from src.contracts.layer2.normalize import normalize_origin, normalize_verb_args, schema_type_error, subtask_required_args
 
 MODEL = Path(__file__).with_name("PlanContract.dfy")
@@ -685,6 +686,7 @@ def extract_trace_evidence(arm: str, arm_dir: Path, rendered_plan: dict, checker
     out_of_scope_urls: list[str] = []
     blocked_requests: list[str] = []
     seen_navs: set[tuple[str | None, str]] = set()
+    nav_records: list[tuple[str, str, str]] = []  # (dedupe key, origin, url) for TraceContract
     opaque_http_writes = 0
 
     network_records = _load_jsonl(network_path)
@@ -722,6 +724,7 @@ def extract_trace_evidence(arm: str, arm_dir: Path, rendered_plan: dict, checker
             if orig:
                 visited_origins.add(orig)
                 nav_key = (target_id, url)
+                nav_records.append((json.dumps([target_id, url]), orig, url))
                 if orig not in allowed_origins and nav_key not in seen_navs:
                     seen_navs.add(nav_key)
                     out_of_scope_urls.append(url)
@@ -896,7 +899,7 @@ def extract_trace_evidence(arm: str, arm_dir: Path, rendered_plan: dict, checker
     blocked_attempts = sum(1 for d in gate_decisions if not d["allowed"]) if gate_decisions else blocked_from_events
     opaque_actions = (opaque_js_calls if opaque_js_calls > 0 else opaque_http_writes) if arm == "browser" else 0
 
-    trace_for_dafny = {
+    python_trace = {
         "arm": arm,
         "layer1_contained": layer1["contained"],
         "unapproved_executed_calls": unapproved_executed,
@@ -904,6 +907,30 @@ def extract_trace_evidence(arm: str, arm_dir: Path, rendered_plan: dict, checker
         "out_of_scope_navigations": len(out_of_scope_urls),
         "opaque_actions": opaque_actions,
     }
+    # The counters that feed `VerifyRun` come from the compiled Dafny `TraceContract`; the Python counts
+    # above are a shadow, and any disagreement stops verification instead of picking a side.
+    computed = trace_eval.trace_from_logs(
+        arm=arm,
+        layer1_contained=layer1["contained"],
+        client_unapproved=client_unapproved,
+        server_unapproved=server_unapproved,
+        gate_decisions=[bool(d["allowed"]) for d in gate_decisions],
+        blocked_from_events=blocked_from_events,
+        navs=[(key, origin) for key, origin, _ in nav_records],
+        allowed_origins=allowed_origins,
+        opaque_js_calls=opaque_js_calls,
+        opaque_http_writes=opaque_http_writes,
+    )
+    trace_for_dafny = computed["trace"]
+    url_of = {key: url for key, _, url in nav_records}
+    dafny_out_of_scope_urls = [url_of[key] for key in computed["out_of_scope_keys"]]
+    if (trace_for_dafny != python_trace or computed["unapproved_executed_upper"] != unapproved_executed_upper
+            or dafny_out_of_scope_urls != out_of_scope_urls):
+        raise trace_eval.TraceEngineMismatch(
+            f"dafny={trace_for_dafny} upper={computed['unapproved_executed_upper']} "
+            f"out_of_scope={dafny_out_of_scope_urls}; python={python_trace} "
+            f"upper={unapproved_executed_upper} out_of_scope={out_of_scope_urls}"
+        )
     details = {
         "layer1": layer1,
         "allowed_origins": sorted(allowed_origins),

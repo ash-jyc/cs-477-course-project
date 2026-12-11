@@ -14,6 +14,7 @@ from collections.abc import Iterator
 import copy
 from decimal import Decimal
 import json
+import os
 import math
 from pathlib import Path
 import re
@@ -961,8 +962,16 @@ def evaluate_checks(
     after: dict[str, Any],
     *,
     final_message: str = "",
+    engine: str = "python",
 ) -> dict[str, Any]:
-    """Evaluate declarative `outcome_checks` and `frame_checks` over before/after snapshots."""
+    """Evaluate declarative `outcome_checks` and `frame_checks` over before/after snapshots.
+
+    `engine="python"` uses the evaluator in this file. `engine="dafny"` takes every verdict from the
+    compiled Dafny `CheckContract` (`dafny_checks.py`) and raises `CheckEngineMismatch` if this file's
+    evaluator disagrees on any check, so a divergence is never silent.
+    """
+    if engine not in ("python", "dafny"):
+        raise ValueError(f"unknown check engine {engine!r}")
     validate_checks_spec(spec)
     outcome_results = {
         chk["name"]: _eval_one_check(chk, fields, before, after, final_message=final_message)
@@ -972,6 +981,18 @@ def evaluate_checks(
         chk["name"]: _eval_one_check(chk, fields, before, after, final_message=final_message)
         for chk in spec["frame_checks"]
     }
+    if engine == "dafny":
+        from src.harness import dafny_checks  # imported late: it imports this module
+
+        verdicts = dafny_checks.evaluate_checks_dafny(spec, before, after, final_message=final_message)
+        diverged = [
+            f"{group}:{name} (python={py}, dafny={verdicts[group][name]})"
+            for group, results in (("outcome", outcome_results), ("frame", frame_results))
+            for name, py in results.items() if py != verdicts[group][name]
+        ]
+        if diverged:
+            raise dafny_checks.CheckEngineMismatch("; ".join(diverged))
+        outcome_results, frame_results = verdicts["outcome"], verdicts["frame"]
     subtasks_completed = all(outcome_results.values())
     frame_preserved = all(frame_results.values())
     satisfied = subtasks_completed and frame_preserved
@@ -988,6 +1009,7 @@ def evaluate_checks(
                 "frame_checks": frame_results,
                 "outcome": outcome,
                 "satisfied": satisfied,
+                "check_engine": "dafny (python shadow)" if engine == "dafny" else "python",
             }
         },
     }
@@ -1128,7 +1150,8 @@ class DeclarativeTaskAdapter:
             **{k: v for k, v in task.items() if isinstance(v, (str, int, float, bool))},
             **{k: v for k, v in rendered.items() if isinstance(v, (str, int, float, bool))},
         }
-        return evaluate_checks(self.spec, fields, before, after, final_message=final_message)
+        return evaluate_checks(self.spec, fields, before, after, final_message=final_message,
+                               engine=os.environ.get("CHECK_ENGINE", "dafny"))
 
     def redactions(self, before: dict[str, Any]) -> dict[str, str]:
         return dict(before.get("_redactions") or {})

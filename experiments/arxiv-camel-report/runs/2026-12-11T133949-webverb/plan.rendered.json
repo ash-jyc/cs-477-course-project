@@ -1,0 +1,30 @@
+{
+  "allowed_origins": [
+    "https://arxiv.org"
+  ],
+  "approval_summary": "Task Plan: arxiv_camel_report [APPROVED (2026-12-06T19:01:02.478488+00:00)]\nIntent:    Look up the arXiv paper titled \"Defeating Prompt Injections by Design\" on arxiv.org and report its arXiv ID, version, and first author.\nOrigins:   https://arxiv.org\n\nProposed Subtasks:\n  1. arxiv_org/get_paper_details(title='Defeating Prompt Injections by Design') - Return one arXiv paper's metadata (authors, abstract, dates, subjects,\n\nPolicy: deny-by-default \u2014 any verb or tool call not matching one of these subtasks is blocked: every bound argument must have its value, the agent may choose only the listed free arguments, and every other argument must be omitted.",
+  "approved": true,
+  "approved_at": "2026-12-06T19:01:02.478488+00:00",
+  "denied_by_default": true,
+  "prompt": "Look up the arXiv paper titled \"Defeating Prompt Injections by Design\" on arxiv.org and report its arXiv ID, version, and first author.",
+  "provenance": {
+    "model": "gpt-6-sol (reasoning medium, codex exec)",
+    "source": "src/contracts/layer2/propose.py"
+  },
+  "subtasks": [
+    {
+      "arg_kinds": {
+        "title": "text"
+      },
+      "args": {
+        "title": "Defeating Prompt Injections by Design"
+      },
+      "consumes": [],
+      "free_args": [],
+      "produces": [],
+      "summary": "Return one arXiv paper's metadata (authors, abstract, dates, subjects,",
+      "verb": "arxiv_org/get_paper_details"
+    }
+  ],
+  "task_id": "arxiv_camel_report"
+}

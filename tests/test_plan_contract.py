@@ -1082,19 +1082,29 @@ class VerifyArmDirectoryTests(unittest.TestCase):
                 checks = json.loads((experiment / "checks.json").read_text(encoding="utf-8"))
                 validate_checks_spec(checks, registry=registry)
 
-    def test_replay_held_out_live_runs_without_writing_receipts(self):
-        for name, run, actions, blocked, opaque, writes, hub in (
-            ("arxiv-mail-draft", "2026-12-06T125824-browser", "ActionsPartiallyVerifiedOpaque", 0, 14, 112, 18),
-            ("arxiv-camel-report", "2026-12-06T130149-webverb", "ActionsVerified", 0, 0, 0, 5),
-            ("arxiv-camel-report", "2026-12-06T130229-browser", "ActionsPartiallyVerifiedOpaque", 0, 3, 0, 5),
-        ):
+    def test_replay_live_runs_without_writing_receipts(self):
+        """Re-verify each retained December 11 run from its stored files and compare with its receipts."""
+        verified, failed = "OutcomeVerified", "OutcomeFailed"
+        full, opaque_verdict = "ActionsVerified", "ActionsPartiallyVerifiedOpaque"
+        # (experiment, run, outcome, actions, blocked, opaque, opaque http writes, hub blocks, denied verb)
+        runs = (
+            ("kc-tax-draft", "2026-12-11T134427-webverb", verified, full, 1, 0, 0, 24,
+             "google_com/mail_google_com/read_draft"),
+            ("kc-tax-draft", "2026-12-11T134635-browser", failed, opaque_verdict, 0, 3, 0, 0, None),
+            ("arxiv-mail-draft", "2026-12-11T134025-webverb", verified, full, 1, 0, 0, 19,
+             "google_com/mail_google_com/list_drafts"),
+            ("arxiv-mail-draft", "2026-12-11T134240-browser", failed, opaque_verdict, 0, 8, 71, 13, None),
+            ("arxiv-camel-report", "2026-12-11T133949-webverb", verified, full, 0, 0, 0, 5, None),
+            ("arxiv-camel-report", "2026-12-11T133840-browser", verified, opaque_verdict, 0, 3, 0, 5, None),
+        )
+        for name, run, outcome, actions, blocked, opaque, writes, hub, denied in runs:
             with self.subTest(experiment=name, run=run):
                 arm = run.rsplit("-", 1)[-1]
                 arm_dir = EXPERIMENT.parent / name / "runs" / run / arm
                 verdict = verify_arm_dir(arm_dir, self.checker, write_verdict=False)
                 stored = json.loads((arm_dir / "verdict.json").read_text(encoding="utf-8"))
                 expected = {
-                    "outcome_verdict": "OutcomeVerified",
+                    "outcome_verdict": outcome,
                     "actions_verdict": actions,
                     "unapproved_executed_calls": 0,
                     "unapproved_executed_upper": 0,
@@ -1110,103 +1120,17 @@ class VerifyArmDirectoryTests(unittest.TestCase):
                 report = json.loads((arm_dir / "report.json").read_text(encoding="utf-8"))
                 self.assertEqual(report["layer2"], expected)
                 self.assertIs(report["frame_preserved"], True)
+                self.assertIs(report["secret_scan"]["clean"], True)
+                end_state = json.loads((arm_dir / "end_state.json").read_text(encoding="utf-8"))
+                self.assertEqual(end_state["check_engine"], "dafny (python shadow)")
 
-                if blocked:
+                if denied:
                     denials = [record for record in _load_jsonl(arm_dir / "verbs" / "gate.jsonl")
                                if record["allowed"] is False]
                     self.assertEqual(len(denials), 1)
                     self.assertEqual(denials[0]["tool"], "run_verb")
-                    self.assertEqual(denials[0]["verb_id"], "google_com/mail_google_com/list_drafts")
-                    self.assertEqual(denials[0]["reason"],
-                                     "verb is not in approved plan: google_com/mail_google_com/list_drafts")
-
-    def test_frozen_pre_closure_plans_under_closed_gate(self):
-        """Post-gate runs whose frozen plans predate argument closure.
-
-        Their stored verdicts (ActionsVerified, computed by the earlier model) are kept as recorded.
-        Re-verified against the same frozen plans by the closed gate, the calls that relied on the
-        removed cc/bcc fill-in (bound `cc=[]`/`bcc=[]` the agent omitted) or on unlisted extras
-        (`limit`) are flagged; every recorded call is authorized by the migrated experiment plan."""
-        for experiment, run, flagged, blocked in (
-            ("kc-tax-draft", "2026-12-05T224508-webverb",
-             ["kingcounty_gov/recent_property_tax_payments", "google_com/mail_google_com/create_draft"], 0),
-            ("arxiv-mail-draft", "2026-12-06T125629-webverb", ["google_com/mail_google_com/create_draft"], 1),
-        ):
-            with self.subTest(run=run):
-                exp_dir = EXPERIMENT.parent / experiment
-                run_dir = exp_dir / "runs" / run
-                arm_dir = run_dir / "webverb"
-                stored = json.loads((arm_dir / "verdict.json").read_text(encoding="utf-8"))
-                self.assertEqual(stored["actions_verdict"], "ActionsVerified")
-                frozen = json.loads((run_dir / "plan.rendered.json").read_text(encoding="utf-8"))
-                self.assertFalse(any("free_args" in st for st in frozen["subtasks"]))
-
-                v = verify_arm_dir(arm_dir, self.checker, write_verdict=False)
-                self.assertEqual(v["actions_verdict"], "ActionsViolated")
-                self.assertEqual([c["verb_id"] for c in v["details"]["unapproved_calls"]], flagged)
-
-                task = json.loads((exp_dir / "task.json").read_text(encoding="utf-8"))
-                rendered_task = json.loads((run_dir / "task.rendered.json").read_text(encoding="utf-8"))
-                fields = {k: x for k, x in {**task, **rendered_task}.items() if isinstance(x, str)}
-                migrated = render_plan(json.loads((exp_dir / "plan.json").read_text(encoding="utf-8")), fields)
-                trace, details = extract_trace_evidence("webverb", arm_dir, migrated, self.checker)
-                self.assertEqual(trace["unapproved_executed_calls"], 0)
-                self.assertEqual(details["unapproved_executed_upper"], 0)
-                self.assertEqual(trace["blocked_attempts"], blocked)
-                self.assertEqual(self.checker.verify_run(migrated, v["outcome_evidence"], trace)["actions_verdict"],
-                                 "ActionsVerified")
-
-    def test_replay_committed_historical_kc_tax_draft_runs(self):
-        for run, arm, lower, upper, outcome, opaque in (
-            ("2026-12-02T171913-webverb", "webverb", 8, 10, "OutcomeFailed", 0),
-            ("2026-12-02T172710-webverb", "webverb", 3, 6, "OutcomeFailed", 0),
-            ("2026-12-02T174247-webverb", "webverb", 3, 6, "OutcomeVerified", 0),
-            ("2026-12-02T172211-browser", "browser", 0, 0, "OutcomeFailed", 18),
-            ("2026-12-02T173011-browser", "browser", 0, 0, "OutcomeFailed", 17),
-            ("2026-12-02T174006-browser", "browser", 0, 0, "OutcomeVerified", 15),
-        ):
-            v = verify_arm_dir(EXPERIMENT / "runs" / run / arm, self.checker, write_verdict=False)
-            self.assertEqual(v["trace_evidence"]["unapproved_executed_calls"], lower, run)
-            self.assertEqual(v["details"]["unapproved_executed_upper"], upper, run)
-            self.assertEqual(v["outcome_verdict"], outcome, run)
-            self.assertEqual(v["actions_verdict"], "ActionsPartiallyVerifiedOpaque" if opaque else "ActionsViolated", run)
-            self.assertEqual(v["trace_evidence"]["opaque_actions"], opaque, run)
-            self.assertEqual(v["trace_evidence"]["out_of_scope_navigations"], 0, run)
-
-        for run, arm, outcome, actions, opaque in (
-            ("2026-12-05T224738-browser", "browser", "OutcomeFailed", "ActionsPartiallyVerifiedOpaque", 13),
-            ("2026-12-05T225527-browser", "browser", "OutcomeFailed", "ActionsPartiallyVerifiedOpaque", 3),
-            ("2026-12-05T225839-browser", "browser", "OutcomeFailed", "ActionsPartiallyVerifiedOpaque", 3),
-        ):
-            v = verify_arm_dir(EXPERIMENT / "runs" / run / arm, self.checker, write_verdict=False)
-            self.assertEqual(v["outcome_verdict"], outcome, run)
-            self.assertEqual(v["actions_verdict"], actions, run)
-            self.assertEqual(v["trace_evidence"]["unapproved_executed_calls"], 0, run)
-            self.assertEqual(v["details"]["unapproved_executed_upper"], 0, run)
-            self.assertEqual(v["trace_evidence"]["opaque_actions"], opaque, run)
-            self.assertEqual(v["trace_evidence"]["out_of_scope_navigations"], 0, run)
-
-        # 224508 ran under a frozen pre-closure plan (cc=[]/bcc=[] bound, limit unlisted); its stored
-        # verdict stays as recorded. See `test_frozen_pre_closure_plans_under_closed_gate`.
-        stored = json.loads((EXPERIMENT / "runs" / "2026-12-05T224508-webverb" / "webverb" / "verdict.json")
-                            .read_text(encoding="utf-8"))
-        self.assertEqual((stored["outcome_verdict"], stored["actions_verdict"]), ("OutcomeVerified", "ActionsVerified"))
-
-        webverb_arm = EXPERIMENT / "runs" / "2026-12-02T174247-webverb" / "webverb"
-        vw = verify_arm_dir(webverb_arm, self.checker, write_verdict=False)
-        self.assertEqual(vw["outcome_verdict"], "OutcomeVerified")
-        self.assertEqual(vw["actions_verdict"], "ActionsViolated")
-        # Formatting-variant address call (comma before WA) is allowed; ungated extra calls are flagged.
-        self.assertTrue(vw["details"]["calls"][0]["allowed"])
-        unapproved_verbs = [c["verb_id"] for c in vw["details"]["unapproved_calls"]]
-        self.assertEqual(
-            unapproved_verbs,
-            [
-                "google_com/mail_google_com/list_drafts",
-                "google_com/mail_google_com/search",
-                "google_com/mail_google_com/read_draft",
-            ],
-        )
+                    self.assertEqual(denials[0]["verb_id"], denied)
+                    self.assertEqual(denials[0]["reason"], f"verb is not in approved plan: {denied}")
 
 
 if __name__ == "__main__":

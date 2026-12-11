@@ -1,0 +1,1 @@
+“Defeating Prompt Injections by Design” is [arXiv:2503.18813](https://arxiv.org/abs/2503.18813), **version v2**. Its first author is **Edoardo Debenedetti**.

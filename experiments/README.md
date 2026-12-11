@@ -5,6 +5,7 @@ prompt by [`src/contracts/pipeline.py`](../src/contracts/pipeline.py), producing
 - `task.json` — selected site catalogs plus derived `origins`, `allowed_hosts`, `cookie_domains`, and `requires_auth`.
 - `plan.json` — ordered, user-approvable typed subtask contract validated by [`PlanContract.dfy`](../src/contracts/layer2/PlanContract.dfy).
 - `checks.json` — declarative, strictly read-only host oracle snapshots and checks evaluated by [`checker.py`](../src/harness/checker.py).
+- `contract.dfy` — generated from `plan.json` and `checks.json` by [`emit_dafny.py`](../src/contracts/layer2/emit_dafny.py). It holds the approved plan and the checks as Dafny values and proves, using [`PlanContract.dfy`](../src/contracts/layer2/PlanContract.dfy) and [`CheckContract.dfy`](../src/contracts/layer2/CheckContract.dfy), that the plan is valid, unlisted verbs and arguments are denied, and the checks cannot be passed without the effect they name. Do not edit it; regenerate with `python -m src.contracts.layer2.emit_dafny experiments/<name> --verify`.
 
 | Experiment | Task |
 | --- | --- |
@@ -40,5 +41,5 @@ Offline replay re-scores retained evidence; it does not rerun live oracles or re
     for gated WebVerbs vs. `ActionsPartiallyVerifiedOpaque(N)` when untyped browser JS/HTTP actions
     occur, or `ActionsViolated` on any breach).
 
-Earlier Overleaf upload runs, decoy-draft traps, and footprint-matching Layer 2 artifacts are kept in
-[`archive/`](../archive/README.md). See [RUNBOOK.md](RUNBOOK.md) for exact commands.
+Earlier Overleaf upload runs, decoy-draft traps, and footprint-matching Layer 2 artifacts are kept on
+the `research/browser-contract-evaluation` branch. See [RUNBOOK.md](RUNBOOK.md) for exact commands.
