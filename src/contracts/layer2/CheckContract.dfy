@@ -21,13 +21,19 @@ module CheckContract {
   // A matching relation over normalized text: `(mode, left, right) -> bool`.
   type Rel = (Mode, string, string) -> bool
 
-  datatype Val = Scalar(s: string) | Many(xs: seq<string>) | Blob(digest: string)
+  datatype Val = Null | Scalar(s: string) | Many(xs: seq<string>) | Blob(digest: string)
   type Rec = map<string, Val>
 
+  // One snapshot of application state, flattened by the host:
+  //   lists   - list-valued snapshots, one string per item (e.g. draft URLs);
+  //   recs    - keyed snapshots, item key -> record (e.g. draft URL -> its fields);
+  //   vals    - values addressed by dotted path, as scalars or lists of scalars;
+  //   digests - canonical-JSON digests of whole values, for exact stability checks.
   datatype State = State(
     lists: map<string, seq<string>>,
     recs: map<string, map<string, Rec>>,
-    vals: map<string, Val>
+    vals: map<string, Val>,
+    digests: map<string, string>
   )
 
   datatype Side = Before | After
@@ -74,6 +80,7 @@ module CheckContract {
 
   function Items(v: Val): seq<string> {
     match v
+    case Null => []
     case Scalar(s) => [s]
     case Many(xs) => xs
     case Blob(_) => []
@@ -119,7 +126,8 @@ module CheckContract {
     case ValueEquals(_, actual, expected, mode) =>
       var x := Resolve(actual, b, a);
       var e := Resolve(expected, b, a);
-      x.SomeVal? && e.SomeVal? && x.v.Scalar? && e.v.Scalar? && eq(mode, e.v.s, x.v.s)
+      x.SomeVal? && e.SomeVal?
+      && ((x.v.Null? && e.v.Null?) || (x.v.Scalar? && e.v.Scalar? && eq(mode, e.v.s, x.v.s)))
     case ValueContains(_, actual, expected, mode) =>
       var x := Resolve(actual, b, a);
       var e := Resolve(expected, b, a);
@@ -147,7 +155,7 @@ module CheckContract {
     case CollectionUnchanged(_, col) =>
       col in b.lists && col in a.lists && b.lists[col] == a.lists[col]
     case ValueStable(_, paths) =>
-      forall p | p in paths :: p in b.vals && p in a.vals && b.vals[p] == a.vals[p]
+      forall p | p in paths :: p in b.digests && p in a.digests && b.digests[p] == a.digests[p]
   }
 
   // `subtasks_completed` and `frame_preserved` are conjunctions of their checks.
@@ -274,13 +282,13 @@ module CheckContract {
   {}
 
   lemma ValueStableDetectsChange(c: Check, b: State, a: State, p: string, eq: Rel, has: Rel)
-    requires c.ValueStable? && p in c.paths && p in b.vals && p in a.vals
-    requires b.vals[p] != a.vals[p]
+    requires c.ValueStable? && p in c.paths && p in b.digests && p in a.digests
+    requires b.digests[p] != a.digests[p]
     ensures !EvalCheck(c, b, a, eq, has)
   {}
 
   lemma ValueStableDetectsDisappearance(c: Check, b: State, a: State, p: string, eq: Rel, has: Rel)
-    requires c.ValueStable? && p in c.paths && p !in a.vals
+    requires c.ValueStable? && p in c.paths && p !in a.digests
     ensures !EvalCheck(c, b, a, eq, has)
   {}
 }

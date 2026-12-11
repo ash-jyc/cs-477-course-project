@@ -190,16 +190,43 @@ def mode_of(node: dict, where: str) -> str:
     return _MODES[mode]
 
 
-def ref(path: str, where: str) -> str:
-    """A dotted data path as a `Ref` into the flattened state."""
+def split_ref(path: str, where: str) -> tuple[str, str]:
+    """A check data path as (side, key into that side's flattened `vals`)."""
     if path == "final_message":
-        return 'Ref(After, "final_message")'
+        return "After", "final_message"
     for prefix, side in (("after.", "After"), ("before.", "Before")):
         if path.startswith(prefix):
-            return f"Ref({side}, {dstr(path[len(prefix):])})"
+            return side, path[len(prefix):]
     if path.startswith(("fields.", "field.")):
         raise EmitError(f"{where}: task-field paths are not modelled")
-    return f"Ref(After, {dstr(path)})"
+    return "After", path
+
+
+def ref(path: str, where: str) -> str:
+    """A dotted data path as a `Ref` into the flattened state."""
+    side, key = split_ref(path, where)
+    return f"Ref({side}, {dstr(key)})"
+
+
+def spec_paths(spec: dict) -> dict[str, set[str]]:
+    """Every dotted path the checks read: `refs` feed `Resolve`, `stable` feed `ValueStable`."""
+    refs: set[str] = set()
+    stable: set[str] = set()
+
+    def matcher_paths(group: object) -> None:
+        for matcher in group if isinstance(group, list) else [group]:
+            if isinstance(matcher, dict) and matcher.get("expected_path") is not None:
+                refs.add(matcher["expected_path"])
+
+    for chk in [*spec["outcome_checks"], *spec["frame_checks"]]:
+        for key in ("actual_path", "expected_path"):
+            if chk.get(key) is not None:
+                refs.add(chk[key])
+        for group in (chk.get("fields") or {}).values() if chk["op"] == "all_new_items_match" else []:
+            matcher_paths(group)
+        if chk["op"] == "value_stable":
+            stable.update(chk["paths"])
+    return {"refs": refs, "stable": stable}
 
 
 def literal(value: object, where: str) -> str:
@@ -247,14 +274,16 @@ def emit_check(chk: dict, kinds: dict[str, str]) -> str:
     if op == "all_new_items_match":
         rules = []
         for field, group in chk["fields"].items():
+            if "." in field:
+                raise EmitError(f"{where}: dotted record field {field!r} is not modelled")
             matchers = group if isinstance(group, list) else [group]
             rules.append(f"FieldRule({dstr(field)}, {dseq([emit_matcher(m, where) for m in matchers])})")
         return (f"AllNewItemsMatch({dstr(name)}, {need(chk['collection_snapshot'], 'lists')}, "
                 f"{need(chk['detail_snapshot'], 'recs')}, {'true' if chk.get('require_non_empty', True) else 'false'}, "
                 f"{dseq(rules)})")
     if op == "any_new_item_contains":
-        if not chk.get("field"):
-            raise EmitError(f"{where}: any_new_item_contains without `field` is not modelled")
+        if not chk.get("field") or "." in chk["field"]:
+            raise EmitError(f"{where}: any_new_item_contains needs a plain record `field`")
         return (f"AnyNewItemContains({dstr(name)}, {need(chk['collection_snapshot'], 'lists')}, "
                 f"{need(chk['detail_snapshot'], 'recs')}, {dstr(chk['field'])}, "
                 f"{expected_src(chk, where)}, {mode_of(chk, where)})")
@@ -422,7 +451,7 @@ def emit_check_lemmas(spec: dict) -> list[str]:
             out += [
                 f"  // `{c['name']}`: a changed or vanished watched value breaks the frame.",
                 f"  lemma {n}_DetectsAChange(b: State, a: State, p: string, {_lemma_args()})",
-                f"    requires p in Frame()[{i}].paths && p in b.vals && p in a.vals && b.vals[p] != a.vals[p]",
+                f"    requires p in Frame()[{i}].paths && p in b.digests && p in a.digests && b.digests[p] != a.digests[p]",
                 "    ensures !AllHold(Frame(), b, a, eq, has)",
                 "  {",
                 f"    ValueStableDetectsChange(Frame()[{i}], b, a, p, eq, has);",
@@ -430,7 +459,7 @@ def emit_check_lemmas(spec: dict) -> list[str]:
                 "  }",
                 "",
                 f"  lemma {n}_DetectsADisappearance(b: State, a: State, p: string, {_lemma_args()})",
-                f"    requires p in Frame()[{i}].paths && p !in a.vals",
+                f"    requires p in Frame()[{i}].paths && p !in a.digests",
                 "    ensures !AllHold(Frame(), b, a, eq, has)",
                 "  {",
                 f"    ValueStableDetectsDisappearance(Frame()[{i}], b, a, p, eq, has);",
@@ -439,6 +468,18 @@ def emit_check_lemmas(spec: dict) -> list[str]:
                 "",
             ]
     return out
+
+
+def render_runtime_module(spec: dict, name: str = "RuntimeChecks") -> str:
+    """The module the checker compiles: the same `Outcome()` / `Frame()` text the proved contract holds."""
+    return "\n".join([
+        f"module {name} {{",
+        "  import opened CheckContract",
+        "",
+        *emit_check_functions(spec),
+        "}",
+        "",
+    ])
 
 
 # ---- assembly ------------------------------------------------------------------------------------

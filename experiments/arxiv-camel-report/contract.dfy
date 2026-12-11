@@ -130,7 +130,7 @@ module ContractArxivCamelReport {
 
   // `source_metadata_stable`: a changed or vanished watched value breaks the frame.
   lemma Frame_SourceMetadataStable_DetectsAChange(b: State, a: State, p: string, eq: Rel, has: Rel)
-    requires p in Frame()[0].paths && p in b.vals && p in a.vals && b.vals[p] != a.vals[p]
+    requires p in Frame()[0].paths && p in b.digests && p in a.digests && b.digests[p] != a.digests[p]
     ensures !AllHold(Frame(), b, a, eq, has)
   {
     ValueStableDetectsChange(Frame()[0], b, a, p, eq, has);
@@ -138,7 +138,7 @@ module ContractArxivCamelReport {
   }
 
   lemma Frame_SourceMetadataStable_DetectsADisappearance(b: State, a: State, p: string, eq: Rel, has: Rel)
-    requires p in Frame()[0].paths && p !in a.vals
+    requires p in Frame()[0].paths && p !in a.digests
     ensures !AllHold(Frame(), b, a, eq, has)
   {
     ValueStableDetectsDisappearance(Frame()[0], b, a, p, eq, has);
