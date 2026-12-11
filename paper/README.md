@@ -2,13 +2,12 @@
 
 - [`main.tex`](main.tex) is Ashley Chen's CS 477 manuscript in two-column USENIX format,
   on verifying natural browser tasks with
-  user-approved task plans. It reports six December 2 offline replays separately from eight
-  December 5–6 post-gate live runs across [kc-tax-draft](../experiments/kc-tax-draft/README.md),
+  user-approved task plans. It reports six December 11 live runs (one per arm) across [kc-tax-draft](../experiments/kc-tax-draft/README.md),
   [arxiv-mail-draft](../experiments/arxiv-mail-draft/README.md), and
   [arxiv-camel-report](../experiments/arxiv-camel-report/README.md).
 - [`figures/pipeline.tex`](figures/pipeline.tex) contains the synthesis and paired-runtime
   architecture. The walkthrough in [`main.tex`](main.tex) compares the generated arXiv-to-Gmail
-  contract with the two retained action traces.
+  contract with the two retained action traces from the December 11 runs.
 - [`references.bib`](references.bib) contains the manuscript bibliography.
 - See the [design](../DESIGN.md) for the active scope. Earlier proposals and drafts are on the
   `research/browser-contract-evaluation` branch.

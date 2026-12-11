@@ -1,2 +1,0 @@
-{"client_session": null, "kind": "client_command", "method": "Target.createTarget", "t": 1796532983.709}
-{"kind": "target_attached", "opener_id": null, "parent_target_id": null, "t": 1796532983.716, "target_id": "6BA30565666B9FBD4F3F3F11963DFACA", "target_type": "page", "url": ""}

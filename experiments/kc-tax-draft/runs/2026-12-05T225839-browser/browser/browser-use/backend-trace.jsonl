@@ -1,5 +1,0 @@
-{"t": 1796533159.62, "kind": "ready", "socket": "/tmp/bua-fefe42f6.sock", "cdp": "ws://127.0.0.1:54895/devtools/browser/mxc"}
-{"t": 1796533169.707, "kind": "request", "method": "getInfo", "params": {}, "ok": true}
-{"t": 1796533171.454, "kind": "request", "method": "getTabs", "params": {}, "ok": true}
-{"t": 1796533174.222, "kind": "request", "method": "createTab", "params": {}, "ok": true}
-{"t": 1796533174.24, "kind": "request", "method": "getInfo", "params": {}, "ok": true}

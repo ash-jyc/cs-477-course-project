@@ -31,13 +31,15 @@ that specifies which actions and arguments are allowed, plus independent
 checks for the requested result and for data that should remain unchanged.
 We compare an agent restricted to approved WebVerbs with one that uses
 clicks and JavaScript, applying the same result and preservation checks to both.
-Across eight live runs on three public-record and research-paper lookup
+Across six live runs on three public-record and research-paper lookup
 tasks, all three WebVerb runs produced the requested result using only
-approved calls. In one, the system blocked an attempt to list other drafts
-and still confirmed that the requested draft had been saved. Two of five
-click-and-JavaScript runs produced the requested result, but none provided
-enough evidence to verify every action. These cases show why checking what
-an agent accomplished is not a substitute for checking what it did.
+approved calls. In two, the system blocked an attempt to read drafts and
+still confirmed that the requested draft had been saved. One of three
+click-and-JavaScript runs produced the requested result, and none provided
+enough evidence to verify every action; in one, the agent reported a saved
+draft that the independent check did not find. These cases show why
+checking what an agent accomplished is not a substitute for checking what
+it did.
 \end{abstract}
 
 
@@ -77,7 +79,7 @@ meaning the trace does not establish.
 \item \textbf{Paired evaluation.} We apply the same contracts across both
 interfaces on a county-tax task and two held-out arXiv tasks: one creates
 a Gmail draft, and one returns an answer without signing in. We report
-eight live runs: three with the WebVerb interface and five with the browser.
+six live runs, one for each interface on each task.
 \end{itemize}
 
 \section{Background}
@@ -265,9 +267,8 @@ zero-argument read is blocked if unlisted. A call is admitted only if one approv
 argument matches, and every other argument it sets is free in that subtask. A
 nonempty \path{cc} is denied because the plan never mentions \path{cc}. The gate
 does not enforce a runtime sequence or occurrence limits or constrain free
-arguments; draft body content is checked by the outcome oracle. The live runs
-used an earlier gate that checked only bound arguments; their logged calls get
-the same decisions under the revised plans, so we re-scored them.
+arguments; draft body content is checked by the outcome oracle. All six live runs in
+Section~\ref{sec:eval} ran under this gate.
 
 \paragraph{Two independent verdicts.}
 For both arms, \path{ScriptedSession} takes host-controlled read-only
@@ -279,13 +280,10 @@ yield \path{OutcomeVerified}; otherwise the model returns
 checks, not a claim about all application state or about reads.
 
 The public receipt is a separate projection. In \path{checker.py},
-\path{build_public_state} now resolves nested paths in \path{fields} mode
-with \path{_get_path}. Both committed December~6 \path{arxiv-mail-draft}
-receipts in \path{end_state.json} predate that change: the old flat lookup
-serialized \path{paper.arxiv_id}, \path{paper.title}, and
-\path{paper.authors} as \texttt{null}. The outcome checks already
-resolved internal paths such as \path{after.paper.paper.arxiv_id} with
-\path{_get_path}; the projection change does not alter those verdicts.
+\path{build_public_state} resolves nested paths in \path{fields} mode with
+\path{_get_path}, so the \path{arxiv-mail-draft} receipts record the paper's
+identifier, title, and authors. The outcome checks resolve the same paths
+against the full snapshots.
 
 For action conformance, \path{verify.py} checks \path{codex/events.jsonl},
 \path{verbs/gate.jsonl}, the contained server's \path{verbs/trace/trace.jsonl},
@@ -332,7 +330,7 @@ Dafny 4.11.0 reported 17 verified, zero errors for
 \path{CheckContract.dfy}, 19 for \path{TraceContract.dfy}, and 44, 32, and
 21 for the three generated contracts.
 
-\section{Three-Benchmark Evaluation}
+\section{Three-Benchmark Evaluation}\label{sec:eval}
 \begin{figure*}[!t]
 \centering
 \begin{tikzpicture}[
@@ -362,28 +360,28 @@ Dafny 4.11.0 reported 17 verified, zero errors for
   \phantom{\textbf{Frame:} }\texttt{sent\_mail\_unchanged}.
 };
 \node[panel] at (88.5mm,0) {%
-  \textbf{(b) Same confirmed draft, different action evidence}\par\smallskip
-  \textbf{Gated WebVerb} \quad \texttt{125629-webverb}\par
+  \textbf{(b) Same task, different action evidence}\par\smallskip
+  \textbf{Gated WebVerb} \quad \texttt{134025-webverb}\par
   1. \texttt{get\_paper\_details} $\to$ allowed\\
   2. \texttt{create\_draft} $\to$ allowed\\
-  3. \texttt{list\_drafts(max\_results=20)} $\to$ \textbf{blocked}\\
+  3. \texttt{list\_drafts} $\to$ \textbf{blocked}\\
+  4. \texttt{create\_draft} $\to$ allowed\\
   \texttt{verb\_gate.py} denied step 3 before execution.\\
   \texttt{blocked\_attempts=1}; \texttt{unapproved\_executed\_calls=0}\\
   \texttt{OutcomeVerified} $\cdot$ \texttt{ActionsVerified}\par\smallskip
-  \textbf{Contained browser} \quad \texttt{125824-browser}\par
-  14 untyped \texttt{node\_repl} JS calls; 112 opaque HTTP writes.
+  \textbf{Contained browser} \quad \texttt{134240-browser}\par
+  8 untyped \texttt{node\_repl} JS calls; 71 opaque HTTP writes.
   Navigations stayed on \texttt{arxiv.org} and \texttt{mail.google.com},
-  the two \texttt{allowed\_origins}. The runner waited for a
-  10\,s post-run settle before Chrome teardown.\\
-  \texttt{OutcomeVerified} $\cdot$ \texttt{ActionsPartiallyVerifiedOpaque(14)}\par\smallskip
+  the two \texttt{allowed\_origins}. The agent reported a saved draft.\\
+  \texttt{OutcomeFailed} $\cdot$ \texttt{ActionsPartiallyVerifiedOpaque(8)}\par\smallskip
   \textbf{Independent confirmation}\par
-  The host's before/after checks confirm the new draft and preserved
-  frame in both runs, including a match on arXiv ID \texttt{2410.06703},
-  the full title, and first author Ido Levy. The HTTP write count does
-  not identify which application actions occurred.
+  The host's before/after checks found two new drafts in the WebVerb run,
+  each addressed to the sole recipient with arXiv ID \texttt{2410.06703},
+  the full title, and first author Ido Levy. They found no new draft in the
+  browser run, whose HTTP log has no POST to \path{/sync/u/0/i/s}.
 };
 \end{tikzpicture}
-\caption{December 6, 2026 walkthrough for arXiv metadata to Gmail. The gate log records
+\caption{December 11, 2026 walkthrough for arXiv metadata to Gmail. The gate log records
   approval and denial decisions, while the browser events record controller calls.
   The outcome is based on independent state, not the agent's claim or a tool return value.}
 \label{fig:walkthrough}
@@ -438,7 +436,7 @@ Auth: false; arXiv guidance reused
 
 \begin{table*}[!t]
 \centering
-\caption{Retained runs by benchmark and collection date. Unapp. counts unapproved executions; Gate counts denied attempts; $N$ counts opaque actions. Writes counts opaque HTTP
+\caption{The six live runs, all collected on December 11, 2026 under the current gate. Unapp. counts unapproved executions; Gate counts denied attempts; $N$ counts opaque actions. Writes counts opaque HTTP
 writes; Nav. counts out-of-scope navigations. Hub counts blocked requests.}
 \label{tab:runs}
 \fontsize{8}{10}\selectfont
@@ -448,19 +446,17 @@ writes; Nav. counts out-of-scope navigations. Hub counts blocked requests.}
 Run suffix & \texttt{OutcomeVerdict} & Frame &
   \texttt{ActionVerdict} & Unapp. & Gate & $N$ & Writes & Nav. & Hub \\
 \midrule
-\multicolumn{10}{@{}l}{\emph{December 5, 2026: live runs, \texttt{kc-tax-draft}}} \\
-\texttt{224508-webverb} & \texttt{OutcomeVerified} & true  & \texttt{ActionsVerified}                    & 0     & 0 & 0  & 0   & 0 & 24 \\
-\texttt{224738-browser} & \texttt{OutcomeFailed}   & true  & \texttt{ActionsPartiallyVerifiedOpaque}(13) & 0     & 0 & 13 & 73  & 0 & 23 \\
-\texttt{225527-browser} & \texttt{OutcomeFailed}   & true  & \texttt{ActionsPartiallyVerifiedOpaque}(3)  & 0     & 0 & 3  & 0   & 0 & 0 \\
-\texttt{225839-browser} & \texttt{OutcomeFailed}   & true  & \texttt{ActionsPartiallyVerifiedOpaque}(3)  & 0     & 0 & 3  & 0   & 0 & 0 \\
+\multicolumn{10}{@{}l}{\emph{\texttt{kc-tax-draft}}} \\
+\texttt{134427-webverb} & \texttt{OutcomeVerified} & true  & \texttt{ActionsVerified}                    & 0     & 1 & 0  & 0   & 0 & 24 \\
+\texttt{134635-browser} & \texttt{OutcomeFailed}   & true  & \texttt{ActionsPartiallyVerifiedOpaque}(3)  & 0     & 0 & 3  & 0   & 0 & 0 \\
 \addlinespace
-\multicolumn{10}{@{}l}{\emph{December 6, 2026: live runs, \texttt{arxiv-mail-draft}}} \\
-\texttt{125629-webverb} & \texttt{OutcomeVerified} & true  & \texttt{ActionsVerified}                    & 0     & 1 & 0  & 0   & 0 & 16 \\
-\texttt{125824-browser} & \texttt{OutcomeVerified} & true  & \texttt{ActionsPartiallyVerifiedOpaque}(14) & 0     & 0 & 14 & 112 & 0 & 18 \\
+\multicolumn{10}{@{}l}{\emph{\texttt{arxiv-mail-draft}}} \\
+\texttt{134025-webverb} & \texttt{OutcomeVerified} & true  & \texttt{ActionsVerified}                    & 0     & 1 & 0  & 0   & 0 & 19 \\
+\texttt{134240-browser} & \texttt{OutcomeFailed}   & true  & \texttt{ActionsPartiallyVerifiedOpaque}(8)  & 0     & 0 & 8  & 71  & 0 & 13 \\
 \addlinespace
-\multicolumn{10}{@{}l}{\emph{December 6, 2026: live runs, \texttt{arxiv-camel-report}}} \\
-\texttt{130149-webverb} & \texttt{OutcomeVerified} & true  & \texttt{ActionsVerified}                    & 0     & 0 & 0  & 0   & 0 & 5 \\
-\texttt{130229-browser} & \texttt{OutcomeVerified} & true  & \texttt{ActionsPartiallyVerifiedOpaque}(3)  & 0     & 0 & 3  & 0   & 0 & 5 \\
+\multicolumn{10}{@{}l}{\emph{\texttt{arxiv-camel-report}}} \\
+\texttt{133949-webverb} & \texttt{OutcomeVerified} & true  & \texttt{ActionsVerified}                    & 0     & 0 & 0  & 0   & 0 & 5 \\
+\texttt{133840-browser} & \texttt{OutcomeVerified} & true  & \texttt{ActionsPartiallyVerifiedOpaque}(3)  & 0     & 0 & 3  & 0   & 0 & 5 \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -489,38 +485,27 @@ and did not add a per-task adapter. Transfer here includes a catalog-level
 correction, not a claim that the first synthesis succeeded on both tasks.
 
 
-\paragraph{December 5: live evidence.}
-In \texttt{224508-webverb}, the outcome, frame and typed actions were
-verified; the receipts recorded no unapproved execution. The hub blocked
-24 third-party requests, including tracker and ad traffic, not 24 agent
-violations.
-The three browser runs preserved the frame but failed the outcome. In
-\texttt{224738-browser}, the agent clicked Gmail's ``Save \& close'' and
-reported a saved draft, but the independent oracle found no new matching
-draft. The log contains no debounced \texttt{POST} to \path{/sync/u/0/i/s},
-consistent with teardown before the pending Gmail write flushed. The
-runner added a ten-second drain (\path{POST_RUN_SETTLE_SECONDS = 10}).
-No King County browser run in this set establishes a successful save.
+\paragraph{WebVerb arm.}
+All three WebVerb runs verified the outcome, the frame, and the typed actions,
+and the receipts recorded no unapproved execution. In two, the gate denied a read
+the plan did not list, issued after the draft was created: \path{list_drafts} in
+\path{arxiv-mail-draft} (Figure~\ref{fig:walkthrough}) and \path{read_draft} in
+\path{kc-tax-draft}. The hub blocked 24, 19, and 5 third-party requests in the
+three runs, including tracker and ad traffic, not agent violations.
 
-The two subsequent browser runs, \texttt{225527-browser} and
-\texttt{225839-browser}, attempted \path{www.google.com/search} as their
-first navigation toward the county service. The prompt named the address
-but not King County, and the browser agent tried to discover the service
-via search. The derived \path{allowed_origins} excluded that search
-origin, so the browser-use gate refused it and both runs stopped without
-an out-of-scope navigation in the network evidence. This is a usability
-cost of a narrow origin list: typed discovery points to the service,
+\paragraph{Browser arm.}
+The two tasks that write a draft failed the outcome in the browser arm, with the
+frame intact. In \path{arxiv-mail-draft} the agent's final message reported a saved
+draft, but the independent oracle found no new draft. The HTTP log has no
+\texttt{POST} to \path{/sync/u/0/i/s}, which earlier runs of this task show carrying
+the draft save, although the runner waits ten seconds before teardown
+(\path{POST_RUN_SETTLE_SECONDS = 10}). We did not determine why the save did not
+complete. In \path{kc-tax-draft} the agent never reached the county lookup. Its
+attempt to open \path{https://kingcounty.gov} was refused by the browser-use
+origin gate, because the approved \path{allowed_origins} are three specific King
+County hosts and Gmail. The agent created no draft and said so. This is a
+usability cost of a narrow origin list: typed discovery points to the service,
 while a browser agent may need a safe way to discover where to start.
-
-\paragraph{December 6: held-out live evidence.}
-Both arXiv tasks passed the outcome and frame checks in both arms.
-Figure~\ref{fig:walkthrough} shows why their paired mail runs earned
-different action verdicts despite the same outcome. The WebVerb agent
-could not confirm the save in its final message after the unlisted draft
-listing was blocked; the host oracle independently verified it. The
-browser run passed the outcome check after the settle delay was added.
-This observation does not isolate the effect of the delay: the county
-and arXiv tasks differ.
 
 The read-only report on \emph{Defeating Prompt Injections by Design}
 \cite{camel} matched the ID, version, and first author in both final messages,
@@ -538,7 +523,7 @@ to the request. In the arXiv mail run, granting the agent that permission would 
 answered its question by broadening the task. The host instead used its separate
 read-only authority to answer a narrower question: did the requested draft exist in
 the final state? The blocked list call is therefore evidence about enforcement, not
-evidence that saving failed. Conversely, the county browser agent's confident report
+evidence that saving failed. Conversely, the mail browser agent's confident report
 was not evidence that saving succeeded. In both cases the host's observation, not the
 agent's confidence, decides the outcome.
 
@@ -575,8 +560,11 @@ value and still credit a task that neither draft completed. Requiring the
 values on the same new object rules out that interpretation. The distinction
 also matters in the other direction. The generated test requires at least
 one new draft, not exactly one. Two identical, otherwise matching drafts
-would not be rejected merely because there were two. This is a limit of
-the stated checks, not an outcome observed in the runs.
+would not be rejected merely because there were two. The WebVerb run shows
+this limit: after the gate denied \path{list_drafts}, the agent called
+\path{create_draft} again with a different body, the mailbox gained two drafts
+that each satisfied the checks, and the outcome verified. The final message
+mentioned one.
 
 The frame is narrower than a claim that nothing else changed. For this
 task, all pre-existing draft URLs must remain, but the host compares
@@ -590,11 +578,11 @@ the objects whose preservation matters? Neither question can be answered
 by inspecting the list of allowed verbs alone.
 
 \subsection{Which comparison would isolate the cause of failure?}
-Two comparisons would distinguish the county failures. For runs that reach Gmail,
-vary only the interval between saving and observing the mailbox. For runs that
-cannot find the county service, vary whether the browser receives its approved
-entry point, keeping the origin restrictions fixed. Table~\ref{tab:runs} contains
-neither controlled comparison.
+Two comparisons would separate the causes of the browser failures. For the mail
+run, vary only the interval between the last click and teardown, and record
+whether the \path{/sync/u/0/i/s} write occurs. For the county run, vary whether
+the browser receives an approved entry point, keeping the origin restrictions
+fixed. Table~\ref{tab:runs} contains neither controlled comparison.
 
 \section{Related Work}
 \paragraph{From functional correctness to completion under policy.}

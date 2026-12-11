@@ -1,5 +1,0 @@
-King County lists **020030-0190** as the parcel number for 8836 NE 150th St, Kenmore, WA 98028.
-
-The [tax payment history](https://payment.kingcounty.gov/Home/Index?app=PropertyTaxes&Search=0200300190) shows payments of **$6,775.27** on April 27 and October 28, 2026, and **$5,664.26** on April 28 and October 28, 2025. As of December 2, 2026, the account shows **no taxes due**.
-
-I saved a Gmail draft to **mike_c@gmail.com** with those details, receipt numbers, and county source links. It has **not** been sent.
