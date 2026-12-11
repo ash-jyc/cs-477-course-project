@@ -313,15 +313,24 @@ opaque runs cannot pass full action verification over modeled evidence.
 or frame check is a predicate over before/after states, and lemmas show that
 a run that changes nothing fails a write task's outcome, that an unobserved
 value fails a value check, and that deleting or editing an existing item
-breaks the frame. For each benchmark, \path{emit_dafny.py} writes a
-\path{contract.dfy} from its \path{plan.json} and \path{checks.json}. It
-proves that the approved plan is valid, that its calls are authorized, that
-unlisted verbs and arguments are denied, and that these lemmas hold for that
-benchmark's checks.
+breaks the frame. The checker evaluates \path{checks.json} by calling the
+compiled predicates, with its Python text normalizers supplied as the
+equality and containment relations; its original Python evaluator runs as a
+shadow and stops the run on any disagreement. For each benchmark,
+\path{emit_dafny.py} writes a \path{contract.dfy} from its \path{plan.json}
+and \path{checks.json}. It proves that the approved plan is valid, that its
+calls are authorized, that unlisted verbs and arguments are denied, and that
+these lemmas hold for that benchmark's checks.
+\path{TraceContract.dfy} computes the trace counters from the classified
+logs: it pairs a call seen in both the agent's events and the server's trace,
+deduplicates out-of-scope navigations, and picks the opaque-action count. It
+proves that a fully verified run means containment held, neither log holds
+an unapproved record, and every navigation stayed in scope. Python again
+keeps its own counts as a shadow.
 Dafny 4.11.0 reported 17 verified, zero errors for
 \path{MxcPolicy.dfy}, 38 for \path{PlanContract.dfy}, 35 for
-\path{CheckContract.dfy}, and 44, 32, and 21 for the three generated
-contracts.
+\path{CheckContract.dfy}, 19 for \path{TraceContract.dfy}, and 44, 32, and
+21 for the three generated contracts.
 
 \section{Three-Benchmark Evaluation}
 \begin{figure*}[!t]
@@ -655,8 +664,8 @@ The oracle is independent of the
 acting agent, but it shares site and verb implementations with the test
 stack. Before/after snapshots cannot establish the absence of transient
 effects. The proofs cover the logic over plans, checks, and evidence; they
-assume the oracle reads, the conversion of JSON to Dafny values, and text
-normalization, which are tested Python. Browser semantics remain opaque, and the separate Codex sandbox means the
+assume the oracle reads, parsing raw logs into typed records, the conversion
+of JSON to Dafny values, and text normalization, which are tested Python. Browser semantics remain opaque, and the separate Codex sandbox means the
 MXC model does not cover the browser controller itself.
 
 These three benchmarks cover one authenticated write type (Gmail drafts)

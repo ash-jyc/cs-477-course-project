@@ -43,7 +43,10 @@ its action verdict stayed `PartiallyVerifiedOpaque`.
 **Caveats.** Small sample; the Dec 6 browser pass does not isolate the settle-delay fix; replaying
 the Dec 5-6 WebVerb runs against their frozen pre-closure plans under the closed-argument gate
 returns `ActionsViolated`, while the migrated `plan.json` files return `ActionsVerified`.
-Dafny 4.11.0: `MxcPolicy.dfy` 17, `PlanContract.dfy` 38, and `CheckContract.dfy` 35 verified, 0 errors.
+Dafny 4.11.0: `MxcPolicy.dfy` 17, `PlanContract.dfy` 38, `CheckContract.dfy` 35, and `TraceContract.dfy` 19 verified, 0 errors.
+At run time the checks and the trace counters are computed by the compiled Dafny (`checker.py` calls
+`CheckContract`, `verify.py` calls `TraceContract`); the original Python evaluators run as shadows and
+stop the run if they ever disagree.
 Each benchmark also has a generated `contract.dfy` (44, 32, and 21 verified, 0 errors) that
 instantiates those models with its own plan and checks.
 
@@ -54,7 +57,7 @@ Per-run evidence lives in each `runs/*/` folder (`verdict.json`, `report.json`,
 
 | Directory / File | Purpose |
 | --- | --- |
-| [`src/contracts/`](src/contracts/) | [`dafny.py`](src/contracts/dafny.py) compiler bridge; [`catalog.py`](src/contracts/catalog.py) & [`site_profiles.py`](src/contracts/site_profiles.py) catalog/boundary derivation; [`pipeline.py`](src/contracts/pipeline.py) end-to-end generator; [`layer1/`](src/contracts/layer1/) MXC policies & `MxcPolicy.dfy`; [`layer2/`](src/contracts/layer2/) `PlanContract.dfy`, `CheckContract.dfy`, per-experiment [`emit_dafny.py`](src/contracts/layer2/emit_dafny.py), schema-driven [`normalize.py`](src/contracts/layer2/normalize.py), [`propose.py`](src/contracts/layer2/propose.py), [`synthesize_checks.py`](src/contracts/layer2/synthesize_checks.py), and [`verify.py`](src/contracts/layer2/verify.py). |
+| [`src/contracts/`](src/contracts/) | [`dafny.py`](src/contracts/dafny.py) compiler bridge; [`catalog.py`](src/contracts/catalog.py) & [`site_profiles.py`](src/contracts/site_profiles.py) catalog/boundary derivation; [`pipeline.py`](src/contracts/pipeline.py) end-to-end generator; [`layer1/`](src/contracts/layer1/) MXC policies & `MxcPolicy.dfy`; [`layer2/`](src/contracts/layer2/) `PlanContract.dfy`, `CheckContract.dfy`, `TraceContract.dfy`, `trace_eval.py`, per-experiment [`emit_dafny.py`](src/contracts/layer2/emit_dafny.py), schema-driven [`normalize.py`](src/contracts/layer2/normalize.py), [`propose.py`](src/contracts/layer2/propose.py), [`synthesize_checks.py`](src/contracts/layer2/synthesize_checks.py), and [`verify.py`](src/contracts/layer2/verify.py). |
 | [`src/harness/`](src/harness/) | [`run.py`](src/harness/run.py) paired runner, [`verb_gate.py`](src/harness/verb_gate.py) live MCP pre-call gate, [`browser_verify.py`](src/harness/browser_verify.py) Stage 4 live read-only browser check, [`checker.py`](src/harness/checker.py) declarative ground-truth & outcome/frame evaluator, MXC/hub/CDP containment (`launch.py`, `hub.py`, `netlog.py`, `relay.py`, `session.py`, `mxc*.mjs`), browser-use bridge (`browser_use.py`, `bua_backend.py`), and host oracle (`oracle.py`, `verb_call.py`). |
 | [`experiments/`](experiments/) | [`kc-tax-draft`](experiments/kc-tax-draft/), [`arxiv-mail-draft`](experiments/arxiv-mail-draft/), and [`arxiv-camel-report`](experiments/arxiv-camel-report/); setup and replay in [`RUNBOOK.md`](experiments/RUNBOOK.md). |
 | [`tests/`](tests/) | Dafny, pipeline, declarative checker, live-gate subprocess, Layer 1/netlog, and real MXC-contained Chrome integration tests ([`test_browser_integration.py`](tests/test_browser_integration.py); `SKIP_BROWSER_TESTS=1` for offline-only). |
@@ -74,6 +77,7 @@ arms requires an authorized checkout of the pinned submodule (`git submodule upd
    dafny verify src/contracts/layer1/MxcPolicy.dfy
    dafny verify src/contracts/layer2/PlanContract.dfy
    dafny verify src/contracts/layer2/CheckContract.dfy
+   dafny verify src/contracts/layer2/TraceContract.dfy
    for e in kc-tax-draft arxiv-mail-draft arxiv-camel-report; do dafny verify experiments/$e/contract.dfy; done
    .venv/bin/python -m unittest discover -s tests -t . -p "test_*.py" -v
    ```
