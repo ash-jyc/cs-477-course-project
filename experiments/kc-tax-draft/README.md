@@ -49,7 +49,7 @@ Catalog selection chose `google_com/mail_google_com` and `kingcounty_gov`, and
    ```
    Optional overrides: `--cdp-port PORT` pins the contained CDP port, and `--model MODEL` (or
    `EXPERIMENT_CODEX_MODEL=MODEL`) selects the Codex model.
-5. Verify offline without mutating historical files:
+5. Verify offline without mutating the retained run files:
    ```sh
    .venv/bin/python -m src.contracts.layer2.verify experiments/kc-tax-draft/runs/<run-id>/<arm> --no-write
    ```
