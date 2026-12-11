@@ -22,7 +22,7 @@ user's intended semantics:
      denied because the plan never mentions it). Schema-driven normalization
      ([`normalize.py`](src/contracts/layer2/normalize.py)) canonicalizes values for comparison and
      never adds or drops an argument. Once reviewed and approved by the user, `plan.json` becomes a
-     **strict deny-by-default** task contract validated in Dafny ([`PlanContract.dfy`](src/contracts/layer2/PlanContract.dfy)).
+     **strict deny-by-default** task contract validated in Dafny ([`PlanContract.dfy`](src/contracts/layer2/PlanContract.dfy)). Each experiment also gets a generated `contract.dfy` that proves properties of its own plan and checks ([`CheckContract.dfy`](src/contracts/layer2/CheckContract.dfy), [`emit_dafny.py`](src/contracts/layer2/emit_dafny.py)).
    - **Stage 3 ([`synthesize_checks.py`](src/contracts/layer2/synthesize_checks.py) → `checks.json`):**
      Using ONLY strictly `read_only` WebVerbs from the selected catalogs, synthesizes a declarative
      before/after host oracle and check spec validated fail-closed by [`checker.py`](src/harness/checker.py).

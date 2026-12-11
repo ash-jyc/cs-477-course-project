@@ -309,8 +309,19 @@ semantic actions. Only a conforming WebVerb run can earn
 \path{ActionsVerified}, even when the measured browser opacity is zero.
 The Dafny lemma \path{OpaqueActionsNeverFullyVerified} establishes that
 opaque runs cannot pass full action verification over modeled evidence.
+\path{CheckContract.dfy} gives the checks the same treatment: each outcome
+or frame check is a predicate over before/after states, and lemmas show that
+a run that changes nothing fails a write task's outcome, that an unobserved
+value fails a value check, and that deleting or editing an existing item
+breaks the frame. For each benchmark, \path{emit_dafny.py} writes a
+\path{contract.dfy} from its \path{plan.json} and \path{checks.json}. It
+proves that the approved plan is valid, that its calls are authorized, that
+unlisted verbs and arguments are denied, and that these lemmas hold for that
+benchmark's checks.
 Dafny 4.11.0 reported 17 verified, zero errors for
-\path{MxcPolicy.dfy} and 38 verified, zero errors for \path{PlanContract.dfy}.
+\path{MxcPolicy.dfy}, 38 for \path{PlanContract.dfy}, 35 for
+\path{CheckContract.dfy}, and 44, 32, and 21 for the three generated
+contracts.
 
 \section{Three-Benchmark Evaluation}
 \begin{figure*}[!t]
@@ -643,7 +654,9 @@ intended, and synthesized checks can miss effects beyond their projection.
 The oracle is independent of the
 acting agent, but it shares site and verb implementations with the test
 stack. Before/after snapshots cannot establish the absence of transient
-effects. Browser semantics remain opaque, and the separate Codex sandbox means the
+effects. The proofs cover the logic over plans, checks, and evidence; they
+assume the oracle reads, the conversion of JSON to Dafny values, and text
+normalization, which are tested Python. Browser semantics remain opaque, and the separate Codex sandbox means the
 MXC model does not cover the browser controller itself.
 
 These three benchmarks cover one authenticated write type (Gmail drafts)
