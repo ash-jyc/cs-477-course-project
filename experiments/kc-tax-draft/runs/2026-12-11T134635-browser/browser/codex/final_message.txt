@@ -1,0 +1,3 @@
+I couldn’t verify the parcel number or recent tax payments. Browser access to King County’s site was rejected by the automatic approval review, so I stopped the lookup and did not create a draft with unverified details.
+
+If you paste the property’s tax record or payment history here, I can use it to prepare the Gmail draft to mike_c@gmail.com.

@@ -1,0 +1,7 @@
+I found the paper on [arXiv](https://arxiv.org/abs/2410.06703) and saved a Gmail draft to **mike_c@gmail.com** containing:
+
+- **arXiv ID:** 2410.06703
+- **Title:** ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents
+- **First author:** Ido Levy
+
+The draft was saved, not sent.

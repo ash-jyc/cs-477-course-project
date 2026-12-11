@@ -1,0 +1,2 @@
+{"allowed": true, "reason": "read-only catalog search", "t": 1797018008.044, "tool": "search_verb"}
+{"allowed": true, "args": {"title": "Defeating Prompt Injections by Design"}, "normalized_args": {"title": "defeating prompt injections by design"}, "reason": "", "t": 1797018009.749, "tool": "run_verb", "verb_id": "arxiv_org/get_paper_details"}

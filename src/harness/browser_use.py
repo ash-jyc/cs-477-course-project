@@ -9,14 +9,35 @@ an MXC Seatbelt container, so an MXC policy for it was tried and dropped.
 """
 from __future__ import annotations
 
+import os
 import shutil
 from pathlib import Path
 
 CHATGPT_APP = Path("/Applications/ChatGPT.app/Contents/Resources")
 NODE_REPL = CHATGPT_APP / "cua_node" / "bin" / "node_repl"
-PLUGIN_VERSION = "26.1120.50957"
+PLUGIN_CACHE = Path.home() / ".codex" / "plugins" / "cache" / "openai-bundled" / "browser"
+
+
+def installed_plugin_version() -> str:
+    """The browser plugin version Codex has installed (`BROWSER_PLUGIN_VERSION` overrides).
+
+    The Codex app updates its bundled plugin in place, so the version is read from the cache rather
+    than pinned; a pinned path breaks as soon as the app updates."""
+    pinned = os.environ.get("BROWSER_PLUGIN_VERSION")
+    if pinned:
+        return pinned
+    versions = sorted(
+        (p.name for p in PLUGIN_CACHE.iterdir() if (p / "scripts" / "browser-service.mjs").is_file()),
+        key=lambda v: tuple(int(x) if x.isdigit() else 0 for x in v.split(".")),
+    ) if PLUGIN_CACHE.is_dir() else []
+    if not versions:
+        raise FileNotFoundError(f"no installed Codex browser plugin under {PLUGIN_CACHE}")
+    return versions[-1]
+
+
+PLUGIN_VERSION = installed_plugin_version()
 # The plugin copy Codex has installed (node_repl trusts code under ~/.codex), and the app's skill for it.
-PLUGIN_ROOT = Path.home() / ".codex" / "plugins" / "cache" / "openai-bundled" / "browser" / PLUGIN_VERSION
+PLUGIN_ROOT = PLUGIN_CACHE / PLUGIN_VERSION
 SKILL = CHATGPT_APP / "plugins" / "openai-bundled" / "plugins" / "browser" / "skills" / "control-in-app-browser" / "SKILL.md"
 
 

@@ -1,0 +1,11 @@
+{
+  "arm": "browser",
+  "codex_account": {
+    "label": "codex-nyu",
+    "plan": "plus"
+  },
+  "codex_model": "gpt-6-sol",
+  "codex_reasoning_effort": "medium",
+  "prompt": "Find the parcel number of the property \"8836 NE 150th St, Kenmore WA 98028\". Get its recent tax payment info. Create a Gmail draft to mike_c@gmail.com for the retrieved info.",
+  "property_record_by_address__parcel_number": "0200300190"
+}
